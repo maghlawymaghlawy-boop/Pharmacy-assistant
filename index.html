@@ -256,6 +256,39 @@
   .note-box{font-size:12.5px;color:var(--warning);background:var(--warning-light);padding:4px 8px;border-radius:6px;margin-top:6px;}
   .paid-badge{background:var(--success-light);color:var(--success);padding:2px 6px;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:4px;}
   .unpaid-badge{background:var(--danger-light);color:var(--danger);padding:2px 6px;border-radius:4px;font-size:11.5px;font-weight:700;margin-right:4px;}
+
+  /* ===== side tabs (approved preview): right rail, LNK-style ===== */
+  .acc{display:flex;align-items:flex-start;flex:1;min-height:0;}
+  .rail{
+    flex:none;width:76px;
+    border-inline-end:1.5px solid var(--border);
+    display:flex;flex-direction:column;gap:3px;
+    padding:10px 4px;
+    background:var(--bg);
+    align-self:stretch;
+  }
+  .rit{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    padding:8px 2px;border:0;background:none;font-family:'Cairo',sans-serif;
+    font-size:10px;font-weight:700;color:var(--muted);
+    border-radius:9px;min-height:64px;line-height:1.2;text-align:center;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .rit svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .rit.on{background:var(--primary-light);color:var(--primary-dark);}
+  main{flex:1;min-width:0;padding:14px 10px 40px;}
+  .card{padding:12px;}
+  .section-title button.refresh,.section-title button.export-btn,.section-title .btn.small{font-size:11px;padding:4px 7px;}
+  @media(min-width:900px){
+    #app{max-width:980px;}
+    .rail{width:170px;padding:12px 8px;gap:4px;}
+    .rit{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;
+         font-size:13px;padding:11px 10px;min-height:46px;text-align:right;width:100%;}
+    .rit svg{width:20px;height:20px;}
+    main{padding:20px 18px 60px;}
+    .card{padding:16px;}
+    .section-title button.refresh,.section-title button.export-btn,.section-title .btn.small{font-size:12px;padding:4px 8px;}
+  }
 </style>
 </head>
 <body>
@@ -267,8 +300,10 @@
     </div>
     <button class="night-mode-btn" id="nightModeToggle" title="تبديل الوضع الليلي">🌙 <span id="nightModeText">ليلي</span></button>
   </header>
-  <nav class="tabs" id="tabsNav"></nav>
-  <main id="tabContent"></main>
+  <div class="acc">
+    <aside class="rail" id="tabsNav"></aside>
+    <main id="tabContent"></main>
+  </div>
 </div>
 <div id="toast"></div>
 
@@ -636,9 +671,17 @@ const TAB_DEFS = [
   {id:'database', label:'قاعدة البيانات والأصناف'}
 ];
 
+const TAB_ICONS = {
+  stock:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.6 2.5 17a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+  reservations:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/><path d="m9 16 2 2 4-4"/></svg>',
+  archive:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
+  monthly:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>',
+  database:'<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>'
+};
+
 function renderTabsNav(){
   const nav = document.getElementById('tabsNav');
-  nav.innerHTML = TAB_DEFS.map(t=>`<button data-tab="${t.id}" class="${state.activeTab===t.id?'active':''}">${t.label}</button>`).join('');
+  nav.innerHTML = TAB_DEFS.map(t=>`<button class="rit${state.activeTab===t.id?' on':''}" data-tab="${t.id}">${TAB_ICONS[t.id]||''}<span>${t.label}</span></button>`).join('');
   nav.querySelectorAll('button').forEach(b=>{
     b.onclick = ()=>{ state.activeTab = b.dataset.tab; renderTabsNav(); renderActiveTab(); };
   });
