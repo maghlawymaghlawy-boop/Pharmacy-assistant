@@ -487,7 +487,7 @@ async function pushCatalog(allowShrink){
   return true;
 }
 
-/* One path for both controls: the Excel upload and the JSON import both end up here. */
+/* Single path for the Excel upload. */
 async function paApplyCatalog(items, label){
   const check = paValidateCatalog(items, itemDatabase);
   if(!check.ok){
@@ -1225,18 +1225,6 @@ function mountDatabaseTab(root){
       <button class="btn" id="uploadExcelBtn">حفظ وتفعيل الأصناف</button>
     </div>
 
-    <div class="card" style="background:var(--primary-light);">
-      <p class="section-title">🔄 مزامنة القاعدة بين الأجهزة</p>
-      <p style="font-size:12.5px;color:var(--primary-dark);margin-bottom:10px;">
-        قم بتصدير ملف القاعدة ومشاركته مع زملائك أو استيراده هنا لتحديث كل الأجهزة فوراً:
-      </p>
-      <div class="row">
-        <button class="btn secondary" id="exportDbJson">📤 تصدير ملف القاعدة</button>
-        <button class="btn secondary" id="importDbJsonBtn">📥 استيراد ملف القاعدة</button>
-        <input type="file" id="importDbFileInp" accept=".json" style="display:none;">
-      </div>
-    </div>
-
     <div class="card">
       <div class="section-title">
         <span>الأصناف المسجلة (${Object.keys(itemDatabase).length} صنف)</span>
@@ -1283,34 +1271,6 @@ function mountDatabaseTab(root){
       }
     };
     reader.readAsArrayBuffer(fileInput.files[0]);
-  };
-
-  root.querySelector('#exportDbJson').onclick = ()=>{
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(itemDatabase));
-    const dlAnchor = document.createElement('a');
-    dlAnchor.setAttribute("href", dataStr);
-    dlAnchor.setAttribute("download", "pharmacy_items_db.json");
-    document.body.appendChild(dlAnchor);
-    dlAnchor.click();
-    dlAnchor.remove();
-    showToast('تم تصدير ملف القاعدة بنجاح');
-  };
-
-  const importFileInp = root.querySelector('#importDbFileInp');
-  root.querySelector('#importDbJsonBtn').onclick = ()=> importFileInp.click();
-  importFileInp.onchange = (e)=>{
-    const file = e.target.files[0];
-    if(!file) return;
-    const reader = new FileReader();
-    reader.onload = (evt)=>{
-      try{
-        const importedObj = JSON.parse(evt.target.result);
-        paApplyCatalog(importedObj, 'تم تحديث واستيراد القاعدة').then(()=>renderDbItemsList());
-      }catch(err){
-        showToast('ملف غير صالح');
-      }
-    };
-    reader.readAsText(file);
   };
 
   root.querySelector('#clearDbBtn').onclick = ()=>{
