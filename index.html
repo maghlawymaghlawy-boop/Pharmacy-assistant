@@ -340,6 +340,11 @@
   #resList .item-card .res-thread::-webkit-scrollbar-track{background:transparent;}
 
   .res-quote{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 11px;font-size:12.5px;line-height:1.5;color:var(--text);margin-bottom:12px;}
+
+/* عنوان قائمة أخطاء الأرصدة على سطر والأزرار تحته */
+.section-title.head-stack{flex-wrap:wrap;gap:6px;}
+.section-title.head-stack > span{flex:1 1 100%;white-space:nowrap;}
+.section-title.head-stack .actions{flex:1 1 100%;justify-content:flex-end;}
 </style>
 </head>
 <body>
@@ -674,7 +679,7 @@ async function fetchMonthlyCustomers(){
 
 let state = {
   stock: [], reservations: [], monthly: [],
-  activeTab: 'stock', monthlySub: 'new', resSub: 'new',
+  activeTab: 'stock', monthlySub: 'new', resSub: 'new', stockSub: 'new',
   search: { stock:'', reservations:'', archive:'', monthly:'' },
   filters: { stockType:'all', stockUnit:'all', resStatus:'all', monthlyType:'all' }
 };
@@ -750,8 +755,38 @@ function renderActiveTab(){
   else if(state.activeTab==='database') mountDatabaseTab(el);
 }
 
-/* TAB 1: مشاكل أرصدة الأصناف */
+/* TAB 1: مشاكل أرصدة الأصناف — شاشتين داخل تبويب واحد */
 function mountStockTab(root){
+  const subs = [
+    {id:'new', label:'إضافة خطأ رصيد جديد'},
+    {id:'list', label:'قائمة أخطاء الأرصدة'}
+  ];
+  root.innerHTML = `
+    <div class="pillnav" style="display:flex;gap:6px;margin-bottom:12px;">
+      ${subs.map(s=>`<button class="btn small stSubBtn ${state.stockSub===s.id?'':'secondary'}" data-sub="${s.id}" style="flex:1;font-size:11.5px;padding:7px 4px;white-space:nowrap;">${s.label}</button>`).join('')}
+    </div>
+    <div id="stSubContent"></div>
+  `;
+  root.querySelectorAll('.stSubBtn').forEach(b=>{
+    b.onclick = ()=>{
+      state.stockSub = b.dataset.sub;
+      root.querySelectorAll('.stSubBtn').forEach(x=>x.classList.toggle('secondary', x.dataset.sub!==state.stockSub));
+      renderStSub();
+    };
+  });
+  renderStSub();
+}
+
+function renderStSub(){
+  const wrap = document.getElementById('stSubContent');
+  if(!wrap) return;
+  wrap.innerHTML = '';
+  if(state.stockSub==='new') mountStockNewSub(wrap);
+  else mountStockListSub(wrap);
+}
+
+/* الشاشة 1: إضافة خطأ رصيد جديد */
+function mountStockNewSub(root){
   root.innerHTML = `
     <div class="card">
       <p class="section-title">إضافة مشكلة رصيد جديدة</p>
@@ -775,10 +810,17 @@ function mountStockTab(root){
       <input type="text" id="stStaffCode" placeholder="أدخل كودك الوظيفي">
       <button class="btn" id="stAddBtn">إضافة إلى القائمة</button>
     </div>
+  `;
+  registerItemCodeInput(root.querySelector('#stItemNo'), root.querySelector('#stItemDesc'));
+  root.querySelector('#stAddBtn').onclick = onAddStockIssue;
+}
 
+/* الشاشة 2: قائمة أخطاء الأرصدة */
+function mountStockListSub(root){
+  root.innerHTML = `
     <div class="card">
-      <div class="section-title">
-        <span>القائمة الحالية</span>
+      <div class="section-title head-stack">
+        <span>قائمة أخطاء الأرصدة</span>
         <div class="actions">
           <button class="export-btn" id="stExport">📊 تصدير إلى Excel</button>
           <button class="refresh" id="stRefresh">⟳ تحديث</button>
@@ -792,8 +834,6 @@ function mountStockTab(root){
       <div id="stList"></div>
     </div>
   `;
-  registerItemCodeInput(root.querySelector('#stItemNo'), root.querySelector('#stItemDesc'));
-  root.querySelector('#stAddBtn').onclick = onAddStockIssue;
   root.querySelector('#stSearch').oninput = (e)=>{ state.search.stock = e.target.value; renderStockList(); };
   root.querySelector('#stFilterType').onchange = (e)=>{ state.filters.stockType = e.target.value; renderStockList(); };
   root.querySelector('#stFilterUnit').onchange = (e)=>{ state.filters.stockUnit = e.target.value; renderStockList(); };
@@ -806,7 +846,6 @@ function mountStockTab(root){
   };
   renderStockList();
 }
-
 async function onAddStockIssue(){
   const itemNo = document.getElementById('stItemNo').value.trim();
   const itemDesc = document.getElementById('stItemDesc').value.trim();
