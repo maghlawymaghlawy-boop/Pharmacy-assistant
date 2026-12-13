@@ -1236,7 +1236,10 @@ function resToArabic(n){
 function resWhen(iso){
   if(!iso) return '';
   try{
-    return new Intl.DateTimeFormat('ar-EG', { timeZone:'Africa/Cairo', day:'numeric', month:'long', year:'numeric', hour:'numeric', minute:'2-digit' }).format(new Date(iso));
+    const d = new Date(iso);
+    const day = new Intl.DateTimeFormat('ar-EG', { timeZone:'Africa/Cairo', day:'numeric', month:'long', year:'numeric' }).format(d);
+    const clock = new Intl.DateTimeFormat('ar-EG', { timeZone:'Africa/Cairo', hour:'numeric', minute:'2-digit' }).format(d);
+    return day + '، ' + clock;
   }catch(e){ return fmtDate(iso); }
 }
 
