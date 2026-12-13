@@ -289,6 +289,57 @@
     .card{padding:16px;}
     .section-title button.refresh,.section-title button.export-btn,.section-title .btn.small{font-size:12px;padding:4px 8px;}
   }
+  /* ===== الحجوزات: زرار الحفظ فقط جنب حفظ وإرسال للواتساب ===== */
+  .res-actions{display:flex;flex-direction:row;align-items:stretch;gap:9px;margin-top:2px;}
+  .res-actions .btn{flex:1 1 0;min-width:0;width:auto;margin:0;padding:11px 6px;font-size:12.5px;line-height:1.3;text-align:center;}
+  .res-save-only{background:var(--surface);color:var(--primary-dark);border:1.5px solid var(--primary);font-weight:800;}
+  .res-save-hint{margin-top:6px;font-size:11px;line-height:1.45;color:#5F6D68;text-align:center;}
+
+  /* ===== كارت الحجز النشط: حجم ثابت، تفاصيل وردود جوّه الكارت ===== */
+  #resList .item-card{display:flex;flex-direction:column;height:500px;padding:11px 12px;overflow:hidden;}
+  #resList .item-card .res-stamp{flex:0 0 auto;display:flex;align-items:center;gap:4px;margin:0 0 7px;color:#5F6D68;font-size:10.5px;font-weight:700;line-height:1.3;}
+  #resList .item-card .top-row{flex:0 0 auto;gap:6px;}
+  #resList .item-card .title{font-size:13.5px;line-height:1.25;gap:5px;white-space:nowrap;overflow:hidden;}
+  #resList .item-card .title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  #resList .item-card .edit-btn-icon{font-size:12px;padding:0 2px;}
+  #resList .item-card .sub{font-size:11.5px;margin-top:2px;}
+  #resList .item-card .staff-tag{font-size:10.5px;padding:1px 6px;margin-top:3px;}
+  #resList .item-card .badge{font-size:10.5px;padding:2px 7px;}
+  #resList .item-card .res-info{flex:0 0 auto;overflow-y:auto;max-height:118px;margin-top:7px;padding-left:2px;}
+  #resList .item-card .med-list{flex:0 0 auto;margin:0;padding-right:16px;font-size:12px;}
+  #resList .item-card .med-list li{margin-bottom:6px;line-height:1.38;font-size:12px;}
+  #resList .item-card .med-list li span{font-size:11px;}
+  #resList .item-card .note-box{font-size:11px;padding:3px 7px;margin-top:5px;}
+
+  #resList .item-card .res-chat{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;margin-top:auto;padding-top:7px;border-top:1px dashed var(--border);}
+  #resList .item-card .res-reacts{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;}
+  #resList .item-card .res-react{display:inline-flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:2px 9px;font-size:12px;font-weight:700;color:var(--text);cursor:pointer;}
+  #resList .item-card .res-react.on{background:var(--primary-light);border-color:var(--primary);color:var(--primary-dark);}
+  #resList .item-card .res-react-add{background:none;border:1px dashed var(--border);border-radius:20px;height:24px;padding:0 8px;color:var(--muted);font-size:13px;line-height:1;cursor:pointer;}
+  #resList .item-card .res-palette{display:flex;gap:6px;align-items:center;}
+  #resList .item-card .res-palette[hidden]{display:none;}
+  #resList .item-card .res-count{margin-right:auto;font-size:10px;font-weight:700;color:#5F6D68;}
+
+  #resList .item-card .res-thread{flex:0 1 auto;min-height:0;max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;margin-bottom:6px;padding-left:4px;scrollbar-width:thin;scrollbar-color:#BFD5C8 transparent;
+    -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 12px),rgba(0,0,0,0.15) 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 12px),rgba(0,0,0,0.15) 100%);}
+  #resList .item-card .res-bub{background:var(--surface);border:1px solid var(--border);border-radius:10px 10px 10px 4px;padding:5px 8px;max-width:92%;align-self:flex-start;}
+  #resList .item-card .res-bub .who{display:flex;justify-content:space-between;gap:10px;font-size:10px;font-weight:800;color:var(--primary);margin-bottom:1px;}
+  #resList .item-card .res-bub .who .when{font-size:10px;font-weight:600;color:#5F6D68;white-space:nowrap;}
+  #resList .item-card .res-bub .txt{font-size:11.5px;line-height:1.4;color:var(--text);}
+  #resList .item-card .res-compose{flex:0 0 auto;display:flex;gap:6px;align-items:center;}
+  #resList .item-card .res-compose input{flex:1;min-width:0;font-size:12.5px;padding:8px 10px;}
+  #resList .item-card .res-send{flex:0 0 auto;width:36px;height:36px;border:none;border-radius:9px;background:var(--primary);color:#fff;font-size:14px;cursor:pointer;}
+  #resList .item-card .res-send span{display:inline-block;transform:rotate(180deg);}
+  #resList .item-card .res-foot{flex:0 0 auto;display:flex;justify-content:flex-end;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);}
+
+  #resList .item-card .res-info::-webkit-scrollbar{width:3px;}
+  #resList .item-card .res-info::-webkit-scrollbar-thumb{background:#D6E3DA;border-radius:3px;}
+  #resList .item-card .res-info::-webkit-scrollbar-track{background:transparent;}
+  #resList .item-card .res-thread::-webkit-scrollbar{width:4px;}
+  #resList .item-card .res-thread::-webkit-scrollbar-thumb{background:#BFD5C8;border-radius:4px;}
+  #resList .item-card .res-thread::-webkit-scrollbar-track{background:transparent;}
+
+  .res-quote{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 11px;font-size:12.5px;line-height:1.5;color:var(--text);margin-bottom:12px;}
 </style>
 </head>
 <body>
@@ -566,6 +617,8 @@ function mapReservationRow(r){
     note: r.note || '', 
     status: r.status || 'لم يتم التواصل', 
     staffCode: r.staff_code || r.staffCode || '', 
+    replies: Array.isArray(r.replies) ? r.replies : [], 
+    reactions: Array.isArray(r.reactions) ? r.reactions : [], 
     createdAt: r.created_at || new Date().toISOString() 
   }; 
 }
@@ -577,7 +630,9 @@ function buildReservationRow(o){
     items: o.items, 
     note: o.note, 
     status: o.status, 
-    staff_code: o.staffCode 
+    staff_code: o.staffCode, 
+    replies: o.replies || [], 
+    reactions: o.reactions || [] 
   }; 
 }
 
@@ -619,7 +674,7 @@ async function fetchMonthlyCustomers(){
 
 let state = {
   stock: [], reservations: [], monthly: [],
-  activeTab: 'stock', monthlySub: 'new',
+  activeTab: 'stock', monthlySub: 'new', resSub: 'new',
   search: { stock:'', reservations:'', archive:'', monthly:'' },
   filters: { stockType:'all', stockUnit:'all', resStatus:'all', monthlyType:'all' }
 };
@@ -666,7 +721,6 @@ function openEditModal(title, htmlContent, onSave){
 const TAB_DEFS = [
   {id:'stock', label:'مشاكل أرصدة الأصناف'},
   {id:'reservations', label:'حجوزات العملاء النشطة'},
-  {id:'archive', label:'أرشيف الحجوزات'},
   {id:'monthly', label:'عميل شهري'},
   {id:'database', label:'قاعدة البيانات والأصناف'}
 ];
@@ -692,7 +746,6 @@ function renderActiveTab(){
   el.innerHTML = '';
   if(state.activeTab==='stock') mountStockTab(el);
   else if(state.activeTab==='reservations') mountReservationsTab(el);
-  else if(state.activeTab==='archive') mountArchiveTab(el);
   else if(state.activeTab==='monthly') mountMonthlyTab(el);
   else if(state.activeTab==='database') mountDatabaseTab(el);
 }
@@ -841,10 +894,44 @@ function renderStockList(){
   });
 }
 
-/* TAB 2: حجوزات العملاء النشطة */
+/* TAB 2: حجوزات العملاء النشطة — ثلاث شاشات داخل تبويب واحد */
 let reservationDraftItems = [{itemNo:'', itemDesc:'', qty:'', unit:'علبة', branch:'', isPaid:false}];
 
+const RES_REACTION_SET = ['✅','👍','❤️'];
+
 function mountReservationsTab(root){
+  const subs = [
+    {id:'new', label:'حجز جديد'},
+    {id:'active', label:'الحجوزات النشطة'},
+    {id:'archive', label:'أرشيف الحجوزات'}
+  ];
+  root.innerHTML = `
+    <div class="pillnav" style="display:flex;gap:6px;margin-bottom:12px;">
+      ${subs.map(s=>`<button class="btn small resSubBtn ${state.resSub===s.id?'':'secondary'}" data-sub="${s.id}" style="flex:1;font-size:11.5px;padding:7px 4px;white-space:nowrap;">${s.label}</button>`).join('')}
+    </div>
+    <div id="resSubContent"></div>
+  `;
+  root.querySelectorAll('.resSubBtn').forEach(b=>{
+    b.onclick = ()=>{
+      state.resSub = b.dataset.sub;
+      root.querySelectorAll('.resSubBtn').forEach(x=>x.classList.toggle('secondary', x.dataset.sub!==state.resSub));
+      renderResSub();
+    };
+  });
+  renderResSub();
+}
+
+function renderResSub(){
+  const wrap = document.getElementById('resSubContent');
+  if(!wrap) return;
+  wrap.innerHTML = '';
+  if(state.resSub==='new') mountReservationNewSub(wrap);
+  else if(state.resSub==='active') mountReservationActiveSub(wrap);
+  else mountReservationArchiveSub(wrap);
+}
+
+/* الشاشة 1: تسجيل حجز جديد */
+function mountReservationNewSub(root){
   reservationDraftItems = [{itemNo:'', itemDesc:'', qty:'', unit:'علبة', branch:'', isPaid:false}];
   root.innerHTML = `
     <div class="card">
@@ -853,7 +940,7 @@ function mountReservationsTab(root){
       <input type="text" id="resName" placeholder="اسم العميل">
       <label>رقم الموبايل</label>
       <input type="tel" id="resPhone" placeholder="رقم الموبايل">
-      
+
       <label>الأصناف المحجوزة (حدد الكمية والوحدة لكل صنف)</label>
       <div id="resItemsWrap"></div>
       <button class="btn ghost" id="resAddRow">+ إضافة صنف آخر</button>
@@ -863,9 +950,22 @@ function mountReservationsTab(root){
 
       <label>كود الزميل (القائم بالإدخال) *</label>
       <input type="text" id="resStaffCode" placeholder="أدخل كودك الوظيفي">
-      <button class="btn" id="resSaveBtn">حفظ الحجز وإرسال للواتساب</button>
+      <div class="res-actions">
+        <button class="btn" id="resSaveBtn">حفظ الحجز وإرسال للواتساب</button>
+        <button class="btn res-save-only" id="resSaveOnlyBtn">حفظ الحجز فقط</button>
+      </div>
+      <div class="res-save-hint">يتسجل الحجز في الحجوزات النشطة من غير ما يفتح واتساب ولا يتبعت أي رسالة</div>
     </div>
+  `;
+  renderResDraftRows();
+  root.querySelector('#resAddRow').onclick = ()=>{ reservationDraftItems.push({itemNo:'',itemDesc:'',qty:'',unit:'علبة',branch:'',isPaid:false}); renderResDraftRows(); };
+  root.querySelector('#resSaveBtn').onclick = ()=>saveReservation(true);
+  root.querySelector('#resSaveOnlyBtn').onclick = ()=>saveReservation(false);
+}
 
+/* الشاشة 2: الحجوزات النشطة */
+function mountReservationActiveSub(root){
+  root.innerHTML = `
     <div class="card">
       <div class="section-title">
         <span>الحجوزات النشطة الحالية</span>
@@ -881,9 +981,6 @@ function mountReservationsTab(root){
       <div id="resList"></div>
     </div>
   `;
-  renderResDraftRows();
-  root.querySelector('#resAddRow').onclick = ()=>{ reservationDraftItems.push({itemNo:'',itemDesc:'',qty:'',unit:'علبة',branch:'',isPaid:false}); renderResDraftRows(); };
-  root.querySelector('#resSaveBtn').onclick = onSaveReservation;
   root.querySelector('#resSearch').oninput = (e)=>{ state.search.reservations = e.target.value; renderReservationsList(); };
   root.querySelector('#resFilterStatus').onchange = (e)=>{ state.filters.resStatus = e.target.value; renderReservationsList(); };
   root.querySelector('#resRefresh').onclick = async ()=>{
@@ -899,6 +996,100 @@ function mountReservationsTab(root){
     exportToExcel('حجوزات_العملاء_النشطة', data);
   };
   renderReservationsList();
+}
+
+/* الشاشة 3: أرشيف الحجوزات (كان تبويب منفصل على الشريط الجانبي) */
+function mountReservationArchiveSub(root){
+  root.innerHTML = `
+    <div class="card">
+      <div class="section-title">
+        <span>أرشيف الحجوزات المكتملة والسابقة</span>
+        <div class="actions">
+          <button class="btn small danger" id="clearArchiveBtn" style="margin-top:0;">🗑️ تفريغ الأرشيف</button>
+          <button class="refresh" id="arcRefresh">⟳ تحديث</button>
+        </div>
+      </div>
+      <div class="searchbar"><input type="search" id="arcSearch" placeholder="ابحث باسم العميل أو الموبايل في الأرشيف..."></div>
+      <div id="arcList"></div>
+    </div>
+  `;
+
+  root.querySelector('#arcSearch').oninput = (e)=>{ state.search.archive = e.target.value; renderArchiveList(); };
+  root.querySelector('#arcRefresh').onclick = async ()=>{
+    state.reservations = await fetchReservations(); renderArchiveList(); showToast('تم التحديث');
+  };
+  root.querySelector('#clearArchiveBtn').onclick = async ()=>{
+    const archivedItems = state.reservations.filter(r => r.status === 'أرشيف');
+    if(archivedItems.length === 0){ showToast('الأرشيف فارغ بالفعل'); return; }
+    if(confirm('هل أنت متأكد من حذف جميع الحجوزات المؤرشفة نهائياً؟')){
+      for(let r of archivedItems){
+        await sbDelete('reservations', r.id);
+      }
+      state.reservations = state.reservations.filter(r => r.status !== 'أرشيف');
+      renderArchiveList();
+      showToast('تم تفريغ الأرشيف بالكامل بنجاح');
+    }
+  };
+
+  renderArchiveList();
+}
+
+function renderArchiveList(){
+  const list = document.getElementById('arcList');
+  if(!list) return;
+  const q = state.search.archive.trim().toLowerCase();
+  const archived = state.reservations.filter(r=> r.status==='أرشيف' && (!q || r.customerName.toLowerCase().includes(q) || r.phone.includes(q)));
+  if(archived.length===0){ list.innerHTML = `<div class="empty-state">لا توجد حجوزات مؤرشفة حالياً</div>`; return; }
+
+  list.innerHTML = archived.map(r=>`
+    <div class="item-card" style="opacity:0.95;">
+      <div class="top-row">
+        <div>
+          <div class="title">
+            <span>${esc(r.customerName)}</span>
+          </div>
+          <div class="sub">📞 موبايل: <a href="tel:${esc(r.phone)}" style="color:var(--primary);font-weight:700;">${esc(r.phone)}</a> · التاريخ: ${fmtDate(r.createdAt)}</div>
+          <div class="staff-tag">القائم بالإدخال: ${esc(r.staffCode || 'غير محدد')}</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="btn small secondary restoreResBtn" data-id="${r.id}">استعادة</button>
+          <button class="btn small danger deleteArchivedBtn" data-id="${r.id}" title="حذف العميل">🗑️</button>
+        </div>
+      </div>
+      <ul class="med-list">
+        ${r.items.map(it=>`
+          <li style="margin-bottom:8px;">
+            <b>${esc(it.itemDesc)}</b> (رقم: ${esc(it.itemNo)})<br>
+            <span style="font-size:12px;color:var(--muted);">• الكمية: ${esc(it.qty)} ${esc(it.unit||'علبة')}${it.branch? ' · فرع: '+esc(it.branch):''}</span><br>
+            ${it.isPaid ? '<span class="paid-badge" style="font-size:11px;">خالص الثمن</span>' : '<span class="unpaid-badge" style="font-size:11px;">غير خالص الثمن</span>'}
+          </li>
+        `).join('')}
+      </ul>
+      ${r.note ? `<div class="note-box">📝 ملاحظة: ${esc(r.note)}</div>` : ''}
+    </div>
+  `).join('');
+
+  list.querySelectorAll('.restoreResBtn').forEach(btn=>{
+    btn.onclick = async ()=>{
+      const id = btn.dataset.id;
+      await sbUpdate('reservations', id, { status: 'لم يتم التواصل' });
+      const obj = state.reservations.find(x=>x.id===id);
+      if(obj) { obj.status = 'لم يتم التواصل'; }
+      renderArchiveList(); showToast('تمت إعادة الحجز لشاشة الحجوزات النشطة');
+    };
+  });
+
+  list.querySelectorAll('.deleteArchivedBtn').forEach(btn=>{
+    btn.onclick = async ()=>{
+      const id = btn.dataset.id;
+      if(confirm('هل تريد حذف هذا العميل المؤرشف نهائياً؟')){
+        await sbDelete('reservations', id);
+        state.reservations = state.reservations.filter(x => x.id !== id);
+        renderArchiveList();
+        showToast('تم حذف العميل من الأرشيف بنجاح');
+      }
+    };
+  });
 }
 
 function renderResDraftRows(){
@@ -955,7 +1146,7 @@ function renderResDraftRows(){
   });
 }
 
-async function onSaveReservation(){
+function resReadForm(){
   const name = document.getElementById('resName').value.trim();
   const phone = document.getElementById('resPhone').value.trim();
   const note = document.getElementById('resNote').value.trim();
@@ -964,33 +1155,20 @@ async function onSaveReservation(){
     itemNo:r.itemNo.trim(), itemDesc:r.itemDesc.trim(), qty:r.qty.trim(), unit:r.unit||'علبة', branch:r.branch.trim(), isPaid:!!r.isPaid
   }));
 
-  if(!name || !phone){ showToast('من فضلك ادخل اسم العميل ورقم الموبايل'); return; }
-  if(items.length===0){ showToast('من فضلك ادخل صنف واحد على الأقل'); return; }
-  if(!staffCode){ showToast('من فضلك ادخل كود الزميل القائم بالإدخال'); return; }
+  if(!name || !phone){ showToast('من فضلك ادخل اسم العميل ورقم الموبايل'); return null; }
+  if(items.length===0){ showToast('من فضلك ادخل صنف واحد على الأقل'); return null; }
+  if(!staffCode){ showToast('من فضلك ادخل كود الزميل القائم بالإدخال'); return null; }
+  return { name, phone, note, staffCode, items };
+}
 
-  const newRes = { 
-    id: uid(), 
-    customerName: name, 
-    phone, 
-    items, 
-    note, 
-    status: 'لم يتم التواصل', 
-    staffCode, 
-    createdAt: new Date().toISOString() 
-  };
-
-  await sbInsert('reservations', buildReservationRow(newRes));
-  state.reservations.unshift(newRes);
-  
+function resWhatsAppMessage(f){
   let msg = `🔔 *حجز جديد في الصيدلية*\n\n`;
-  msg += `👤 *اسم العميل:* ${name}\n`;
-  msg += `📞 *الموبايل:* ${phone}\n\n`;
+  msg += `👤 *اسم العميل:* ${f.name}\n`;
+  msg += `📞 *الموبايل:* ${f.phone}\n\n`;
   msg += `💊 *الأصناف المحجوزة:*\n`;
-  items.forEach((it, index) => {
+  f.items.forEach((it, index) => {
     const paymentStatus = it.isPaid ? '✅ خالص الثمن (مدفوع)' : '⚠️ غير خالص (يُدفع عند الاستلام)';
     const qtyText = (it.qty || '1') + ' ' + (it.unit || 'علبة');
-    
-    // التنسيق المطلوب: الكمية والوحدة في سطر واحد ورا بعض
     msg += `\n📌 *${index + 1}. ${it.itemDesc}* (كود: ${it.itemNo || 'بدون'})\n`;
     msg += `   • الكمية: ${qtyText}\n`;
     msg += `   • الحالة: ${paymentStatus}\n`;
@@ -998,26 +1176,161 @@ async function onSaveReservation(){
       msg += `   • الفرع: ${it.branch}\n`;
     }
   });
-  
-  if(note) {
-    msg += `\n📝 *ملاحظات:* ${note}\n`;
+  if(f.note) {
+    msg += `\n📝 *ملاحظات:* ${f.note}\n`;
   }
-  
-  msg += `\n👨‍💻 *القائم بالإدخال:* ${staffCode}`;
+  msg += `\n👨‍💻 *القائم بالإدخال:* ${f.staffCode}`;
+  return msg;
+}
 
-  const encodedMessage = encodeURIComponent(msg);
-  const whatsappUrl = `https://api.whatsapp.com/send?text=${encodedMessage}`;
-  window.open(whatsappUrl, '_blank');
+/* sendWhatsApp = true: الحفظ وإرسال الرسالة للواتساب (السلوك القديم زي ما هو)
+   sendWhatsApp = false: حفظ الحجز في الحجوزات النشطة فقط، من غير رسالة ومن غير واتساب */
+async function saveReservation(sendWhatsApp){
+  const f = resReadForm();
+  if(!f) return false;
 
-  document.getElementById('resName').value=''; 
-  document.getElementById('resPhone').value=''; 
+  const newRes = {
+    id: uid(),
+    customerName: f.name,
+    phone: f.phone,
+    items: f.items,
+    note: f.note,
+    status: 'لم يتم التواصل',
+    staffCode: f.staffCode,
+    createdAt: new Date().toISOString(),
+    replies: [],
+    reactions: []
+  };
+
+  try{
+    await sbInsert('reservations', buildReservationRow(newRes));
+  }catch(e){
+    showToast('الحجز ما اتحفظش، جرّب تاني');
+    return false;
+  }
+  state.reservations.unshift(newRes);
+
+  if(sendWhatsApp){
+    const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(resWhatsAppMessage(f))}`;
+    window.open(whatsappUrl, '_blank');
+  }
+
+  document.getElementById('resName').value='';
+  document.getElementById('resPhone').value='';
   document.getElementById('resNote').value='';
   document.getElementById('resStaffCode').value='';
   reservationDraftItems = [{itemNo:'', itemDesc:'', qty:'', unit:'علبة', branch:'', isPaid:false}];
-  renderResDraftRows(); 
-  renderReservationsList(); 
-  
-  showToast('تم حفظ الحجز وضمه للحجوزات النشطة بنجاح!');
+  renderResDraftRows();
+  renderReservationsList();
+
+  showToast(sendWhatsApp ? 'تم حفظ الحجز وضمه للحجوزات النشطة بنجاح!' : 'تم حفظ الحجز في الحجوزات النشطة');
+  return true;
+}
+
+async function onSaveReservation(){ return saveReservation(true); }
+
+function resToArabic(n){
+  return String(n).replace(/[0-9]/g, d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+}
+
+function resWhen(iso){
+  if(!iso) return '';
+  try{
+    return new Intl.DateTimeFormat('ar-EG', { timeZone:'Africa/Cairo', day:'numeric', month:'long', year:'numeric', hour:'numeric', minute:'2-digit' }).format(new Date(iso));
+  }catch(e){ return fmtDate(iso); }
+}
+
+function resReplyCountLabel(n){
+  if(n===1) return 'رد واحد';
+  if(n===2) return 'ردين';
+  return resToArabic(n) + ' ردود';
+}
+
+function resReactKey(id){ return 'pa_res_react_' + id; }
+function resMyReaction(id){
+  try{ return localStorage.getItem(resReactKey(id)) || ''; }catch(e){ return ''; }
+}
+
+async function resToggleReaction(id, emoji){
+  const r = state.reservations.find(x=>x.id===id);
+  if(!r) return;
+  const list = Array.isArray(r.reactions) ? r.reactions.slice() : [];
+  const mine = resMyReaction(id);
+  const lastIndex = (e)=> { for(let i=list.length-1;i>=0;i--){ if(list[i] && list[i].emoji===e) return i; } return -1; };
+
+  if(mine === emoji){
+    const i = lastIndex(emoji);
+    if(i >= 0) list.splice(i,1);
+    try{ localStorage.removeItem(resReactKey(id)); }catch(e){}
+  } else {
+    if(mine){
+      const i = lastIndex(mine);
+      if(i >= 0) list.splice(i,1);
+    }
+    list.push({ emoji, at: new Date().toISOString() });
+    try{ localStorage.setItem(resReactKey(id), emoji); }catch(e){}
+  }
+
+  try{
+    await sbUpdate('reservations', id, { reactions: list });
+  }catch(e){
+    showToast('التفاعل ما اتحفظش، جرّب تاني');
+    return;
+  }
+  r.reactions = list;
+  renderReservationsList();
+}
+
+function resAskName(replyText, onConfirm){
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.innerHTML = `
+    <div class="modal-box">
+      <h3>قبل الإرسال، اكتب اسمك</h3>
+      <div class="res-quote">${esc(replyText)}</div>
+      <label>اسمك</label>
+      <input type="text" id="resWhoName" placeholder="مثال: محمود">
+      <div class="modal-actions">
+        <button class="btn secondary" id="resWhoCancel">إلغاء</button>
+        <button class="btn" id="resWhoSend">إرسال</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  const inp = overlay.querySelector('#resWhoName');
+  const sendBtn = overlay.querySelector('#resWhoSend');
+  setTimeout(()=>{ try{ inp.focus(); }catch(e){} }, 60);
+  overlay.querySelector('#resWhoCancel').onclick = ()=>overlay.remove();
+  sendBtn.onclick = async ()=>{
+    const who = inp.value.trim();
+    if(!who){ showToast('اكتب اسمك عشان يبان مين كتب الرد'); return; }
+    sendBtn.disabled = true;
+    const ok = await onConfirm(who);
+    if(ok === false) sendBtn.disabled = false;
+    else overlay.remove();
+  };
+}
+
+async function resSendReply(id){
+  const inp = document.querySelector(`input[data-compose="${id}"]`);
+  const text = ((inp && inp.value) || '').trim();
+  if(!text){ showToast('اكتب الرد الأول'); return; }
+  const r = state.reservations.find(x=>x.id===id);
+  if(!r) return;
+
+  resAskName(text, async (who)=>{
+    const reply = { id: uid(), author: who, text: text, at: new Date().toISOString() };
+    const next = (Array.isArray(r.replies) ? r.replies : []).concat([reply]);
+    try{
+      await sbUpdate('reservations', id, { replies: next });
+    }catch(e){
+      showToast('الرد ما اتحفظش، جرّب تاني');
+      return false;
+    }
+    r.replies = next;
+    renderReservationsList();
+    showToast('تم إضافة الرد');
+    return true;
+  });
 }
 
 function renderReservationsList(){
@@ -1037,8 +1350,19 @@ function renderReservationsList(){
 
   if(items.length===0){ list.innerHTML = `<div class="empty-state">لا توجد حجوزات نشطة حالياً</div>`; return; }
 
-  list.innerHTML = items.map((r, idx)=>`
+  list.innerHTML = items.map((r, idx)=>{
+    const replies = Array.isArray(r.replies) ? r.replies : [];
+    const reacts = Array.isArray(r.reactions) ? r.reactions : [];
+    const counts = {};
+    reacts.forEach(x=>{ if(x && x.emoji) counts[x.emoji] = (counts[x.emoji] || 0) + 1; });
+    const mine = resMyReaction(r.id);
+    const pills = RES_REACTION_SET.filter(e=>counts[e]).map(e=>`
+      <button class="res-react ${mine===e?'on':''}" data-react="${e}" data-id="${r.id}">${e}<span>${resToArabic(counts[e])}</span></button>
+    `).join('');
+
+    return `
     <div class="item-card">
+      <div class="res-stamp">🕓 ${esc(resWhen(r.createdAt))}</div>
       <div class="top-row">
         <div>
           <div class="title">
@@ -1054,21 +1378,50 @@ function renderReservationsList(){
           <option value="تم الالغاء" ${r.status==='تم الالغاء'?'selected':''}>تم الالغاء</option>
         </select>
       </div>
-      <ul class="med-list">
-        ${r.items.map(it=>`
-          <li style="margin-bottom:8px;">
-            <b>${esc(it.itemDesc)}</b> (رقم: ${esc(it.itemNo)})<br>
-            <span style="font-size:12px;color:var(--muted);">• الكمية: ${esc(it.qty)} ${esc(it.unit||'علبة')}${it.branch? ' · فرع: '+esc(it.branch):''}</span><br>
-            ${it.isPaid ? '<span class="paid-badge" style="font-size:11px;">خالص الثمن</span>' : '<span class="unpaid-badge" style="font-size:11px;">غير خالص الثمن</span>'}
-          </li>
-        `).join('')}
-      </ul>
-      ${r.note ? `<div class="note-box">📝 ملاحظة: ${esc(r.note)}</div>` : ''}
-      <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">
+
+      <div class="res-info">
+        <ul class="med-list">
+          ${r.items.map(it=>`
+            <li>
+              <b>${esc(it.itemDesc)}</b> (رقم: ${esc(it.itemNo)})
+              <span>• الكمية: ${esc(it.qty)} ${esc(it.unit||'علبة')}${it.branch? ' · فرع: '+esc(it.branch):''} ${it.isPaid ? '<span class="paid-badge">خالص الثمن</span>' : '<span class="unpaid-badge">غير خالص الثمن</span>'}</span>
+            </li>
+          `).join('')}
+        </ul>
+        ${r.note ? `<div class="note-box">📝 ملاحظة: ${esc(r.note)}</div>` : ''}
+      </div>
+
+      <div class="res-chat">
+        <div class="res-reacts">
+          ${pills}
+          <button class="res-react-add" data-palette="${r.id}" title="إضافة تفاعل">＋</button>
+          <div class="res-palette" data-palette-box="${r.id}" hidden>
+            ${RES_REACTION_SET.map(e=>`<button class="res-react" data-react="${e}" data-id="${r.id}">${e}</button>`).join('')}
+          </div>
+          ${replies.length ? `<span class="res-count">${resReplyCountLabel(replies.length)}</span>` : ''}
+        </div>
+        <div class="res-thread">
+          ${replies.map(b=>`
+            <div class="res-bub">
+              <div class="who"><span>${esc(b.author)}</span><span class="when">${esc(resWhen(b.at))}</span></div>
+              <div class="txt">${esc(b.text)}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="res-compose">
+          <input type="text" placeholder="اكتب رد للزملاء..." data-compose="${r.id}">
+          <button class="res-send" data-send="${r.id}" title="إرسال"><span>➤</span></button>
+        </div>
+      </div>
+
+      <div class="res-foot">
         <button class="btn small danger resArchiveBtn" data-id="${r.id}">أرشفة الحجز</button>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
+
+  list.querySelectorAll('.res-thread').forEach(t=>{ t.scrollTop = t.scrollHeight; });
 
   list.querySelectorAll('.resStatusSelect').forEach(sel=>{
     sel.onchange = async ()=>{
@@ -1088,8 +1441,8 @@ function renderReservationsList(){
         await sbUpdate('reservations', id, { status: 'أرشيف' });
         const obj = state.reservations.find(x=>x.id===id);
         if(obj) obj.status = 'أرشيف';
-        renderReservationsList(); 
-        showToast('تم أرشفة الحجز ونقله لشاشة الأرشيف المنفصلة');
+        renderReservationsList();
+        showToast('تم أرشفة الحجز ونقله لشاشة الأرشيف');
       }
     };
   });
@@ -1111,108 +1464,31 @@ function renderReservationsList(){
           staffCode: modal.querySelector('#edResStaff').value.trim()
         };
         await sbUpdate('reservations', r.id, buildReservationRow({...r, ...patch}));
-        Object.assign(r, patch); 
+        Object.assign(r, patch);
         renderReservationsList(); showToast('تم التعديل بنجاح');
       });
     };
   });
-}
 
-/* TAB 3: شاشة أرشفة الحجوزات المنفصلة */
-function mountArchiveTab(root){
-  root.innerHTML = `
-    <div class="card">
-      <div class="section-title">
-        <span>أرشيف الحجوزات المكتملة والسابقة</span>
-        <div class="actions">
-          <button class="btn small danger" id="clearArchiveBtn" style="margin-top:0;">🗑️ تفريغ الأرشيف</button>
-          <button class="refresh" id="arcRefresh">⟳ تحديث</button>
-        </div>
-      </div>
-      <div class="searchbar"><input type="search" id="arcSearch" placeholder="ابحث باسم العميل أو الموبايل في الأرشيف..."></div>
-      <div id="arcList"></div>
-    </div>
-  `;
+  list.querySelectorAll('.res-react[data-react]').forEach(btn=>{
+    btn.onclick = ()=>resToggleReaction(btn.dataset.id, btn.dataset.react);
+  });
 
-  root.querySelector('#arcSearch').oninput = (e)=>{ state.search.archive = e.target.value; renderArchiveList(); };
-  root.querySelector('#arcRefresh').onclick = async ()=>{
-    state.reservations = await fetchReservations(); renderArchiveList(); showToast('تم التحديث');
-  };
-
-  root.querySelector('#clearArchiveBtn').onclick = async ()=>{
-    const archivedItems = state.reservations.filter(r => r.status === 'أرشيف');
-    if(archivedItems.length === 0){ showToast('الأرشيف فارغ بالفعل'); return; }
-    if(confirm('هل أنت متأكد من حذف جميع الحجوزات المؤرشفة نهائياً؟')){
-      for(let r of archivedItems){
-        await sbDelete('reservations', r.id);
-      }
-      state.reservations = state.reservations.filter(r => r.status !== 'أرشيف');
-      renderArchiveList();
-      showToast('تم تفريغ الأرشيف بالكامل بنجاح');
-    }
-  };
-
-  renderArchiveList();
-}
-
-function renderArchiveList(){
-  const list = document.getElementById('arcList');
-  if(!list) return;
-  const q = state.search.archive.trim().toLowerCase();
-  const archived = state.reservations.filter(r=> r.status==='أرشيف' && (!q || r.customerName.toLowerCase().includes(q) || r.phone.includes(q)));
-  if(archived.length===0){ list.innerHTML = `<div class="empty-state">لا توجد حجوزات مؤرشفة حالياً</div>`; return; }
-  
-  list.innerHTML = archived.map(r=>`
-    <div class="item-card" style="opacity:0.95;">
-      <div class="top-row">
-        <div>
-          <div class="title">
-            <span>${esc(r.customerName)}</span>
-          </div>
-          <div class="sub">📞 موبايل: <a href="tel:${esc(r.phone)}" style="color:var(--primary);font-weight:700;">${esc(r.phone)}</a> · التاريخ: ${fmtDate(r.createdAt)}</div>
-          <div class="staff-tag">القائم بالإدخال: ${esc(r.staffCode || 'غير محدد')}</div>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <button class="btn small secondary restoreResBtn" data-id="${r.id}">استعادة</button>
-          <button class="btn small danger deleteArchivedBtn" data-id="${r.id}" title="حذف العميل">🗑️</button>
-        </div>
-      </div>
-      <ul class="med-list">
-        ${r.items.map(it=>`
-          <li style="margin-bottom:8px;">
-            <b>${esc(it.itemDesc)}</b> (رقم: ${esc(it.itemNo)})<br>
-            <span style="font-size:12px;color:var(--muted);">• الكمية: ${esc(it.qty)} ${esc(it.unit||'علبة')}${it.branch? ' · فرع: '+esc(it.branch):''}</span><br>
-            ${it.isPaid ? '<span class="paid-badge" style="font-size:11px;">خالص الثمن</span>' : '<span class="unpaid-badge" style="font-size:11px;">غير خالص الثمن</span>'}
-          </li>
-        `).join('')}
-      </ul>
-      ${r.note ? `<div class="note-box">📝 ملاحظة: ${esc(r.note)}</div>` : ''}
-    </div>
-  `).join('');
-
-  list.querySelectorAll('.restoreResBtn').forEach(btn=>{
-    btn.onclick = async ()=>{
-      const id = btn.dataset.id;
-      await sbUpdate('reservations', id, { status: 'لم يتم التواصل' });
-      const obj = state.reservations.find(x=>x.id===id);
-      if(obj) { obj.status = 'لم يتم التواصل'; }
-      renderArchiveList(); showToast('تمت إعادة الحجز لشاشة الحجوزات النشطة');
+  list.querySelectorAll('.res-react-add').forEach(btn=>{
+    btn.onclick = ()=>{
+      const box = list.querySelector(`.res-palette[data-palette-box="${btn.dataset.palette}"]`);
+      if(box) box.hidden = !box.hidden;
     };
   });
 
-  list.querySelectorAll('.deleteArchivedBtn').forEach(btn=>{
-    btn.onclick = async ()=>{
-      const id = btn.dataset.id;
-      if(confirm('هل تريد حذف هذا العميل المؤرشف نهائياً؟')){
-        await sbDelete('reservations', id);
-        state.reservations = state.reservations.filter(x => x.id !== id);
-        renderArchiveList();
-        showToast('تم حذف العميل من الأرشيف بنجاح');
-      }
-    };
+  list.querySelectorAll('.res-send').forEach(btn=>{
+    btn.onclick = ()=>resSendReply(btn.dataset.send);
+  });
+
+  list.querySelectorAll('input[data-compose]').forEach(inp=>{
+    inp.onkeydown = (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); resSendReply(inp.dataset.compose); } };
   });
 }
-
 /* TAB 4: قاعدة البيانات والأصناف الذكية */
 function mountDatabaseTab(root){
   root.innerHTML = `
