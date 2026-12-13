@@ -286,6 +286,41 @@ function sbHeaders(prefer){
   };
 }
 
+/* Sync state: a read that falls back to the device copy is marked so the page can say so,
+   and a failed write throws so the form keeps what was typed instead of clearing it. */
+let paReadingFromDevice = false;
+
+function paSyncError(what, detail){
+  const err = new Error(what + (detail ? ' — ' + detail : ''));
+  err.paSync = true;
+  return err;
+}
+
+function paShowSyncProblem(message){
+  let bar = document.getElementById('paSyncBar');
+  if(!bar){
+    bar = document.createElement('div');
+    bar.id = 'paSyncBar';
+    bar.style.cssText = 'position:sticky;top:0;z-index:30;background:#FBEAE8;color:#B8443A;font-size:12.5px;font-weight:700;padding:8px 12px;text-align:center;border-bottom:1px solid #f0cfcb;';
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  bar.textContent = message;
+}
+
+function paClearSyncProblem(){
+  const bar = document.getElementById('paSyncBar');
+  if(bar) bar.remove();
+}
+
+window.addEventListener('unhandledrejection', (ev)=>{
+  const e = ev.reason || {};
+  if(e && e.paSync){
+    ev.preventDefault();
+    showToast('مش اتحفظ على السيرفر، البيانات اللي كتبتها لسه موجودة. جرّب تاني.');
+    paShowSyncProblem('آخر حفظ ما تمّش على السيرفر. البيانات اللي كتبتها لسه في الخانات، دوس حفظ تاني.');
+  }
+});
+
 async function sbGet(table){
   try {
     const res = await fetch(SUPABASE_URL+table+'?select=*&order=created_at.desc', { headers: sbHeaders() });
@@ -294,36 +329,153 @@ async function sbGet(table){
     localStorage.setItem('ph_cache_'+table, JSON.stringify(data));
     return data;
   } catch(e) {
+    paReadingFromDevice = true;
     return JSON.parse(localStorage.getItem('ph_cache_'+table) || '[]');
   }
 }
 
+let paWritesInFlight = 0;
+
 async function sbInsert(table, row){
+  paWritesInFlight++;
+  try { return await paInsert(table, row); } finally { paWritesInFlight--; }
+}
+
+async function paInsert(table, row){
+  let res;
   try {
-    const res = await fetch(SUPABASE_URL+table, { method:'POST', headers: sbHeaders('return=representation'), body: JSON.stringify(row) });
-    if(!res.ok) throw new Error(await res.text());
-    const data = await res.json();
-    return data[0] || row;
+    res = await fetch(SUPABASE_URL+table, { method:'POST', headers: sbHeaders('return=representation'), body: JSON.stringify(row) });
   } catch(e) {
-    return row;
+    throw paSyncError('مفيش اتصال بالسيرفر');
   }
+  if(!res.ok) throw paSyncError('السيرفر رفض الحفظ', (await res.text()).slice(0, 120));
+  const data = await res.json();
+  paClearSyncProblem();
+  return data[0] || row;
 }
 
 async function sbUpdate(table, id, patch){
+  paWritesInFlight++;
+  try { return await paUpdate(table, id, patch); } finally { paWritesInFlight--; }
+}
+
+async function paUpdate(table, id, patch){
+  let res;
   try {
-    const res = await fetch(SUPABASE_URL+table+'?id=eq.'+encodeURIComponent(id), { method:'PATCH', headers: sbHeaders('return=representation'), body: JSON.stringify(patch) });
-    if(!res.ok) throw new Error();
-    const data = await res.json();
-    return data[0] || patch;
+    res = await fetch(SUPABASE_URL+table+'?id=eq.'+encodeURIComponent(id), { method:'PATCH', headers: sbHeaders('return=representation'), body: JSON.stringify(patch) });
   } catch(e) {
-    return patch;
+    throw paSyncError('مفيش اتصال بالسيرفر');
   }
+  if(!res.ok) throw paSyncError('السيرفر رفض التعديل', (await res.text()).slice(0, 120));
+  const data = await res.json();
+  paClearSyncProblem();
+  return data[0] || patch;
 }
 
 async function sbDelete(table, id){
+  paWritesInFlight++;
+  try { return await paDelete(table, id); } finally { paWritesInFlight--; }
+}
+
+async function paDelete(table, id){
+  let res;
   try {
-    await fetch(SUPABASE_URL+table+'?id=eq.'+encodeURIComponent(id), { method:'DELETE', headers: sbHeaders('return=minimal') });
-  } catch(e) {}
+    res = await fetch(SUPABASE_URL+table+'?id=eq.'+encodeURIComponent(id), { method:'DELETE', headers: sbHeaders('return=minimal') });
+  } catch(e) {
+    throw paSyncError('مفيش اتصال بالسيرفر');
+  }
+  if(!res.ok) throw paSyncError('السيرفر رفض الحذف', (await res.text()).slice(0, 120));
+  paClearSyncProblem();
+  return true;
+}
+
+/* Shared item catalog: one row on the server holding only item codes and names.
+   The device keeps its own copy for offline use; the server copy wins when it is newer. */
+const CATALOG_TABLE = 'item_catalog';
+const CATALOG_BACKUP_TABLE = 'item_catalog_prev';
+const CATALOG_ID = 'default';
+let paCatalogShrinkArmed = false;
+
+async function paCatalogGet(table){
+  const res = await fetch(SUPABASE_URL+table+'?id=eq.'+CATALOG_ID+'&select=items,updated_at', { headers: sbHeaders() });
+  if(!res.ok) throw new Error('read failed');
+  const rows = await res.json();
+  return rows && rows[0] ? rows[0] : null;
+}
+
+async function pullCatalog(){
+  try {
+    const row = await paCatalogGet(CATALOG_TABLE);
+    if(row && row.items && Object.keys(row.items).length){
+      itemDatabase = row.items;
+      localStorage.setItem('ph_item_database', JSON.stringify(itemDatabase));
+      return true;
+    }
+  } catch(e) { paReadingFromDevice = true; }
+  return false;
+}
+
+function paValidateCatalog(items, previous){
+  const codes = Object.keys(items || {});
+  if(!codes.length) return { ok:false, reason:'الملف مفيهوش أكواد وأسماء.' };
+  if(codes.length > 60000) return { ok:false, reason:'عدد الأصناف أكبر من الحد المسموح.' };
+  for(let i=0;i<codes.length;i++){
+    const c = codes[i], d = String(items[c] || '');
+    if(!c.trim() || !d.trim()) return { ok:false, reason:'فيه صف من غير كود أو من غير اسم.' };
+    if(c.length > 40 || d.length > 200) return { ok:false, reason:'فيه كود أو اسم طويل بشكل غير طبيعي، الملف ممكن يكون مش شيت أصناف.' };
+  }
+  const prev = Object.keys(previous || {}).length;
+  if(prev >= 20 && codes.length < Math.floor(prev * 0.5) && !paCatalogShrinkArmed){
+    paCatalogShrinkArmed = true;
+    return { ok:false, reason:'الملف فيه ' + codes.length + ' صنف بس، والقديم فيه ' + prev + '. لو ده مقصود اضغط حفظ تاني.' };
+  }
+  return { ok:true };
+}
+
+/* The server owns validation, the rotation into the previous copy and the atomic update.
+   The page never writes the catalog tables directly and never sees the known-good copy. */
+async function pushCatalog(allowShrink){
+  let res;
+  try {
+    res = await fetch(SUPABASE_URL+'rpc/set_item_catalog', {
+      method:'POST',
+      headers: sbHeaders('return=representation'),
+      body: JSON.stringify({ payload: itemDatabase, allow_shrink: !!allowShrink })
+    });
+  } catch(e) {
+    throw paSyncError('مفيش اتصال بالسيرفر');
+  }
+  if(!res.ok) throw paSyncError('السيرفر رفض حفظ قاعدة الأصناف', (await res.text()).slice(0,120));
+  const out = await res.json();
+  if(!out || out.ok !== true) throw paSyncError('السيرفر رفض قاعدة الأصناف', (out && out.reason) || 'rejected');
+  paClearSyncProblem();
+  return true;
+}
+
+/* One path for both controls: the Excel upload and the JSON import both end up here. */
+async function paApplyCatalog(items, label){
+  const check = paValidateCatalog(items, itemDatabase);
+  if(!check.ok){
+    showToast(check.reason);
+    paShowSyncProblem(check.reason + ' القاعدة القديمة زي ما هي.');
+    return false;
+  }
+  const previousLocal = itemDatabase;
+  const shrinkArmed = paCatalogShrinkArmed;
+  itemDatabase = items;
+  try {
+    await pushCatalog(shrinkArmed);
+  } catch(e) {
+    itemDatabase = previousLocal;
+    localStorage.setItem('ph_item_database', JSON.stringify(previousLocal));
+    showToast('مش اتحفظ على السيرفر، القاعدة القديمة زي ما هي');
+    paShowSyncProblem('قاعدة الأصناف ما اتحفظتش على السيرفر. القاعدة القديمة لسه شغالة على الجهاز.');
+    return false;
+  }
+  localStorage.setItem('ph_item_database', JSON.stringify(itemDatabase));
+  localStorage.setItem('ph_item_database_updated_at', new Date().toISOString());
+  paCatalogShrinkArmed = false;
+  showToast((label || 'تم') + ': ' + Object.keys(itemDatabase).length + ' صنف');
   return true;
 }
 
@@ -1064,7 +1216,7 @@ function mountDatabaseTab(root){
         const worksheet = workbook.Sheets[firstSheetName];
         const json = XLSX.utils.sheet_to_json(worksheet, {defval:''});
 
-        let count = 0;
+        const parsed = {};
         json.forEach(row=>{
           let noKey = Object.keys(row).find(k=>/no|code|رقم|كود/i.test(k));
           let descKey = Object.keys(row).find(k=>/desc|name|اسم|وصف/i.test(k));
@@ -1078,16 +1230,11 @@ function mountDatabaseTab(root){
           if(noKey && descKey && row[noKey]){
             const code = String(row[noKey]).trim();
             const desc = String(row[descKey]).trim();
-            if(code && desc){
-              itemDatabase[code] = desc;
-              count++;
-            }
+            if(code && desc) parsed[code] = desc;
           }
         });
 
-        localStorage.setItem('ph_item_database', JSON.stringify(itemDatabase));
-        showToast(`تم استيراد ${count} صنف بنجاح وتفعيل الإكمال التلقائي!`);
-        renderDbItemsList();
+        paApplyCatalog(parsed, 'تم استيراد').then(()=>renderDbItemsList());
       }catch(err){
         showToast('حدث خطأ أثناء قراءة الملف');
       }
@@ -1115,10 +1262,7 @@ function mountDatabaseTab(root){
     reader.onload = (evt)=>{
       try{
         const importedObj = JSON.parse(evt.target.result);
-        itemDatabase = importedObj;
-        localStorage.setItem('ph_item_database', JSON.stringify(itemDatabase));
-        showToast('تم تحديث واستيراد القاعدة بنجاح على هذا الجهاز!');
-        renderDbItemsList();
+        paApplyCatalog(importedObj, 'تم تحديث واستيراد القاعدة').then(()=>renderDbItemsList());
       }catch(err){
         showToast('ملف غير صالح');
       }
@@ -1363,6 +1507,7 @@ function renderMonthlyList(){
 async function initApp(){
   initNightMode();
   renderTabsNav();
+  await pullCatalog();
   try{
     const [stock, reservations, monthly] = await Promise.all([
       fetchStockIssues(), fetchReservations(), fetchMonthlyCustomers()
@@ -1374,7 +1519,45 @@ async function initApp(){
   }catch(e){
     renderActiveTab();
   }
+  if(paReadingFromDevice){
+    paShowSyncProblem('مش قادر أوصل للسيرفر دلوقتي، بتشوف نسخة محفوظة على الجهاز. اضغط تحديث لما النت يرجع.');
+  }
 }
+
+/* Coming back to the tab pulls fresh data, so what was saved on another device shows up.
+   It skips while a write is in flight and keeps anything half-typed in the open form. */
+function paSnapshotInputs(){
+  const map = {};
+  document.querySelectorAll('#tabContent input, #tabContent textarea, #tabContent select').forEach((el)=>{
+    if(!el.id) return;
+    map[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+  });
+  return map;
+}
+
+function paRestoreInputs(map){
+  Object.keys(map).forEach((id)=>{
+    const el = document.getElementById(id);
+    if(!el || !map[id]) return;
+    if(el.type === 'checkbox') el.checked = map[id];
+    else el.value = map[id];
+  });
+}
+
+async function paRefreshOnFocus(){
+  if(document.visibilityState !== 'visible') return;
+  if(paWritesInFlight > 0) return;
+  const typed = paSnapshotInputs();
+  try{
+    const [stock, reservations, monthly] = await Promise.all([
+      fetchStockIssues(), fetchReservations(), fetchMonthlyCustomers()
+    ]);
+    state.stock = stock; state.reservations = reservations; state.monthly = monthly;
+    renderActiveTab();
+    paRestoreInputs(typed);
+  }catch(e){}
+}
+document.addEventListener('visibilitychange', paRefreshOnFocus);
 
 initApp();
 </script>
