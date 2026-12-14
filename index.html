@@ -345,6 +345,29 @@
 .section-title.head-stack{flex-wrap:wrap;gap:6px;}
 .section-title.head-stack > span{flex:1 1 100%;white-space:nowrap;}
 .section-title.head-stack .actions{flex:1 1 100%;justify-content:flex-end;}
+
+  /* ===== كارت الحجز بنفس تنسيق رسالة الواتساب ===== */
+  #resList .item-card .res-wa-head{flex:0 0 auto;display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+  #resList .item-card .res-wa-no{flex:0 0 auto;font-size:10px;font-weight:800;color:var(--primary);background:var(--primary-light);border-radius:6px;padding:1px 5px;}
+  #resList .item-card .res-wa-head .res-stamp{margin:0;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+  #resList .item-card .res-wa{flex:0 1 auto;min-height:0;max-height:250px;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:7px 9px;scrollbar-width:thin;scrollbar-color:#D6E3DA transparent;}
+  #resList .item-card .res-wa::-webkit-scrollbar{width:3px;}
+  #resList .item-card .res-wa::-webkit-scrollbar-thumb{background:#D6E3DA;border-radius:3px;}
+  #resList .item-card .res-wa .wa-line{font-size:11.5px;line-height:1.5;color:var(--text);margin-bottom:3px;}
+  #resList .item-card .res-wa .wa-head{font-size:12px;color:var(--primary-dark);margin-bottom:5px;}
+  #resList .item-card .res-wa .wa-lbl{color:#5F6D68;font-weight:700;}
+  #resList .item-card .res-wa .wa-phone{color:var(--primary);font-weight:700;text-decoration:none;}
+  #resList .item-card .res-wa .wa-sec{margin-top:6px;}
+  #resList .item-card .res-wa .wa-item{margin:4px 0 6px;padding-right:8px;border-right:2px solid var(--primary-light);}
+  #resList .item-card .res-wa .wa-item-t{font-size:11.5px;line-height:1.45;}
+  #resList .item-card .res-wa .wa-code{font-size:10.5px;color:#5F6D68;}
+  #resList .item-card .res-wa .wa-sub{font-size:11px;line-height:1.45;color:#41504B;padding-right:10px;}
+  #resList .item-card .res-wa .paid-badge,#resList .item-card .res-wa .unpaid-badge{font-size:10px;padding:1px 6px;}
+  /* الكارت بقى يطول على قد رسالة الواتساب، والردود هي اللي بتسكرول */
+  #resList .item-card{height:auto;max-height:620px;}
+  #resList .item-card .res-wa{flex:0 1 auto;max-height:none;}
+  #resList .item-card .res-chat{flex:1 1 auto;}
+  #resList .item-card .res-thread{max-height:110px;}
 </style>
 </head>
 <body>
@@ -1404,33 +1427,32 @@ function renderReservationsList(){
 
     return `
     <div class="item-card">
-      <div class="res-stamp">🕓 ${esc(resWhen(r.createdAt))}</div>
-      <div class="top-row">
-        <div>
-          <div class="title">
-            <span>#${idx+1} ${esc(r.customerName)}</span>
-            <button class="edit-btn-icon" data-id="${r.id}" title="تعديل الحجز">✏️</button>
-          </div>
-          <div class="sub">📞 موبايل: <a href="tel:${esc(r.phone)}" style="color:var(--primary);font-weight:700;">${esc(r.phone)}</a></div>
-          <div class="staff-tag">القائم بالإدخال: ${esc(r.staffCode || 'غير محدد')}</div>
-        </div>
+      <div class="res-wa-head">
+        <span class="res-wa-no">#${idx+1}</span>
+        <span class="res-stamp">🕓 ${esc(resWhen(r.createdAt))}</span>
         <select data-id="${r.id}" class="resStatusSelect badge ${r.status==='تم الرد'?'green':r.status==='تم الالغاء'?'red':'amber'}" style="border:none;cursor:pointer;">
           <option value="لم يتم التواصل" ${r.status==='لم يتم التواصل'?'selected':''}>لم يتم التواصل</option>
           <option value="تم الرد" ${r.status==='تم الرد'?'selected':''}>تم الرد</option>
           <option value="تم الالغاء" ${r.status==='تم الالغاء'?'selected':''}>تم الالغاء</option>
         </select>
+        <button class="edit-btn-icon" data-id="${r.id}" title="تعديل الحجز">✏️</button>
       </div>
 
-      <div class="res-info">
-        <ul class="med-list">
-          ${r.items.map(it=>`
-            <li>
-              <b>${esc(it.itemDesc)}</b> (رقم: ${esc(it.itemNo)})
-              <span>• الكمية: ${esc(it.qty)} ${esc(it.unit||'علبة')}${it.branch? ' · فرع: '+esc(it.branch):''} ${it.isPaid ? '<span class="paid-badge">خالص الثمن</span>' : '<span class="unpaid-badge">غير خالص الثمن</span>'}</span>
-            </li>
-          `).join('')}
-        </ul>
-        ${r.note ? `<div class="note-box">📝 ملاحظة: ${esc(r.note)}</div>` : ''}
+      <div class="res-wa">
+        <div class="wa-line wa-head">🔔 <b>حجز جديد في الصيدلية</b></div>
+        <div class="wa-line"><span class="wa-lbl">👤 اسم العميل:</span> <b>${esc(r.customerName)}</b></div>
+        <div class="wa-line"><span class="wa-lbl">📞 الموبايل:</span> <a href="tel:${esc(r.phone)}" class="wa-phone">${esc(r.phone)}</a></div>
+        <div class="wa-line wa-sec">💊 <b>الأصناف المحجوزة:</b></div>
+        ${r.items.map((it,i)=>`
+          <div class="wa-item">
+            <div class="wa-item-t">📌 <b>${i+1}. ${esc(it.itemDesc)}</b> <span class="wa-code">(كود: ${esc(it.itemNo || 'بدون')})</span></div>
+            <div class="wa-sub">• الكمية: ${esc(it.qty || '1')} ${esc(it.unit || 'علبة')}</div>
+            <div class="wa-sub">• الحالة: ${it.isPaid ? '<span class="paid-badge">✅ خالص الثمن (مدفوع)</span>' : '<span class="unpaid-badge">⚠️ غير خالص (يُدفع عند الاستلام)</span>'}</div>
+            ${it.branch ? `<div class="wa-sub">• الفرع: ${esc(it.branch)}</div>` : ''}
+          </div>
+        `).join('')}
+        ${r.note ? `<div class="wa-line"><span class="wa-lbl">📝 ملاحظات:</span> ${esc(r.note)}</div>` : ''}
+        <div class="wa-line"><span class="wa-lbl">👨‍💻 القائم بالإدخال:</span> <b>${esc(r.staffCode || 'غير محدد')}</b></div>
       </div>
 
       <div class="res-chat">
