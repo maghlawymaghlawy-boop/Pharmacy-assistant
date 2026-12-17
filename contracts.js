@@ -524,12 +524,22 @@
            /(الشركه|الشركة|الصيدليه|الصيدليه|الصيدلية|سيستم|عندنا|عندهم)/.test(qn);
   }
 
+  /* صلاحية الصرف حاجة، ومدة الصرف حاجة تانية — السؤال بيفصل بينهم قبل أي مطابقة */
+  function fieldIntent(qn) {
+    if (/صلاحي|صالح لمده|صالح لمدة|صالحة|لحد امتى|ينفع اصرف علي/.test(qn)) return "validity";
+    if (/مده العلاج|مدة العلاج|مده الصرف|مدة الصرف|اقصى مده|أقصى مدة|نصرف كام يوم|كام يوم نصرف|مده صرف العلاج/.test(qn)) return "duration";
+    return null;
+  }
+
   function matchConcepts(c, qn, qTokens, mode) {
     var wantGroup = mode === "group";
+    var intent = fieldIntent(qn);
     var unknown = unknownWords(qTokens);
     var perConcept = {}, anyPhrase = false, closest = [], scored = [];
     c.rows.forEach(function (r) {
       if (!!(r._concept === "group") !== wantGroup) return;
+      if (intent === "validity" && r._concept === "duration") return;
+      if (intent === "duration" && r._concept === "validity_dispense") return;
       var s = scoreConceptRow(r, qn, qTokens);
       if (s.phraseLen) anyPhrase = true;
       if (s.score > 0) closest.push({ row: r, score: s.score });
