@@ -519,9 +519,10 @@
 
   /* سؤال عن فرق السعر بين الشركة والصيدلية: لو الشركة ملفها مافيهوش بند أسعار، مانجاوبش ببند تاني */
   function priceAsk(qn) {
-    return /(سعر|اسعار|أسعار)/.test(qn) &&
-           /(اغلي|أغلى|اغلى|ارخص|أرخص|اعلي|أعلى|اقل|أقل|مختلف|فرق)/.test(qn) &&
-           /(الشركه|الشركة|الصيدليه|الصيدليه|الصيدلية|سيستم|عندنا|عندهم)/.test(qn);
+    if (!/(سعر|اسعار|أسعار)/.test(qn)) return false;
+    var ours = /(الصيدليه|الصيدلية|عندنا|عندهم|سيستم)/.test(qn);
+    var cmp = /فرق/.test(qn) || (ours && /(اغلي|أغلى|اغلى|ارخص|أرخص|اعلي|أعلى|اقل|أقل|مختلف)/.test(qn));
+    return cmp && /(الشركه|الشركة|الصيدليه|الصيدلية|سيستم|عندنا|عندهم)/.test(qn);
   }
 
   /* صلاحية الصرف حاجة، ومدة الصرف حاجة تانية — السؤال بيفصل بينهم قبل أي مطابقة */
@@ -529,6 +530,27 @@
     if (/صلاحي|صالح لمده|صالح لمدة|صالحة|لحد امتى|ينفع اصرف علي/.test(qn)) return "validity";
     if (/مده العلاج|مدة العلاج|مده الصرف|مدة الصرف|اقصى مده|أقصى مدة|نصرف كام يوم|كام يوم نصرف|مده صرف العلاج/.test(qn)) return "duration";
     return null;
+  }
+
+  /* أقوى قاعدة جروب على السؤال: من الشركة نفسها أو من بكيت القواعد العامة */
+  function bestGroupHit(c, qn, qTokens) {
+    var cands = [];
+    function push(cc) {
+      if (!cc) return;
+      var m = matchConcepts(cc, qn, qTokens, "group");
+      if (m.hits && m.hits.length) {
+        m.hits.forEach(function (h) { if ((h.score || 0) >= 8 && (h.cov || 0) >= 0.4) cands.push(h); });
+      }
+    }
+    push(c);
+    if (c.id !== "general") {
+      var gc = null;
+      DATA.companies.forEach(function (x) { if (!gc && x.id === "general") gc = x; });
+      push(gc);
+    }
+    if (!cands.length) return null;
+    cands.sort(function (a, b) { return (b.score + b.cov * 2) - (a.score + a.cov * 2); });
+    return cands[0];
   }
 
   function matchConcepts(c, qn, qTokens, mode) {
@@ -553,7 +575,7 @@
     // a word the file never uses blocks the answer unless a phrasing from the file itself matched
     if (unknown.length && !anyPhrase) return { hits: [], suggest: suggestFrom(closest) };
     var silentTokens = hardTokens(qTokens).filter(function (t) { return !c._vocab[t]; });
-    if (priceAsk(qn) && !c.rows.some(function (r) { return r.concept === "price"; })) return { hits: [], suggest: suggestFrom(closest) };
+    if (!wantGroup && priceAsk(qn) && !c.rows.some(function (r) { return r.concept === "price"; })) return { hits: [], suggest: suggestFrom(closest) };
     if (silentTokens.length) return { hits: [], suggest: suggestFrom(closest) };
     var list = Object.keys(perConcept).map(function (k) { return perConcept[k]; });
     list.sort(function (a, b) { return b.total - a.total; });
@@ -691,10 +713,12 @@
 
     var allCompanies = /كل الشركات|كل التعاقدات|جميع الشركات|الشركات كلها/.test(qn);
     var companies = detectCompanies(qn, qTokens);
-
-    if (!companies.length && selectedCompany && !allCompanies) {
-      // keep the user's chosen company as context
+    /* بكيت «قواعد عامة» مش شركة: لو السؤال ماسمّاش شركة حقيقية، بنكمل بالشركة المختارة */
+    var detReal = companies.filter(function (c) { return c.id !== "general"; });
+    if (!detReal.length && selectedCompany && !allCompanies) {
       companies = [selectedCompany];
+    } else if (detReal.length) {
+      companies = detReal;
     }
 
     // a company name on its own -> show that company's topics
@@ -727,6 +751,28 @@
 
     if (allCompanies) {
       return [{ type: "cross", rows: crossCompany(qn, qTokens) }];
+    }
+
+    /* سؤال بيسمّي شركتين مختلفتين (مثال: كارنيه WE بنموذج جلوب ميد): ده مش بند في ملف شركة واحدة،
+       فبند الملف مايتقراش كإجابة — بنشوف قواعد الجروب اللي بتتكلم عن العلاقة بين التعاقدين. */
+    var realCo = companies.filter(function (c) { return c.id !== "general"; });
+    if (realCo.length >= 2) {
+      var gpick = null;
+      realCo.forEach(function (c) {
+        var gm = matchConcepts(c, qn, qTokens, "group");
+        if (gm.hits && gm.hits.length && (gm.hits[0].score || 0) >= 4.5 && (gm.hits[0].cov || 0) >= 0.45) {
+          if (!gpick || gm.hits[0].score > gpick.score) gpick = { c: c, hits: gm.hits, score: gm.hits[0].score };
+        }
+      });
+      if (!gpick) {
+        var gc1 = null;
+        DATA.companies.forEach(function (c) { if (!gc1 && c.id === "general") gc1 = c; });
+        if (gc1) {
+          var g3 = matchConcepts(gc1, qn, qTokens, "group");
+          if (g3.hits && g3.hits.length && (g3.hits[0].score || 0) >= 4.5 && (g3.hits[0].cov || 0) >= 0.45) gpick = { c: gc1, hits: g3.hits, score: g3.hits[0].score };
+        }
+      }
+      if (gpick) return [{ type: "answer", company: gpick.c, prose: gpick.hits[0].row._say || "", hits: gpick.hits, group: true }];
     }
 
     /* الروشتة الخارجية والروشتة الإلكترونية نوعين مختلفين: لو السؤال ذكر الاتنين، اعرض البندين مع بعض */
@@ -765,12 +811,29 @@
       if (m.tie) {
         out.push({ type: "tie", company: c, rows: m.rows });
       } else if (m.hits && m.hits.length) {
-        out.push({ type: "answer", company: c, prose: m.hits[0].row._say || "", hits: m.hits });
+        var hh = m.hits;
+        /* بند الملف بيجاوب بتغطية ضعيفة، وفي قاعدة جروب قوية على نفس السؤال:
+           بند الملف الأول (الملف بيحكم) وبعده كارت الجروب عشان الرد العملي ميضيعش */
+        if (companies.length === 1) {
+          var ghit = bestGroupHit(c, qn, qTokens);
+          if (ghit) {
+            /* بند الملف هو الإجابة لو بيغطي السؤال فعلاً (تغطية كويسة ومش أضعف بكتير من قاعدة الجروب)،
+               وكارت الجروب ينزل تحته. لو الملف ماعندهوش صف على الموضوع (مطابقة ضعيفة أو لموضوع تاني)،
+               قاعدة الجروب هي الإجابة. */
+            var weakFile = (ghit.score || 0) >= 18 && (ghit.score || 0) >= 1.5 * (m.hits[0].score || 0);
+            if (weakFile) {
+              out.push({ type: "answer", company: c, prose: ghit.row._say || "", hits: [ghit], group: true });
+              return;
+            }
+            hh = m.hits.slice(0, 1).concat([ghit]);
+          }
+        }
+        out.push({ type: "answer", company: c, prose: m.hits[0].row._say || "", hits: hh });
       } else {
         {
-          var gm = matchConcepts(c, qn, qTokens, "group");
-          if (gm.hits && gm.hits.length && (gm.hits[0].score || 0) >= 4.5 && (gm.hits[0].cov || 0) >= 0.45) {
-            out.push({ type: "answer", company: c, prose: gm.hits[0].row._say || "", hits: gm.hits, group: true });
+          var gm = bestGroupHit(c, qn, qTokens);
+          if (gm) {
+            out.push({ type: "answer", company: c, prose: gm.row._say || "", hits: [gm], group: true });
             return;
           }
         }
