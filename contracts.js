@@ -524,10 +524,12 @@
            /(الشركه|الشركة|الصيدليه|الصيدليه|الصيدلية|سيستم|عندنا|عندهم)/.test(qn);
   }
 
-  function matchConcepts(c, qn, qTokens) {
+  function matchConcepts(c, qn, qTokens, mode) {
+    var wantGroup = mode === "group";
     var unknown = unknownWords(qTokens);
     var perConcept = {}, anyPhrase = false, closest = [], scored = [];
     c.rows.forEach(function (r) {
+      if (!!(r._concept === "group") !== wantGroup) return;
       var s = scoreConceptRow(r, qn, qTokens);
       if (s.phraseLen) anyPhrase = true;
       if (s.score > 0) closest.push({ row: r, score: s.score });
@@ -702,6 +704,14 @@
         var cr = crossCompany(qn, qTokens);
         return cr.length ? [{ type: "cross", rows: cr }] : [{ type: "overview" }];
       }
+      var gc = null;
+      DATA.companies.forEach(function (c) { if (!gc && c.id === "general") gc = c; });
+      if (gc) {
+        var gm2 = matchConcepts(gc, qn, qTokens, "group");
+        if (gm2.hits && gm2.hits.length) {
+          return [{ type: "answer", company: gc, prose: gm2.hits[0].row._say || "", hits: gm2.hits, group: true }];
+        }
+      }
       return [{ type: "askCompany" }];
     }
 
@@ -747,6 +757,13 @@
       } else if (m.hits && m.hits.length) {
         out.push({ type: "answer", company: c, prose: m.hits[0].row._say || "", hits: m.hits });
       } else {
+        {
+          var gm = matchConcepts(c, qn, qTokens, "group");
+          if (gm.hits && gm.hits.length && (gm.hits[0].score || 0) >= 4.5 && (gm.hits[0].cov || 0) >= 0.45) {
+            out.push({ type: "answer", company: c, prose: gm.hits[0].row._say || "", hits: gm.hits, group: true });
+            return;
+          }
+        }
         var w = weakTopic(c, qn, qTokens);
         if (m.suggest && m.suggest.length) {
           out.push({ type: "suggest", company: c, rows: m.suggest, nearest: w ? w.row : null });
@@ -839,6 +856,7 @@
     var chips = document.getElementById("companyChips");
     chips.innerHTML = "";
     DATA.companies.forEach(function (c) {
+      if (c.id === "general") return;
       var b = el("button", "chip", esc(c.name));
       b.type = "button";
       b.onclick = function () {
@@ -940,14 +958,15 @@
       } else if (r.type === "company") {
         paintCompany(box, r.company);
       } else if (r.type === "answer") {
-        var card = el("div", "card");
+        var card = el("div", r.group ? "card group" : "card");
         card.appendChild(el("p", "co", esc(r.company.name)));
+        if (r.group) card.appendChild(el("p", "badge", "من جروب التعاقدات — مش بند من ملف التعليمات"));
         if (r.prose) card.appendChild(el("p", "prose", esc(r.prose)));
         var hits = r.hits || [];
         if (hits.length) {
           var det = document.createElement("details");
           var sum = document.createElement("summary");
-          sum.textContent = r.prose ? "نص البند من ملف التعليمات" : "نص البند";
+          sum.textContent = r.group ? "نص الرد من جروب التعاقدات" : (r.prose ? "نص البند من ملف التعليمات" : "نص البند");
           det.appendChild(sum);
           hits.forEach(function (h) {
             if (!h || !h.row) return;
