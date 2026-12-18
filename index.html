@@ -1889,9 +1889,14 @@ function renderMonthlyList(){
 /* ================= تبويب الأدوية (بحث بالاسم التجاري + المثائل) ================= */
 let DG_ROWS = (window.DRUGS_DATA && window.DRUGS_DATA.rows) ? window.DRUGS_DATA.rows : [];
 function dgRefreshRows(){
-  if(DG_ROWS && DG_ROWS.length) return true;
-  if(window.DRUGS_DATA && window.DRUGS_DATA.rows && window.DRUGS_DATA.rows.length){
-    DG_ROWS = window.DRUGS_DATA.rows; DG_IDX = null; return true;
+  const base = (window.DRUGS_DATA && window.DRUGS_DATA.rows) || null;
+  if(base && base.length){
+    if(!window.__dgMerged){
+      window.__dgMerged = true;
+      DG_ROWS = base.concat(window.DRUGS_EXTRA || []);
+      DG_IDX = null; DG_BORROW = null; DG_NDSET = null;
+    }
+    return true;
   }
   // الداتا مش محملة — نحمّلها مرة واحدة عند أول فتح للتبويب
   if(!window.__dgLoading){
@@ -2519,6 +2524,7 @@ function dgOpenDetail(root, i){
 }
 
 function dgLoadExtra(){
+  if(!(window.DRUGS_DATA && window.DRUGS_DATA.rows && window.DRUGS_DATA.rows.length)) return;
   if(window.__dgExtraLoading || window.DRUGS_EXTRA) return;
   window.__dgExtraLoading = true;
   const sc = document.createElement('script');
@@ -2526,10 +2532,12 @@ function dgLoadExtra(){
   sc.onload = ()=>{
     try{
       if(window.DRUGS_EXTRA && window.DRUGS_EXTRA.length){
-        DG_ROWS = DG_ROWS.concat(window.DRUGS_EXTRA);
         if(window.DRUG_DESC_EXTRA){ window.DRUG_DESC = Object.assign(window.DRUG_DESC||{}, window.DRUG_DESC_EXTRA); }
+        window.__dgMerged = false;
         DG_IDX = null;
         DG_BORROW = null;
+        DG_NDSET = null;
+        dgRefreshRows();
         const f = document.querySelector('.dg-foot');
         if(f) f.outerHTML = dgFoot();
         const box = document.querySelector('#dgResults');
