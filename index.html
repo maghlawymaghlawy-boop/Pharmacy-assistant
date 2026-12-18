@@ -2399,7 +2399,9 @@ function dgWireUseToggles(box){
   });
   dgApplyArMode(box);
 }
+function dgPane(){ return document.getElementById('tabContent') || document.body; }
 function dgRenderResults(root){
+  root = dgPane();
   const box = root.querySelector('#dgResults');
   if(!box) return;
   const q = (dgState.q||'').trim();
@@ -2446,6 +2448,7 @@ function dgRenderResults(root){
       <div class="dg-act" dir="ltr">${esc(dgActiveLabel(r.active))}</div>
       ${(nums.length>1? `<div class="dg-packs">متاح بأحجام: ${nums.join(' / ')}</div>`:'')}
       ${dgUseBlock(r, i)}
+      <div class="dg-open-hint">اعرض التفاصيل والمثائل ›</div>
     </div>`;
   }).join('');
   dgWireUseToggles(box);
@@ -2457,6 +2460,7 @@ function dgRenderResults(root){
 }
 
 function dgOpenDetail(root, i){
+  root = dgPane();
   dgState.view='detail'; dgState.id=i;
   const r = dgRow(i);
   const idx = dgBuild();
@@ -2576,6 +2580,7 @@ function mountDrugsTab(root){
     border-radius:20px;padding:5px 11px;font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;}
   .dg-count{font-size:12.5px;color:var(--muted);margin:2px 2px 8px;font-weight:600;}
   .dg-res{cursor:pointer;}
+  .dg-open-hint{margin-top:8px;padding-top:7px;border-top:1px dashed var(--border);font-size:11.5px;font-weight:800;color:var(--primary);text-align:left;}
   .dg-res .title{font-size:14.5px;font-weight:800;}
   .dg-res .sub{font-size:12.5px;color:var(--muted);font-weight:500;margin-top:2px;}
   .dg-act{font-size:12px;color:var(--primary-dark);background:var(--surface);border:1px solid var(--border);
