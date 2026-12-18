@@ -759,10 +759,12 @@ const TAB_DEFS = [
   {id:'reservations', label:'حجوزات العملاء النشطة'},
   {id:'monthly', label:'عميل شهري'},
   {id:'database', label:'قاعدة البيانات والأصناف'},
-  {id:'contracts', label:'مساعد التعاقدات'}
+  {id:'contracts', label:'مساعد التعاقدات'},
+  {id:'drugs', label:'المساعد الدوائي'}
 ];
 
 const TAB_ICONS = {
+  drugs:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9 9l6 6"/></svg>',
   stock:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.6 2.5 17a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
   reservations:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/><path d="m9 16 2 2 4-4"/></svg>',
   archive:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
@@ -812,6 +814,7 @@ function renderActiveTab(){
   else if(state.activeTab==='reservations') mountReservationsTab(el);
   else if(state.activeTab==='monthly') mountMonthlyTab(el);
   else if(state.activeTab==='database') mountDatabaseTab(el);
+  else if(state.activeTab==='drugs') mountDrugsTab(el);
 }
 
 /* TAB 1: مشاكل أرصدة الأصناف — شاشتين داخل تبويب واحد */
@@ -1882,9 +1885,737 @@ function renderMonthlyList(){
   `).join('');
 }
 
+
+/* ================= تبويب الأدوية (بحث بالاسم التجاري + المثائل) ================= */
+let DG_ROWS = (window.DRUGS_DATA && window.DRUGS_DATA.rows) ? window.DRUGS_DATA.rows : [];
+function dgRefreshRows(){
+  if(DG_ROWS && DG_ROWS.length) return true;
+  if(window.DRUGS_DATA && window.DRUGS_DATA.rows && window.DRUGS_DATA.rows.length){
+    DG_ROWS = window.DRUGS_DATA.rows; DG_IDX = null; return true;
+  }
+  // الداتا مش محملة — نحمّلها مرة واحدة عند أول فتح للتبويب
+  if(!window.__dgLoading){
+    window.__dgLoading = true;
+    const V = '1797634200';
+    const files = ['drugs-data.js?v='+V, 'drugs-indications.js?v='+V, 'drugs-desc.js?v='+V];
+    const next = (k)=>{
+      if(k >= files.length){
+        window.__dgLoading = false;
+        DG_ROWS = (window.DRUGS_DATA && window.DRUGS_DATA.rows) ? window.DRUGS_DATA.rows : DG_ROWS;
+        DG_IDX = null; DG_BORROW = null; DG_NDSET = null;
+        const box = document.querySelector('#dgResults');
+        if(box && dgState.q) dgRenderResults(document);
+        const f = document.querySelector('.dg-foot'); if(f) f.outerHTML = dgFoot();
+        dgLoadExtra();
+        return;
+      }
+      const sc = document.createElement('script');
+      sc.src = files[k];
+      sc.onload = ()=> next(k+1);
+      sc.onerror = ()=>{ window.__dgLoading = false; };
+      document.body.appendChild(sc);
+    };
+    next(0);
+  }
+  return false;
+}
+function dgCompanies(){ return (window.DRUGS_DATA && window.DRUGS_DATA.companies) || []; }
+function dgBuilt(){ return (window.DRUGS_DATA && window.DRUGS_DATA.built) || ''; }
+const DG_AR_ACTIVE = {"paracetamol":"باراسيتامول","acetaminophen":"باراسيتامول","amoxicillin":"اموكسيسيلين","clavulanic acid":"كلافولانيك","diclofenac":"ديكلوفيناك","ibuprofen":"ايبوبروفين","metformin":"ميتفورمين","omeprazole":"اوميبرازول","esomeprazole":"ايزوميبرازول","cetirizine":"سيتيريزين","loratadine":"لوراتادين","azithromycin":"ازيثرومايسين","clarithromycin":"كلاريثرومايسين","ceftriaxone":"سيفترياكسون","ciprofloxacin":"سيبروفلوكساسين","metronidazole":"ميترونيدازول","salbutamol":"سالبوتامول","bisoprolol":"بيسوبرولول","rosuvastatin":"روسوفاستاتين","atorvastatin":"اتورفاستاتين","sitagliptin":"سيتاجليبتين","levothyroxine":"ليفوثيروكسين","pantoprazole":"بانتوبرازول","ranitidine":"رانيتيدين","amlodipine":"املوديبين","losartan":"لوسارتان","valsartan":"فالسارتان","sacubitril":"ساكوبيتريل","empagliflozin":"امباجليفلوزين","dapagliflozin":"داباجليفلوزين","apixaban":"ابيكسابان","rivaroxaban":"ريفاروكسابان","warfarin":"وارفارين","insulin glargine":"انسولين","prednisolone":"بريدنيزولون","dexamethasone":"ديكساميثازون","hydrocortisone":"هيدروكورتيزون","betamethasone":"بيتاميثازون","fluconazole":"فلوكونازول","acyclovir":"اسيكلوفير","amitriptyline":"اميتريبتيلين","sertraline":"سيرترالين","fluoxetine":"فلوكسيتين","pregabalin":"بريجابالين","gabapentin":"جابابنتين","carbamazepine":"كاربامازيبين","valproic acid":"فالبرويك","levetiracetam":"ليفيتيراسيتام","tramadol":"ترامادول","ketorolac":"كيتورولاك","lornoxicam":"لورنوكسيكام","aceclofenac":"اسيكلوفيناك","etoricoxib":"ايتوريكوكسيب","celecoxib":"سيليكوكسيب","nimesulide":"نيميسوليد","hyoscine":"هيوسين","domperidone":"دومبيريدون","metoclopramide":"ميتوكلوبراميد","ondansetron":"اوندانسيترون","lactulose":"لاكتيولوز","furosemide":"فوروسيميد","spironolactone":"سبيرونولاكتون","hydrochlorothiazide":"هيدروكلوروثيازيد","carvedilol":"كارفيديلول","atenolol":"اتينولول","nebivolol":"نيبيفولول","methyldopa":"ميثيلدوبا","clopidogrel":"كلوبيدوجريل","aspirin":"اسبرين","heparin":"هيبارين","enoxaparin":"اينوكسابارين","levofloxacin":"ليفوفلوكساسين","moxifloxacin":"موكسيفلوكساسين","doxycycline":"دوكسيسيكلين","tetracycline":"تتراسيكلين","cefixime":"سيفيكسيم","cefuroxime":"سيفيوروكسيم","cephalexin":"سيفاليكسين","ampicillin":"امبيسيلين","vancomycin":"فانكومايسين","gentamicin":"جنتاميسين","tobramycin":"توبراميسين","nitrofurantoin":"نيتروفورانتوين","albendazole":"البندازول","mebendazole":"ميبندازول","ivermectin":"ايفرمكتين","hydroxychloroquine":"هيدروكسيكلوروكوين","methotrexate":"ميثوتريكسات","allopurinol":"الوبيورينول","febuxostat":"فيبوكسوستات","colchicine":"كولشيسين","tamsulosin":"تامسولوسين","sildenafil":"سيلدينافيل","tadalafil":"تادالافيل","finasteride":"فيناستيريد","vitamin c":"فيتامين سي","ascorbic acid":"فيتامين سي","vitamin d3":"فيتامين د","cholecalciferol":"فيتامين د","folic acid":"فوليك","ferrous fumarate":"حديد","iron":"حديد","zinc":"زنك","calcium":"كالسيوم","calamine":"كالامين","diosmin":"ديوسمين","hesperidin":"هيسبيريدين","rutin":"روتين","lactoferrin":"لاكتوفيرين","citicoline":"سيتيكولين","piracetam":"بيراسيتام","trimetazidine":"تريميتازيدين","ivabradine":"ايفابرادين","palmitoylethanolamide":"بالميتويليثانولامايد","glucosamine":"جلوكوزامين","chondroitin":"كوندرويتين","collagen":"كولاجين","biotin":"بيوتين","multivitamins":"مالتي فيتامين","hyaluronic acid":"هيالورونيك","tretinoin":"تريتينوين","clotrimazole":"كلوتريمازول","miconazole":"ميكونازول","permethrin":"بيرميثرين","beclomethasone":"بيكلوميثازون","budesonide":"بوديسونيد","salmeterol":"سالميتيرول","fluticasone":"فلويتيكازون","montelukast":"مونتيلوكاست","theophylline":"ثيوفيلين","levocetirizine":"ليفوسيتيريزين","fexofenadine":"فيكسوفينادين","bilastine":"بيلاستين","rupatadine":"روباتادين","desloratadine":"ديسلوراتادين","mometasone":"موميتازون"};
+const DG_ALIAS = {
+  'يوتيروكس':['إوثيروكس','يوثيروكس','euthyrox'],
+  'فينتولين':['فنتولين','ventolin'],
+  'فنتولين':['فينتولين','ventolin'],
+  'بنادول':['بانادول','panadol'],
+  'بانادول':['بنادول','panadol'],
+  'كونجستال':['كونجيستال','congestal'],
+  'كونجيستال':['كونجستال','congestal'],
+  'كتافلام':['كاتافلام','cataflam'],
+  'كاتافلام':['كتافلام','cataflam'],
+  'زيرتك':['زيرتيك','zyrtec'],
+  'زيرتيك':['زيرتك','zyrtec'],
+  'جلوكوفاج':['جلايكوفاج','glucophage'],
+  'بروفين':['بروفن','brufen'],
+  'لوسك':['لوزك','losec'],
+  'اوجمنتين':['اوجمينتين','augmentin'],
+  'اوجمينتين':['اوجمنتين','augmentin'],
+  'نيكسيوم':['نيكسيوم','nexium'],
+  'بوسكوبان':['باسكوبان','buscopan'],
+  'فولتارين':['فولتارين','voltaren'],
+  'كلاريتين':['كلاريتيني','claritine','claritin'],
+  'كونكور':['كونكور','concor'],
+  'كريستور':['كريستور','crestor']
+};
+const DG_STOP = new Set(['قرص','اقراص','كبسوله','كبسولات','شراب','معلق','نقط','كريم','مرهم','جل','لبوس','امبولات','فيال','اكياس','بخاخ','فوار','محلول','بودره','شامبو','صابون','مجم','جم','مل','فم','وريد','عضل','tab','tabs','tablet','tablets','cap','caps','capsule','capsules','syrup','susp','suspension','drops','drop','cream','ointment','gel','supp','supps','amp','amps','vial','vials','sachet','sachets','spray','eff','solution','powder','shampoo','soap','mg','gm','ml','iu','f','c','fc','inj','injection','i','v','h','g','s','er','xr','sr','mr','od','plus','forte','new','baby','kids']);
+
+let DG_IDX = null;
+let dgState = { q:'', view:'search', id:-1 };
+
+function dgArNorm(s){
+  if(!s) return '';
+  s = String(s).replace(/[\u064B-\u065F\u0670\u0640]/g,'');
+  s = s.replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ڤ/g,'ف').replace(/گ/g,'ك');
+  return s;
+}
+function dgNorm(s){
+  s = dgArNorm(s).toLowerCase();
+  s = s.replace(/[^a-z0-9\u0600-\u06FF]+/g,' ');
+  return s.replace(/\s+/g,' ').trim();
+}
+const DG_ACT_SYN = {ca:'calcium', mg:'magnesium', zn:'zinc', fe:'iron', na:'sodium', k:'potassium',
+  vit:'vitamin', 'vit c':'vitamin c', 'vit d':'vitamin d', 'vit d3':'vitamin d3', 'vit b12':'vitamin b12',
+  acetaminophen:'paracetamol', ferrous:'iron', ferric:'iron'};
+const DG_ANION = new Set(['carbonate','bicarbonate','citrate','chloride','sulfate','sulphate','phosphate',
+  'gluconate','lactate','bromide','iodide','nitrate','acetate','fumarate','maleate','tartrate','succinate',
+  'mesylate','besylate','tosylate','orotate','pidolate','ascorbate','stearate','palmitate','propionate',
+  'valerate','dipropionate','xinafoate','oxide','hydroxide','bitartrate','hydrate','dihydrate','monohydrate',
+  'hemihydrate','anhydrous','hcl','hydrochloride','dihydrochloride']);
+const DG_METAL = new Set(['calcium','magnesium','zinc','iron','sodium','potassium','lithium','aluminium','aluminum']);
+function dgActPart(raw){
+  let x = String(raw||'').replace(/\([^)]*\)/g,' ');
+  x = dgNorm(x);
+  if(DG_ACT_SYN[x]) x = DG_ACT_SYN[x];
+  return x.replace(/\s+/g,' ').trim();
+}
+/* المادة الأساسية: نشيل الملح/الشكل الكيميائي (carbonate, sodium, hydrochloride...) */
+function dgBasePart(raw){
+  let x = dgActPart(raw);
+  if(!x) return '';
+  if(DG_ACT_SYN[x]) return DG_ACT_SYN[x];
+  let toks = x.split(' ').map(t => DG_ACT_SYN[t] || t);
+  const isMetal = t => DG_METAL.has(t), isAnion = t => DG_ANION.has(t);
+  if(toks.some(isMetal) && toks.every(t => isMetal(t) || isAnion(t))) return toks.find(isMetal);
+  const kept = toks.filter(t => !isAnion(t) && !isMetal(t));
+  return kept.length ? kept.join(' ') : toks.join(' ');
+}
+function dgActParts(active){
+  if(!active) return [];
+  const out = new Set();
+  String(active).split(/[+,&]/).forEach(p=>{ const q = dgActPart(p); if(q) out.add(q); });
+  return Array.from(out).sort();
+}
+function dgBaseParts(active){
+  if(!active) return [];
+  const out = new Set();
+  String(active).split(/[+,&]/).forEach(p=>{ const q = dgBasePart(p); if(q) out.add(q); });
+  return Array.from(out).sort();
+}
+function dgBrandToken(s){
+  const toks = dgNorm(s).split(' ');
+  for(const t of toks){ if(t.length>=3 && !DG_STOP.has(t) && !/^\d+$/.test(t)) return t; }
+  return '';
+}
+
+const DG_FORM_GROUP = {
+  'أقراص':'solid_oral', 'كبسولات':'solid_oral', 'فوار':'solid_oral',
+  'شراب':'liquid_oral', 'معلق':'liquid_oral',
+  'أكياس':'powder_oral', 'بودرة':'powder_oral',
+  'أمبولات':'injection', 'فيال':'injection',
+  'كريم':'topical', 'مرهم':'topical', 'جل':'topical', 'لوشن':'topical',
+  'نقط':'drops',
+  'بخاخ':'spray', 'بخاخ استنشاق':'spray',
+  'شامبو':'wash', 'صابون':'wash',
+  'محلول':'solution', 'لبوس':'suppository', 'لاصق':'patch', 'غسول':'mouth', 'غسول فم':'mouth'
+};
+function dgFormGroup(f){
+  const k = String(f||'').trim();
+  return DG_FORM_GROUP[k] || (k ? 'other:'+k : 'unknown');
+}
+function dgBuild(){
+  if(DG_IDX) return DG_IDX;
+  const n = DG_ROWS.length;
+  const srch = new Array(n), name = new Array(n), eq = new Array(n), eqFull = new Array(n);
+  const byActive = new Map();
+  const bridge = new Map();
+  for(let i=0;i<n;i++){
+    const r = DG_ROWS[i];
+    const en = dgNorm(r[0]), ar = dgNorm(r[1]), ar2 = dgNorm(r[2]), ac = dgNorm(r[3]);
+    const parts = dgActParts(r[3]);
+    const bparts = dgBaseParts(r[3]);
+    name[i] = [en, ar, ar2];
+    srch[i] = (ar + ' ' + en + ' ' + ar2 + ' ' + ac).trim();
+    const fRaw = String(r[4]||'').trim();
+    eq[i] = (bparts.length === 0) ? ('__none__' + i)
+          : (fRaw ? (bparts.join('+') + '#' + dgFormGroup(fRaw)) : ('__noform__' + i));
+    eqFull[i] = parts.join('+') + '#' + (r[4]||'');
+    for(const p of parts){
+      if(!byActive.has(p)) byActive.set(p, []);
+      byActive.get(p).push(i);
+    }
+    const ab = dgBrandToken(r[1]||r[2]), eb = dgBrandToken(r[0]);
+    if(ab && eb && ab!==eb){
+      if(!bridge.has(ab)) bridge.set(ab, new Set());
+      bridge.get(ab).add(eb);
+      if(!bridge.has(eb)) bridge.set(eb, new Set());
+      bridge.get(eb).add(ab);
+    }
+  }
+  // تنظيف الجسر: نخلي بس الروابط الواضحة
+  const cleanBridge = new Map();
+  bridge.forEach((set,k)=>{ if(set.size<=3) cleanBridge.set(k, Array.from(set)); });
+  const eqMap = new Map();
+  for(let i=0;i<n;i++){ const k=eq[i]; if(!eqMap.has(k)) eqMap.set(k,[]); eqMap.get(k).push(i); }
+  // خريطة المواد الفعالة بالعربي -> الإنجليزي
+  const arAct = new Map();
+  for(const k in DG_AR_ACTIVE){
+    const ar = dgNorm(DG_AR_ACTIVE[k]), en = dgNorm(k);
+    if(!arAct.has(ar)) arAct.set(ar, []);
+    arAct.get(ar).push(en);
+  }
+  const descByKey = new Map();
+  const descByBrand = new Map();
+  const D0 = window.DRUG_DESC || {};
+  for(let i=0;i<n;i++){ const d = D0[i]; if(!d) continue; const k = dgFuzzyKey(i); if(k && !descByKey.has(k)) descByKey.set(k, d); const k2 = dgDescKey(i); if(k2 && !descByKey.has(k2)) descByKey.set(k2, d); const kb = dgDescBrandKey(i); if(kb && !descByBrand.has(kb)) descByBrand.set(kb, d); }
+  DG_IDX = { srch, name, eq, eqFull, byActive, eqMap, bridge: cleanBridge, arAct, descByKey, descByBrand };
+  return DG_IDX;
+}
+
+function dgAltTokens(idx, t){
+  const out = new Set([t]);
+  if(idx.bridge.has(t)) idx.bridge.get(t).forEach(x=>out.add(x));
+  if(DG_ALIAS[t]) DG_ALIAS[t].forEach(x=>{ out.add(dgNorm(x)); });
+  return Array.from(out);
+}
+
+function dgActiveIds(idx, key){
+  const ids = new Set();
+  const add = k => { const a = idx.byActive.get(k); if(a) a.forEach(x=>ids.add(x)); };
+  add(key);
+  if(key.length >= 4){
+    idx.byActive.forEach((v,k)=>{ if(k.indexOf(key + ' ') === 0) v.forEach(x=>ids.add(x)); });
+  }
+  return Array.from(ids);
+}
+function dgFind(q){
+  const idx = dgBuild();
+  const qn = dgNorm(q);
+  if(!qn) return {rows:[], mode:'', total:0};
+  // مادة فعالة مكتوبة بالعربي
+  if(idx.arAct.has(qn)){
+    let ids = [];
+    for(const en of idx.arAct.get(qn)){ const t = dgActiveIds(idx, en); if(t.length){ ids = t; break; } }
+    if(ids.length) return {rows: ids.slice(0,80), mode:'active', total: ids.length, label:q};
+  }
+  // مادة فعالة بالإنجليزي (اسم كامل)
+  if(idx.byActive.has(qn)){
+    const ids = dgActiveIds(idx, qn);
+    return {rows: ids.slice(0,80), mode:'active', total: ids.length, label:q};
+  }
+  // بحث نصي مع توسيع الأسماء
+  const toks = qn.split(' ').filter(Boolean);
+  const alts = toks.map(t=>dgAltTokens(idx,t));
+  const scored = [];
+  for(let i=0;i<idx.srch.length;i++){
+    const s = idx.srch[i];
+    if(!s) continue;
+    let ok = true;
+    for(let k=0;k<alts.length;k++){
+      let hit = false;
+      for(const a of alts[k]){ if(s.indexOf(a) > -1){ hit = true; break; } }
+      if(!hit){ ok=false; break; }
+    }
+    if(!ok) continue;
+    let score = 3;
+    const en = idx.name[i][0], ar = idx.name[i][1];
+    if(en === qn || ar === qn) score = 0;
+    else if(en.startsWith(qn) || ar.startsWith(qn)) score = 1;
+    else if((' '+en).indexOf(' '+qn) > -1 || (' '+ar).indexOf(' '+qn) > -1) score = 2;
+    scored.push([score, en.length, i]);
+  }
+  scored.sort((a,b)=> a[0]-b[0] || a[1]-b[1]);
+  return {rows: scored.slice(0,80).map(x=>x[2]), mode:'text', total: scored.length, label:q};
+}
+
+function dgClean(s){
+  return String(s||'').replace(/\s*\((?:n\/a|cancell?ed|illegal import)\)\s*/gi,' ').replace(/\s+/g,' ').trim();
+}
+const DG_FORM_SYN = {syr:'syrup', tab:'tablet', tabs:'tablet', cap:'capsule', caps:'capsule', susp:'suspension',
+  amp:'ampoule', amps:'ampoule', supp:'suppository', sach:'sachet', sachs:'sachet', fct:'tablet', fc:'tablet'};
+function dgPackKey(en){
+  let toks = dgNorm(en).split(' ').filter(t => t && !/^\d+$/.test(t) && !/^\d+(ml|mg|gm|mcg|g|iu)$/.test(t) && !/^(ml|mg|gm|mcg|g|iu)$/.test(t));
+  toks = toks.map(t => DG_FORM_SYN[t] || t);
+  return Array.from(new Set(toks)).sort().join(' ');
+}
+function dgRow(i){
+  const r = DG_ROWS[i];
+  return { en:dgClean(r[0]), ar:dgClean(r[1]||r[2]), active:r[3], form:r[4], strength:r[5], comp:(r[6]>=0 ? dgCompanies()[r[6]] : '') };
+}
+function dgIsCombo(a){ return !!a && a.indexOf('+') > -1; }
+function dgActiveLabel(a){
+  if(!a) return 'غير محددة';
+  return a.replace(/\(acetaminophen\)/gi,'').replace(/\s*\+\s*/g,' + ');
+}
+function dgFoot(){
+  const b = dgBuilt() ? new Date(dgBuilt()+'T00:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}) : '';
+  return `<div class="dg-foot">
+    <div>آخر تحديث للداتا: ${esc(b)} · ${DG_ROWS.length.toLocaleString('en-US')} صنف</div>
+    <div>بيانات الأدوية من Egyptian Drug Database (eg-drugs) وداتا الصيدلية</div>
+  </div>`;
+}
+
+function dgRenderSearch(root){
+  dgPaintSearch(root);
+  // إعادة الرسم بعد تحميل الخط عشان النص يطلع بنفس الوزن (تفاديًا لتباين الخط في أول فتح)
+  if(document.fonts && document.fonts.status !== 'loaded'){
+    document.fonts.ready.then(()=>{
+      const inp = root.querySelector('#dgSearch');
+      if(!inp || document.activeElement === inp) return;
+      if(dgState.view !== 'search') return;
+      dgPaintSearch(root);
+    });
+  }
+}
+function dgPaintSearch(root){
+  root.innerHTML = `
+    <div class="dg-screen-title">المساعد الدوائي</div>
+    <div class="card" style="padding:12px;">
+      <div class="searchbar" style="margin-bottom:0;">
+        <input type="search" id="dgSearch" placeholder="اكتب اسم الدواء بالعربي أو الإنجليزي..." autocomplete="off" value="${esc(dgState.q)}">
+      </div>
+      <div class="dg-hint">ابحث باسم الدوا أو مادة فعالة لعرض النتائج والمثائل</div>
+    </div>
+    <div id="dgResults"></div>
+    ${dgFoot()}
+  `;
+  const inp = root.querySelector('#dgSearch');
+  let t=null;
+  inp.addEventListener('input', ()=>{ dgState.q = inp.value; clearTimeout(t); t=setTimeout(()=>dgRenderResults(root), 80); });
+  dgRenderResults(root);
+  dgLoadExtra();
+}
+
+function dgIndFor(active, form){
+  const parts = dgBaseParts(active).filter(Boolean);
+  if(!parts.length) return null;
+  const raw = String(active||'').toLowerCase().trim();
+  const cands = parts.slice();
+  if(raw && cands.indexOf(raw) < 0) cands.push(raw);
+  const firstWord = raw.split(/[\s+]/)[0];
+  if(firstWord && cands.indexOf(firstWord) < 0) cands.push(firstWord);
+  const map = window.DRUG_IND || {};
+  const ovr = window.DRUG_IND_FORM || {};
+  const fg = (form!==undefined) ? dgFormGroup(form) : 'unknown';
+  const unknownForm = (fg === 'unknown' || fg.indexOf('other:') === 0);
+  const hit = [];
+  for(const p of cands){
+    const o = ovr[p+'|'+fg];
+    if(o){ hit.push([p, o]); continue; }
+    const e = map[p];
+    if(!e) continue;
+    const tag = e[2] || 'any';
+    if(unknownForm || tag === 'any' || tag === fg) hit.push([p, e]);
+  }
+  if(!hit.length) return null;
+  return hit.slice(0,3).map(x=>({k:x[0], v:x[1]}));
+}
+function dgEffForm(r){
+  const nm = String((r&&r.en)||'').toLowerCase();
+  if(/inhaler|inh\.|aerosol|rotacap|diskus|nebule|nebulizer|turbuhaler|aerolizer|metered/.test(nm)) return 'بخاخ';
+  return r? r.form : '';
+}
+function dgDescKey(i){
+  const r = DG_ROWS[i]; if(!r) return '';
+  const str = String(r[5]||'').trim().toLowerCase();
+  return dgPackKey(r[0]) + '#' + str + '#' + dgFormGroup(r[4]);
+}
+function dgFuzzyKey(i){
+  const r = DG_ROWS[i]; if(!r) return '';
+  const toks = dgPackKey(r[0]).split(' ').map(t=>t.slice(0,6)).sort();
+  return toks.join(' ') + '#' + String(r[5]||'').trim().toLowerCase() + '#' + dgFormGroup(r[4]);
+}
+function dgDescBrandKey(i){
+  const r = DG_ROWS[i]; if(!r) return '';
+  const toks = dgPackKey(r[0]).split(' ').map(t=>t.slice(0,6)).sort();
+  return toks.join(' ') + '#' + dgFormGroup(r[4]);
+}
+function dgDescFor(i){
+  const D = window.DRUG_DESC || {};
+  if(D[i]) return D[i];
+  const idx = DG_IDX;
+  if(!idx || !idx.descByKey) return null;
+  return idx.descByKey.get(dgFuzzyKey(i)) || idx.descByKey.get(dgDescKey(i)) || (idx.descByBrand && idx.descByBrand.get(dgDescBrandKey(i))) || null;
+}
+const DG_AR_MODE = Object.create(null);
+function dgUseKeyOf(r, i){
+  try{ if(i!==undefined && i!==null && DG_ROWS[i]) return dgFuzzyKey(i); }catch(e){}
+  return String((r&&r.active)||'') + '|' + dgFormGroup(dgEffForm(r)) + '|' + String((r&&r.strength)||'');
+}
+function dgApplyArMode(scope){
+  if(!scope) return;
+  const blocks = (scope.classList && scope.classList.contains('dg-use'))
+    ? [scope]
+    : Array.from(scope.querySelectorAll('.dg-use'));
+  for(const wrap of blocks){
+    const btn = wrap.querySelector('.dg-tr');
+    if(!btn) continue;
+    const key = wrap.dataset.arkey || '';
+    const mode = (key && DG_AR_MODE[key]) || btn.dataset.mode || 'en';
+    const showAr = mode === 'ar';
+    wrap.querySelectorAll('.dg-use-txt').forEach(txt=>{
+      txt.textContent = showAr ? txt.dataset.ar : txt.dataset.en;
+      txt.dir = showAr ? 'rtl' : 'ltr';
+    });
+    btn.dataset.mode = showAr ? 'ar' : 'en';
+    btn.textContent = showAr ? 'اقرأ بالإنجليزي' : 'ترجم للعربي';
+  }
+}
+let DG_BORROW = null;
+let DG_NDSET = null;
+const DG_STOPW = new Set(('the and for with from that this are was were has have been being used uses use using may can not but its their his her our your they which when where who whom whose also such than then into over under more most less least some any all each both other others same very well only about after before during while because through between within without against upon these those there here what how why should could would will shall must does did doing done patient patients adults children pediatric dosage dose therapy treatment indicated indication conditions condition symptoms signs disease diseases').split(' '));
+function dgNdSet(){
+  if(DG_NDSET) return DG_NDSET;
+  const s = new Set();
+  for(const a of [window.DRUG_ND||[], window.DRUG_ND_EXTRA||[]]) for(const i of a) s.add(Number(i));
+  DG_NDSET = s;
+  return s;
+}
+function dgNormTxt(t){ return String(t||'').replace(/[^\w\u0600-\u06ff]+/g,' ').trim().toLowerCase(); }
+function dgTokens(t){
+  return dgNormTxt(t).split(' ').filter(w=>w && w.length>=4 && !DG_STOPW.has(w));
+}
+function dgSameMeaning(a, b){
+  const A = new Set(dgTokens(a)), B = new Set(dgTokens(b));
+  if(!A.size || !B.size) return false;
+  let inter = 0;
+  for(const w of A) if(B.has(w)) inter++;
+  const denom = Math.min(A.size, B.size) || 1;
+  return (inter/denom) >= 0.34;
+}
+function dgPickBest(list){
+  const uniq = [], seen = new Set();
+  for(const t of list){
+    const k = dgNormTxt(t);
+    if(!k || seen.has(k)) continue;
+    seen.add(k); uniq.push(String(t).trim());
+  }
+  if(!uniq.length) return null;
+  if(uniq.length === 1) return uniq[0];
+  const base = uniq[0];
+  const agree = uniq.filter(t=> t===base || dgSameMeaning(base, t));
+  if(agree.length < 2) return null;           // متعارضين في المعنى
+  agree.sort((a,b)=> a.length - b.length);    // الأقصر والأوضح
+  const best = agree[0];
+  return dgTokens(best).length >= 4 ? best : null;
+}
+function dgBorrowIdx(){
+  if(DG_BORROW) return DG_BORROW;
+  const idx = dgBuild();
+  const nd = dgNdSet();
+  const ndEn = new Set((window.DRUG_IND_ND||[]).map(String));
+  const m = new Map();
+  for(let i=0;i<DG_ROWS.length;i++){
+    const k = idx.eq[i];
+    if(!k || k.indexOf('__none__')===0 || k.indexOf('__noform__')===0) continue;
+    const r = dgRow(i);
+    let inds=null, desc=null;
+    try{ inds = dgIndFor(r.active, dgEffForm(r)); }catch(e){}
+    try{ desc = dgDescFor(i); }catch(e){}
+    if(!inds && !desc) continue;
+    let e = m.get(k);
+    if(!e){ e = {ar:[], en:null}; m.set(k,e); }
+    if(desc && !nd.has(i)) e.ar.push(desc);
+    if(!e.en && inds && !ndEn.has(String(r.active||'').toLowerCase())) e.en = inds;
+  }
+  DG_BORROW = m;
+  return m;
+}
+function dgStrengthNums(s){ return String(s||'').toLowerCase().match(/\d+(?:\.\d+)?/g) || []; }
+function dgDoseFits(text, r){
+  const m = String(text||'').toLowerCase().match(/(\d+(?:\.\d+)?)\s*(?:mg|ml|gm|mcg|iu|%|مجم|ملجم|جم|ميكروجرام|وحدة دولية)/g);
+  if(!m) return true;
+  const own = dgStrengthNums(r && r.strength);
+  if(!own.length) return true;              // مفيش تركيز مكتوب → مفيش تعارض
+  const set = new Set(own);
+  for(const x of m){
+    const n = (x.match(/\d+(?:\.\d+)?/) || [])[0];
+    if(n && !set.has(n)) return false;
+  }
+  return true;
+}
+function dgBorrowFor(r, i){
+  try{
+    const idx = dgBuild();
+    const k = (i!==undefined && i!==null) ? idx.eq[i] : null;
+    if(!k || k.indexOf('__none__')===0 || k.indexOf('__noform__')===0) return null;
+    const e = dgBorrowIdx().get(k);
+    if(!e) return null;
+    if(e.ar && e.ar.length){
+      const fit = e.ar.filter(t=>dgDoseFits(t, r));
+      const best = dgPickBest(fit.length ? fit : []);
+      if(best) return {ar:best};
+    }
+    if(e.en) return {en:e.en};
+    return null;
+  }catch(e){ return null; }
+}
+function dgUseBlock(r, i){
+  let inds = dgIndFor(r.active, dgEffForm(r));
+  let desc = (i!==undefined) ? dgDescFor(i) : null;
+  if(!inds && !desc){
+    const b = dgBorrowFor(r, i);
+    if(b){
+      if(b.ar) desc = b.ar;
+      else if(b.en) inds = b.en;
+    }
+  }
+  if(!inds && !desc){
+    return `<div class="dg-use dg-use-none">بيستخدم في إيه: الملخص مش متوفر</div>`;
+  }
+  let html = `<div class="dg-use" data-arkey="${esc(dgUseKeyOf(r, i))}"><div class="dg-use-h">بيستخدم في إيه</div>`;
+  if(inds){
+    const parts = dgBaseParts(r.active).filter(Boolean);
+    const partial = inds.length < parts.length;
+    const multi = inds.length > 1;
+    if(partial) html = html.replace('بيستخدم في إيه</div>','بيستخدم في إيه <span class="dg-use-part">(المواد المغطاة)</span></div>');
+    html += '<div class="dg-use-body">' + inds.map(o=>`
+      ${multi?`<div class="dg-use-k" dir="ltr">${esc(o.k)}</div>`:''}
+      <div class="dg-use-txt" dir="ltr" data-en="${esc(o.v[0])}" data-ar="${esc(o.v[1])}">${esc(o.v[0])}</div>`).join('') + '</div>';
+    html += `<div class="dg-use-foot" style="justify-content:flex-start"><button class="dg-tr" type="button">ترجم للعربي</button></div>`;
+  }
+  if(desc){
+    html += `<div class="dg-use-ar" dir="rtl">${esc(desc)}</div>`;
+  }
+  html += `<div class="dg-use-foot"><span class="dg-src">ملخص آلي — راجع النشرة</span></div></div>`;
+  return html;
+}
+function dgWireUseToggles(box){
+  if(!box) return;
+  box.querySelectorAll('.dg-tr').forEach(btn=>{
+    btn.onclick = (ev)=>{
+      ev.stopPropagation();
+      ev.preventDefault();
+      const wrap = btn.closest('.dg-use');
+      if(!wrap) return;
+      const showAr = btn.dataset.mode !== 'ar';
+      const key = wrap.dataset.arkey || '';
+      if(key) DG_AR_MODE[key] = showAr ? 'ar' : 'en';
+      dgApplyArMode(wrap);
+    };
+  });
+  dgApplyArMode(box);
+}
+function dgRenderResults(root){
+  const box = root.querySelector('#dgResults');
+  if(!box) return;
+  const q = (dgState.q||'').trim();
+  if(!q){ box.innerHTML = ''; return; }
+  if(!dgRefreshRows()){
+    box.innerHTML = `<div class="empty-state">الداتا لسه بتتحمل… استنى ثانية وجرب تاني.</div>`;
+    return;
+  }
+  let res;
+  try { res = dgFind(q); }
+  catch(err){ box.innerHTML = `<div class="empty-state">حصل خطأ في البحث. جرب تاني.</div>`; return; }
+  if(!res.rows.length){ box.innerHTML = `<div class="empty-state">مفيش نتايج لـ «${esc(q)}» في الداتا.</div>`; return; }
+  const showCombo = (res.mode === 'active');
+  const groups = new Map();
+  for(const i of res.rows){
+    const k = dgFuzzyKey(i);
+    if(!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(i);
+  }
+  const packNums = (list) => {
+    const nums = [];
+    for(const i of list){
+      const m = String(DG_ROWS[i][0]||'').toLowerCase().match(/\b(\d{1,3})\s*(?:f\.?c\.?\s*)?(?:tabs?|tablets?|caps?|sachets?|supp|amp|vial|doses?)\b/);
+      if(m && nums.indexOf(Number(m[1]))<0) nums.push(Number(m[1]));
+    }
+    return nums.sort((a,b)=>a-b);
+  };
+  const gcount = groups.size;
+  const head = res.mode==='active'
+    ? `<div class="dg-count">أدوية فيها مادة فعالة: <b>${esc(q)}</b> — ${gcount} صنف</div>`
+    : `<div class="dg-count">${res.total>res.rows.length ? ('أول '+gcount+' من '+res.total) : (gcount+' نتيجة')}</div>`;
+  box.innerHTML = head + Array.from(groups.values()).map(list=>{
+    const i = list[0];
+    const r = dgRow(i);
+    const nums = packNums(list);
+    return `<div class="item-card dg-res" data-i="${i}" role="button" tabindex="0">
+      <div class="top-row">
+        <div style="min-width:0;flex:1;">
+          <div class="title" dir="ltr">${esc(r.en)}</div>
+          <div class="sub" dir="rtl">${esc(r.ar||'')}</div>
+        </div>
+        ${(showCombo && dgIsCombo(r.active))? '<span class="badge grey">مركب</span>':''}
+      </div>
+      <div class="dg-act" dir="ltr">${esc(dgActiveLabel(r.active))}</div>
+      ${(nums.length>1? `<div class="dg-packs">متاح بأحجام: ${nums.join(' / ')}</div>`:'')}
+      ${dgUseBlock(r, i)}
+    </div>`;
+  }).join('');
+  dgWireUseToggles(box);
+  box.querySelectorAll('.dg-res').forEach(el=>{
+    const go = (e)=>{ if(e.target && e.target.closest && e.target.closest('.dg-tr')) return; dgOpenDetail(root, Number(el.dataset.i)); };
+    el.onclick = go;
+    el.onkeydown = (e)=>{ if(e.key==='Enter'||e.key===' ') dgOpenDetail(root, Number(el.dataset.i)); };
+  });
+}
+
+function dgOpenDetail(root, i){
+  dgState.view='detail'; dgState.id=i;
+  const r = dgRow(i);
+  const idx = dgBuild();
+  const cur = DG_ROWS[i];
+  const curStr = (cur[5]||'').trim();
+  const noActive = dgBaseParts(cur[3]).length === 0;
+  const noForm = !String(cur[4]||'').trim();
+  const sibsAll = noActive ? [] : (idx.eqMap.get(idx.eq[i])||[]).filter(x=>x!==i);
+  const sameStr = [], diffStr = [];
+  for(const x of sibsAll){
+    const st = (DG_ROWS[x][5]||'').trim();
+    if(!curStr || !st || st === curStr) sameStr.push(x); else diffStr.push(x);
+  }
+  // منع تكرار نفس الدواء بأحجام علب مختلفة (20 قرص / 30 قرص)
+  const seenPack = new Set([dgPackKey(cur[0]) + '#' + curStr]);
+  const uniq = [];
+  for(const x of sameStr.concat(diffStr)){
+    const k = dgPackKey(DG_ROWS[x][0]) + '#' + (DG_ROWS[x][5]||'').trim();
+    if(seenPack.has(k)) continue;
+    seenPack.add(k);
+    uniq.push(x);
+  }
+  const sibs = uniq;
+  root.innerHTML = `
+    <div class="dg-screen-title">المساعد الدوائي</div>
+    <button class="btn secondary small" id="dgBack" style="margin-bottom:10px;">→ رجوع للبحث</button>
+    <div class="card">
+      <p class="section-title" style="margin-bottom:4px;flex-wrap:wrap;gap:6px;"><span dir="ltr">${esc(r.en)}</span> ${dgIsCombo(r.active)? '<span class="badge grey">مركب</span>':''}</p>
+      <div class="dg-en" dir="rtl">${esc(r.ar||'')}</div>
+      <div class="dg-kv"><span>المادة الفعالة</span><b dir="ltr">${esc(dgActiveLabel(r.active))}</b></div>
+      <div class="dg-kv"><span>الشكل الدوائي</span><b>${esc(r.form||'غير محدد')}</b></div>
+      <div class="dg-kv"><span>الجرعة</span><b>${esc(r.strength||'غير محددة')}</b></div>
+      <div class="dg-kv"><span>الشركة</span><b>${esc(r.comp||'غير محددة')}</b></div>
+    </div>
+    <div class="card">${dgUseBlock(r, i)}</div>
+    <div class="card">
+      <p class="section-title" style="margin-bottom:8px;flex-wrap:wrap;gap:4px;">المثائل <span class="dg-sub">${noActive? 'المادة الفعالة غير محددة' : ('نفس المادة الفعالة + نفس الشكل · '+sibs.length+' صنف')}</span></p>
+      ${ sibs.length
+          ? sibs.slice(0,40).map(x=>{ const s=dgRow(x);
+              const st=(DG_ROWS[x][5]||'').trim();
+              const diff = !!(curStr && st && st !== curStr);
+              const salt = idx.eqFull[x] !== idx.eqFull[i];
+              return `<div class="dg-eq" data-i="${x}" role="button" tabindex="0">
+                <div class="title" dir="ltr">${esc(s.en)}</div>
+                ${(diff||salt)? `<div class="dg-flags">${diff? '<span class="dg-diff">تركيز مختلف</span>':''}${salt? '<span class="dg-salt">راجع المواد الفعالة</span>':''}</div>`:''}
+                <div class="sub" dir="rtl">${esc(s.ar||'')}${s.comp? ' · '+esc(s.comp):''}${diff? ' · <span dir="ltr">'+esc(st)+'</span>':''}</div>
+              </div>`; }).join('')
+            + (sibs.length>40? `<div class="dg-more">+${sibs.length-40} صنف تاني بنفس التركيبة</div>`:'')
+          : (noActive
+              ? `<div class="empty-state">المادة الفعالة غير محددة — مش ممكن تحديد المثائل.</div>`
+              : (noForm
+                  ? `<div class="empty-state">الشكل الدوائي غير محدد — مش ممكن تحديد المثائل بدقة.</div>`
+                  : `<div class="empty-state">مفيش مثيل مطابق (نفس المادة الفعالة + نفس الشكل) في الداتا.</div>`)) }
+    </div>
+    ${dgFoot()}
+  `;
+  dgWireUseToggles(root);
+  root.querySelector('#dgBack').onclick = ()=>{ dgState.view='search'; mountDrugsTab(root); };
+  root.querySelectorAll('.dg-eq').forEach(el=>{
+    const go = ()=> dgOpenDetail(root, Number(el.dataset.i));
+    el.onclick = go;
+    el.onkeydown = (e)=>{ if(e.key==='Enter'||e.key===' ') go(); };
+  });
+  window.scrollTo({top:0,behavior:'auto'});
+}
+
+function dgLoadExtra(){
+  if(window.__dgExtraLoading || window.DRUGS_EXTRA) return;
+  window.__dgExtraLoading = true;
+  const sc = document.createElement('script');
+  sc.src = 'drugs-extra.js?v=1797634200';
+  sc.onload = ()=>{
+    try{
+      if(window.DRUGS_EXTRA && window.DRUGS_EXTRA.length){
+        DG_ROWS = DG_ROWS.concat(window.DRUGS_EXTRA);
+        if(window.DRUG_DESC_EXTRA){ window.DRUG_DESC = Object.assign(window.DRUG_DESC||{}, window.DRUG_DESC_EXTRA); }
+        DG_IDX = null;
+        DG_BORROW = null;
+        const f = document.querySelector('.dg-foot');
+        if(f) f.outerHTML = dgFoot();
+        const box = document.querySelector('#dgResults');
+        if(box && dgState.q) dgRenderResults(document);
+      }
+    }catch(e){}
+  };
+  document.body.appendChild(sc);
+}
+function mountDrugsTab(root){
+  if(dgState.view==='detail' && dgState.id>=0) dgOpenDetail(root, dgState.id);
+  else dgRenderSearch(root);
+}
+
+(function(){
+  if(document.getElementById('dgStyle')) return;
+  const st=document.createElement('style'); st.id='dgStyle';
+  st.textContent = `
+  .dg-use{margin-top:9px;border-top:1px dashed var(--border);padding-top:8px;}
+  .dg-use-h{font-size:11.5px;font-weight:800;color:var(--primary-dark);margin-bottom:3px;}
+  .dg-use-txt{font-size:12px;line-height:1.55;color:var(--text);}
+  .dg-use-line{display:block;margin:2px 0}
+.dg-use-k{font-size:11px;font-weight:700;color:#0b6b52;margin-top:4px}
+.dg-use-part{font-size:10px;color:#8a6d3b;font-weight:400}
+.dg-use-ar{border-top:1px solid #e2e8e5;padding-top:7px;margin-top:7px;font-size:12.5px;line-height:1.7;color:#1f3b33}
+.dg-packs{font-size:11px;color:#5a6b64;margin-top:4px}
+.dg-use-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;}
+  .dg-tr{background:var(--primary-light);color:var(--primary-dark);border:1px solid var(--border);border-radius:14px;
+    padding:3px 10px;font-family:'Cairo',sans-serif;font-size:11px;font-weight:700;cursor:pointer;}
+  .dg-src{font-size:10px;color:var(--muted);}
+  .dg-use-none{font-size:11px;color:var(--muted);border-top:1px dashed var(--border);}
+  .dg-screen-title{font-size:16px;font-weight:800;color:var(--primary-dark);margin:0 2px 10px;}
+  .dg-hint{font-size:12px;color:var(--muted);margin-top:8px;}
+  .dg-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+  .dg-chip{font-synthesis:none;background:var(--primary-light);color:var(--primary-dark);border:1px solid var(--border);
+    border-radius:20px;padding:5px 11px;font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;}
+  .dg-count{font-size:12.5px;color:var(--muted);margin:2px 2px 8px;font-weight:600;}
+  .dg-res{cursor:pointer;}
+  .dg-res .title{font-size:14.5px;font-weight:800;}
+  .dg-res .sub{font-size:12.5px;color:var(--muted);font-weight:500;margin-top:2px;}
+  .dg-act{font-size:12px;color:var(--primary-dark);background:var(--surface);border:1px solid var(--border);
+    border-radius:8px;padding:4px 8px;margin-top:7px;line-height:1.45;word-break:break-word;}
+  .dg-en,.dg-act{text-align:left;unicode-bidi:isolate;}
+  .dg-res .sub,.dg-eq .sub{unicode-bidi:isolate;}
+  .dg-en{font-size:12.5px;color:var(--muted);margin-bottom:10px;word-break:break-word;}
+  .dg-kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--border);}
+  .dg-kv:last-child{border-bottom:0;}
+  .dg-kv span{color:var(--muted);flex:none;font-size:12.5px;}
+  .dg-kv b{font-weight:700;text-align:left;word-break:break-word;}
+  .dg-sub{font-size:11px;font-weight:600;color:var(--muted);}
+  .dg-eq{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin-bottom:7px;cursor:pointer;}
+  .dg-eq .title{font-size:13.5px;font-weight:800;color:var(--primary-dark);}
+  .dg-eq .sub{font-weight:500;}
+  .dg-eq .sub{font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .dg-diff{font-size:10.5px;font-weight:700;color:var(--warning);background:var(--warning-light);
+    border-radius:20px;padding:2px 7px;margin-inline-start:6px;vertical-align:middle;}
+  .dg-flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;}
+  .dg-diff,.dg-salt{white-space:nowrap;margin-inline-start:0 !important;}
+  .dg-salt{font-size:10.5px;font-weight:700;color:var(--danger);background:var(--danger-light);
+    border-radius:20px;padding:2px 7px;margin-inline-start:6px;vertical-align:middle;}
+  .dg-more{font-size:12px;color:var(--muted);text-align:center;padding:6px;}
+  .dg-foot{font-size:11px;color:var(--muted);text-align:center;line-height:1.7;padding:14px 6px 4px;}
+  `;
+  document.head.appendChild(st);
+})();
+
+window.addEventListener('hashchange', function(){ dgApplyHash(); });
+function dgApplyHash(){
+  const h = location.hash || '';
+  if(h.indexOf('#drug?')===0){
+    const m=/i=(\d+)/.exec(h);
+    if(m){ state.activeTab='drugs'; dgState.view='detail'; dgState.id=Number(m[1]); renderTabsNav(); renderActiveTab(); return true; }
+  }
+  if(h.indexOf('#drugs')===0){
+    const m=/q=([^&]*)/.exec(h);
+    state.activeTab='drugs'; dgState.view='search';
+    if(m){ try{ dgState.q=decodeURIComponent(m[1]); }catch(e){} }
+    renderTabsNav(); renderActiveTab(); return true;
+  }
+  return false;
+}
+
 /* INITIALIZE APP */
 async function initApp(){
   initNightMode();
+  dgApplyHash();
   renderTabsNav();
   await pullCatalog();
   try{
