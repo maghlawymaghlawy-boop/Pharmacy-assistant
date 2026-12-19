@@ -2489,6 +2489,7 @@ function dgRenderResults(root){
         ${(showCombo && dgIsCombo(r.active))? '<span class="badge grey">مركب</span>':''}
       </div>
       <div class="dg-act" dir="ltr">${esc(dgActiveLabel(r.active))}</div>
+      ${(dgBaseParts(r.active).length===0 && /كريم|مرهم|جل|لوشن|شامبو|غسول|صابون|مرطب|قطن|شاش|رباط|سرنج|محقن|كمامة|كحول|مطهر|معطر|واقي شمس|syringe|gauze|cotton|bandage|mask|soap|shampoo|lotion|cream|ointment|spray|moistur/i.test((r.form||'')+' '+(r.en||''))) ? '<div style="margin-top:4px;"><span class="badge grey" style="font-size:10.5px;">مش مستحضر دوائي</span></div>' : ''}
       ${(nums.length>1? `<div class="dg-packs">متاح بأحجام: ${nums.join(' / ')}</div>`:'')}
       ${dgUseBlock(r, i)}
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
@@ -2799,6 +2800,6 @@ initApp();
 <script src="supp-dose.js?v=1"></script>
 <script src="combo-label.js?v=1"></script>
 <script>window.DS_PREVIEW=false;window.DG_DOSE_VIEW=false;</script>
-<script src="dose-calc.js?v=30"></script>
+<script src="dose-calc.js?v=31"></script>
 </body>
 </html>

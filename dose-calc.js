@@ -887,7 +887,22 @@ function dsBnfHtml(row, B){
   }).join('');
   return head+`<div class="ds-hint" style="margin-top:6px;">الوزن ${kg} كجم — نفس الجرعة بالمجم بتطلع مللي مختلف حسب التركيز:</div>`+rows+src;
 }
+const DS_NONDRUG_RE=/كريم|مرهم|جل|لوشن|شامبو|غسول|صابون|مرطب|محلول ملح|قطن|شاش|رباط|سرنج|محقن|كمامة|كحول|مطهر|معطر|واقي شمس|sun protection|syringe|gauze|cotton|bandage|mask|soap|shampoo|lotion|cream|ointment|gel\b|spray|moistur/i;
+function dsIsNonDrug(row){
+  if(dsIngredientList(row&&row.active).length) return false;
+  const txt=(String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  return DS_NONDRUG_RE.test(txt);
+}
+function dsNonDrugHtml(row){
+  return `<div class="ds-dose-big" style="font-size:17px;">مش مستحضر دوائي</div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0 8px;">
+      <span style="background:#EEF3F1;color:#1f6b57;font-size:11.5px;font-weight:800;border-radius:12px;padding:3px 10px;">مفيش مادة فعالة مسجلة</span>
+    </div>
+    <div class="empty-state">الصنف ده مستلزم/مستحضر تجميلي (${esc(row.form||'شكل غير محدد')}) — مفيش جرعة دوائية ليه.</div>
+    <div class="ds-ref">الشكل المسجل: ${esc(row.form||'غير محدد')} · المادة الفعالة غير محددة في الكتالوج.</div>`;
+}
 function dsResultHtml(row, who){
+  if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   if(DS.mode==='child'){
     const _ma=dsMatAgeIssue(row, dsAgeMonths());
     if(_ma){ dsLogMiss(row,'child','age'); return `<div class="ds-dose-big" style="font-size:17px;">الجرعة</div>
