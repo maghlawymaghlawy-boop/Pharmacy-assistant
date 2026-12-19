@@ -702,16 +702,16 @@ function dsWireAmt(){
 }
 
 // تسجيل أي بحث مطلعش جرعة — صامت تمامًا على الشاشة، وبيتحفظ في drug_amounts بمفتاح __miss__
-function dsLogMiss(row, mode){
+function dsLogMiss(row, mode, kind){
   try{
     const q=String((typeof DS!=='undefined'&&DS.q)||'').trim().slice(0,80);
     const act=String((row&&row.active)||'').trim().slice(0,120);
     const name=String((row&&row.en)||q||'غير محدد').slice(0,80);
     const slug=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'unknown';
-    const key='__miss__'+(mode||'child')+'__'+slug;
+    const key='__'+(kind||'miss')+'__'+(mode||'child')+'__'+slug;
     let store={};
     try{ store=JSON.parse(localStorage.getItem('ds_miss')||'{}')||{}; }catch(e){ store={}; }
-    const cur=store[key]||{q:q,active:act,mode:(mode||'child'),hits:0};
+    const cur=store[key]||{q:q,active:act,mode:(mode||'child'),kind:(kind||'miss'),hits:0};
     cur.q=q; cur.active=act; cur.hits=(cur.hits||0)+1; cur.last=new Date().toISOString().slice(0,19);
     store[key]=cur;
     try{ localStorage.setItem('ds_miss',JSON.stringify(store)); }catch(e){}
@@ -807,13 +807,13 @@ function dsNonOralForm(row){
 function dsResultHtml(row, who){
   if(DS.mode==='child'){
     const _ma=dsMatAgeIssue(row, dsAgeMonths());
-    if(_ma) return `<div class="ds-dose-big" style="font-size:17px;">الجرعة</div>
+    if(_ma){ dsLogMiss(row,'child','age'); return `<div class="ds-dose-big" style="font-size:17px;">الجرعة</div>
       <div class="empty-state">غير مناسب لهذا السن</div>
-      <div class="ds-ref">${esc(_ma)}</div>`;
+      <div class="ds-ref">${esc(_ma)}</div>`; }
     const _iss=dsFormAgeIssue(row, dsAgeMonths());
-    if(_iss) return `<div class="ds-dose-big" style="font-size:17px;">الجرعة</div>
+    if(_iss){ dsLogMiss(row,'child','age'); return `<div class="ds-dose-big" style="font-size:17px;">الجرعة</div>
       <div class="empty-state">غير مناسب لهذا السن</div>
-      <div class="ds-ref">${esc(_iss)}</div>`;
+      <div class="ds-ref">${esc(_iss)}</div>`; }
   }
   const _no=dsNonOralForm(row);
   if(_no){
