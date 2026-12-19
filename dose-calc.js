@@ -722,6 +722,19 @@ function dsLogMiss(row, mode){
     }).catch(()=>{});
   }catch(e){}
 }
+
+// فتح حاسبة الجرعات على صنف محدد من كارت نتيجة البحث
+window.dsOpenRow=function(i){
+  try{
+    const rows=(typeof DG_ROWS!=='undefined'&&DG_ROWS)?DG_ROWS:[];
+    const r=rows[i]; if(!r) return false;
+    DS.row=r; DS.q=''; DS.prod=null; DS.srcOpen=false;
+    if(!DS.mode) DS.mode='child';
+    window.DG_DOSE_VIEW=true;
+    if(typeof renderActiveTab==='function') renderActiveTab();
+    return true;
+  }catch(e){ return false; }
+};
 function dsDoseAmbiguous(dose){
   const txt=String(dose||'').replace(/(?:maximum|max\.?|usual maximum|up to a maximum)[^.;]{0,90}/gi,' ');
   const re=/(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*(mg|microgram|mcg|micrograms)\s*\/\s*kg/gi;

@@ -2490,12 +2490,20 @@ function dgRenderResults(root){
       <div class="dg-act" dir="ltr">${esc(dgActiveLabel(r.active))}</div>
       ${(nums.length>1? `<div class="dg-packs">متاح بأحجام: ${nums.join(' / ')}</div>`:'')}
       ${dgUseBlock(r, i)}
-      <div class="dg-open-hint">اعرض التفاصيل والمثائل ›</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" class="btn small" data-dose-i="${i}" style="font-weight:800;">احسب الجرعة</button>
+        <span class="dg-open-hint" style="margin:0;">اعرض التفاصيل والمثائل ›</span>
+      </div>
     </div>`;
   }).join('');
   dgWireUseToggles(box);
   box.querySelectorAll('.dg-res').forEach(el=>{
-    const go = (e)=>{ if(e.target && e.target.closest && e.target.closest('.dg-tr')) return; dgOpenDetail(root, Number(el.dataset.i)); };
+    const go = (e)=>{
+      const db=e.target && e.target.closest && e.target.closest('[data-dose-i]');
+      if(db){ e.stopPropagation(); e.preventDefault(); if(window.dsOpenRow) window.dsOpenRow(Number(db.getAttribute('data-dose-i'))); return; }
+      if(e.target && e.target.closest && e.target.closest('.dg-tr')) return;
+      dgOpenDetail(root, Number(el.dataset.i));
+    };
     el.onclick = go;
     el.onkeydown = (e)=>{ if(e.key==='Enter'||e.key===' ') dgOpenDetail(root, Number(el.dataset.i)); };
   });
@@ -2778,6 +2786,6 @@ initApp();
 <script src="supp-dose.js?v=1"></script>
 <script src="combo-label.js?v=1"></script>
 <script>window.DS_PREVIEW=false;window.DG_DOSE_VIEW=false;</script>
-<script src="dose-calc.js?v=21"></script>
+<script src="dose-calc.js?v=22"></script>
 </body>
 </html>
