@@ -1382,6 +1382,91 @@ function dsAhHtml(row){
     <div class="ds-quote">${esc(quote)}</div>
     <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
 }
+// ===== بخاخ سالبيوتامول 100 ميكروجرام/بخة — Ventolin Evohaler SmPC 4.2 (emc، آخر تحديث 16 سبتمبر 2026) =====
+window.DS_SALB_INHALER={
+  src:'Ventolin Evohaler 100 micrograms — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/850/smpc',
+  adult:{
+    big:'1–2 بخة (100–200 ميكروجرام) عند اللزوم',
+    cap:'الحد الأقصى 8 بخات في 24 ساعة',
+    extra:'لعلاج الربو المزمن: بختين لحد 4 مرات يوميًا · وللوقاية قبل المجهود: بختين قبل التعرض بـ10–15 دقيقة.',
+    quote:'For the relief of acute asthma symptoms including bronchospasm, one inhalation (100 micrograms) may be administered as a single minimum starting dose. This may be increased to two inhalations if necessary. To prevent allergen- or exercise-induced symptoms, two inhalations should be taken 10-15 minutes before challenge. For chronic therapy, two inhalations up to four times a day. On-demand use of Ventolin Evohaler should not exceed 8 inhalations in any 24 hours.'
+  },
+  child:{
+    big:'بخة واحدة (100 ميكروجرام)، وتزيد لبختين لو لزم',
+    cap:'الحد الأقصى 8 بخات في 24 ساعة',
+    extra:'تحت 5 سنين ممكن يُستخدم مع سبيسر (Babyhaler) لتسهيل الاستنشاق.',
+    quote:'The usual dosage for children under the age of 12 years: one inhalation (100 micrograms). The dose may be increased to two inhalations if required. The usual dosage for children under the age of 12 years: up to two inhalations 4 times daily. On-demand use of Ventolin Evohaler should not exceed 8 inhalations in any 24 hours.'
+  }
+};
+function dsIsMeteredSalbutamol100(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/salbutamol|albuterol/.test(a)) return false;
+  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }   // مركّب = له نشرة تانية
+  const f=String(row&&row.form||'');
+  const n=String(row&&row.en||'').toLowerCase();
+  if(!/بخاخ|inhal|aerosol|evohaler/i.test(f+' '+n)) return false;
+  if(/nebuli|سائل|محلول|أمبول|امبول|vial|ampoule|nebuliser|nebulizer|diskus|accuhaler|turbuhaler|spray.*nasal|nasal/i.test(f+' '+n)) return false;
+  const st=String(row&&row.strength||'').toLowerCase();
+  if(!st.trim()) return true;                                  // مفيش تركيز مسجل — نفترض 100 ميكروجرام (الأشهر)
+  if(/100\s*(mcg|microgram|micrograms|µg|ug)/.test(st)) return true;
+  if(/0[.,]1\s*mg/.test(st)) return true;                      // 0.1 مجم = 100 ميكروجرام
+  return false;
+}
+function dsSalbInhalerHtml(row){
+  const d=window.DS_SALB_INHALER; if(!d) return null;
+  const m=(DS.mode==='adult')?'adult':'child';
+  const e=d[m];
+  const lab=(m==='adult')?'جرعة الكبار':'جرعة الأطفال';
+  return `<div class="ds-dose-big" style="font-size:19px;">${esc(e.big)}</div>
+    <div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">${esc(e.cap)}</b></div>
+    <div class="ds-hint">${esc(e.extra)}</div>
+    <div class="ds-ref">بخاخ استنشاق بالجرعة المحددة (100 ميكروجرام/بخة) — يُستنشق عن طريق الفم فقط، ومش بديل عن كورتيزون الاستنشاق في الربو.</div>
+    <div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(d.src)} — ${lab} · <a href="${d.url}" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>
+    <div class="ds-quote">${esc(e.quote)}</div>
+    <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
+}
+// ===== أسيتيل سيستايين 200 مجم أكياس — Acetylcysteine 200 mg Powder for Oral Solution SmPC 4.2 (emc، 15 أبريل 2025) =====
+window.DS_ACETYLCYS200={
+  src:'Acetylcysteine 200 mg Powder for Oral Solution — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/2488/smpc',
+  adult:{ big:'كيس واحد (200 مجم) 3 مرات يوميًا', cap:'الحد الأقصى 600 مجم/يوم',
+    extra:'يُذاب الكيس في شوية ماء قبل الاستخدام مباشرة · شرب ماء كتير بيساعد مفعول الدواء.',
+    quote:'Adults and adolescents over the age of 12 years: 200 mg (1 sachet) 3 times a day. Maximum recommended daily dose 600 mg/day. Dissolve the contents of one sachet completely in a glass containing a little water just before use, stirring as needed with a teaspoon.' }
+};
+function dsIsAcetylcys200Sachet(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/acetylcysteine/.test(a)) return false;
+  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
+  const f=String(row&&row.form||''), n=String(row&&row.en||'').toLowerCase();
+  if(/nebuli|inhal|بخاخ|فيال|أمبول|امبول|vial|ampoule|iv\b|injection/i.test(f+' '+n)) return false;
+  const st=String(row&&row.strength||'').toLowerCase();
+  if(!st.trim()) return false;
+  if(/200\s*mg/.test(st) && !/\d+\s*mg\s*\/\s*\d/.test(st)) return true;
+  return false;
+}
+function dsAcetylcys200Html(row){
+  const d=window.DS_ACETYLCYS200; if(!d) return null;
+  if(DS.mode==='adult') return dsAcetylcysCard(d.adult,'جرعة الكبار',d);
+  const am=(typeof dsAgeMonths==='function')?dsAgeMonths():null;
+  if(am!=null && am<144){
+    return `<div class="ds-dose-big" style="font-size:17px;">الجرعة</div>
+      <div class="empty-state">غير مناسب لهذا السن</div>
+      <div class="ds-ref">المنتج ده (كيس 200 مجم) مسجل من 12 سنة وفوق — مفيش جرعة أطفال في المرجع للشكل ده. راجع النشرة أو استخدم الشكل المناسب للسن.</div>
+      <div class="ds-src" style="margin-top:8px;">منقولة من ${esc(d.src)} · <a href="${d.url}" target="_blank" rel="noopener">افتح الصفحة</a></div>
+      <div class="ds-quote">${esc('Adults and adolescents over the age of 12 years: 200 mg (1 sachet) 3 times a day. Maximum recommended daily dose 600 mg/day.')}</div>`;
+  }
+  return dsAcetylcysCard(d.adult,'جرعة الأطفال (12 سنة وأكثر)',d);
+}
+function dsAcetylcysCard(e,lab,d){
+  return `<div class="ds-dose-big" style="font-size:19px;">${esc(e.big)}</div>
+    <div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">${esc(e.cap)}</b></div>
+    <div class="ds-hint">${esc(e.extra)}</div>
+    <div class="ds-ref">مذيب للبلغم (موكوليتيك) — للاستخدام بالفم فقط.</div>
+    <div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(d.src)} — ${lab} · <a href="${d.url}" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>
+    <div class="ds-quote">${esc(e.quote)}</div>
+    <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
+}
 function dsResultHtml(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // حارس قاطع: نقط/قطرة/مرهم عين أو أنف أو أذن — ممنوع أي محتوى فموي (جرعة أو نص مرجع فموي)
@@ -1394,6 +1479,8 @@ function dsResultHtml(row, who){
         <div class="ds-ref">قطرة عين/أنف/أذن — أي رقم فموي في المرجع مش للشكل ده. راجع النشرة.</div>`;
     }
   }catch(e){}
+  try{ if(dsIsMeteredSalbutamol100(row)){ const _si=dsSalbInhalerHtml(row); if(_si) return _si; } }catch(e){}
+  try{ if(dsIsAcetylcys200Sachet(row)){ const _ac=dsAcetylcys200Html(row); if(_ac) return _ac; } }catch(e){}
   try{ const _ah=dsAhHtml(row); if(_ah) return _ah; }catch(e){}
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _h=dsMontelukastLeaflet(row); if(_h) return _h; } }catch(e){}
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('levocetirizine')>=0){ const _h=dsLevoCetHtml(row); if(_h) return _h; } }catch(e){}
