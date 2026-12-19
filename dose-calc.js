@@ -921,8 +921,17 @@ function dsSuppHtml(row, supp){
 function dsLiquidFirst(html, isLiquid){
   if(!isLiquid) return html;
   let out=html;
-  out=out.replace('<div class="ds-dose-big">','<div class="ds-ml-sub" style="font-size:13px;color:var(--muted);font-weight:700;margin-top:2px;">');
-  if(out.indexOf('class="ds-ml"')>-1) out=out.replace('<div class="ds-ml">','<div class="ds-ml" style="font-size:28px;line-height:1.2;">');
+  const mgDiv=out.match(/<div class="ds-dose-big">[\s\S]*?<\/div>/);
+  const mlDiv=out.match(/<div class="ds-ml">[\s\S]*?<\/div>/);
+  if(!mgDiv) return out;
+  const mgText=mgDiv[0].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  if(mlDiv){
+    const mlBig=mlDiv[0].replace('<div class="ds-ml">','<div class="ds-ml" style="font-size:28px;line-height:1.25;margin-top:2px;">');
+    out=out.replace(mgDiv[0], mlBig+'<div class="ds-ml-sub" style="font-size:12.5px;color:var(--muted);font-weight:700;margin-top:2px;">'+mgText+'</div>');
+    out=out.replace(mlDiv[0],'');
+  } else {
+    out=out.replace(mgDiv[0],'<div class="ds-ml-sub" style="font-size:13px;color:var(--muted);font-weight:700;margin-top:2px;">'+mgText+'</div>');
+  }
   return out;
 }
 function dsProductsHtml(row, mg, times){
