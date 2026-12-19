@@ -118,11 +118,12 @@ function dsAdultShort(text){
   let t=String(text||'').replace(/\s+/g,' ').trim();
   t=t.replace(/^\d*\.?\s*DOSAGE (AND|&) ADMINISTRATION\s*/i,'').trim();
   if(!t) return '';
-  const sents=t.split(/(?<=[.;:])\s+/).filter(x=>x.trim());
-  const keyIdx=sents.findIndex(x=>/recommended (dose|dosage)|usual dose|the dose/i.test(x));
-  let pick;
-  if(keyIdx>0) pick=sents.slice(keyIdx,keyIdx+2).join(' ');
-  else pick=sents.slice(0,2).join(' ');
+  const all=t.split(/(?<=[.;:])\s+/).filter(x=>x.trim());
+  // جرعة الكبار: نستبعد جمل الأطفال (mg/kg أو فئات سنية) إلا لو مفيش غيرها
+  const adultish=all.filter(x=>!/\bmg\s*\/\s*kg\b/i.test(x) && !/(years? of age|pediatric|paediatric|infants?|children|neonates?|adolescents?)/i.test(x));
+  const pool=adultish.length? adultish : all;
+  const keyIdx=pool.findIndex(x=>/recommended (dose|dosage)|usual (adult )?dose|the dose/i.test(x));
+  let pick=(keyIdx>=0? pool.slice(keyIdx,keyIdx+2) : pool.slice(0,2)).join(' ');
   if(pick.length>260) pick=pick.slice(0,257).replace(/[ ,;:.]+$/,'')+'…';
   else if(pick.length<t.length) pick=pick.replace(/[ ,;:.]+$/,'')+'…';
   return pick;
