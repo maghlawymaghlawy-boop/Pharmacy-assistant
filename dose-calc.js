@@ -1831,6 +1831,91 @@ function dsFolic5Html(row){
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
 }
 
+// ===== تيربينافين أقراص 250 مجم — Terbinafine 250 mg Tablets SmPC 4.2 (emc 102562) =====
+window.DS_TERB250={
+  src:'Terbinafine 250 mg Tablets — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/102562/smpc',
+  big:'قرص واحد (250 مجم) مرة واحدة يوميًا',
+  cap:'مدة العلاج: 2–6 أسابيع لقدم الرياضي · 4 أسابيع لباقي الفطريات الجلدية',
+  extra:'مدة العلاج بتعتمد على نوع العدوى وشدتها · مش موصى بيه في مرضى الكبد المزمن أو الكلى.',
+  quote:'Adults: 250 mg once daily. The duration of treatment is varies according to the indication and the degree of severity of the infection. Skin infections — Tinea pedis (interdigital, plantar/moccasin-type): Tinea corporis: Tinea cruris: 2 to 6 weeks; 4 weeks.',
+  kidBig:'قرص واحد (250 مجم) مرة واحدة يوميًا (للأطفال أكثر من 40 كجم)',
+  kidCap:'مش موصى بيه للأطفال 20–40 كجم بالشكل ده',
+  kidQuote:'Paediatric population: There is no data available in children under 2 years of age (usually <12kg). Children weighing >40kg 250mg (one 250mg tablet) once daily. This formulation is not recommended in children weighing 20-40kg (dose of 125mg) as the tablets cannot be broken into two equal halves, and other formulations should be used.'
+};
+function dsIsTerb250Oral(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/terbinafine/.test(a)) return false;
+  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
+  const t=(String(row&&row.form||'')+' '+String(row&&row.en||'')).toLowerCase();
+  if(/كريم|مرهم|جل|\bgel\b|لوشن|lotion|cream|ointment|بخاخ|spray|قطرة|نقط|drops|powder|بودرة/i.test(t)) return false;
+  if(!/أقراص|اقراص|\btabs?\b|tablet/i.test(t)) return false;
+  let st=String(row&&row.strength||'').toLowerCase();
+  if(!/\d/.test(st)) st=String(row&&row.en||'').toLowerCase();
+  return /250\s*mg/.test(st);
+}
+function dsTerb250Html(row){
+  if(!dsIsTerb250Oral(row)) return null;
+  const d=window.DS_TERB250; if(!d) return null;
+  const isChild=(DS.mode!=='adult');
+  const am=isChild?((typeof dsAgeMonths==='function')?dsAgeMonths():null):null;
+  if(isChild && am!=null && am<24*12){
+    return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
+      '<div class="empty-state">مفيش بيانات للأطفال أقل من سنتين</div>'+
+      '<div class="ds-ref">النشرة بتقول: مفيش بيانات متاحة للأطفال أقل من سنتين (عادة أقل من 12 كجم).</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>';
+  }
+  const big=isChild?d.kidBig:d.big;
+  const cap=isChild?d.kidCap:d.cap;
+  const quote=isChild?d.kidQuote:d.quote;
+  const lab=isChild?'جرعة الأطفال':'جرعة الكبار';
+  return '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+    '<div class="dg-kv"><span>مدة العلاج</span><b dir="auto">'+esc(cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">أقراص فموية — مضاد فطري.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — '+esc(lab)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(quote)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
+// ===== كليندامايسين كبسولات — Clindamycin 150 mg Capsules SmPC 4.2 (emc 1210) =====
+window.DS_CLINDA={
+  src:'Clindamycin 150 mg Capsules — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/1210/smpc',
+  big:'150–300 مجم كل 6 ساعات (عدوى متوسطة الشدة)',
+  cap:'300–450 مجم كل 6 ساعات في العدوى الشديدة',
+  extra:'الجرعة بتعتمد على شدة العدوى · تُبلع كاملة مع كوباية ماء كامل.',
+  quote:'Adults: Moderately severe infection, 150 ‑ 300 mg every six hours; severe infection, 300 ‑ 450 mg every six hours.',
+  kidBig:'12–25 مجم/كجم في اليوم مقسّمة كل 6 ساعات',
+  kidCap:'حسب شدة العدوى',
+  kidQuote:'Paediatric population: Clindamycin capsules should only be used for children who are able to swallow capsules. Clindamycin should be dosed based on total body weight regardless of obesity. Doses of 12-25 mg/kg/day six hourly depending on the severity of the infection.'
+};
+function dsIsClindaCaps(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/clindamycin/.test(a)) return false;
+  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
+  const t=(String(row&&row.form||'')+' '+String(row&&row.en||'')).toLowerCase();
+  if(/كريم|مرهم|جل|\bgel\b|لوشن|lotion|cream|ointment|بخاخ|spray|قطرة|نقط|drops|حقن|injection|infusion|أمبول|امبول|vial|ampoule|لبوس|تحاميل|suppositor/i.test(t)) return false;
+  return /كبسول|capsul|\bcaps\b|أقراص|اقراص|\btabs?\b|tablet/i.test(t);
+}
+function dsClindaHtml(row){
+  if(!dsIsClindaCaps(row)) return null;
+  const d=window.DS_CLINDA;
+  const isChild=(DS.mode!=='adult');
+  const big=isChild?d.kidBig:d.big;
+  const cap=isChild?d.kidCap:d.cap;
+  const quote=isChild?d.kidQuote:d.quote;
+  const lab=isChild?'جرعة الأطفال':'جرعة الكبار';
+  return '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+    '<div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">'+esc(cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">كبسولات/أقراص فموية — مضاد حيوي (لينكوساميد).</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — '+esc(lab)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(quote)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
 function dsResultHtml(row, who){ return dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
@@ -1914,6 +1999,10 @@ function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
+  // كليندامايسين كبسولات — SmPC 4.2 (emc)
+  try{ const _cl=dsClindaHtml(row); if(_cl) return _cl; }catch(e){}
+  // تيربينافين أقراص 250 مجم — SmPC 4.2 (emc)
+  try{ const _tb=dsTerb250Html(row); if(_tb) return _tb; }catch(e){}
   // حمض فوليك 5 مجم أقراص — SmPC 4.2 (emc)
   try{ const _fo=dsFolic5Html(row); if(_fo) return _fo; }catch(e){}
   // مضاد فطري موضعي (كلوتريمازول/ميكونازول) — SmPC 4.2
