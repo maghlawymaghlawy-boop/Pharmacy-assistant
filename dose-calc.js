@@ -1050,6 +1050,10 @@ function dsMontelukastLeaflet(row){
     <div class="ds-quote">${esc(quote)}</div>
     <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
 }
+function dsIsInjectForm(row){
+  const f=[row&&row.form,row&&row.en,row&&row.ar].filter(Boolean).join(' ');
+  return /أمبول|امبول|فيال|حقن|وريد|عضل|vial|ampoule|infusion|injection|i\.v|\biv\b/i.test(f);
+}
 function dsResultHtml(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _h=dsMontelukastLeaflet(row); if(_h) return _h; } }catch(e){}
@@ -1097,7 +1101,18 @@ function dsResultHtml(row, who){
   if(DS.mode!=='adult' && window.AWARE_RENDER){
     try{
       const _aw=window.AWARE_RENDER.for(row.active, row.form);
-      if(_aw) return window.AWARE_RENDER.html(_aw, row);
+      if(_aw){
+        const _awIv=/iv|im/i.test(String(_aw.form||''));
+        if(dsIsInjectForm(row) && !_awIv){
+          const _u=_aw.src_url||'https://iris.who.int/bitstream/handle/10665/365237/9789240062382-eng.pdf';
+          return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.active||'')}</div>
+            <div class="empty-state">مفيش جرعة حقن/وريد للمادة دي في المرجع — الجرعة اللي في جدول AWaRe فموية.</div>
+            <div class="ds-hint">الشكل اللي في إيدك ${esc(String(row.form||''))} — ممنوع نحوّل جرعة فموية لحقن. راجع النشرة.</div>
+            <div class="ds-src" style="margin-top:8px;">WHO AWaRe 2022 — Table 50.1 · <a href="${_u}" target="_blank" rel="noopener">افتح المرجع</a></div>
+            <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">راجع النشرة</span></div>`;
+        }
+        return window.AWARE_RENDER.html(_aw, row);
+      }
     }catch(e){}
   }
   if(dsIngredientList(row.active).length>1){
@@ -1173,6 +1188,11 @@ function dsResultHtml(row, who){
     if(topical) return `<div class="empty-state">المستحضر ده موضعي/تجميلي (${esc(row.form||'')}) — مفيش جرعة فموية ليه.</div>
       <div class="ds-ref">مفيش أي رقم من برّه المرجع.</div>`;
     dsLogMiss(row,'child');
+    const _adEx=(()=>{ try{ return dsAdultFor(row.active); }catch(e){ return null; } })();
+    if(_adEx) return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.active||'')}</div>
+      <div class="empty-state">مفيش جرعة أطفال في المصادر للمادة دي — فيه جرعة كبار.</div>
+      <button type="button" class="ds-srcbtn" onclick="try{DS.mode='adult';dsRender();}catch(e){}">اعرض جرعة الكبار ›</button>
+      <div class="ds-ref">ممنوع نعرض جرعة الكبار على الأطفال.</div>`;
     return `<div class="empty-state">الجرعة مش متوفرة في المرجع (WHO Model Formulary for Children 2010) للمادة الفعالة: ${esc(row.active||'غير محددة')}</div>
       <div class="ds-ref">مفيش أي رقم من برّه المرجع.</div>`;
   }
