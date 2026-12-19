@@ -16,7 +16,13 @@ window.ADULT_LABELS=Object.assign(window.ADULT_LABELS||{},{
    "setid":"013ef192-5184-b720-e063-6394a90a98c4","src":"openFDA","effective":"20261211"}}
 });
 window.DS_CHILD_BLOCK=Object.assign(window.DS_CHILD_BLOCK||{},{
- "etoricoxib":{"text":"ممنوع في الأطفال والمراهقين أقل من 16 سنة (SmPC 4.3) — مفيش جرعة أطفال للمستحضر ده.",
+  "vildagliptin":{"text":"ممنوع/غير موصى بيه في الأطفال والمراهقين أقل من 18 سنة (SmPC) — مفيش بيانات.",
+  "quote":"Galvus is not recommended for use in children and adolescents (< 18 years). The safety and efficacy of Galvus in children and adolescents (< 18 years) have not been established. No data are available.",
+  "src":"SmPC — Galvus 50 mg Tablets (vildagliptin, emc UK)","url":"https://www.medicines.org.uk/emc/product/6225/smpc"},
+ "mirtazapine":{"text":"ممنوع في الأطفال والمراهقين أقل من 18 سنة (SmPC) — الفاعلية مش مثبتة وفي مخاوف سلامة.",
+  "quote":"Mirtazapine should not be used in children and adolescents under the age of 18 years as efficacy was not demonstrated in two short-term clinical trials and because of safety concerns.",
+  "src":"SmPC — Mirtazapine 15mg Tablets (emc, UK)","url":"https://www.medicines.org.uk/emc/product/531/smpc"},
+"etoricoxib":{"text":"ممنوع في الأطفال والمراهقين أقل من 16 سنة (SmPC 4.3) — مفيش جرعة أطفال للمستحضر ده.",
   "quote":"Paediatric population — Etoricoxib is contra-indicated in children and adolescents under 16 years of age (see section 4.3).",
   "src":"SmPC — Arcoxia 90 mg Film-coated Tablets (emc, UK)","url":"https://www.medicines.org.uk/emc/product/10617/smpc"}
 });

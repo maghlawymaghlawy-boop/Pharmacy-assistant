@@ -1,6 +1,33 @@
 // جرعات من مراجع رسمية مطبوعة غير WHO/openFDA (BNF for Children — NICE) — اقتباس حرفي + رابط الصفحة.
 // كل رقم هنا منقول حرفيًا؛ أي مادة مش موجودة = مفيش رقم.
 window.BNF_DOSE={
+ "vildagliptin":{
+  "en":"Vildagliptin",
+  "unit":{
+   "adult":{"age":"كبار","text":"100 مجم/يوم — 50 مجم صباحًا و50 مجم مساءً · مع سلفونيل يوريا: 50 مجم مرة يوميًا صباحًا · أكتر من 100 مجم مش موصى بيه",
+     "quote":"When used as monotherapy, in combination with metformin, in combination with thiazolidinedione, in combination with metformin and a sulphonylurea, or in combination with insulin (with or without metformin), the recommended daily dose of vildagliptin is 100 mg, administered as one dose of 50 mg in the morning and one dose of 50 mg in the evening. When used in dual combination with a sulphonylurea, the recommended dose of vildagliptin is 50 mg once daily administered in the morning. Doses higher than 100 mg are not recommended.",
+     "src":"SmPC — Galvus 50 mg Tablets (vildagliptin, emc UK)","url":"https://www.medicines.org.uk/emc/product/6225/smpc"}
+  }
+ },
+ "amlodipine":{
+  "en":"Amlodipine",
+  "unit":{
+   "adult":{"age":"كبار","text":"5 مجم مرة يوميًا (بداية) · أقصى 10 مجم/يوم",
+     "quote":"For both hypertension and angina, the usual initial dose is 5 mg amlodipine once daily which may be increased to a maximum dose of 10 mg depending on the individual patient's response.",
+     "src":"SmPC — Amlodipine 5mg Tablets (emc, UK)","url":"https://www.medicines.org.uk/emc/product/4579/smpc"},
+   "child":{"age":"6–17 سنة","text":"2.5 مجم مرة يوميًا كبداية، وتتزوّد لـ5 مجم بعد 4 أسابيع لو الضغط مش مضبوط · أكتر من 5 مجم مش مدروس في الأطفال · أقل من 6 سنين: مفيش بيانات",
+     "quote":"The recommended antihypertensive oral dose in paediatric patients ages 6-17 years is 2.5 mg once daily as a starting dose, up-titrated to 5 mg once daily if blood pressure goal is not achieved after 4 weeks. Doses in excess of 5 mg daily have not been studied in paediatric patients. Children under 6 years old — No data are available.",
+     "src":"SmPC — Amlodipine 5mg Tablets (emc, UK)","url":"https://www.medicines.org.uk/emc/product/4579/smpc"}
+  }
+ },
+ "mirtazapine":{
+  "en":"Mirtazapine",
+  "unit":{
+   "adult":{"age":"كبار","text":"15–45 مجم يوميًا · بداية 15 أو 30 مجم · جرعة واحدة ليلًا قبل النوم",
+     "quote":"The effective daily dose is usually between 15 and 45 mg; the starting dose is 15 or 30 mg.",
+     "src":"SmPC — Mirtazapine 15mg Tablets (emc, UK)","url":"https://www.medicines.org.uk/emc/product/531/smpc"}
+  }
+ },
  "cephradine":{
   "en":"Cephradine (cefradine)",
   "unit":{
