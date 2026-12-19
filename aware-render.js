@@ -57,6 +57,9 @@
     if(m) times=24/parseInt(m[1],10);
     if(!times && /once daily/i.test(t)) times=1;
     if(!times && /every\s*12\s*hours/i.test(t)) times=2;
+    // صيغة q6h / q8h / q12h / q24h / q48h (+ مدى زي q6-8h: ناخد الأطول = أقل عدد جرعات)
+    if(!times){ m=t.match(/\bq\s*(\d+)\s*(?:-\s*(\d+))?\s*h\b/i); if(m) times=24/parseInt(m[2]||m[1],10); }
+    if(!times && /single dose/i.test(t)) times=1;
     return {mgKgDay, mgKgDose, times};
   }
   function bandFor(row, kg){
@@ -72,11 +75,10 @@
     if(!m) return null;
     const mg=parseFloat(m[1]);
     let times=null;
-    const q=t.match(/every\s*(\d+)\s*hours/i)||t.match(/q\s*(\d+)\s*h/i);
-    if(q) times=24/parseInt(q[1],10);
-    if(!times && /q12h/i.test(t)) times=2;
-    if(!times && /q8h/i.test(t)) times=3;
-    if(!times && /q24h|once daily/i.test(t)) times=1;
+    const q=t.match(/every\s*(\d+)\s*hours/i)||t.match(/\bq\s*(\d+)\s*(?:-\s*(\d+))?\s*h\b/i);
+    if(q) times=24/parseInt(q[2]||q[1],10);
+    if(!times && /once daily/i.test(t)) times=1;
+    if(!times && /single dose/i.test(t)) times=1;
     return {mg, times, alt: (t.match(/or\s+([^;]+)$/i)||[])[1]||null};
   }
   function concLine(mg, ml){
@@ -151,7 +153,15 @@
       const band=bandFor(row,kg);
       if(band){
         out+=`<div class="dg-kv"><span>نطاق الوزن</span><b dir="ltr" style="unicode-bidi:isolate;">${band.min}–${band.max===null? '+':band.max} كجم</b></div>`;
-        out+=`<div class="ds-dose-big" style="margin-top:6px;">${esc(band.txt)}</div>`;
+        out+=`<div class="ds-quote" style="margin-top:4px;">${esc(band.txt)}</div>`;
+        const bd2=bandDose(band);
+        if(bd2 && bd2.times){
+          const L2=mlLine(bd2.mg, bd2.times, product);
+          if(L2) out+=`<div class="ds-dose-big" style="margin-top:6px;">${L2.ml} مل · ${timesTxt(bd2.times)}</div>${concLine(bd2.mg, L2.ml)}`;
+          else out+=`<div class="ds-dose-big" style="margin-top:6px;">${Math.round(bd2.mg)} مجم للجرعة · ${timesTxt(bd2.times)}</div><div class="ds-hint">التركيز مش مسجل — اكتب تركيز الشراب من العلبة عشان يطلع بالمل.</div>`;
+        } else {
+          out+=`<div class="ds-hint">الـband المطبوع ده مكتوب بصيغة مش قابلة للحساب — راجع نص الجدول فوق.</div>`;
+        }
       } else if(row.sched && (row.sched.neonate||row.sched.child)){
         const ageM=(typeof dsAgeMonths==='function')? dsAgeMonths() : null;
         const sc=(ageM!=null && ageM<1)? row.sched.neonate : (row.sched.child||row.sched.neonate);
