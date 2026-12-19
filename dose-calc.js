@@ -1563,7 +1563,8 @@ function dsXyloDropsPick(row){
 function dsXyloDropsHtml(row){
   const d=dsXyloDropsPick(row); if(!d) return null;
   const isC=(d===window.DS_XYLO_DROPS005);
-  const lab=(DS.mode==='adult')?'جرعة الكبار':'جرعة الأطفال';
+  // اللقب يتبع تركيز المستحضر نفسه، مش اختيار المستخدم — 0.05% جرعة أطفال مهما كان الوضع
+  const lab=isC?'جرعة الأطفال (6–11 سنة)':'جرعة الكبار (12 سنة وأكثر)';
   const am=(DS.mode!=='adult' && typeof dsAgeMonths==='function')?dsAgeMonths():null;
   const minM=isC?72:144;
   if(am!=null && am<minM){
@@ -1579,6 +1580,7 @@ function dsXyloDropsHtml(row){
     '<div class="dg-kv"><span>أقصى استخدام</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
     '<div class="ds-hint">'+esc(d.extra)+'</div>'+
     '<div class="ds-ref">نقط أنف — تعليمات استخدام موضعي (مش جرعة فموية).</div>'+
+    (isC && DS.mode==='adult' ? '<div class="ds-hint" style="color:#b45309;">ده تركيز الأطفال 0.05% — الكبار يستخدموا تركيز 0.1%.</div>' : '')+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — '+esc(lab)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
     '<div class="ds-quote">'+esc(d.quote)+'</div>'+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
