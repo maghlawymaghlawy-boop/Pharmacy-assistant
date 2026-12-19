@@ -15,7 +15,7 @@ window.BNF_DOSE={
    "adult":{"age":"كبار والمراهقين فوق 20 كجم","text":"1 ميكروجرام يوميًا · المسنين 0.5 ميكروجرام يوميًا · بتتعدل حسب الكالسيوم",
      "quote":"Initial dose for all indications: Adults, adolescents and children > 20 kg bodyweight: 1 microgram/day; Elderly: 0.5 microgram/day; Children from 6 year of age and under 20 kg bodyweight: 0.05 microgram/kg/day.",
      "src":"SmPC — Alfacalcidol 1.0 microgram soft capsules (emc, UK)","url":"https://www.medicines.org.uk/emc/product/14385/smpc"},
-   "child":{"age":"أطفال من 6 سنين وأقل من 20 كجم","text":"0.05 ميكروجرام/كجم/يوم · فوق 20 كجم: 1 ميكروجرام يوميًا",
+   "child":{"age":"6 سنين وأكثر (أقل من 20 كجم: 0.05 ميكروجرام/كجم/يوم · 20 كجم وأكثر: 1 ميكروجرام يوميًا)","text":"أقل من 20 كجم: 0.05 ميكروجرام/كجم/يوم — 20 كجم وأكثر (أطفال ومراهقين): 1 ميكروجرام يوميًا",
      "quote":"Children from 6 year of age and under 20 kg bodyweight: 0.05 microgram/kg/day. Adults, adolescents and children > 20 kg bodyweight: 1 microgram/day.",
      "src":"SmPC — Alfacalcidol 1.0 microgram soft capsules (emc, UK)","url":"https://www.medicines.org.uk/emc/product/14385/smpc"}
   }
@@ -50,15 +50,14 @@ window.BNF_DOSE={
  "bacterial lysate":{
   "en":"Broncho-Vaxom (bacterial lysate)",
   "unit":{
-   "child":{"age":"6 شهور – 12 سنة","text":"1 كيس/كبسولة 3.5 مجم يوميًا على الريق — 10 أيام متتالية شهريًا لمدة 3 شهور متتالية",
-     "quote":"Deti od 6 mesiacov do 12 rokov: 1 tvrdá kapsula 3,5 mg denne nalačno po dobu 10 po sebe nasledujúcich dní počas troch po sebe idúcich mesiacov.",
-     "src":"SÚKL — SPC BRONCHO-VAXOM","url":"https://www.adc.sk/databazy/produkty/spc/broncho-vaxom-pre-dospelych-261500.html"},
-   "adult":{"age":"12 سنة وأكثر","text":"1 كبسولة 7 مجم يوميًا على الريق — 10 أيام متتالية شهريًا لمدة 3 شهور متتالية",
-     "quote":"Dospelí a deti staršie ako 12 rokov: 1 tvrdá kapsula 7 mg denne nalačno po dobu 10 po sebe nasledujúcich dní počas troch po sebe idúcich mesiacov.",
-     "src":"SÚKL — SPC BRONCHO-VAXOM","url":"https://www.adc.sk/databazy/produkty/spc/broncho-vaxom-pre-dospelych-261500.html"}
+   "child":{"age":"6 شهور – 12 سنة","text":"1 كبسولة/كيس 3.5 مجم يوميًا على الريق — 10 أيام متتالية شهريًا لمدة 3 شهور (نفس جدول الكبار بنص الجرعة)",
+     "quote":"Children aged from 6 months to 12 years: Same treatment schedule as for adults, Broncho-Vaxom Children containing half the dose of Broncho-Vaxom Adults.",
+     "src":"Broncho-Vaxom — نشرة الشركة المصنعة (OM Pharma) بالإنجليزي","url":"https://medicarcp.com/website/pdf/pils/6466%20-%20en.pdf"},
+   "adult":{"age":"12 سنة وأكثر","text":"1 كبسولة 7 مجم يوميًا على الريق — 10 أيام متتالية شهريًا لمدة 3 شهور",
+     "quote":"Preventive treatment and/or consolidation therapy: capsule daily on an empty stomach during 10 consecutive days per month for 3 months. Treatment of acute episodes: 1 capsule daily on an empty stomach until disappearance of the symptoms (but for at least 10 days).",
+     "src":"Broncho-Vaxom — نشرة الشركة المصنعة (OM Pharma) بالإنجليزي","url":"https://medicarcp.com/website/pdf/pils/6466%20-%20en.pdf"}
   }
  },
-
  "chloral hydrate":{
   "en":"Chloral hydrate",
   "child":{
