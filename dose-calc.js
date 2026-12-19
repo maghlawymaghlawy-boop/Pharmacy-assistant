@@ -112,6 +112,21 @@ function dsAdultFor(active){
   }
   return null;
 }
+
+// مقتطف قصير من نص النشرة: أول جملتين (أو جملة الجرعة المعتادة لو موجودة) + «…» — من غير أي إعادة صياغة.
+function dsAdultShort(text){
+  let t=String(text||'').replace(/\s+/g,' ').trim();
+  t=t.replace(/^\d*\.?\s*DOSAGE (AND|&) ADMINISTRATION\s*/i,'').trim();
+  if(!t) return '';
+  const sents=t.split(/(?<=[.;:])\s+/).filter(x=>x.trim());
+  const keyIdx=sents.findIndex(x=>/recommended (dose|dosage)|usual dose|the dose/i.test(x));
+  let pick;
+  if(keyIdx>0) pick=sents.slice(keyIdx,keyIdx+2).join(' ');
+  else pick=sents.slice(0,2).join(' ');
+  if(pick.length>260) pick=pick.slice(0,257).replace(/[ ,;:.]+$/,'')+'…';
+  else if(pick.length<t.length) pick=pick.replace(/[ ,;:.]+$/,'')+'…';
+  return pick;
+}
 function dsDoseSrcHtml(d){
   const link='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+encodeURIComponent(d.setid||'');
   if(d.src==='openFDA') return `الجرعة منقولة من ملصق الدواء على DailyMed/openFDA (مقتطف من النشرة)${d.brand? ' — '+esc(d.brand):''}${d.effective? ' (تحديث '+esc(d.effective)+')':''} · <a href="${link}" target="_blank" rel="noopener">افتح الملصق</a>`;
@@ -791,8 +806,8 @@ function dsResultHtml(row, who){
       ${!String(row.form||'').trim()? `<div class="ds-hint" style="color:#8a6d3b;">الشكل الصيدلي مش مسجل في الكتالوج — الجرعة دي من ملصق المادة الفعالة. راجع العلبة.</div>`:''}
       ${ad.ind? `<div class="dg-kv"><span>الاستطباب</span><b dir="ltr" style="font-weight:600;font-size:12px;text-align:left;unicode-bidi:isolate;">${esc(ad.ind)}</b></div>`:''}
       ${ad.max? `<div class="dg-kv"><span>أقصى جرعة في الملصق</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(ad.max)}</b></div>`:''}
-      <div class="ds-quote" style="margin-top:6px;">${esc(seg? seg[1] : String(ad.dose).replace(/^\(?\s*\d+(\.\d+)*\s*(,\s*\d+(\.\d+)*\s*)*\)?\s*/,'').replace(/^\d+\.\d+\s+/,'').replace(/^[•·]\s*/,'').slice(0,320))}</div>
-      <button type="button" class="ds-srcbtn" id="dsSrcBtn">${DS.srcOpen?'▾':'▸'} المرجع والنص الأصلي</button>
+      <div class="ds-quote" style="margin-top:6px;">${esc(seg? seg[1] : dsAdultShort(ad.dose))}</div>
+      <button type="button" class="ds-srcbtn" id="dsSrcBtn">${DS.srcOpen?'▾':'▸'} عرض النص الكامل والمرجع</button>
       <div class="ds-srcblock" id="dsSrcBlock" style="${DS.srcOpen?'':'display:none'}">
         <div class="ds-src">${dsDoseSrcHtml(ad)}</div>
         <div class="ds-quote">${esc(ad.dose)}</div>
