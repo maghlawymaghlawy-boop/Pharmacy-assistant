@@ -2181,6 +2181,7 @@ function dgRenderSearch(root){
 function dgPaintSearch(root){
   root.innerHTML = `
     <div class="dg-screen-title">المساعد الدوائي</div>
+    <div style="margin:0 2px 10px;"><button type="button" id="dsOpenCalc" class="dg-tr" style="padding:6px 14px;font-size:12.5px;">حاسبة الجرعات</button></div>
     <div class="card" style="padding:12px;">
       <div class="searchbar" style="margin-bottom:0;">
         <input type="search" id="dgSearch" placeholder="اكتب اسم الدواء بالعربي أو الإنجليزي..." autocomplete="off" value="${esc(dgState.q)}">
@@ -2583,6 +2584,7 @@ function dgLoadDescExtra(){
   document.body.appendChild(sc);
 }
 function mountDrugsTab(root){
+  if(window.DG_DOSE_VIEW && typeof dsRender==='function'){ dsRender(); return; }
   if(dgState.view==='detail' && dgState.id>=0) dgOpenDetail(root, dgState.id);
   else dgRenderSearch(root);
 }
@@ -2715,5 +2717,15 @@ document.addEventListener('visibilitychange', paRefreshOnFocus);
 
 initApp();
 </script>
+<script src="who-dose.js?v=1"></script>
+<script src="who-adult.js?v=1"></script>
+<script src="fda-dose.js?v=1"></script>
+<script src="ods-dose.js?v=1"></script>
+<script src="combo-dose.js?v=1"></script>
+<script src="child-qa.js?v=1"></script>
+<script src="supp-dose.js?v=1"></script>
+<script src="combo-label.js?v=1"></script>
+<script>window.DS_PREVIEW=false;</script>
+<script src="dose-calc.js?v=1"></script>
 </body>
 </html>
