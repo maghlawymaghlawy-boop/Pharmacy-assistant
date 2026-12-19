@@ -11,6 +11,15 @@ const DS_ELEM_F={
  'sodium chloride':0.39,'potassium chloride':0.52,'potassium citrate':0.36,'cupric oxide':0.80,'manganese sulfate':0.33
 };
 const DS_SALT = new Set('sodium potassium calcium magnesium hydrochloride hcl dihydrate monohydrate sulfate sulphate succinate fumarate tartrate citrate maleate mesylate besylate phosphate nitrate acetate propionate dipropionate valerate benzoate carbonate bicarbonate gluconate lactate oxalate palmitate stearate chloride bromide iodide hydrate anhydrous'.split());
+const DS_CHILD_BLOCK = {
+ levofloxacin:{
+  text:"ممنوع في الأطفال والمراهقين في سن النمو (SmPC 4.3) — مفيش جرعة أطفال للمستحضر ده.",
+  quote:"Paediatric population — Levofloxacin 5 mg/ml Solution for Infusion is contraindicated in children and growing adolescents (see section 4.3).",
+  src:"SmPC — Levofloxacin 500mg/100ml solution for infusion (emc, UK)",
+  url:"https://www.medicines.org.uk/emc/product/14270/smpc"
+ }
+};
+window.DS_CHILD_BLOCK=DS_CHILD_BLOCK;
 const DS_SYN = {acetaminophen:'paracetamol', albuterol:'salbutamol', acyclovir:'aciclovir', cephalexin:'cefalexin',
   adrenaline:'epinephrine (adrenaline)', epinephrine:'epinephrine (adrenaline)', methylprednisolone:'prednisolone',
   phytonadione:'phytomenadione', 'vitamin k1':'phytomenadione', cotrimoxazole:'sulfamethoxazole + trimethoprim',
@@ -1074,6 +1083,14 @@ function dsResultHtml(row, who){
   }catch(e){}
   const topical=/كريم|مرهم|جل|لوشن|شامبو|غسول|صابون|مرطب/.test(String(row.form||''));
   if(!who){
+    try{
+      const _cb=(()=>{ const B=window.DS_CHILD_BLOCK||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]) return B[k]; } return null; })();
+      if(_cb) return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.active||'')}</div>
+        <div class="empty-state">${esc(_cb.text)}</div>
+        <div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(_cb.src||'')}${_cb.url? ' · <a href="'+_cb.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a>':''}</div>
+        <div class="ds-quote">${esc(_cb.quote||'')}</div>
+        <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
+    }catch(e){}
     if(topical) return `<div class="empty-state">المستحضر ده موضعي/تجميلي (${esc(row.form||'')}) — مفيش جرعة فموية ليه.</div>
       <div class="ds-ref">مفيش أي رقم من برّه المرجع.</div>`;
     dsLogMiss(row,'child');
