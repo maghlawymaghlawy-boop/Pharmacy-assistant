@@ -1,4 +1,8 @@
 /* حاسبة الجرعات — وحدة مستقلة */
+
+const WHO_PDF = 'https://iris.who.int/bitstream/handle/10665/44309/9789241599320_eng.pdf';
+if(!window.WHO_ADULT_SRC) window.WHO_ADULT_SRC={url:'https://iris.who.int/bitstream/handle/10665/44053/9789241547659_eng.pdf'};
+
 const DS_ELEM_F={
  'calcium carbonate':0.40,'calcium citrate':0.21,'calcium gluconate':0.09,'calcium lactate':0.13,'calcium phosphate':0.38,'calcium chloride':0.27,
  'magnesium carbonate':0.29,'magnesium oxide':0.60,'magnesium citrate':0.16,'magnesium sulfate':0.10,'magnesium lactate':0.12,'magnesium chloride':0.12,
