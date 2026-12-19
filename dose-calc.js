@@ -1530,7 +1530,7 @@ function dsXyloNasalHtml(row){
     <div class="ds-quote">${esc(d.quote)}</div>
     <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
 }
-function dsResultHtml(row, who){ return dsDeviceGate(row, dsResultHtmlRaw(row, who)); }
+function dsResultHtml(row, who){ return dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
   const f=String(row&&row.form||''), n=String(row&&row.en||'').toLowerCase(), t=f+' '+n;
@@ -1571,6 +1571,17 @@ function dsUnderReviewCard(row, why, quote){
     ${quote? `<div class="ds-quote">${esc(String(quote).slice(0,600))}</div>`:''}
     <div class="ds-ref">مفيش رقم بيتعرض لحد ما نراجع المصدر — راجع النشرة.</div>`;
 }
+// وحدة مستحيلة في المرجع (زي g/kg لمادة بتتاخد بالمجم) — نسيب النص وننبّه
+function dsImpossibleUnitNote(html){
+  try{
+    if(!html || html.indexOf('g/kg')<0) return html;
+    if(html.indexOf('كذا في المرجع')>=0) return html;
+    const m=String(html).match(/(\d+(?:\.\d+)?)\s*g\/kg/);
+    const n=m? m[1] : '';
+    const note=`[كذا في المرجع — والصحيح ${n? n+' ' : ''}مجم/كجم]`;
+    return html.replace('</div>\n    <div class="ds-ref">', '</div>\n    <div class="ds-ref" style="color:#B8443A;font-weight:800;">'+esc(note)+'</div>\n    <div class="ds-ref">');
+  }catch(e){ return html; }
+}
 function dsDeviceGate(row, html){
   try{
     if(!html) return html;
@@ -1587,7 +1598,7 @@ function dsDeviceGate(row, html){
     if(devs.size===1){
       const d=[...devs][0];
       const ok=(DS_FAM_COMPAT[fam]||[]).indexOf(d)>=0;
-      if(!ok) return dsUnderReviewCard(row, 'نص المرجع بيتكلم عن '+ (DS_FAM_AR[d]||d) +' — والشكل المسجل للصنف '+ (DS_FAM_AR[fam]||fam) +'. مفيش رقم من مصدر شكله مختلف.', txt);
+      if(!ok) return dsUnderReviewCard(row, 'نص المرجع بيتكلم عن '+ (DS_FAM_AR[d]||d) +' — والشكل المسجل للصنف '+ (DS_FAM_AR[fam]||fam) +'. مفيش رقم من مصدر شكله مختلف — والنص نفسه مش بيتعرض عشان مايتقريش على الشكل الغلط.', null);
     }
     return html;
   }catch(e){ return html; }
