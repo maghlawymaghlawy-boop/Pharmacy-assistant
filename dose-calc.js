@@ -1957,6 +1957,65 @@ function dsFluc150Html(row){
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
 }
 
+// ===== بيسوبرولول أقراص — Bisoprolol Fumarate 5 mg Tablets SmPC 4.2 (emc 13704) =====
+window.DS_BISO={
+  src:'Bisoprolol Fumarate 5 mg Film-coated Tablets — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/13704/smpc',
+  lines:[
+    ['ارتفاع ضغط الدم أو الذبحة الصدرية المستقرة','يبدأ 5 مجم مرة يوميًا · المعتاد 10 مجم · السقف 20 مجم/يوم'],
+    ['قصور القلب المزمن المستقر','يبدأ 1.25 مجم ويتزوّد كل أسبوع (2.5 ← 3.75 ← 5 ← 7.5) لحد 10 مجم · السقف 10 مجم/يوم']
+  ],
+  cap:'20 مجم/يوم للضغط والذبحة · 10 مجم/يوم لقصور القلب · 10 مجم/يوم لو وظايفة الكلى أو الكبد ضعيفة شديد',
+  extra:'مرة واحدة يوميًا في نفس الميعاد · مينفعش يتوقف فجأة — الجرعة بتنزل بالنص كل أسبوع · الضغط والنبض بيتقاسوا في أول التزويد',
+  quote:'Treatment of hypertension and chronic stable angina pectoris — Adults: The dosage should be individually adjusted. It is recommended to start with 5 mg per day. The usual dose is 10 mg once daily with a maximum recommended dose of 20 mg per day.',
+  quote2:'Treatment of stable chronic heart failure — The treatment with bisoprolol is to be started with a gradual uptitration according to the following steps: 1.25 mg once daily for 1 week, if well tolerated increase to 2.5 mg once daily for a further week, if well tolerated increase to 3.75 mg once daily for a further week, if well tolerated increase to 5 mg once daily for the 4 following weeks, if well tolerated increase to 7.5 mg once daily for the 4 following weeks, if well tolerated increase to 10 mg once daily for the maintenance therapy. The maximum recommended dose is 10 mg once daily.',
+  quote3:'In patients with severe renal impairment (creatinine clearance < 20 ml/min) and in patients with severe hepatic function disorders the dose should not exceed 10 mg once daily.',
+  kidQuote:'Paediatric population: There is no experience with bisoprolol in children, therefore its use cannot be recommended for children.'
+};
+function dsIsBisoTab(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/bisoprolol/.test(a)) return false;
+  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
+  const t=(String(row&&row.form||'')+' '+String(row&&row.en||'')).toLowerCase();
+  if(/حقن|injection|infusion|أمبول|امبول|vial|ampoule|قطرة|نقط|drops|لبوس|تحاميل|suppositor|كريم|مرهم|جل\b|gel|patch|لاصق/i.test(t)) return false;
+  // استبعاد المركّب: الكاتالوج بيسجّل بيسوبرولول بس كمادة فعالة في المنتجات المدمجة
+  const nm=String(row&&row.en||'').toLowerCase();
+  if(/\d\s*\/\s*\d/.test(nm)) return false;
+  if(/plus|combi|amlo|\-d\b|\bh\b|hydrochloro|prel|lodoz/i.test(nm)) return false;
+  if(/كبسول|capsul|\bcaps\b|أقراص|اقراص|\btab|tablet|film|أغشية|اغشية|orodispers/i.test(t)) return true;
+  // شكل فاضي في الكاتالوج: نقبل لو الاسم فيه تركيز مجم (2.5/5/7.5/10)
+  const st=String(row&&row.strength||'')+' '+String(row&&row.en||'').toLowerCase();
+  return /(^|[^0-9.])(1\.25|2\.5|3\.75|5|7\.5|10)\s*mg/i.test(st) && !/plus|\/\s*\d|hct|hydrochloro|amlo|amlodip/i.test(String(row&&row.en||''));
+}
+function dsBisoHtml(row){
+  if(!dsIsBisoTab(row)) return null;
+  const d=window.DS_BISO;
+  const isChild=(DS.mode!=='adult');
+  const am=isChild?((typeof dsAgeMonths==='function')?dsAgeMonths():null):null;
+  if(isChild && (am==null || am<216)){
+    return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
+      '<div class="empty-state">مش موصى بيه للأطفال — مفيش خبرة كافية على بيسوبرولول في الأطفال</div>'+
+      '<div class="ds-ref">الجرعات فوق للكبار بس.</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>';
+  }
+  const rows=d.lines.map(function(x){
+    return '<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #dfe6e2;">'+
+      '<div style="flex:0 0 40%;font-size:13px;color:#3d5a4c;font-weight:600;">'+esc(x[0])+'</div>'+
+      '<div style="flex:1;font-size:15px;font-weight:700;color:#0d6b45;" dir="auto">'+esc(x[1])+'</div></div>';
+  }).join('');
+  return '<div class="ds-dose-big" style="font-size:17px;margin-bottom:2px;">مرة واحدة يوميًا — الجرعة حسب الاستطباب</div>'+
+    '<div style="margin-top:4px;">'+rows+'</div>'+
+    '<div class="dg-kv" style="margin-top:8px;"><span>أقصى جرعة</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">أقراص/أغشية فموية — حاصر بيتا انتقائي (بيتا-1).</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الكبار · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote2)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote3)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
 function dsResultHtml(row, who){ return dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
@@ -2040,6 +2099,8 @@ function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
+  // بيسوبرولول أقراص — SmPC 4.2 (emc)
+  try{ const _bs=dsBisoHtml(row); if(_bs) return _bs; }catch(e){}
   // فلوكونازول 150 مجم كبسولات — SmPC 4.2 (emc)
   try{ const _fl=dsFluc150Html(row); if(_fl) return _fl; }catch(e){}
   // كليندامايسين كبسولات — SmPC 4.2 (emc)
