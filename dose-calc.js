@@ -1530,6 +1530,60 @@ function dsXyloNasalHtml(row){
     <div class="ds-quote">${esc(d.quote)}</div>
     <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
 }
+// ===== زايلوميتازولين نقط أنف — Otrivine Adult / Child Nasal Drops (emc، نوفمبر 2026) =====
+window.DS_XYLO_DROPS01={
+  src:'Otrivine Adult Nasal Drops 0.1% — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/1412/smpc',
+  big:'2–3 قطرات في كل فتحة أنف 1–3 مرات يوميًا عند اللزوم',
+  cap:'ممنوع أكتر من 3 جرعات في 24 ساعة · وبحد أقصى 5 أيام',
+  extra:'سيب 8 ساعات على الأقل بين الجرعات · ممنوع للأطفال أقل من 12 سنة · نقط أنف بس، متبلعوش.',
+  quote:'Adults and children 12 years of age and above: 2-3 drops into each nostril 1-3 times a day as required, for a maximum of 5 days. Maximum daily use: no more than 3 doses should be given in any 24 hours. Leave at least 8 hours between doses.'
+};
+window.DS_XYLO_DROPS005={
+  src:'Otrivine Child Nasal Drops 0.05% — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/6156/smpc',
+  big:'قطرة إلى قطرتين في كل فتحة أنف مرة أو مرتين يوميًا',
+  cap:'ممنوع أكتر من جرعتين في 24 ساعة · وبحد أقصى 5 أيام',
+  extra:'للأطفال 6–11 سنة · ممنوع أقل من 6 سنين · سيب 8 ساعات بين الجرعات · نقط أنف بس، متبلعوش.',
+  quote:'Children aged 6-11 years: 1-2 drops into each nostril 1-2 times a day as required, for a maximum of 5 days. Maximum daily use: no more than 2 doses should be given in any 24 hours.'
+};
+function dsXyloDropsPick(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/xylometazoline/.test(a)) return null;
+  let dev=''; try{ dev=dsDeviceOf(row); }catch(e){ return null; }
+  if(dev!=='nasal-drops') return null;
+  const st=String(row&&row.strength||'').toLowerCase();
+  const nm=String(row&&row.en||'').toLowerCase();
+  let child=/0[.,]05/.test(st) || /0[.,]5\s*mg\s*\/\s*ml/.test(st);
+  // الاسم بيحكم على التركيز: أسماء كتير في الكتالوج فيها حجم العبوة في خانة التركيز
+  if(/p[ae]*[ei]diatric|paedi|peadi|infant|child|أطفال|اطفال|رضع/.test(nm)) child=true;
+  if(/\badult\b|كبار/.test(nm)) child=false;
+  return child? window.DS_XYLO_DROPS005 : window.DS_XYLO_DROPS01;
+}
+function dsXyloDropsHtml(row){
+  const d=dsXyloDropsPick(row); if(!d) return null;
+  const isC=(d===window.DS_XYLO_DROPS005);
+  const lab=(DS.mode==='adult')?'جرعة الكبار':'جرعة الأطفال';
+  const am=(DS.mode!=='adult' && typeof dsAgeMonths==='function')?dsAgeMonths():null;
+  const minM=isC?72:144;
+  if(am!=null && am<minM){
+    const why=isC?'نقط الأنف 0.05% للأطفال من 6 إلى 11 سنة — ممنوع أقل من 6 سنين.':'نقط الأنف 0.1% ممنوع للأطفال أقل من 12 سنة — استخدم تركيز الأطفال 0.05% أو راجع الطبيب.';
+    const q=isC?'Otrivine Child Nasal Drops are contra-indicated in children under 6 years of age.':'Otrivine 0.1% is contraindicated in children aged less than 12 years';
+    return '<div class="ds-dose-big" style="font-size:17px;">'+esc(lab)+'</div>'+
+      '<div class="empty-state">غير مناسب لهذا السن</div>'+
+      '<div class="ds-ref">'+esc(why)+'</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح الصفحة</a></div>'+
+      '<div class="ds-quote">'+esc(q)+'</div>';
+  }
+  return '<div class="ds-rule" data-dev="nasal-drops"></div><div class="ds-dose-big" style="font-size:19px;">'+esc(d.big)+'</div>'+
+    '<div class="dg-kv"><span>أقصى استخدام</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">نقط أنف — تعليمات استخدام موضعي (مش جرعة فموية).</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — '+esc(lab)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
 function dsResultHtml(row, who){ return dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
@@ -1607,6 +1661,8 @@ function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
+  // نقط أنف زايلوميتازولين — نشرة النقط (0.1% كبار / 0.05% أطفال) قبل حارس الأنف
+  try{ const _xd=dsXyloDropsHtml(row); if(_xd) return _xd; }catch(e){}
   // حارس قاطع: نقط/قطرة/مرهم عين أو أنف أو أذن — ممنوع أي محتوى فموي (جرعة أو نص مرجع فموي)
   try{
     const _eenTop=dsEyeEarNoseForm(row);
