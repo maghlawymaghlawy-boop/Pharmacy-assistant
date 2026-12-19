@@ -9,8 +9,10 @@
     const D=window.AWARE_DOSE||{};
     for(const k in D){
       const r=D[k];
-      const s=slug(r.m);
-      (IDX[s]=IDX[s]||[]).push(r);
+      const keys=[slug(r.m)];
+      const bare=String(r.m||'').replace(/\(.*?\)/g,'').trim();
+      if(bare && bare!==r.m) keys.push(slug(bare));
+      for(const s of keys){ (IDX[s]=IDX[s]||[]).push(r); }
     }
     return IDX;
   }
@@ -122,8 +124,34 @@
     const ml=Math.round((mg/c.mgPerMl)*10)/10;
     return {ml, conc:c.label, times};
   }
+  function splitPairs(row){
+    const ind=String(row.ind||''), dose=String(row.dose||'');
+    if(!/lower/i.test(dose) || !/higher/i.test(dose)) return null;
+    const di=dose.split(/;\s*/).filter(x=>x.trim());
+    const lo=di.find(x=>/^\s*lower/i.test(x)), hi=di.find(x=>/^\s*higher/i.test(x));
+    if(!lo||!hi) return null;
+    const indLo=(ind.match(/lower[^.]*:?\s*([^.]*)/i)||[])[1]||'Lower dose';
+    const indHi=(ind.match(/higher[^.]*:?\s*([^.]*)/i)||[])[1]||'Higher dose';
+    return [
+      {label:'الجرعة الأقل — '+indLo.trim(), dose:lo.trim()},
+      {label:'الجرعة الأعلى — '+indHi.trim(), dose:hi.trim()}
+    ];
+  }
   function html(row, product){
     const head=`<div class="ds-dose-big" style="font-size:16px;">جرعة الأطفال</div>`;
+    if(!row.__pair){
+      const pr=splitPairs(row);
+      if(pr){
+        let o=``;
+        for(const x of pr){
+          const rr=Object.assign({}, row, {dose:x.dose, ind:x.label, __pair:true});
+          o+=`<div style="border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin:8px 0;">
+            <div style="font-size:13px;font-weight:800;color:var(--primary-dark);margin-bottom:4px;">${esc(x.label)}</div>
+            ${html(rr, product)}</div>`;
+        }
+        return `<div class="ds-dose-big" style="font-size:16px;">جرعة الأطفال — حسب الاستطباب</div>`+o;
+      }
+    }
     if(!row.autoc){
       return `${head}
         <div style="display:flex;align-items:center;gap:8px;margin:4px 0 6px;">
