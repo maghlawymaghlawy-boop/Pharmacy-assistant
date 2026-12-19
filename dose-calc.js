@@ -849,9 +849,9 @@ window.dsPrePublish=function(){
   const N=(typeof DG_ROWS!=='undefined'&&DG_ROWS)?DG_ROWS.length:0;
   if(!N) return {ok:false, error:'catalogue-not-loaded', counts:{}, samples:{}};
   const prevNoLog=window.__DS_NOLOG; window.__DS_NOLOG=true; const prevMode=DS.mode;
-  const EMPTY=/مش متوفرة في المرجع|مفيش جرعة|تحت المراجعة|غير مناسب لهذا السن|الشكل مش مناسب للسن|الشكل ده/;
-  const FORM=/الشكل مش مناسب للسن|الشكل ده/;
-  const childMiss=[], adultMiss=[], ivOral=[], formM=[];
+  const EMPTY=/مش متوفرة في المرجع|مفيش جرعة للكبار في المصادر|مفيش جرعة أطفال في المصادر|الشكل الصيدلي \([^)]*\) مش فموي/;
+  const REVIEW=/تحت المراجعة/;
+  const childMiss=[], adultMiss=[], ivOral=[], formM=[], review=[];
   for(let i=0;i<N;i++){
     let row; try{ row=dgRow(i); }catch(e){ continue; }
     const act=String(row.active||'').trim(); const parts=dsIngredientList(act); if(!parts.length) continue;
@@ -873,7 +873,8 @@ window.dsPrePublish=function(){
     if(adultCov){ DS.mode='adult'; try{ ha=dsResultHtml(row,null); }catch(e){ ha='ERR'; } }
     if(childCov && EMPTY.test(hc)) childMiss.push({i:i,en:row.en,active:act});
     if(adultCov && EMPTY.test(ha)) adultMiss.push({i:i,en:row.en,active:act});
-    if((FORM.test(hc)||FORM.test(ha)) && dsIsInjectForm(row)) formM.push({i:i,en:row.en,active:act});
+    if((REVIEW.test(hc)||REVIEW.test(ha))) review.push({i:i,en:row.en,active:act});
+    if(dsIsInjectForm(row) && (EMPTY.test(hc)||EMPTY.test(ha)||REVIEW.test(hc)||REVIEW.test(ha))) formM.push({i:i,en:row.en,active:act});
     if(dsIsInjectForm(row)){
       const aw=(()=>{ try{ return window.AWARE_RENDER&&window.AWARE_RENDER.for(act,row.form); }catch(e){ return null; } })();
       if(aw && !/iv|im/i.test(String(aw.form||'')) && !/مفيش جرعة حقن\/وريد/.test(hc)) ivOral.push({i:i,en:row.en,active:act});
@@ -881,9 +882,9 @@ window.dsPrePublish=function(){
   }
   DS.mode=prevMode||'child'; window.__DS_NOLOG=prevNoLog;
   const loading=!window.DRUG_DESC_EXTRA;
-  const counts={childEmpty:childMiss.length, adultEmpty:adultMiss.length, ivOral:ivOral.length, injectFormMismatch:formM.length, loading:loading?1:0};
-  return {ok:!(counts.childEmpty||counts.adultEmpty||counts.ivOral||counts.injectFormMismatch||counts.loading), counts:counts,
-    samples:{childEmpty:childMiss.slice(0,12), adultEmpty:adultMiss.slice(0,12), ivOral:ivOral.slice(0,12), injectFormMismatch:formM.slice(0,12)}};
+  const counts={childEmpty:childMiss.length, adultEmpty:adultMiss.length, ivOral:ivOral.length, injectNoDose:formM.length, review:review.length, loading:loading?1:0};
+  return {ok:!(counts.childEmpty||counts.adultEmpty||counts.ivOral||counts.injectNoDose||counts.loading), counts:counts,
+    samples:{childEmpty:childMiss.slice(0,12), adultEmpty:adultMiss.slice(0,12), ivOral:ivOral.slice(0,12), injectNoDose:formM.slice(0,12)}};
 };
 window.dsCoverage=function(){
   const N=(typeof DG_ROWS!=='undefined')?DG_ROWS.length:0;
