@@ -1586,6 +1586,120 @@ function dsXyloDropsHtml(row){
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
 }
 
+// ===== ديكلوفيناك صوديوم أقراص 25/50 مجم — SmPC 4.2 (UK) =====
+window.DS_DICLO_NA_IR={
+  src:'Diclofenac Sodium 50 mg Tablets — SmPC 4.2 (UK)',
+  url:'https://patient-info.co.uk/diclofenac-sodium-50mg-tablets-194620/summary-of-medicine-characteristics',
+  big:'75–150 مجم في اليوم مقسّمة على جرعتين أو تلاتة',
+  cap:'أقصى جرعة يومية 150 مجم',
+  extra:'أقل جرعة فعّالة لأقصر مدة · تُبلع كاملة مع الأكل · ممنوع في قصور القلب الاحتقاني أو جلطة القلب أو الشرايين أو المخ.',
+  quote:'Adults: 75 to 150 mg daily given in two or three divided doses. The recommended maximum daily dose of diclofenac sodium is 150mg.',
+  kidBig:'75–100 مجم في اليوم مقسّمة على جرعتين أو تلاتة (14 سنة وأكثر)',
+  kidCap:'ممنوع أقل من 14 سنة',
+  kidQuote:'For children over 14 years of age, the recommended daily dose is 75-100 mg in two or three divided doses. Diclofenac tablets are not recommended for children under 14 years of age.'
+};
+function dsIsDicloNaIR(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/diclofenac sodium/.test(a)) return false;
+  let dev=''; try{ dev=dsDeviceOf(row); }catch(e){ return false; }
+  if(dev!=='other' && dev!=='drops') { /* مش أقراص */ }
+  // لازم شكل فموي صلب، ومش retard/prolonged، والتركيز 25 أو 50 مجم
+  const f=String(row&&row.form||'')+' '+String(row&&row.en||'').toLowerCase();
+  if(/retard|prolong|sr\b|xr\b|slow release|extended release|modified release/i.test(f)) return false;
+  if(/لبوس|تحاميل|suppositor|كريم|مرهم|جل|gel|أمبول|امبول|vial|ampoule|حقن|injection|infusion|قطرة|drops|نقط|لوشن|lotion/i.test(f)) return false;
+  const st=String(row&&row.strength||'').toLowerCase();
+  const m=st.match(/(\d+(?:[.,]\d+)?)\s*mg/);
+  const mg=m? parseFloat(m[1].replace(',','.')) : null;
+  if(mg===null) return false;
+  if(!(Math.abs(mg-25)<0.01 || Math.abs(mg-50)<0.01)) return false;
+  // لازم شكل أقراص
+  if(!/أقراص|اقراص|قرص|\btabs?\b|tablet/i.test(f)) return false;
+  return true;
+}
+function dsDicloNaIRHtml(row){
+  if(!dsIsDicloNaIR(row)) return null;
+  const d=window.DS_DICLO_NA_IR; if(!d) return null;
+  const isChild=(DS.mode!=='adult');
+  const am=isChild?((typeof dsAgeMonths==='function')?dsAgeMonths():null):null;
+  if(isChild && am!=null && am<168){
+    return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
+      '<div class="empty-state">غير مناسب لهذا السن</div>'+
+      '<div class="ds-ref">أقراص ديكلوفيناك صوديوم مش موصى بيها للأطفال أقل من 14 سنة.</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>';
+  }
+  const big=isChild?d.kidBig:d.big;
+  const cap=isChild?d.kidCap:d.cap;
+  const quote=isChild?d.kidQuote:d.quote;
+  const lab=isChild?'جرعة الأطفال (14 سنة وأكثر)':'جرعة الكبار';
+  return '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+    '<div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">'+esc(cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">أقراص فموية — مسكّن ومضاد التهاب (NSAID).</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — '+esc(lab)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(quote)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
+// ===== سيفترياكسون حقن — SmPC 4.2 (emc product/15100، أغسطس 2026) =====
+window.DS_CEFTRIAXONE={
+  src:'Ceftriaxone 1 g powder for solution for injection/infusion — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/15100/smpc',
+  big:'1–2 جم مرة واحدة يوميًا',
+  cap:'2–4 جم يوميًا في الحالات الشديدة · أقصى 4 جم/24 ساعة',
+  extra:'الجرعة بتعتمد على نوع ومكان العدوى · تُعطى بالوريد أو بالعضل · في الحالات الشديدة تُستخدم أعلى الجرعات.',
+  quote:'Adults and children over 12 years of age (≥ 50 kg): 1-2 g Once daily — Community acquired pneumonia; Acute exacerbations of chronic obstructive pulmonary disease; Intra-abdominal infections; Complicated urinary tract infections (including pyelonephritis). 2 g Once daily — Hospital acquired pneumonia; Complicated skin and soft tissue infections; Infections of bones and joints. 2-4 g Once daily — Management of neutropenic patients with fever that is suspected to be due to a bacterial infection; Bacterial endocarditis; Bacterial meningitis.',
+  kidBig:'50–80 مجم/كجم مرة واحدة يوميًا',
+  kidCap:'أقصى 4 جم في اليوم · 80–100 مجم/كجم في التهاب السحايا',
+  kidQuote:'Neonates, infants and children 15 days to 12 years of age (< 50 kg): 50-80 mg/kg Once daily — Intra-abdominal infections; Complicated urinary tract infections (including pyelonephritis); Community acquired pneumonia; Hospital acquired pneumonia. 50-100 mg/kg (max 4 g) Once daily — Complicated skin and soft tissue infections; Infections of bones and joints; Management of neutropenic patients with fever that is suspected to be due to a bacterial infection. 80-100 mg/kg (max 4 g) Once daily — Bacterial meningitis.'
+};
+function dsIsCeftriaxone(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/ceftriaxone/.test(a)) return false;
+  const t=(String(row&&row.form||'')+' '+String(row&&row.en||'')).toLowerCase();
+  if(/tablet|أقراص|اقراص|كبسول|capsul|شراب|syrup|susp|معلق|قطرة|نقط|drops|كريم|مرهم|لبوس|تحاميل/.test(t)) return false;
+  return true;
+}
+function dsCeftriaxoneHtml(row){
+  if(!dsIsCeftriaxone(row)) return null;
+  const d=window.DS_CEFTRIAXONE; if(!d) return null;
+  const isChild=(DS.mode!=='adult');
+  const big=isChild?d.kidBig:d.big;
+  const cap=isChild?d.kidCap:d.cap;
+  const quote=isChild?d.kidQuote:d.quote;
+  const lab=isChild?'جرعة الأطفال':'جرعة الكبار';
+  return '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+    '<div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">'+esc(cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">حقن وريد/عضل — مضاد حيوي (سيفالوسبورين).</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — '+esc(lab)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(quote)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
+
+// ===== ربط القواعد الجديدة بجداول التغطية (عشان العدد يعكس الكروت الجديدة) =====
+try{
+  if(window.ADULT_DOSE && window.ADULT_DOSE['diclofenac'] && !window.ADULT_DOSE['diclofenac sodium']){
+    window.ADULT_DOSE['diclofenac sodium']=window.ADULT_DOSE['diclofenac'];
+  }
+  window.IV_DOSE=window.IV_DOSE||{};
+  if(!window.IV_DOSE['ceftriaxone']){
+    window.IV_DOSE['ceftriaxone']={
+      adult:{text:'1–2 جم مرة واحدة يوميًا · 2–4 جم في الحالات الشديدة (أقصى 4 جم/24 ساعة)',
+        max:'4 جم/24 ساعة',
+        src:'Ceftriaxone 1 g powder for solution for injection/infusion — SmPC 4.2 (emc)',
+        url:'https://www.medicines.org.uk/emc/product/15100/smpc',
+        quote:'Adults and children over 12 years of age (≥ 50 kg): 1-2 g Once daily — Community acquired pneumonia; Acute exacerbations of chronic obstructive pulmonary disease; Intra-abdominal infections; Complicated urinary tract infections (including pyelonephritis). 2-4 g Once daily — Management of neutropenic patients with fever that is suspected to be due to a bacterial infection; Bacterial endocarditis; Bacterial meningitis.'},
+      child:{text:'50–80 مجم/كجم مرة واحدة يوميًا (أقصى 4 جم) · 80–100 مجم/كجم في التهاب السحايا',
+        max:'4 جم/24 ساعة',
+        src:'Ceftriaxone 1 g powder for solution for injection/infusion — SmPC 4.2 (emc)',
+        url:'https://www.medicines.org.uk/emc/product/15100/smpc',
+        quote:'Neonates, infants and children 15 days to 12 years of age (< 50 kg): 50-80 mg/kg Once daily — Intra-abdominal infections; Complicated urinary tract infections (including pyelonephritis); Community acquired pneumonia; Hospital acquired pneumonia. 80-100 mg/kg (max 4 g) Once daily — Bacterial meningitis.'}
+    };
+  }
+}catch(e){}
+
 function dsResultHtml(row, who){ return dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
@@ -1669,6 +1783,10 @@ function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
+  // سيفترياكسون حقن — SmPC 4.2 (emc)
+  try{ const _cf=dsCeftriaxoneHtml(row); if(_cf) return _cf; }catch(e){}
+  // ديكلوفيناك صوديوم أقراص 25/50 مجم — SmPC 4.2 (UK)
+  try{ const _dc=dsDicloNaIRHtml(row); if(_dc) return _dc; }catch(e){}
   // نقط أنف زايلوميتازولين — نشرة النقط (0.1% كبار / 0.05% أطفال) قبل حارس الأنف
   try{ const _xd=dsXyloDropsHtml(row); if(_xd) return _xd; }catch(e){}
   // حارس قاطع: نقط/قطرة/مرهم عين أو أنف أو أذن — ممنوع أي محتوى فموي (جرعة أو نص مرجع فموي)
