@@ -913,8 +913,12 @@ window.dsCoverage=function(){
       if(!child && who) child=true;
       if(!child && dsSuppFor(act)) child=true;
       if(!child){ const F=window.FDA_DOSE||{}; for(const b of dsBaseActives(act)){ const k=DS_SYN[b]||b; if((F[k]&&F[k].child)||(F[b]&&F[b].child)){ child=true; break; } } }
+      if(!child){ const B=window.BNF_DOSE||{}; for(const b of dsBaseActives(act)){ const k=DS_SYN[b]||b; const e=B[k]; if(e&&((e.unit&&e.unit.child)||e.child||e.ageDose)){ child=true; break; } } }
+      if(!child){ const BL=window.DS_CHILD_BLOCK||{}; for(const b of dsBaseActives(act)){ if(BL[DS_SYN[b]||b]){ child=true; break; } } }
       if(!adult && parts.length>1){ const c=dsComboFor(act); adult=!!(c&&c.adult); }
       if(!adult){ const ad=dsAdultFor(act); if(ad) adult=true; }
+      if(!adult){ const B=window.BNF_DOSE||{}; for(const b of dsBaseActives(act)){ const e=B[DS_SYN[b]||b]; if(e&&e.unit&&e.unit.adult){ adult=true; break; } } }
+      if(!adult){ const IV=window.IV_DOSE||{}; for(const b of dsBaseActives(act)){ if(IV[DS_SYN[b]||b]){ adult=true; break; } } }
       if(!child && !adult) textOnly=true;
     }catch(e){}
     if(child) st.child++;
