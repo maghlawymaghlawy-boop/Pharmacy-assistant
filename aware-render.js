@@ -139,7 +139,6 @@
         }
         out+=`<div class="ds-hint">الجرعة من وزن band مطبوع — مفيش سقف يومي مستقل في المرجع.</div>`;
       }
-      if(row.note) out+=`<div class="ds-ref">${esc(row.note)}</div>`;
       out+=`<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">حساب آلي من جدول AWaRe — راجع النشرة</span></div><div class="ds-src" style="margin-top:6px;">${srcLine(row)}</div>`;
       return out;
     }
