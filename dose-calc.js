@@ -1749,6 +1749,88 @@ function dsAcetylcys600Html(row){
     '<div class="ds-quote">'+esc(d.kidQuote)+'</div>';
 }
 
+// ===== مضادات الفطريات الموضعية: كلوتريمازول 1% (emc 102509) · ميكونازول 2% (emc 443) =====
+window.DS_TOP_ANTIFUNGAL={
+  clotrimazole:{
+    src:'Clotrimazole 1% w/w Cream — SmPC 4.2 (emc)',
+    url:'https://www.medicines.org.uk/emc/product/102509/smpc',
+    big:'يُدهن على المنطقة المصابة 2–3 مرات يوميًا',
+    cap:'العلاج يستمر أسبوعين على الأقل للكانديدا وشهر للفطريات الجلدية',
+    extra:'طبقة رقيقة وتُفرك بلطف · شريط ½ سم يكفي مساحة كف اليد · لو القدمين تُغسل وتُجفف جيدًا بين الصوابع الأول.',
+    quote:'The cream should be applied thinly and evenly to the affected area 2 – 3 times daily and rubbed in gently. A strip of cream (½ cm long) is enough to treat an area of about the size of the hand. Treatment should be continued for at least one month for dermatophyte infections, or for at least two weeks for candidal infections. There is no separate dosage schedule for the young or elderly.'
+  },
+  miconazole:{
+    src:'Daktarin 2% w/w Cream — SmPC 4.2 (emc)',
+    url:'https://www.medicines.org.uk/emc/product/443/smpc',
+    big:'يُدهن على المنطقة المصابة مرتين يوميًا',
+    cap:'العلاج يستمر من 2 إلى 6 أسابيع حسب المكان والشدة',
+    extra:'يُفرك بالصبع حتى يتشرب تمامًا · يُستمر أسبوع على الأقل بعد اختفاء الأعراض · لو الأظافر: مرة أو مرتين يوميًا.',
+    quote:'For all ages: Fungal infections of the skin: Apply some cream to the lesions two times daily. Rub the cream into the skin with your finger until it has fully penetrated. The duration of therapy varies from 2 to 6 weeks depending on the localisation and the severity of the lesion. Treatment should be continued at least one week after disappearance of all signs and symptoms. Nail infections: Apply the cream once or twice daily to the lesions.'
+  }
+};
+function dsTopAntifungalPick(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(/clotrimazole/.test(a)) return 'clotrimazole';
+  if(/miconazole/.test(a)) return 'miconazole';
+  return null;
+}
+function dsIsTopAntifungalTopical(row){
+  if(!dsTopAntifungalPick(row)) return false;
+  // منتجات مركّبة (مع كورتيزون مثلاً) ليها نشرة مختلفة — نسيبها تحت المراجعة
+  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
+  const t=(String(row&&row.form||'')+' '+String(row&&row.en||'')).toLowerCase();
+  // موضعي جلدي بس — مش لبوس/تحاميل مهبلية ولا أقراص ولا حقن ولا فم
+  if(/لبوس|تحاميل|pessar|vaginal|مهبل|أقراص|اقراص|tablet|\btabs?\b|كبسول|capsul|حقن|injection|infusion|أمبول|امبول|vial|ampoule|فم|oral|شراب|syrup|susp|معلق|قطرة|نقط|drops|بخاخ|spray|غسول فم|mouth/i.test(t)) return false;
+  if(!/كريم|مرهم|دهان|جل|\bgel\b|لوشن|lotion|بودرة|powder|cream|ointment|محلول|solution/i.test(t)) return false;
+  return true;
+}
+function dsTopAntifungalHtml(row){
+  if(!dsIsTopAntifungalTopical(row)) return null;
+  const key=dsTopAntifungalPick(row); const d=window.DS_TOP_ANTIFUNGAL[key];
+  if(!d) return null;
+  let devAttr=''; try{ if(dsDeviceOf(row)==='topical') devAttr=' data-dev="topical"'; }catch(e){}
+  return '<div class="ds-rule"'+devAttr+'></div><div class="ds-dose-big" style="font-size:19px;">'+esc(d.big)+'</div>'+
+    '<div class="dg-kv"><span>مدة العلاج</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">دهان موضعي على الجلد — مش للفم ولا للعين ولا للمهبل.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
+// ===== حمض الفوليك 5 مجم أقراص — Folic Acid 5mg Tablets SmPC 4.2 (emc 14604) =====
+window.DS_FOLIC5={
+  src:'Folic Acid 5 mg Tablets — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/14604/smpc',
+  big:'5 مجم مرة واحدة يوميًا',
+  cap:'حتى 15 مجم يوميًا في حالات سوء الامتصاص',
+  extra:'في أنيميا نقص الفولات: 5 مجم يوميًا لمدة 4 شهور · للوقاية من عيوب الأنبوب العصبي: 5 مجم يوميًا تبدأ قبل الحمل وتستمر خلال الثلث الأول.',
+  quote:'Adults (including the elderly): In folate deficient megaloblastic anaemia: 5mg daily for 4 months; up to 15mg daily may be necessary for malabsorption states. In drug induced folate deficiency: 5mg daily for 4 months; up to 15mg daily may be necessary for malabsorption states. Prevention of neural tube defects in women known to be at risk: 5mg daily started before conception and continued throughout the first trimester.'
+};
+function dsIsFolic5(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/folic acid/.test(a)) return false;
+  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
+  const t=(String(row&&row.form||'')+' '+String(row&&row.en||'')).toLowerCase();
+  if(!/أقراص|اقراص|\btabs?\b|tablet/i.test(t)) return false;
+  if(/كبسول|capsul|شراب|syrup|susp|معلق|حقن|injection|أمبول|امبول|vial|ampoule|فوار|effervesc/i.test(t)) return false;
+  let st=String(row&&row.strength||'').toLowerCase();
+  if(!/\d/.test(st)) st=String(row&&row.en||'').toLowerCase();
+  return /\b5\s*mg\b/.test(st) || /\b5\s*مجم\b/.test(st);
+}
+function dsFolic5Html(row){
+  if(!dsIsFolic5(row)) return null;
+  if(DS.mode!=='adult') return null; // جرعة الأطفال مش في النشرة دي
+  const d=window.DS_FOLIC5;
+  return '<div class="ds-dose-big" style="font-size:19px;">'+esc(d.big)+'</div>'+
+    '<div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">أقراص فموية — حمض فوليك.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الكبار · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
 function dsResultHtml(row, who){ return dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
@@ -1832,6 +1914,10 @@ function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
+  // حمض فوليك 5 مجم أقراص — SmPC 4.2 (emc)
+  try{ const _fo=dsFolic5Html(row); if(_fo) return _fo; }catch(e){}
+  // مضاد فطري موضعي (كلوتريمازول/ميكونازول) — SmPC 4.2
+  try{ const _af=dsTopAntifungalHtml(row); if(_af) return _af; }catch(e){}
   // سيفترياكسون حقن — SmPC 4.2 (emc)
   try{ const _cf=dsCeftriaxoneHtml(row); if(_cf) return _cf; }catch(e){}
   // ديكلوفيناك صوديوم أقراص 25/50 مجم — SmPC 4.2 (UK)
