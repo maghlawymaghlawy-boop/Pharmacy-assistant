@@ -52,6 +52,15 @@
     if(!mgKgDay){ m=t.match(/(\d+(?:\.\d+)?)\s*mg\/kg\/day/i); if(m) mgKgDay=[parseFloat(m[1]),parseFloat(m[1])]; }
     m=t.match(/(\d+(?:\.\d+)?)\s*(?:–|-|to)?\s*(\d+(?:\.\d+)?)?\s*mg\/kg\/dose/i);
     if(m) mgKgDose=[parseFloat(m[1]), parseFloat(m[2]||m[1])];
+    // صيغ IU بتكتب الجرعة بالمجم بين قوسين: «50 000 IU/kg/dose (30-45 mg/kg)» أو «50 000 IU (37.5 mg)/kg»
+    if(!mgKgDose){
+      m=t.match(/(\d+(?:\.\d+)?)\s*(?:–|-|to)\s*(\d+(?:\.\d+)?)\s*mg\/kg\b(?!\s*\/\s*day)/i);
+      if(m) mgKgDose=[parseFloat(m[1]), parseFloat(m[2])];
+    }
+    if(!mgKgDose){
+      m=t.match(/\(\s*(\d+(?:\.\d+)?)\s*mg\s*\)\s*\/\s*kg/i);
+      if(m) mgKgDose=[parseFloat(m[1]), parseFloat(m[1])];
+    }
     let times=null;
     m=t.match(/every\s*(\d+)\s*hours/i);
     if(m) times=24/parseInt(m[1],10);
