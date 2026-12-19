@@ -1,6 +1,20 @@
 // جرعات من مراجع رسمية مطبوعة غير WHO/openFDA (BNF for Children — NICE) — اقتباس حرفي + رابط الصفحة.
 // كل رقم هنا منقول حرفيًا؛ أي مادة مش موجودة = مفيش رقم.
 window.BNF_DOSE={
+ "ginkgo biloba":{
+  "en":"Ginkgo biloba",
+  "unit":{
+   "adult":{"age":"كبار والمسنين","text":"120–240 مجم للجرعة — 240 مجم في اليوم (بالنسبة لكبسولة 120 مجم: كبسولة أو 2 كبسولة يوميًا). المدة: 8 أسابيع على الأقل.",
+     "quote":"Posology — Adults and elderly: Single dose: 120-240 mg. Daily dose: 240 mg. Duration of use: Treatment should last for at least 8 weeks.",
+     "src":"EMA — European Union herbal monograph on Ginkgo biloba L., folium",
+     "url":"https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-ginkgo-biloba-l-folium_en.pdf"},
+   "child":{"age":"أطفال ومراهقين","text":"مفيش استطباب للأطفال والمراهقين — المرجع بيقول صريح «There is no relevant indication for children and adolescents».",
+     "quote":"There is no relevant indication for children and adolescents.",
+     "src":"EMA — European Union herbal monograph on Ginkgo biloba L., folium",
+     "url":"https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-ginkgo-biloba-l-folium_en.pdf"}
+  }
+ },
+
  "montelukast":{
   "en":"Montelukast",
   "ageDose":{
