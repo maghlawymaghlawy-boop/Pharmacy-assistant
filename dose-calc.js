@@ -2171,6 +2171,71 @@ function dsCarbaHtml(row){
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
 }
 
+// ===== أسيكلوفير أقراص/كبسولات — Aciclovir 400 mg Tablets SmPC 4.2 (emc 4335) =====
+window.DS_ACY={
+  src:'Aciclovir 400 mg Tablets — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/4335/smpc',
+  lines:[
+    ['هربس بسيط — علاج النوبة','200 مجم 5 مرات يوميًا كل ~4 ساعات (من غير جرعة الليل) لمدة 5 أيام'],
+    ['هربس بسيط — منع التكرار','200 مجم 4 مرات يوميًا كل ~6 ساعات · وممكن 400 مجم مرتين يوميًا'],
+    ['الوقاية عند نقص المناعة','200 مجم 4 مرات يوميًا (الحالات الشديدة: 400 مجم × 4)'],
+    ['الحزام الناري أو الجديري','800 مجم 5 مرات يوميًا كل ~4 ساعات لمدة 7 أيام']
+  ],
+  cap:'السقف في الاستطباب: 800 مجم × 5 مرات يوميًا (حزام ناري/جديري · 7 أيام) · 200 مجم × 5 مرات (هربس · 5 أيام)',
+  extra:'ابدأ في أقرب وقت — الجديري أحسن نتيجة لو العلاج بدأ خلال 24 ساعة من ظهور الطفح · اشرب ماء كتير · لو الكلى ضعيفة الجرعة بتتظبط · جرعة الليل بتتُحذف في نظام الـ5 مرات',
+  quote:'Treatment of herpes simplex infections: 200 mg Aciclovir should be taken five times daily at approximately four hourly intervals omitting the night time dose. Treatment should continue for 5 days, but in severe initial infections this may have to be extended.',
+  quote2:'Suppression of herpes simplex infections in immunocompetent patients: 200 mg Aciclovir should be taken four times daily at approximately six-hourly intervals. Many patients may be conveniently managed on a regimen of 400 mg Aciclovir twice daily at approximately twelve-hourly intervals.',
+  quote3:'Prophylaxis of herpes simplex infections in immunocompromised patients: 200 mg Aciclovir should be taken four times daily at approximately six-hourly intervals. In severely immunocompromised patients (e.g. after marrow transplant) or in patients with impaired absorption from the gut, the dose can be doubled to 400 mg Aciclovir.',
+  quote4:'Treatment of varicella and herpes zoster infections: 800 mg Aciclovir should be taken five times daily at approximately four-hourly intervals, omitting the night time dose. Treatment should continue for seven days.',
+  kidBig:'حسب السن — 4 مرات يوميًا',
+  kidCap:'هربس: من 2 سنة وأكثر جرعة الكبار · أقل من سنتين نص جرعة الكبار · جديري: 6 سنوات وأكثر 800 مجم × 4 · 2–5 سنوات 400 مجم × 4 · أقل من سنتين 200 مجم × 4 · أو 20 مجم/كجم × 4 (بحد أقصى 800 مجم)',
+  kidExtra:'مدة علاج الجديري 5 أيام · هربس حديثي الولادة بيتعالج بالوريد مش بالأقراص.',
+  kidQuote:'Treatment of herpes simplex infections, and prophylaxis of herpes simplex infections in the immunocompromised: Children aged two years and over should be given adult dosages and children below the age of two years should be given half the adult dose. Treatment of varicella infection — 6 years and over: 800 mg Aciclovir four times daily; 2 - 5 years: 400 mg Aciclovir four times daily; Under 2 years: 200 mg Aciclovir four times daily. Treatment should continue for five days. Dosing may be more accurately calculated as 20 mg/kg bodyweight (not to exceed 800 mg) Aciclovir four times daily.'
+};
+function dsIsAcyOral(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/acyclovir|aciclovir/.test(a)) return false;
+  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
+  // فالاسيكلوفير مش أسيكلوفير — جرعته مختلفة تمامًا
+  const nm=String(row&&row.en||'').toLowerCase();
+  if(/valtrex|valac|valtrovir|valysernex|viroclear|valcyclo/.test(nm)) return false;
+  const fam=(typeof dsFormFam==='function')? dsFormFam(row) : '';
+  if(fam!=='tab' && fam!=='efftab' && fam!=='caps') return false;
+  const t=String(row&&row.form||'')+' '+nm;
+  if(/كريم|مرهم|جل|cream|ointment|gel|قطرة|نقط|drops|eye|فموي\s*معلق|معلق|susp|شراب|syrup|فيال|vial|حقن|injection|i\.v|لبوس|تحاميل/i.test(t)) return false;
+  return true;
+}
+function dsAcyHtml(row){
+  if(!dsIsAcyOral(row)) return null;
+  const d=window.DS_ACY;
+  const isChild=(DS.mode!=='adult');
+  if(isChild){
+    return '<div class="ds-dose-big" style="font-size:19px;">'+esc(d.kidBig)+'</div>'+
+      '<div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">'+esc(d.kidCap)+'</b></div>'+
+      '<div class="ds-hint">'+esc(d.kidExtra)+'</div>'+
+      '<div class="ds-ref">أقراص/كبسولات فموية — مضاد فيروسات.</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الأطفال · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>'+
+      '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  const rows=d.lines.map(function(x){
+    return '<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #dfe6e2;">'+
+      '<div style="flex:0 0 40%;font-size:13px;color:#3d5a4c;font-weight:600;">'+esc(x[0])+'</div>'+
+      '<div style="flex:1;font-size:15px;font-weight:700;color:#0d6b45;" dir="auto">'+esc(x[1])+'</div></div>';
+  }).join('');
+  return '<div class="ds-dose-big" style="font-size:17px;margin-bottom:2px;">الجرعة حسب الاستطباب</div>'+
+    '<div style="margin-top:4px;">'+rows+'</div>'+
+    '<div class="dg-kv" style="margin-top:8px;"><span>أقصى جرعة</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">أقراص/كبسولات فموية — مضاد فيروسات (أسيكلوفير).</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الكبار · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote2)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote3)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote4)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
 function dsResultHtml(row, who){ const _h=dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
@@ -2254,6 +2319,8 @@ function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
+  // أسيكلوفير أقراص/كبسولات — SmPC 4.2 (emc)
+  try{ const _ay=dsAcyHtml(row); if(_ay) return _ay; }catch(e){}
   // كاربامازيبين أقراص — SmPC 4.2 (emc)
   try{ const _cb=dsCarbaHtml(row); if(_cb) return _cb; }catch(e){}
   // بيسوبرولول أقراص — SmPC 4.2 (emc)
