@@ -25,7 +25,7 @@ const DS_CHILD_BLOCK = {
   }
  }
 };
-window.DS_CHILD_BLOCK=DS_CHILD_BLOCK;
+window.DS_CHILD_BLOCK=Object.assign(window.DS_CHILD_BLOCK||{},DS_CHILD_BLOCK);
 const DS_SYN = {acetaminophen:'paracetamol', albuterol:'salbutamol', acyclovir:'aciclovir', cephalexin:'cefalexin',
   adrenaline:'epinephrine (adrenaline)', epinephrine:'epinephrine (adrenaline)', methylprednisolone:'prednisolone',
   phytonadione:'phytomenadione', 'vitamin k1':'phytomenadione', cotrimoxazole:'sulfamethoxazole + trimethoprim',
