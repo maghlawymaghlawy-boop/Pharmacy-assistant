@@ -61,6 +61,11 @@
       m=t.match(/\(\s*(\d+(?:\.\d+)?)\s*mg\s*\)\s*\/\s*kg/i);
       if(m) mgKgDose=[parseFloat(m[1]), parseFloat(m[1])];
     }
+    if(!mgKgDose){
+      // «50 000 IU (approx 37.5 mg)/kg» — الرقم بالمجم جوه قوس مقفول قبل /kg
+      m=t.match(/(\d+(?:\.\d+)?)\s*mg\s*\)?\s*\/\s*kg\b/i);
+      if(m) mgKgDose=[parseFloat(m[1]), parseFloat(m[1])];
+    }
     let times=null;
     m=t.match(/every\s*(\d+)\s*hours/i);
     if(m) times=24/parseInt(m[1],10);
