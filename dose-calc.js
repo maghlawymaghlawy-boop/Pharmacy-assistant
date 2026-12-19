@@ -993,7 +993,8 @@ window.dsCoverage=function(){
     if(!parts.length){
       st.noActive++;
       const txt=(String(row.form||'')+' '+String(row.en||'')).toLowerCase();
-      if(NONDRUG.test(txt)) st.nonDrug++;
+      let _nd=false; try{ _nd=dsIsNonDrug(row); }catch(e){ _nd=NONDRUG.test(txt); }
+      if(_nd) st.nonDrug++;
       continue;
     }
     if(!String(row.form||'').trim()) st.noForm++;
@@ -1093,10 +1094,34 @@ function dsBnfHtml(row, B){
   return head+`<div class="ds-hint" style="margin-top:6px;">الوزن ${kg} كجم — نفس الجرعة بالمجم بتطلع مللي مختلف حسب التركيز:</div>`+rows+src;
 }
 const DS_NONDRUG_RE=/كريم|مرهم|جل|لوشن|شامبو|غسول|صابون|مرطب|محلول ملح|قطن|شاش|رباط|سرنج|محقن|كمامة|كحول|مطهر|معطر|واقي شمس|sun protection|syringe|gauze|cotton|bandage|mask|soap|shampoo|lotion|cream|ointment|gel\b|spray|moistur/i;
+// كلمات تجميلية/مستلزمات — كلمات كاملة بس (مش جوه اسم دواء) + منع أي إشارة دوائية في الاسم
+const DS_COS_FORM_EN=new Set('serum cream creme shampoo conditioner lotion cleanser toner balm mist mask soap foam deodorant sunscreen spf wipes wipe diaper diapers brush toothpaste'.split(' '));
+const DS_COS_FORM_AR=new Set('سيرم سيروم كريم شامبو بلسم لوشن غسول تونر ماسك صابون رغوة مزيل واقي مناديل منديل حفاض حفاضات فرشاة معجون'.split(' '));
+const DS_DRUGFORMS=new Set('tablet tablets tab tabs capsule capsules cap caps syrup syr suspension susp ampoule ampoules amp amps vial vials suppository suppositories supp supps sachet sachets sach injection infusion inhaler nebule أقراص اقراص كبسولات كبسولة شراب معلق أمبول امبول فيال لبوس تحاميل أكياس اكياس حقن استنشاق'.split(' '));
+function dsCosmeticHit(row){
+  const en=String(row&&row.en||'').toLowerCase(), ar=String(row&&row.ar||'');
+  const lw=en.replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean);
+  const at=ar.replace(/[^\u0621-\u064A\u0640]+/g,' ').split(' ').filter(Boolean);
+  const hits=lw.filter(t=>DS_COS_FORM_EN.has(t)).concat(at.filter(t=>DS_COS_FORM_AR.has(t)));
+  return hits;
+}
+function dsIsCosmeticOnly(row){
+  const hits=dsCosmeticHit(row);
+  if(!hits.length) return false;
+  const en=String(row&&row.en||'').toLowerCase();
+  const lw=en.replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean);
+  const at=String(row&&row.ar||'').replace(/[^\u0621-\u064A\u0640]+/g,' ').split(' ').filter(Boolean);
+  if(lw.some(t=>DS_DRUGFORMS.has(t)) || at.some(t=>DS_DRUGFORMS.has(t))) return false;
+  if(/\d+([.,]\d+)?\s*(mg|mcg|gm|iu|units?)\b/i.test(en)) return false;
+  if(/\d+\s*mg\s*\//i.test(en)) return false;
+  return true;
+}
 function dsIsNonDrug(row){
   if(dsIngredientList(row&&row.active).length) return false;
   const txt=(String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
-  return DS_NONDRUG_RE.test(txt);
+  if(DS_NONDRUG_RE.test(txt)) return true;
+  try{ if(dsIsCosmeticOnly(row)) return true; }catch(e){}
+  return false;
 }
 function dsNonDrugHtml(row){
   return `<div class="ds-dose-big" style="font-size:17px;">مش مستحضر دوائي</div>
