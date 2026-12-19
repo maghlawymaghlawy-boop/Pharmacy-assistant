@@ -1105,6 +1105,25 @@ function dsResultHtml(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _h=dsMontelukastLeaflet(row); if(_h) return _h; } }catch(e){}
   try{
+    const _ivB=(()=>{ const B=window.IV_DOSE||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]) return B[k]; } return null; })();
+    if(_ivB && dsIsInjectForm(row)){
+      const _m=(DS.mode==='adult')?'adult':'child';
+      const _e=_ivB[_m];
+      if(!_e){
+        return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.active||'')}</div>
+          <div class="empty-state">مفيش جرعة أطفال للحقن في المصدر — راجع النشرة.</div>
+          <div class="ds-ref">ممنوع نعرض جرعة الكبار على الأطفال.</div>`;
+      }
+      const _u=_e.url||'';
+      return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${_m==='adult'?'الكبار':'الأطفال'} — ${esc(row.active||'')}</div>
+        <div class="ds-quote" style="margin-top:6px;font-weight:700;">${esc(_e.text)}</div>
+        ${_e.max? `<div class="dg-kv"><span>أقصى جرعة</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(_e.max)}</b></div>`:''}
+        <div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(_e.src||'')}${_u? ' · <a href="'+_u+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a>':''}</div>
+        <div class="ds-quote">${esc(_e.quote||'')}</div>
+        <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
+    }
+  }catch(e){}
+  try{
     if(DS.mode!=='adult'){
       const _cbE=(()=>{ const B=window.DS_CHILD_BLOCK||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]) return B[k]; } return null; })();
       if(_cbE){
