@@ -878,6 +878,38 @@ function dsFormNotOral(row){
   try{ const no=dsNonOralForm(row); if(no) return no; }catch(e){}
   return null;
 }
+// نقط/قطرة/مرهم عين أو أنف أو أذن — ممنوع تعرض جرعة فموية مهما كان المصدر
+function dsEyeMats(){
+  if(window.__DS_EYE_MATS) return window.__DS_EYE_MATS;
+  const s=new Set();
+  try{
+    const N=(typeof DG_ROWS!=='undefined'&&DG_ROWS)?DG_ROWS.length:0;
+    for(let i=0;i<N;i++){
+      let r; try{ r=dgRow(i); }catch(e){ continue; }
+      const f=String(r.form||''), nm=(String(r.en||'')+' '+String(r.ar||'')).toLowerCase();
+      const hit=/عين|أنف|انف|أذن|اذن|ophth|\botic\b|\beye\b|\bear\b|nasal/.test(f)
+        || /(^|[^a-z])(ocu[a-z]*|opth[a-z]*|ophth[a-z]*|optic[a-z]*|ophthalm[a-z]*|eye|ear|otic|nasal|econopred|optipred|orchapred|salcodin|optiflox|ofloswix)([^a-z]|$)|pred forte|قطرة عين|قطرة للعين|نقط عين|قطرة أنف|قطرة أذن/.test(nm);
+      if(!hit) continue;
+      try{ for(const b of dsBaseActives(r.active)) s.add(DS_SYN[b]||b); }catch(e){}
+    }
+  }catch(e){}
+  window.__DS_EYE_MATS=s; return s;
+}
+function dsEyeEarNoseForm(row){
+  const f=String(row&&row.form||'').trim();
+  const n=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  if(/فموي|oral (drops?|solution|suspension)|by mouth|عن طريق الفم/i.test(f+' '+n)) return null;
+  const nameEye=/(^|[^a-z])(ocu[a-z]*|opth[a-z]*|ophth[a-z]*|optic[a-z]*|ophthalm[a-z]*|eye|ear|otic|nasal|econopred|optipred|orchapred|salcodin|optiflox|ofloswix)([^a-z]|$)|pred forte|قطرة عين|قطرة للعين|نقط عين|قطرة أنف|قطرة أذن|نقط أنف|نقط أذن/.test(n);
+  const formEye=/عين|أنف|انف|أذن|اذن|ophth|\botic\b|\beye\b|\bear\b|nasal/.test(f);
+  if(formEye||nameEye) return f||'قطرة عين/أنف/أذن';
+  if(/^(نقط|قطرة|قطرات)$/.test(f)){
+    let mats=[]; try{ mats=dsBaseActives(row.active).map(b=>DS_SYN[b]||b); }catch(e){}
+    if(mats.length!==1) return null;   // مركب مجهول الشكل = مش هنفترض عين
+    const S=dsEyeMats();
+    if(S.has(mats[0])) return f;
+  }
+  return null;
+}
 function dsNonOralForm(row){
   const f=String(row.form||''), n=String(row.en||'')+' '+String(row.ar||'');
   if(/فموي|oral|عن طريق الفم/i.test(f)) return null;
@@ -900,7 +932,7 @@ window.dsPrePublish=function(){
   const prevNoLog=window.__DS_NOLOG; window.__DS_NOLOG=true; const prevMode=DS.mode;
   const EMPTY=/مش متوفرة في المرجع|مفيش جرعة للكبار في المصادر|مفيش جرعة أطفال في المصادر|الشكل الصيدلي \([^)]*\) مش فموي/;
   const REVIEW=/تحت المراجعة/;
-  const childMiss=[], adultMiss=[], ivOral=[], formM=[], review=[];
+  const childMiss=[], adultMiss=[], ivOral=[], formM=[], review=[], eyeOral=[];
   for(let i=0;i<N;i++){
     let row; try{ row=dgRow(i); }catch(e){ continue; }
     const act=String(row.active||'').trim(); const parts=dsIngredientList(act); if(!parts.length) continue;
@@ -922,7 +954,7 @@ window.dsPrePublish=function(){
     let hc='', ha='';
     if(childCov){ DS.mode='child'; try{ hc=dsResultHtml(row,dsWhoFor(act)); }catch(e){ hc='ERR'; } }
     if(adultCov){ DS.mode='adult'; try{ ha=dsResultHtml(row,null); }catch(e){ ha='ERR'; } }
-    const nonOral=(()=>{ try{ return !!dsFormNotOral(row); }catch(e){ return false; } })();
+    const nonOral=(()=>{ try{ return !!dsFormNotOral(row) || !!dsEyeEarNoseForm(row); }catch(e){ return false; } })();
     const routeNote=/مفيش جرعة حقن\/وريد/.test(hc);
     if(!nonOral){
       if(childCov && EMPTY.test(hc) && !routeNote) childMiss.push({i:i,en:row.en,active:act});
@@ -930,6 +962,15 @@ window.dsPrePublish=function(){
     }
     if((REVIEW.test(hc)||REVIEW.test(ha))) review.push({i:i,en:row.en,active:act});
     if(dsIsInjectForm(row) && (EMPTY.test(hc)||EMPTY.test(ha)) && !routeNote) formM.push({i:i,en:row.en,active:act});
+    try{
+      if(dsEyeEarNoseForm(row)){
+        const _strip=(h)=>{ let hh=String(h||''); let g=0;
+          while(hh.indexOf('<div class="ds-quote"')>=0 && g++<50){ const a=hh.indexOf('<div class="ds-quote"'); const b=hh.indexOf('</div>',a); if(b<0) break; hh=hh.slice(0,a)+hh.slice(b+6); }
+          return hh.replace(/<[^>]+>/g,' '); };
+        const _t=_strip(hc)+' '+_strip(ha);
+        if(/\d\s*(مجم|ميكروجرام|mg\b|مل\b|ml\b)/i.test(_t) || /عن طريق الفم|by mouth/i.test(_t)) eyeOral.push({i:i,en:row.en,active:act});
+      }
+    }catch(e){}
     if(dsIsInjectForm(row)){
       const aw=(()=>{ try{ return window.AWARE_RENDER&&window.AWARE_RENDER.for(act,row.form); }catch(e){ return null; } })();
       if(aw && !/iv|im/i.test(String(aw.form||'')) && !/مفيش جرعة حقن\/وريد/.test(hc)) ivOral.push({i:i,en:row.en,active:act});
@@ -937,9 +978,9 @@ window.dsPrePublish=function(){
   }
   DS.mode=prevMode||'child'; window.__DS_NOLOG=prevNoLog;
   const loading=!window.DRUG_DESC_EXTRA;
-  const counts={childEmpty:childMiss.length, adultEmpty:adultMiss.length, ivOral:ivOral.length, injectNoDose:formM.length, review:review.length, loading:loading?1:0};
-  return {ok:!(counts.childEmpty||counts.adultEmpty||counts.ivOral||counts.injectNoDose||counts.loading), counts:counts,
-    samples:{childEmpty:childMiss.slice(0,12), adultEmpty:adultMiss.slice(0,12), ivOral:ivOral.slice(0,12), injectNoDose:formM.slice(0,12)}};
+  const counts={childEmpty:childMiss.length, adultEmpty:adultMiss.length, ivOral:ivOral.length, injectNoDose:formM.length, eyeOral:eyeOral.length, review:review.length, loading:loading?1:0};
+  return {ok:!(counts.childEmpty||counts.adultEmpty||counts.ivOral||counts.injectNoDose||counts.eyeOral||counts.loading), counts:counts,
+    samples:{childEmpty:childMiss.slice(0,12), adultEmpty:adultMiss.slice(0,12), ivOral:ivOral.slice(0,12), injectNoDose:formM.slice(0,12), eyeOral:eyeOral.slice(0,12)}};
 };
 window.dsCoverage=function(){
   const N=(typeof DG_ROWS!=='undefined')?DG_ROWS.length:0;
@@ -1318,6 +1359,16 @@ function dsAhHtml(row){
 }
 function dsResultHtml(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
+  // حارس قاطع: نقط/قطرة/مرهم عين أو أنف أو أذن — ممنوع أي محتوى فموي (جرعة أو نص مرجع فموي)
+  try{
+    const _eenTop=dsEyeEarNoseForm(row);
+    if(_eenTop){
+      const _labTop=(DS.mode==='adult')?'جرعة الكبار':'جرعة الأطفال';
+      return `<div class="ds-dose-big" style="font-size:15px;">${_labTop}</div>
+        <div class="empty-state">الشكل الصيدلي (${esc(_eenTop)}) مش فموي — مفيش جرعة فموية بتعرض ليه.</div>
+        <div class="ds-ref">قطرة عين/أنف/أذن — أي رقم فموي في المرجع مش للشكل ده. راجع النشرة.</div>`;
+    }
+  }catch(e){}
   try{ const _ah=dsAhHtml(row); if(_ah) return _ah; }catch(e){}
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _h=dsMontelukastLeaflet(row); if(_h) return _h; } }catch(e){}
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('levocetirizine')>=0){ const _h=dsLevoCetHtml(row); if(_h) return _h; } }catch(e){}
@@ -1399,6 +1450,12 @@ function dsResultHtml(row, who){
   const _no=dsFormNotOral(row);
   if(_no){
     const _lab = DS.mode==='adult'? 'جرعة الكبار':'جرعة الأطفال';
+    const _een=(()=>{ try{ return dsEyeEarNoseForm(row); }catch(e){ return null; } })();
+    if(_een){
+      return `<div class="ds-dose-big" style="font-size:15px;">${_lab}</div>
+        <div class="empty-state">الشكل الصيدلي (${esc(_een)}) مش فموي — مفيش جرعة فموية بتعرض ليه.</div>
+        <div class="ds-ref">قطرة عين/أنف/أذن — أي رقم فموي في المرجع مش للشكل ده. راجع النشرة.</div>`;
+    }
     const _src = who || (DS.mode==='adult'? dsAdultFor(row.active) : null);
     if(_src && (_src.dose||_src.text)) return dsTextOnly(_src, _lab) + `<div class="ds-ref">الشكل الصيدلي (${esc(_no)}) مش فموي — مفيش جرعة فموية بتعرض ليه. راجع النشرة.</div>`;
     return `<div class="ds-dose-big" style="font-size:15px;">${_lab}</div><div class="empty-state">الشكل الصيدلي (${esc(_no)}) مش فموي — مفيش جرعة فموية بتعرض ليه.</div><div class="ds-ref">راجع النشرة.</div>`;
