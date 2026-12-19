@@ -1650,6 +1650,11 @@ function dsDeviceGate(row, html){
     }
     const fam=dsItemFamily(row);
     if(fam==='other') return html;
+    // بودرة/بخاخ استنشاق والنص بيوصف محلول نيبولايزر أو فيال جرعة واحدة → شكل تاني خالص
+    if((fam==='inhaler'||fam==='neb') && /nebulis|nebuliz|unit-dose vial|unit dose vial|inhalation solution/i.test(txt)){
+      const famOk=(fam==='neb');
+      if(!famOk) return dsUnderReviewCard(row, 'نص المرجع بيتكلم عن محلول نيبولايزر/فيال جرعة واحدة — والشكل المسجل للصنف بودرة أو بخاخ استنشاق. النص نفسه مش بيتعرض عشان مايتقريش على الشكل الغلط.', null);
+    }
     const devs=dsQuoteDevices(txt);
     if(devs.size===1){
       const d=[...devs][0];
