@@ -714,6 +714,7 @@ function dsWireAmt(){
 
 // تسجيل أي بحث مطلعش جرعة — صامت تمامًا على الشاشة، وبيتحفظ في drug_amounts بمفتاح __miss__
 function dsLogMiss(row, mode, kind){
+  if(window.__DS_NOLOG) return;
   try{
     const q=String((typeof DS!=='undefined'&&DS.q)||'').trim().slice(0,80);
     const act=String((row&&row.active)||'').trim().slice(0,120);
@@ -815,6 +816,46 @@ function dsNonOralForm(row){
   if(/(قطرة|نقط|مرهم|كريم|لبوس)/.test(n) && /(عين|أذن|اذن|أنف|انف|شرجي)/.test(n)) return f||n;
   return null;
 }
+// إحصاء تغطية حقيقي على كل أصناف الكتالوج — بدون أي تسجيل misses (قراءة فقط).
+window.dsCoverage=function(){
+  const N=(typeof DG_ROWS!=='undefined')?DG_ROWS.length:0;
+  const st={total:N, child:0, adult:0, both:0, nonDrug:0, textOnly:0, none:0, noActive:0, noForm:0};
+  const NONDRUG=/كريم|مرهم|جل|لوشن|شامبو|غسول|صابون|مرطب|محلول ملح|قطن|شاش|رباط|سرنج|محقن|كمامة|كحول|مطهر|معطر|مكمل|فيتامين|drops|syringe|gauze|cotton|bandage|mask|soap|shampoo|lotion|cream|ointment|gel|spray/i;
+  for(let i=0;i<N;i++){
+    let row; try{ row=dgRow(i); }catch(e){ continue; }
+    const act=String(row.active||'').trim();
+    const parts=dsIngredientList(act);
+    if(!parts.length){
+      st.noActive++;
+      const txt=(String(row.form||'')+' '+String(row.en||'')).toLowerCase();
+      if(NONDRUG.test(txt)) st.nonDrug++;
+      continue;
+    }
+    if(!String(row.form||'').trim()) st.noForm++;
+    let child=false, adult=false, textOnly=false;
+    try{
+      if(parts.length>1){ const c=dsComboFor(act); if(c){ child=!!c.child; adult=!!c.adult; } }
+      if(!child && window.AWARE_RENDER){ try{ if(window.AWARE_RENDER.for(act, row.form)) child=true; }catch(e){} }
+      const who=dsWhoFor(act);
+      if(!child && who) child=true;
+      if(!child && dsSuppFor(act)) child=true;
+      if(!child){ const F=window.FDA_DOSE||{}; for(const b of dsBaseActives(act)){ const k=DS_SYN[b]||b; if((F[k]&&F[k].child)||(F[b]&&F[b].child)){ child=true; break; } } }
+      if(!adult && parts.length>1){ const c=dsComboFor(act); adult=!!(c&&c.adult); }
+      if(!adult){ const ad=dsAdultFor(act); if(ad) adult=true; }
+      if(!child && !adult) textOnly=true;
+    }catch(e){}
+    if(child) st.child++;
+    if(adult) st.adult++;
+    if(child&&adult) st.both++;
+    if(!child && !adult) st.none++;
+    if(textOnly) st.textOnly++;
+  }
+  st.coveredAny = st.child + st.adult - st.both;
+  st.coveredWithNonDrug = st.coveredAny + st.nonDrug;
+  st.pctCovered = N? Math.round(st.coveredAny*1000/N)/10 : 0;
+  st.pctWithNonDrug = N? Math.round(st.coveredWithNonDrug*1000/N)/10 : 0;
+  return st;
+};
 function dsResultHtml(row, who){
   if(DS.mode==='child'){
     const _ma=dsMatAgeIssue(row, dsAgeMonths());
