@@ -2032,12 +2032,17 @@ function dsFormFam(row){
   if(/حقن|أمبول|امبول|فيال/.test(f)) return 'inj';
   if(/sachet|granul/.test(n)) return 'sachet';
   if(/capsul|caps\b/.test(n)) return 'caps';
-  if(/tablet|tab\b|f\.c\.tab/.test(n)) return eff?'efftab':'tab';
+  if(/tablet|tab\b|tap\b|f\.c\.tab/.test(n)) return eff?'efftab':'tab';
   if(/suppositor/.test(n)) return 'supp';
   if(/drops|ophthalm|eye drop|ear drop/.test(n)) return 'drop';
   if(/injection|infusion|vial|ampoule/.test(n)) return 'inj';
   if(/cream|ointment|gel\b|lotion|spray/.test(n)) return 'top';
-  if(/syrup|suspension/.test(n)) return 'liq';
+  // استنتاج من الاسم لما خانة الشكل فاضية — كلمة شكل صريحة بس
+  if(/oral film|orodispersible film|dissolvable film|\bfilms?\b/.test(n)) return 'film';
+  if(/pessar|suppositor|rectal supp|supps?\b/.test(n)) return 'supp';
+  if(/\bvial\b|ampoule|\bi\.v\b|iv inf|infusion|injection/.test(n)) return 'inj';
+  if(/\bdrops\b|قطرة|نقط/.test(n)) return 'drop';
+  if(/sachet|granul/.test(n)) return 'sachet';
   return '';
 }
 // أسماء الأشكال الصلبة الفموية اللي بنصححها (آمنة: نفس الجرعة، وطريقة الاستخدام معروفة)
@@ -2049,6 +2054,7 @@ function dsFormNoun(fam){
   if(fam==='caps') return 'كبسولة';
   if(fam==='sachet') return 'كيس';
   if(fam==='supp') return 'لبوس';
+  if(fam==='film') return 'غشاء';
   return '';
 }
 function dsFormHowTo(fam){
@@ -2066,7 +2072,7 @@ function dsFormFix(html, row){
   // افصل الاقتباس الحرفي — عمره ما بيتغير
   const quotes=[];
   let s=String(html).replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g, function(m){ quotes.push(m); return '\u0000Q'+(quotes.length-1)+'\u0000'; });
-  const solid=/^(tab|efftab|caps|sachet|supp)$/.test(fam);
+  const solid=/^(tab|efftab|caps|sachet|supp|film)$/.test(fam);
   if(!solid && fam!==''){
     // شكل غير فموي صلبة والكارت بيتكلم عن قرص/كبسولة/كيس → تحت المراجعة (مش تخمين)
     const _plain=s.replace(/<[^>]+>/g,' ');
@@ -2077,7 +2083,7 @@ function dsFormFix(html, row){
   } else {
     const noun=dsFormNoun(fam), how=dsFormHowTo(fam);
     // 1) طريقة الاستخدام الأول (قبل ما نغيّر الأسماء عشان الجُملة الأصلية معروفة)
-    s=s.replace(/(تُذاب|يُذاب|تذاب|يذاب|تُبلع|يُبلع|تبلع|يبلع)\s+(ال)?(قرص|كبسولة|كبسول|كيس)[^·<]{0,70}/g, how);
+    if(how) s=s.replace(/(تُذاب|يُذاب|تذاب|يذاب|تُبلع|يُبلع|تبلع|يبلع)\s+(ال)?(قرص|كبسولة|كبسول|كيس)[^·<]{0,70}/g, how);
     // 2) اسم الشكل
     s=s.replace(DS_SOLID_NOUN, noun);
     // 3) تصحيح الجُملة اللي بقت مكررة أو ناقصة
