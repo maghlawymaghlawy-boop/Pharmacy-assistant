@@ -948,7 +948,7 @@ function dsConcLine(mgPerMl, ml, mg, mlLo, mgLo){
   const m=Math.round(mg*10)/10;
   const mlTxt=(mlLo && mlLo!==ml)? (mlLo+'–'+ml) : String(ml);
   const mgTxt=(mgLo && mgLo!==mg)? (Math.round(mgLo*10)/10+'–'+m) : String(m);
-  return `<div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;">التركيز ${c} مجم/مل — ${mlTxt} مل = ${mgTxt} مجم</div>`;
+  return `<div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;">التركيز ${c} مجم/مل — <span dir="ltr" style="unicode-bidi:isolate;">${mlTxt}</span> مل = <span dir="ltr" style="unicode-bidi:isolate;">${mgTxt}</span> مجم</div>`;
 }
 function dsMgPerMl(strength){
   const m=String(strength||'').match(/(\d+(?:\.\d+)?)\s*mg\s*(?:\/\s*(\d+(?:\.\d+)?)\s*ml|\/\s*ml)/i);
@@ -1004,7 +1004,7 @@ function dsProductsHtml(row, mg, times, mgLo){
     <select id="dsProd">
       ${prods.map(p=>`<option value="${p.i}"${p.i===selIdx?' selected':''}>${esc(p.en)} — ${esc(p.st)}</option>`).join('')}
     </select>
-    ${sel? `<div class="ds-ml">${(mgLo&&mgLo!==mg)? (dsVolume(mgLo, sel.st)+'–'+dsVolume(mg, sel.st)) : dsVolume(mg, sel.st)} مل${_timesTxt? ' · '+_timesTxt:''} <span>(التركيز ${esc(sel.st)})</span></div>${dsConcLine(dsMgPerMl(sel.st), dsVolume(mg, sel.st), mg, (mgLo&&mgLo!==mg)? dsVolume(mgLo, sel.st):null, mgLo)}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(dsVolume(mg, sel.st))*_t*10)/10} مل في اليوم</div>`:''}`:''}
+    ${sel? `<div class="ds-ml"><span dir="ltr" style="unicode-bidi:isolate;">${(mgLo&&mgLo!==mg)? (dsVolume(mgLo, sel.st)+'–'+dsVolume(mg, sel.st)) : dsVolume(mg, sel.st)}</span> مل${_timesTxt? ' · '+_timesTxt:''} <span>(التركيز ${esc(sel.st)})</span></div>${dsConcLine(dsMgPerMl(sel.st), dsVolume(mg, sel.st), mg, (mgLo&&mgLo!==mg)? dsVolume(mgLo, sel.st):null, mgLo)}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(dsVolume(mg, sel.st))*_t*10)/10} مل في اليوم</div>`:''}`:''}
   </div>`;
 }
 function dsWireSrc(){
