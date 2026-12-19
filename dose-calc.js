@@ -123,8 +123,11 @@ function dsAdultShort(text){
   const adultish=all.filter(x=>!/\bmg\s*\/\s*kg\b/i.test(x) && !/(years? of age|pediatric|paediatric|infants?|children|neonates?|adolescents?)/i.test(x));
   let pool=adultish.length? adultish : all;
   // نفضّل الجمل اللي فيها رقم جرعة فعلي (مجم/ميكروجرام/وحدة) — bullets العناوين من غير أرقام مش جرعة
-  const withNum=pool.filter(x=>/\d[\d,.]*\s*-?\s*(mg|mcg|g\b|units?|mL|tablet|capsule)/i.test(x));
-  if(withNum.length) pool=withNum;
+  const NUMRE=/\d[\d,.]*\s*-?\s*(mg|mcg|g\b|units?|mL|tablet|capsule)/i;
+  const FREQRE=/every\s+\d+|once daily|twice daily|\d\s*times?\s*(daily|a day)|daily|at bedtime|q\s*\d+\s*h/i;
+  const withBoth=pool.filter(x=>NUMRE.test(x)&&FREQRE.test(x));
+  const withNum=pool.filter(x=>NUMRE.test(x));
+  if(withBoth.length) pool=withBoth; else if(withNum.length) pool=withNum;
   const keyIdx=pool.findIndex(x=>/recommended (dose|dosage)|usual (adult )?dose|the dose|starting dose|initial dose/i.test(x));
   let pick=(keyIdx>=0? pool.slice(keyIdx,keyIdx+2) : pool.slice(0,2)).join(' ');
   if(pick.length>260) pick=pick.slice(0,257).replace(/[ ,;:.]+$/,'')+'…';
