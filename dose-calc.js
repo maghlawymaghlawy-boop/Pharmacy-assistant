@@ -878,11 +878,13 @@ function dsBnfHtml(row, B){
   if(capMg){ lo=Math.min(lo,capMg); hi=Math.min(hi,capMg); }
   const rows=concs.map(x=>{
     const mlo=Math.round((lo/x.mgPerMl)*10)/10, mhi=Math.round((hi/x.mgPerMl)*10)/10;
-    const big=(mlo===mhi? `<span dir="ltr" style="unicode-bidi:isolate;">${mlo}</span> مل` : `من <span dir="ltr" style="unicode-bidi:isolate;">${mlo}</span> إلى <span dir="ltr" style="unicode-bidi:isolate;">${mhi}</span> مل`);
+    const midMg=Math.round((lo+hi)/2), midMl=Math.round((midMg/x.mgPerMl)*10)/10;
+    const big=c.midpoint? `<span dir="ltr" style="unicode-bidi:isolate;">${midMl}</span> مل`
+      : (mlo===mhi? `<span dir="ltr" style="unicode-bidi:isolate;">${mlo}</span> مل` : `من <span dir="ltr" style="unicode-bidi:isolate;">${mlo}</span> إلى <span dir="ltr" style="unicode-bidi:isolate;">${mhi}</span> مل`);
     return `<div style="border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin:8px 0;">
       <div class="dg-kv" style="margin:0;"><span>تركيز ${esc(x.st)}</span><b dir="ltr" style="unicode-bidi:isolate;">${x.mgPerMl} مجم/مل</b></div>
       <div class="ds-ml" style="margin-top:4px;">${big} · مرة واحدة</div>
-      <div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;">${esc(x.en||'')} — ${Math.round(lo)}–${Math.round(hi)} مجم</div>
+      <div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;">${c.midpoint? `متوسط المدى (${Math.round(lo)}–${Math.round(hi)} مجم) — المرجع أعطى مدى ${c.mgKgDose[0]}–${c.mgKgDose[1]} مجم/كجم · الجرعة ${midMg} مجم` : esc((x.en||'')+' — '+Math.round(lo)+'–'+Math.round(hi)+' مجم')}</div>
     </div>`;
   }).join('');
   return head+`<div class="ds-hint" style="margin-top:6px;">الوزن ${kg} كجم — نفس الجرعة بالمجم بتطلع مللي مختلف حسب التركيز:</div>`+rows+src;

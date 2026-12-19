@@ -5,6 +5,7 @@ window.BNF_DOSE={
   "en":"Chloral hydrate",
   "child":{
    "mgKgDose":[30,50],
+   "midpoint":true,
    "maxPerDose":"1 g",
    "freq":"مرة واحدة قبل الإجراء بـ45–60 دقيقة",
    "ind":"Sedation for painless procedures (by mouth)",
