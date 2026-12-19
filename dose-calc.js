@@ -1462,7 +1462,9 @@ function dsIsAcetylcys200Sachet(row){
   const f=String(row&&row.form||''), n=String(row&&row.en||'').toLowerCase();
   if(/nebuli|inhal|بخاخ|فيال|أمبول|امبول|vial|ampoule|i\.v\.?|\biv\b|i\.m\.?|\bim\b|inject|infusion|\binf\b|inf\.|وريد|حقن/i.test(f+' '+n)) return false;
   try{ if(dsDeviceOf(row)!=='sachet') return false; }catch(e){ return false; }
-  const st=String(row&&row.strength||'').toLowerCase();
+  // التركيز ممكن يكون في الاسم بس (خانة التركيز فاضية على اللايف لبعض الأصناف)
+  let st=String(row&&row.strength||'').toLowerCase();
+  if(!/\d/.test(st)) st=n.toLowerCase();
   if(!st.trim()) return false;
   if(/200\s*mg/.test(st) && !/\d+\s*mg\s*\/\s*\d/.test(st)) return true;
   return false;
