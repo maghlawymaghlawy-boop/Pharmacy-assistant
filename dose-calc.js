@@ -728,7 +728,8 @@ window.dsOpenRow=function(i){
   try{
     const rows=(typeof DG_ROWS!=='undefined'&&DG_ROWS)?DG_ROWS:[];
     const r=rows[i]; if(!r) return false;
-    DS.row=r; DS.q=''; DS.prod=null; DS.srcOpen=false;
+    const obj=(typeof r==='object' && !Array.isArray(r))? r : {i:i, en:r[0], ar:r[1], active:r[3], form:r[4], st:r[5]};
+    DS.row=obj; DS.q=''; DS.prod=null; DS.srcOpen=false;
     if(!DS.mode) DS.mode='child';
     window.DG_DOSE_VIEW=true;
     if(typeof renderActiveTab==='function') renderActiveTab();
