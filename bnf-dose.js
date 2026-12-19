@@ -130,5 +130,114 @@ window.BNF_DOSE={
    "src":"BNF for Children (NICE)",
    "url":"https://bnfc.nice.org.uk/drugs/chloral-hydrate/"
   }
+ },
+ "domperidone":{
+  "en":"Domperidone",
+  "unit":{
+   "adult":{"age":"12 سنة وأكثر بوزن 35 كجم أو أكثر",
+     "text":"قرص 10 مجم لحد 3 مرات يوميًا قبل الأكل · أقصى 30 مجم/يوم · أقصى مدة علاج أسبوع",
+     "quote":"Adults and adolescents (12 years of age and older and weighing 35 kg or more) — One 10mg tablet up to three times per day with a maximum dose of 30 mg per day.",
+     "src":"SmPC — Domperidone 10 mg orodispersible tablets (Epzit, emc UK)","url":"https://www.medicines.org.uk/emc/product/101741/smpc"}
+  }
+ },
+ "mebeverine":{
+  "en":"Mebeverine",
+  "unit":{
+   "adult":{"age":"كبار (ومسنين)",
+     "text":"قرص 135 مجم 3 مرات يوميًا قبل الأكل بـ20 دقيقة · بعد أسابيع يمكن تقليل الجرعة تدريجيًا",
+     "quote":"Adults (including the elderly): One tablet three times a day, preferably 20 minutes before meals. After a period of several weeks, when the desired effect has been obtained, the dosage may be gradually reduced.",
+     "src":"SmPC — Mebeverine 135mg film-coated tablets (emc, UK)","url":"https://www.medicines.org.uk/emc/product/2315/smpc"}
+  }
+ },
+ "gliclazide":{
+  "en":"Gliclazide (modified release)",
+  "unit":{
+   "adult":{"age":"كبار — أقراص مديدة الإفراج",
+     "text":"30 مجم مرة يوميًا في الفطار · يزيد لـ60 ثم 90 ثم 120 مجم بفاصل شهر على الأقل · أقصى 120 مجم/يوم",
+     "quote":"The daily dose of Gliclazide Krka may vary from 30 to 120 mg taken orally in a single intake at breakfast time. … The recommended initial dose is 30 mg daily. If blood glucose is effectively controlled, this dose may be used for maintenance treatment. If blood glucose is not adequately controlled, the dose may be increased to 60, 90 or 120 mg daily, in successive steps. … The maximum recommended daily dose is 120 mg.",
+     "src":"SmPC — Gliclazide 60 mg modified-release tablets (Krka, emc UK)","url":"https://www.medicines.org.uk/emc/product/14497/smpc"}
+  }
+ },
+ "olmesartan":{
+  "en":"Olmesartan medoxomil",
+  "unit":{
+   "adult":{"age":"كبار",
+     "text":"10 مجم مرة يوميًا بداية · 20 مجم الجرعة المثلى · أقصى 40 مجم/يوم",
+     "quote":"The recommended starting dose of olmesartan medoxomil is 10 mg once daily. In patients whose blood pressure is not adequately controlled at this dose, the dose of olmesartan medoxomil may be increased to 20 mg once daily as the optimal dose. If additional blood pressure reduction is required, olmesartan medoxomil dose may be increased to a maximum of 40 mg daily or hydrochlorothiazide therapy may be added.",
+     "src":"SmPC — Olmesartan medoxomil 10 mg film-coated tablets (emc, UK)","url":"https://www.medicines.org.uk/emc/product/9884/smpc"},
+   "child":{"age":"6 – أقل من 18 سنة","minAgeYears":6,
+     "minAgeNote":"أقل من 6 سنين: السلامة والفاعلية مش متأسسة — راجع الطبيب.",
+     "text":"10 مجم مرة يوميًا بداية · يزيد لـ20 مجم · 40 مجم بس لو الوزن 35 كجم أو أكثر · أقل من 35 كجم: أقصى 20 مجم/يوم",
+     "quote":"The recommended starting dose of olmesartan medoxomil in children from 6 to less than 18 years of age is 10 mg once daily. In children whose blood pressure is not adequately controlled at this dose, the dose of olmesartan medoxomil may be increased to 20 mg once daily. If additional blood pressure reduction is required, in children who weigh ≥ 35 kg, the olmesartan medoxomil dose may be increased to a maximum of 40 mg. In children who weigh < 35 kg, the daily dose should not exceed 20 mg.",
+     "src":"SmPC — Olmesartan medoxomil 10 mg film-coated tablets (emc, UK)","url":"https://www.medicines.org.uk/emc/product/9884/smpc"}
+  }
+ },
+ "tolterodine":{
+  "en":"Tolterodine",
+  "unit":{
+   "adult":{"age":"كبار (ومسنين)",
+     "text":"2 مجم مرتين يوميًا · لو الأعراض الجانبية مزعجة ينزل لـ1 مجم مرتين يوميًا",
+     "quote":"Adults (including elderly): The recommended dose is 2 mg twice daily. In case of troublesome side effects the dose may be reduced from 2 mg to 1 mg twice daily.",
+     "src":"SmPC — Tolterodine Tartrate 2mg film-coated tablets (emc, UK)","url":"https://www.medicines.org.uk/emc/product/3046/smpc"}
+  }
+ },
+ "ursodeoxycholic acid":{
+  "en":"Ursodeoxycholic acid",
+  "unit":{
+   "adult":{"age":"كبار",
+     "text":"12–16 مجم/كجم/يوم مقسّمة على مدار اليوم (3–7 كبسولات 250 مجم) — التليف الصفراوي الأولي (PBC) · بعد تحسّن وظائف الكبد يمكن أخذها مرة واحدة مساءً",
+     "foot":"الجرعة بالوزن (مش ثابتة) — راجع النشرة",
+     "quote":"The daily dose depends on body weight and ranges from 3 to 7 hard capsules of ursodeoxycholic acid 250 mg (12 – 16 mg of UDCA per kg of body weight per day). For the first 3 months of treatment, ursodeoxycholic acid 250 mg should be taken divided over the day. With improvement of the liver values the daily dose may be taken once daily in the evening.",
+     "src":"SmPC — Ursodeoxycholic Acid 250 mg hard capsules (emc, UK)","url":"https://www.medicines.org.uk/emc/product/10001/smpc"}
+  }
+ },
+ "hyoscine butylbromide":{
+  "en":"Hyoscine butylbromide",
+  "unit":{
+   "adult":{"age":"كبار",
+     "text":"قرصين 10 مجم 4 مرات يوميًا (40 مجم/يوم) · للقولون العصبي: يبدأ بقرص 3 مرات يوميًا ويزيد لحد قرصين 4 مرات",
+     "quote":"Adults: 2 tablets four times daily. For the symptomatic relief of Irritable Bowel Syndrome, the recommended starting dose is 1 tablet three times daily, this can be increased up to 2 tablets four times daily if necessary.",
+     "src":"SmPC — Buscopan 10 mg Tablets (hyoscine butylbromide, emc UK)","url":"https://www.medicines.org.uk/emc/product/1775/smpc"},
+   "child":{"age":"6–12 سنة","minAgeYears":6,
+     "minAgeNote":"أقل من 6 سنين: مفيش جرعة مسجلة في النشرة — راجع الطبيب.",
+     "text":"قرص 10 مجم 3 مرات يوميًا",
+     "quote":"Children 6 - 12 years: 1 tablet three times daily.",
+     "src":"SmPC — Buscopan 10 mg Tablets (hyoscine butylbromide, emc UK)","url":"https://www.medicines.org.uk/emc/product/1775/smpc"}
+  }
+ },
+ "melatonin":{
+  "en":"Melatonin (immediate release)",
+  "unit":{
+   "child":{"age":"6–17 سنة","minAgeYears":6,
+     "minAgeNote":"أقل من 6 سنين: مفيش جرعة أقراص فورية الإفراج في BNFc — المرجع فيه جرعات للأطفال بس لأقراص مديدة الإفراج (Slenyto) وده شكل مختلف.",
+     "text":"1–2 مجم مرة يوميًا قبل النوم بـ30–60 دقيقة · يزيد لحد 5 مجم يوميًا (زيادة 1 مجم كل أسبوع) — للأرق المصاحب لفرط الحركة ونقص الانتباه (ADHD) بعد فشل إجراءات نظافة النوم، وتحت إشراف متخصص",
+     "foot":"جرعة ثابتة (مش بالوزن) — راجع النشرة · جرعات BNFc التانية (أرق بدء النوم، إعاقة تعلم) لأقراص مديدة الإفراج",
+     "quote":"Insomnia in patients with ADHD [where sleep hygiene measures have been insufficient] — By mouth using immediate-release medicines — Child 6–17 years: Initially 1–2 mg once daily, dose to be taken 30–60 minutes before bedtime, increased if necessary up to 5 mg once daily, dose to be taken 30–60 minutes before bedtime, dose to be increased in steps of 1 mg at weekly intervals.",
+     "src":"BNF for Children (NICE) — Melatonin: Indications and dose","url":"https://bnfc.nice.org.uk/drugs/melatonin/"}
+  }
+ },
+ "sofosbuvir":{
+  "en":"Sofosbuvir",
+  "unit":{
+   "adult":{"age":"كبار",
+     "text":"قرص 400 مجم مرة يوميًا مع الأكل · لازم مع أدوية تانية ضد فيروس سي (مش مونوثيرابي)",
+     "quote":"The recommended dose of Sovaldi in adults is one 400 mg tablet, taken orally, once daily with food (see section 5.2).",
+     "src":"SmPC — Sovaldi 400 mg film-coated tablets (sofosbuvir, emc UK)","url":"https://www.medicines.org.uk/emc/product/12361/smpc"},
+   "child":{"age":"3 سنين وفوق","minAgeYears":3,
+     "minAgeNote":"أقل من 3 سنين: السلامة والفاعلية مش متأسسة — مفيش بيانات.",
+     "text":"الجرعة للأطفال 3 سنين وفوق بالوزن حسب جدول 2 في النشرة — القرص 400 مجم للكبار؛ وفيه حبيبات فموية للأطفال اللي بيعانوا من البلع",
+     "foot":"الجرعة بالوزن (مش ثابتة) — راجع جدول 2 في النشرة",
+     "quote":"The recommended dose of Sovaldi in paediatric patients aged 3 years and above is based on weight (as detailed in Table 2). Sovaldi should be taken with food (see section 5.2).",
+     "src":"SmPC — Sovaldi 400 mg film-coated tablets (sofosbuvir, emc UK)","url":"https://www.medicines.org.uk/emc/product/12361/smpc"}
+  }
+ },
+ "isosorbide dinitrate":{
+  "en":"Isosorbide dinitrate",
+  "unit":{
+   "adult":{"age":"كبار ومسنين",
+     "text":"قرص أو قرصين 10 مجم (10–20 مجم) 3–4 مرات يوميًا",
+     "quote":"Adults and elderly patients — One or two tablets taken three or four times daily.",
+     "src":"SmPC — Isosorbide Dinitrate Tablets 10 mg (emc, UK)","url":"https://www.medicines.org.uk/emc/product/12899/smpc"}
+  }
  }
 };

@@ -23,6 +23,36 @@ const DS_CHILD_BLOCK = {
    src:"SmPC — Levofloxacin 500mg/100ml solution for infusion (emc, UK)",
    url:"https://www.medicines.org.uk/emc/product/14270/smpc"
   }
+ },
+ domperidone:{
+  text:"الفاعلية في الأطفال أقل من 12 سنة مش متثبتة — ومفيش جرعة للفئة 12 سنة وفوق اللي وزنها أقل من 35 كجم.",
+  quote:"The efficacy of Epzit in children less than 12 years of age has not been established (see section 5.1). The efficacy of Epzit in adolescents 12 years of age and older and weighing less than 35 kg has not been established.",
+  src:"SmPC — Domperidone 10 mg orodispersible tablets (Epzit, emc UK)",
+  url:"https://www.medicines.org.uk/emc/product/101741/smpc"
+ },
+ mebeverine:{
+  text:"مش موصى به في الأطفال والمراهقين أقل من 18 سنة — بيانات السلامة والفاعلية غير كافية.",
+  quote:"Mebeverine 135 mg film-coated tablets are not recommended for use in children and adolescents below 18 years, due to insufficient data on safety and efficacy.",
+  src:"SmPC — Mebeverine 135mg film-coated tablets (emc, UK)",
+  url:"https://www.medicines.org.uk/emc/product/2315/smpc"
+ },
+ gliclazide:{
+  text:"السلامة والفاعلية في الأطفال والمراهقين مش متأسسة — مفيش بيانات في الأطفال.",
+  quote:"The safety and efficacy of Gliclazide Krka in children and adolescents have not been established. No data are available in children.",
+  src:"SmPC — Gliclazide 60 mg modified-release tablets (Krka, emc UK)",
+  url:"https://www.medicines.org.uk/emc/product/14497/smpc"
+ },
+ tolterodine:{
+  text:"مش موصى به للأطفال — الفاعلية مش متثبتة في الأطفال.",
+  quote:"Efficacy of Tolterodine tartrate has not been demonstrated in children (see section 5.1). Therefore, Tolterodine tartrate is not recommended for children.",
+  src:"SmPC — Tolterodine Tartrate 2mg film-coated tablets (emc, UK)",
+  url:"https://www.medicines.org.uk/emc/product/3046/smpc"
+ },
+ 'isosorbide dinitrate':{
+  text:"السلامة والفاعلية في الأطفال مش متأسسة — مفيش جرعة أطفال.",
+  quote:"The safety and efficacy of Isosorbide Dinitrate Tablets 10 mg has not yet been established in children.",
+  src:"SmPC — Isosorbide Dinitrate Tablets 10 mg (emc, UK)",
+  url:"https://www.medicines.org.uk/emc/product/12899/smpc"
  }
 };
 window.DS_CHILD_BLOCK=Object.assign(window.DS_CHILD_BLOCK||{},DS_CHILD_BLOCK);
@@ -31,7 +61,11 @@ const DS_SYN = {acetaminophen:'paracetamol', albuterol:'salbutamol', acyclovir:'
   phytonadione:'phytomenadione', 'vitamin k1':'phytomenadione', cotrimoxazole:'sulfamethoxazole + trimethoprim',
   'co-trimoxazole':'sulfamethoxazole + trimethoprim', zinc:'zinc sulfate', cholecalciferol:'colecalciferol',
   'vitamin d3':'colecalciferol', 'vitamin a':'retinol', 'vitamin c':'ascorbic acid', 'vitamin b6':'pyridoxine',
-  'vitamin b1':'thiamin','b1':'thiamin','thiamine':'thiamin','thiamin':'thiamin', 'vitamin b2':'riboflavin','b2':'riboflavin','riboflavin':'riboflavin', 'vitamin b3':'niacin','b3':'niacin', 'vitamin b5':'pantothenic acid','b5':'pantothenic acid','pantothenic':'pantothenic acid', 'vitamin b7':'biotin','b7':'biotin', 'vitamin k':'vitamin k','vitamin k1':'vitamin k','vitamin k2':'vitamin k','phylloquinone':'vitamin k','phytonadione':'vitamin k', 'choline':'choline','manganese':'manganese','chromium':'chromium','molybdenum':'molybdenum', 'potassium':'potassium','phosphorus':'phosphorus','phosphate':'phosphorus','fluoride':'fluoride', chlorpheniramine:'chlorphenamine', chlorphenamine:'chlorphenamine', phenobarbitone:'phenobarbital', phenobarbitol:'phenobarbital', 'phenobarbitone sodium':'phenobarbital', frusemide:'furosemide', frusemide:'furosemide', lignocaine:'lidocaine', pethidine:'meperidine', rifampicin:'rifampicin', salbutamol:'salbutamol', beclomethasone:'beclometasone', oestradiol:'estradiol', amoxycillin:'amoxicillin', ampicilline:'ampicillin', erythromycine:'erythromycin'};
+  'vitamin b1':'thiamin','b1':'thiamin','thiamine':'thiamin','thiamin':'thiamin', 'vitamin b2':'riboflavin','b2':'riboflavin','riboflavin':'riboflavin', 'vitamin b3':'niacin','b3':'niacin', 'vitamin b5':'pantothenic acid','b5':'pantothenic acid','pantothenic':'pantothenic acid', 'vitamin b7':'biotin','b7':'biotin', 'vitamin k':'vitamin k','vitamin k1':'vitamin k','vitamin k2':'vitamin k','phylloquinone':'vitamin k','phytonadione':'vitamin k', 'choline':'choline','manganese':'manganese','chromium':'chromium','molybdenum':'molybdenum', 'potassium':'potassium','phosphorus':'phosphorus','phosphate':'phosphorus','fluoride':'fluoride', chlorpheniramine:'chlorphenamine', chlorphenamine:'chlorphenamine', phenobarbitone:'phenobarbital', phenobarbitol:'phenobarbital', 'phenobarbitone sodium':'phenobarbital', frusemide:'furosemide', frusemide:'furosemide', lignocaine:'lidocaine', pethidine:'meperidine', rifampicin:'rifampicin', salbutamol:'salbutamol', beclomethasone:'beclometasone', oestradiol:'estradiol', amoxycillin:'amoxicillin', ampicilline:'ampicillin', erythromycine:'erythromycin',
+  'melatonin 1 mg':'melatonin','melatonin 1mg':'melatonin','melatonin 2 mg':'melatonin','melatonin 2mg':'melatonin','melatonin 3 mg':'melatonin','melatonin 3mg':'melatonin','melatonin 5 mg':'melatonin','melatonin 5mg':'melatonin', melatonine:'melatonin',
+  'tolterodine l tartarate':'tolterodine','tolterodine tartrate':'tolterodine','tolterodine l-tartrate':'tolterodine',
+  'hyoscine-n-butyl':'hyoscine butylbromide','hyoscine n-butylbromide':'hyoscine butylbromide','hyoscine-n-butylbromide':'hyoscine butylbromide','hyoscine butylbromide':'hyoscine butylbromide',
+  'olmesartan medoxomil':'olmesartan'};
 function dsBaseActives(a){
   const out=[];
   for(const part of String(a||'').toLowerCase().split(/[+\/]/)){
@@ -829,6 +863,21 @@ function dsFormAgeIssue(row, ageMonths){
   if(er && ageMonths < 144) return 'الشكل مديد الإفراج/مغلف — مش مناسب للأطفال تحت 12 سنة (راجع النشرة).';
   return null;
 }
+// شكل مش فموي بشكل قاطع (لبوس/تحاميل/موضعي) — يمنع عرض جرعة فموية ثابتة
+function dsFormNotOral(row){
+  const f=String(row&&row.form||'').trim();
+  const n=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  if(/فموي|oral/i.test(f)) return null;
+  // نقط/قطرة فموية = شكل فموي مش موضعي
+  if(/^(نقط|قطرة|قطرات)$/.test(f) && !/عين|اذن|أذن|أنف|انف|eye|ear|nasal|ophthalmic|\botic\b/i.test(f+' '+n)) return null;
+  if(/oral (drops?|solution|suspension)/i.test(n) && !/eye|ear|ophthalmic|\botic\b|nasal/i.test(n)) return null;
+  const L='\\u0621-\\u064A\\u0640\\u0660-\\u0669';
+  const supp=new RegExp('(^|[^'+L+'])(لبوس|تحاميل|تحميلة|أقماع|اقماع)([^'+L+']|$)');
+  if(supp.test(f+' '+n)||/suppositor/i.test(f+' '+n)) return f||'لبوس/تحاميل';
+  if(/(^|[^a-z])(supp|supps)([^a-z]|$)/i.test(n)) return f||'لبوس/تحاميل';
+  try{ const no=dsNonOralForm(row); if(no) return no; }catch(e){}
+  return null;
+}
 function dsNonOralForm(row){
   const f=String(row.form||''), n=String(row.en||'')+' '+String(row.ar||'');
   if(/فموي|oral|عن طريق الفم/i.test(f)) return null;
@@ -863,15 +912,17 @@ window.dsPrePublish=function(){
       if(!childCov&&dsSuppFor(act)) childCov=true;
       if(!childCov){ const F=window.FDA_DOSE||{}; for(const bb of dsBaseActives(act)){ const k=DS_SYN[bb]||bb; if((F[k]&&F[k].child)||(F[bb]&&F[bb].child)){ childCov=true; break; } } }
       if(!childCov){ const BL=window.DS_CHILD_BLOCK||{}; for(const bb of dsBaseActives(act)){ if(BL[DS_SYN[bb]||bb]) childCov=true; } }
+      if(!childCov){ const B=window.BNF_DOSE||{}; const raw=String(act||'').toLowerCase().trim(); if(B[raw]&&((B[raw].unit&&B[raw].unit.child)||B[raw].child||B[raw].ageDose)) childCov=true; }
       if(!childCov){ const B=window.BNF_DOSE||{}; for(const bb of dsBaseActives(act)){ const e=B[DS_SYN[bb]||bb]; if(e&&((e.unit&&e.unit.child)||e.child||e.ageDose)) childCov=true; } }
       if(!adultCov){ const ad=dsAdultFor(act); if(ad) adultCov=true; }
+      if(!adultCov){ const B=window.BNF_DOSE||{}; const raw=String(act||'').toLowerCase().trim(); if(B[raw]&&B[raw].unit&&B[raw].unit.adult) adultCov=true; }
       if(!adultCov){ const B=window.BNF_DOSE||{}; for(const bb of dsBaseActives(act)){ const e=B[DS_SYN[bb]||bb]; if(e&&e.unit&&e.unit.adult) adultCov=true; } }
     }catch(e){}
     if(!childCov && !adultCov) continue;
     let hc='', ha='';
     if(childCov){ DS.mode='child'; try{ hc=dsResultHtml(row,dsWhoFor(act)); }catch(e){ hc='ERR'; } }
     if(adultCov){ DS.mode='adult'; try{ ha=dsResultHtml(row,null); }catch(e){ ha='ERR'; } }
-    const nonOral=(()=>{ try{ return !!dsNonOralForm(row); }catch(e){ return false; } })();
+    const nonOral=(()=>{ try{ return !!dsFormNotOral(row); }catch(e){ return false; } })();
     const routeNote=/مفيش جرعة حقن\/وريد/.test(hc);
     if(!nonOral){
       if(childCov && EMPTY.test(hc) && !routeNote) childMiss.push({i:i,en:row.en,active:act});
@@ -913,10 +964,12 @@ window.dsCoverage=function(){
       if(!child && who) child=true;
       if(!child && dsSuppFor(act)) child=true;
       if(!child){ const F=window.FDA_DOSE||{}; for(const b of dsBaseActives(act)){ const k=DS_SYN[b]||b; if((F[k]&&F[k].child)||(F[b]&&F[b].child)){ child=true; break; } } }
+      if(!child){ const B=window.BNF_DOSE||{}; const raw=String(act||'').toLowerCase().trim(); const e0=B[raw]; if(e0&&((e0.unit&&e0.unit.child)||e0.child||e0.ageDose)) child=true; }
       if(!child){ const B=window.BNF_DOSE||{}; for(const b of dsBaseActives(act)){ const k=DS_SYN[b]||b; const e=B[k]; if(e&&((e.unit&&e.unit.child)||e.child||e.ageDose)){ child=true; break; } } }
       if(!child){ const BL=window.DS_CHILD_BLOCK||{}; for(const b of dsBaseActives(act)){ if(BL[DS_SYN[b]||b]){ child=true; break; } } }
       if(!adult && parts.length>1){ const c=dsComboFor(act); adult=!!(c&&c.adult); }
       if(!adult){ const ad=dsAdultFor(act); if(ad) adult=true; }
+      if(!adult){ const B=window.BNF_DOSE||{}; const raw=String(act||'').toLowerCase().trim(); if(B[raw]&&B[raw].unit&&B[raw].unit.adult) adult=true; }
       if(!adult){ const B=window.BNF_DOSE||{}; for(const b of dsBaseActives(act)){ const e=B[DS_SYN[b]||b]; if(e&&e.unit&&e.unit.adult){ adult=true; break; } } }
       if(!adult){ const IV=window.IV_DOSE||{}; for(const b of dsBaseActives(act)){ if(IV[DS_SYN[b]||b]){ adult=true; break; } } }
       if(!child && !adult) textOnly=true;
@@ -1022,7 +1075,7 @@ function dsUnitHtml(row, B){
     ${other? `<div class="ds-ref">الفئة التانية (${esc(other.age)}): ${esc(other.text)} — بدّل التبويب فوق.</div>`:''}
     <div class="ds-src" style="margin-top:8px;">الجرعة منقولة حرفيًا من ${esc(c.src||'')} · <a href="${c.url||'#'}" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>
     <div class="ds-quote">${esc(c.quote||'')}</div>
-    <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">جرعة ثابتة (مش بالوزن) — راجع النشرة</span></div>`;
+    <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">${esc(c.foot||'جرعة ثابتة (مش بالوزن) — راجع النشرة')}</span></div>`;
 }
 function dsAgeDoseHtml(row, B){
   const c=B.ageDose||{};
@@ -1102,12 +1155,41 @@ function dsMontelukastLeaflet(row){
     <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
 }
 function dsIsInjectForm(row){
-  const f=[row&&row.form,row&&row.en,row&&row.ar].filter(Boolean).join(' ');
-  return /أمبول|امبول|فيال|حقن|وريد|عضل|vial|ampoule|infusion|injection|i\.v|\biv\b/i.test(f);
+  const form=String(row&&row.form||'').trim();
+  const en=String(row&&row.en||'').toLowerCase().replace(/i\.\s?v\.?/g,' iv ').replace(/i\.\s?m\.?/g,' im ').replace(/[.()\/]/g,' ');
+  const ar=String(row&&row.ar||'').toLowerCase();
+  const nm=en+' '+ar;
+  // 1) الشكل نفسه مكتوب فيه حقن/وريد/تسريب
+  if(/حقن|وريد|تسريب|infusion|injection|injectable|intravenous|intramuscular/i.test(form)) return true;
+  // 2) أشكال مش قابلة للحقن (الاسم ممكن يذكر أمبولات/حقن كعبوة — زي لوشن الشعر)
+  const NONINJ=/^(جل|إيمولجيل|ايمولجيل|كريم|مرهم|لوشن|بخاخ|سبراي|سبراى|شامبو|غسول|صابون|مرطب|لبوس|تحاميل|تحميلة|أقراص|اقراص|قرص|كبسولات|كبسولة|أكياس|اكياس|كيس|معلق|شراب|نقط|قطرة|قطرات|بودرة|ماسك|تونيك|محلول فموي|فموي)/i;
+  if(NONINJ.test(form)) return false;
+  // 3) نقط عين/أنف/أذن أو موضعي بالاسم = مش حقن
+  if(/نقط للعين|قطرة عين|قطرة للعين|نقط للأنف|قطرة أنف|نقط للأذن|قطرة أذن|eye drop|ear drop|nasal spray|nasal drop|ophthalmic|\botic\b|topical|lotion|shampoo|mouthwash|مضمضة/i.test(nm)) return false;
+  // 4) كلمات إنجليزي كاملة (مش substring — "iv" جوّه كلمة مش حقن)
+  if(/(^|\s)(iv|im|inj|injection|inf|infusion|vial|vials|ampoule|ampoules|amp|intravitreal|intravenous|intramuscular)(\s|$)/.test(en)) return true;
+  // 5) عربي بكلمات كاملة (عشان "هيدروكلوريد" و"أوريدال" و"فلوريد" مش "وريد")
+  if(/للحقن|الوريدي|وريدي|تسريب/.test(ar)) return true;
+  const toks=ar.replace(/[^\p{L}\p{N}]+/gu,' ').split(/\s+/).filter(Boolean);
+  const AR_INJ=new Set(['حقن','أمبول','امبول','أمبولات','امبولات','أمبولة','امبولة','فيال','فيالات']);
+  if(toks.some(t=>AR_INJ.has(t))) return true;
+  if(/^(أمبولات|امبولات|فيال|فيالات)$/.test(form)) return true;
+  return false;
+}
+// تركيز أي شكل سائل: من خانة التركيز أو من اسم الصنف (مجم/مل · مجم/5مل …) — بيرجع مجم لكل مل
+function dsConcOf(row){
+  const txt=(String(row&&row.strength||'')+' '+String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  let m=txt.match(/([\d.]+)\s*mg\s*\/\s*([\d.]+)\s*ml/);
+  if(m){ const a=parseFloat(m[1]),b=parseFloat(m[2]); if(a>0&&b>0) return Math.round(a/b*1000)/1000; }
+  m=txt.match(/([\d.]+)\s*mg\s*\/\s*ml/);
+  if(m){ const a=parseFloat(m[1]); if(a>0) return a; }
+  m=txt.match(/([\d.]+)\s*(?:mg|مجم)\s*(?:in|per|\/)\s*([\d.]+)\s*ml/);
+  if(m){ const a=parseFloat(m[1]),b=parseFloat(m[2]); if(a>0&&b>0) return Math.round(a/b*1000)/1000; }
+  return null;
 }
 function dsLevoCetHtml(row){
   const st=String(row.st||row.strength||'');
-  const mPerMl=(()=>{ const m=st.match(/([\d.]+)\s*mg\s*\/\s*([\d.]+)\s*ml/i); if(m) return parseFloat(m[1])/parseFloat(m[2]); const m2=st.match(/([\d.]+)\s*mg\s*\/\s*ml/i); if(m2) return parseFloat(m2[1]); return null; })();
+  const mPerMl=dsConcOf(row);
   const txt=[row.form,row.en,row.ar].filter(Boolean).join(' ');
   const liquid=/شراب|معلق|نقط|syrup|susp|drops|solution/i.test(txt);
   const ageM=(typeof dsAgeMonths==='function')?dsAgeMonths():null;
@@ -1278,12 +1360,28 @@ function dsResultHtml(row, who){
     if(_ad && DS.mode!=='adult') return dsAgeDoseHtml(row,_ad);
   }catch(e){}
   try{
-    const _bu=(()=>{ const B=window.BNF_DOSE||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].unit) return B[k]; } return null; })();
-    if(_bu){
+    const _bu=(()=>{ const B=window.BNF_DOSE||{}; const raw=String(row.active||'').toLowerCase().trim(); if(B[raw]&&B[raw].unit) return B[raw]; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].unit) return B[k]; } return null; })();
+    if(_bu && dsIngredientList(row.active).length<=1){
       if(dsIsInjectForm(row)){
         return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${DS.mode==='adult'?'الكبار':'الأطفال'} — ${esc(row.active||'')}</div>
           <div class="empty-state">مفيش جرعة حقن/وريد للمادة دي في المرجع — الجرعة اللي عندنا فموية.</div>
           <div class="ds-hint">الشكل اللي في إيدك ${esc(String(row.form||''))} — ممنوع نحوّل جرعة فموية لحقن. راجع النشرة.</div>`;
+      }
+      const _nf=dsFormNotOral(row);
+      if(_nf){
+        return `<div class="ds-dose-big" style="font-size:15px;">جرعة ${DS.mode==='adult'?'الكبار':'الأطفال'}</div>
+          <div class="empty-state">الشكل الصيدلي (${esc(_nf)}) مش فموي — مفيش جرعة فموية بتعرض ليه.</div>
+          <div class="ds-ref">الجرعة اللي في المرجع (${esc(_bu.en||row.active||'')}) للأشكال الفموية — راجع النشرة.</div>`;
+      }
+      const _uc=(DS.mode==='adult')? (_bu.unit.adult||null) : (_bu.unit.child||null);
+      if(_uc && _uc.minAgeYears!=null && DS.mode!=='adult'){
+        const _am=dsAgeMonths();
+        if(_am!=null && _am < _uc.minAgeYears*12){
+          return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.active||'')}</div>
+            <div class="empty-state">المرجع بيحدد الجرعة دي من سن ${esc(String(_uc.minAgeYears))} سنة وفوق — مفيش جرعة مسجلة تحت السن ده.</div>
+            <div class="ds-ref">${esc(_uc.minAgeNote||'راجع النشرة قبل أي استخدام.')}</div>
+            <div class="ds-src" style="margin-top:8px;">منقولة من ${esc(_uc.src||'')}${_uc.url? ' · <a href="'+_uc.url+'" target="_blank" rel="noopener">افتح الصفحة</a>':''}</div>`;
+        }
       }
       const h=dsUnitHtml(row,_bu); if(h) return h;
     }
@@ -1298,7 +1396,7 @@ function dsResultHtml(row, who){
       <div class="empty-state">غير مناسب لهذا السن</div>
       <div class="ds-ref">${esc(_iss)}</div>`; }
   }
-  const _no=dsNonOralForm(row);
+  const _no=dsFormNotOral(row);
   if(_no){
     const _lab = DS.mode==='adult'? 'جرعة الكبار':'جرعة الأطفال';
     const _src = who || (DS.mode==='adult'? dsAdultFor(row.active) : null);
