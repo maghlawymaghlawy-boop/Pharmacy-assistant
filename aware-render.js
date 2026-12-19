@@ -120,7 +120,7 @@
     let out=`${head}`;
     if(row.ind) out+=`<div class="dg-kv"><span>الاستطباب</span><b dir="ltr" style="font-weight:600;font-size:12px;text-align:left;unicode-bidi:isolate;">${esc(row.ind)}</b></div>`;
     out+=`<div class="dg-kv"><span>الجرعة في الجدول</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(row.dose)}</b></div>`;
-    if(cap) out+=`<div class="dg-kv"><span>السقف اليومي</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(row.max)}</b></div>`;
+    if(cap && row.mode!=='band') out+=`<div class="dg-kv"><span>السقف اليومي</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(row.max)}</b></div>`;
     if(row.mode==='band'){
       const arr=row.bandsArr||[];
       if(!kg){ out+=`<div class="ds-hint">اكتب الوزن عشان نختار نطاق الوزن المطبوع.</div>`; }
