@@ -708,6 +708,14 @@ function dsTextOnly(who, label){
     <div class="ds-ref">المادة دي لسه تحت المراجعة — مفيش حساب آلي. راجع النشرة.</div>
     <div class="ds-src" style="margin-top:6px;">${src}</div>`;
 }
+function dsMatAgeIssue(row, ageMonths){
+  if(ageMonths==null) return null;
+  const c=dsChildCfg(row.active)||{};
+  if(c.minAgeMonths==null && c.minAgeYears==null) return null;
+  const min=c.minAgeMonths!=null? c.minAgeMonths : c.minAgeYears*12;
+  if(ageMonths<min) return `المرجع بيحدد المادة دي من سن ${min>=12? (min/12)+' سنة' : min+' شهر'} وفوق — مفيش حساب آلي تحت السن ده. ${c.warn||''}`.trim();
+  return null;
+}
 function dsFormAgeIssue(row, ageMonths){
   if(ageMonths==null) return null;
   const f=String(row.form||''), nm=String(row.en||'');
@@ -717,7 +725,7 @@ function dsFormAgeIssue(row, ageMonths){
   const er=/(مديد|مغلف|retard|\bsr\b|\bxr\b|\ber\b|f\.c\.|sustained|extended)/i.test(f+' '+nm);
   if(liquid) return null;
   if(supp) return null;
-  if(tablet && ageMonths < 72) return er? 'الشكل ده أقراص مديدة الإفراج/مغلفة — مش مناسب للأطفال، استخدم شراب أو معلق (راجع النشرة).' : 'أقراص/كبسولات مش مناسبة تحت 6 سنين — استخدم شراب أو معلق من نفس المادة (راجع النشرة).';
+  if(tablet && ageMonths < 72) return er? 'الشكل ده أقراص مديدة الإفراج/مغلفة — مش مناسب للأطفال (راجع النشرة).' : 'أقراص/كبسولات مش مناسبة تحت 6 سنين — استخدم الشكل المناسب لنفس المادة لو متوفر (راجع النشرة).';
   if(er && ageMonths < 144) return 'الشكل مديد الإفراج/مغلف — مش مناسب للأطفال تحت 12 سنة (راجع النشرة).';
   return null;
 }
@@ -736,6 +744,10 @@ function dsNonOralForm(row){
 }
 function dsResultHtml(row, who){
   if(DS.mode==='child'){
+    const _ma=dsMatAgeIssue(row, dsAgeMonths());
+    if(_ma) return `<div class="ds-dose-big" style="font-size:17px;">الجرعة</div>
+      <div class="empty-state">غير مناسب لهذا السن</div>
+      <div class="ds-ref">${esc(_ma)}</div>`;
     const _iss=dsFormAgeIssue(row, dsAgeMonths());
     if(_iss) return `<div class="ds-dose-big" style="font-size:17px;">الجرعة</div>
       <div class="empty-state">غير مناسب لهذا السن</div>
