@@ -1149,6 +1149,23 @@ const DS_AH={
   src:"SmPC — Neoclarityn (desloratadine) 5 mg tablets / Oral Solution (emc, UK)",
   url:"https://www.medicines.org.uk/emc/product/6510/smpc"
  },
+ bilastine:{
+  liquid:null,
+  solid:{bands:[{minY:12,mg:20,label:'1 قرص 20 مجم · مرة يوميًا (قبل الأكل بساعة أو بعده بساعتين)'}],minY:12},
+  q:{adult:"Adults and adolescents (12 years of age and over) — 20 mg bilastine (1 tablet) once daily for the relief of symptoms of allergic rhinoconjunctivitis (SAR and PAR) and urticaria. The tablet should be taken one hour before or two hours after intake of food or fruit juice.",
+     no:"Bilastine 20 mg tablets are not recommended for children below 12 years of age."},
+  src:"SmPC — Bilastine 20 mg Tablets (emc, UK)",
+  url:"https://www.medicines.org.uk/emc/product/101237/smpc"
+ },
+ rupatadine:{
+  liquid:{conc:1,byKg:[{minKg:25,ml:5,mg:5},{minKg:10,ml:2.5,mg:2.5}],minY:2},
+  solid:{bands:[{minY:12,mg:10,label:'1 قرص 10 مجم · مرة يوميًا'}],minY:12},
+  q:{adult:"Adults and adolescents (over 12 years of age) — The recommended dose is 10 mg (one tablet) once a day, with or without food.",
+     c6:"Dosage in children weighing equal or more than 25 kg: 5 ml (5 mg of rupatadine) of oral solution once a day. Dosage in children weighing equal or more than 10 kg up to less than 25 kg: 2.5 ml (2.5 mg of rupatadine) of oral solution once a day.",
+     no:"Rupatadine 10 mg Tablets are not recommended for use in children below age 12. The administration of the oral solution to children aged under 2 years is not recommended due to the lack of data in this population."},
+  src:"SmPC — Rupatadine 10 mg Tablets / 1 mg/ml oral solution (emc, UK)",
+  url:"https://www.medicines.org.uk/emc/product/9888/smpc"
+ },
  fexofenadine:{
   liquid:null,
   solid:{bands:[{minY:12,mg:120,label:'1 قرص 120 مجم · مرة يوميًا قبل الأكل'},{minY:6,mg:30,label:'1 قرص 30 مجم · مرتين يوميًا'}],minY:6},
@@ -1168,7 +1185,7 @@ function dsAhHtml(row){
   const st=String(row.st||row.strength||'');
   const stMg=(()=>{ const m=st.match(/(\d+(?:\.\d+)?)\s*mg/i); return m?parseFloat(m[1]):null; })();
   const form=(liquid&&cfg.liquid)?cfg.liquid:cfg.solid;
-  const head=`<div class="ds-dose-big" style="font-size:17px;">جرعة ${act==='desloratadine'?'Desloratadine':'Fexofenadine'} — ${esc(st||'')}</div>`;
+  const head=`<div class="ds-dose-big" style="font-size:17px;">جرعة ${act.charAt(0).toUpperCase()+act.slice(1)} — ${esc(st||'')}</div>`;
   const src=`<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(cfg.src)} · <a href="${cfg.url}" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>`;
   const ageM=(typeof dsAgeMonths==='function')?dsAgeMonths():null;
   if(ageM===null) return head+`<div class="empty-state">اكتب السن عشان نختار الجرعة الصح.</div>`+src;
@@ -1179,7 +1196,14 @@ function dsAhHtml(row){
       <div class="dg-kv"><span>السن</span><b>${Math.round(ageY*10)/10} سنة</b></div>`+src+
       `<div class="ds-quote">${esc(cfg.q.no)}</div>`;
   }
-  const band=form.bands.find(b=>ageY>=b.minY)||form.bands[form.bands.length-1];
+  let band=null;
+  if(liquid && form.byKg){
+    const kg=(typeof dsWeight==='function'&&dsWeight().kg)||null;
+    if(kg!==null){ band=form.byKg.find(b=>kg>=b.minKg)||form.byKg[form.byKg.length-1]; }
+    else { return head+`<div class="empty-state">الشكل ده بيتحسب بالوزن — اكتب الوزن (كجم) عشان نختار الجرعة.</div>`+src; }
+  }
+  if(!band) band=(form.bands||[]).find(b=>ageY>=b.minY)||((form.bands||[])[form.bands.length-1]||null);
+  if(!band) return null;
   let body='', quote=cfg.q.adult;
   if(liquid && form.conc){
     body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">${band.ml}</span> مل · مرة يوميًا</div>
