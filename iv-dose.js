@@ -40,5 +40,39 @@ window.IV_DOSE={
    "src": "SmPC — Renapime 1 g powder for solution for injection/infusion (cefepime, emc UK)",
    "url": "https://www.medicines.org.uk/emc/product/9671/smpc"
   }
+ },
+ "linezolid": {
+  "adult": {
+   "text": "600 مجم كل 12 ساعة (الوريد أو الفم — نفس الجرعة) · أقصى مدة علاج 28 يوم",
+   "max": "28 يوم",
+   "quote": "The dose recommendation for the solution for infusion and the tablets/granules for oral suspension are identical and are as follows: Nosocomial pneumonia / Community acquired pneumonia / Complicated skin and soft tissue infections — 600 mg twice daily, 10-14 Consecutive days. The maximum treatment duration is 28 days.",
+   "src": "SmPC — Linezolid 2 mg/ml solution for infusion (emc, UK)",
+   "url": "https://www.medicines.org.uk/emc/product/5120/smpc"
+  },
+  "note": "السلامة والفاعلية تحت 18 سنة لسه مش مثبتة — «no recommendation on a posology can be made»",
+  "child": {
+   "text": "مفيش توصية بجرعة للأطفال (أقل من 18 سنة) في الـSmPC — راجع الطبيب",
+   "quote": "Paediatric population: The safety and efficacy of linezolid in children aged (< 18 years old) has not been established. Currently available data are described in section 4.8, 5.1, and 5.2 but no recommendation on a posology can be made.",
+   "src": "SmPC — Linezolid 2 mg/ml solution for infusion (emc, UK)",
+   "url": "https://www.medicines.org.uk/emc/product/5120/smpc"
+  }
+ },
+ "cetrorelix": {
+  "adult": {
+   "text": "فيال واحد 0.25 مجم مرة يوميًا كل 24 ساعة (بيتوصّل 0.21 مجم فعليًا)",
+   "max": "0.25 مجم/يوم",
+   "quote": "The contents of 1 vial are to be administered once daily, at 24 h intervals, either in the morning or in the evening. Each vial contains 0.25 mg of cetrorelix; however, due to losses during reconstitution and administration, only 0.21 mg can be administered.",
+   "src": "SmPC — Cetrotide 0.25 mg powder and solvent for solution for injection (emc, UK)",
+   "url": "https://www.medicines.org.uk/emc/product/1605/smpc"
+  }
+ },
+ "fosaprepitant": {
+  "adult": {
+   "text": "150 مجم بالتسريب الوريدي خلال 20–30 دقيقة في اليوم الأول، قبل الكيماوي بحوالي 30 دقيقة",
+   "max": "150 مجم/جرعة",
+   "quote": "The recommended dose is 150 mg administered as an infusion over 20-30 minutes on Day 1, initiated approximately 30 minutes prior to chemotherapy.",
+   "src": "SmPC — Fosaprepitant 150 mg powder for solution for infusion (emc, UK)",
+   "url": "https://www.medicines.org.uk/emc/product/100432/smpc"
+  }
  }
 };
