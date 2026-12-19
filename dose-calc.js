@@ -471,7 +471,7 @@ function dsComboStrengthBase(combo, row){
   }
   return null;
 }
-const DS_VERIFIED_COMBO = new Set(['amoxicillin|clavulanic acid','sulfamethoxazole|trimethoprim']);
+const DS_VERIFIED_COMBO = new Set((()=>{ const C=window.COMBO_DOSE||{}; return Object.keys(C).filter(k=>C[k] && (C[k].adult||C[k].child)); })());
 function dsComboHtml(row){
   const combo=dsComboFor(row.active);
   if(!combo) return null;
@@ -486,16 +486,27 @@ function dsComboHtml(row){
       <div class="ds-src">${d.src==='WHO2010'
         ? `الجرعة منقولة من WHO Model Formulary for Children 2010 — صفحة ${d.page} · <a href="${WHO_PDF}" target="_blank" rel="noopener">افتح المرجع (PDF)</a>`
         : `الجرعة منقولة من WHO Model Formulary 2008 — صفحة ${d.page} · <a href="${(window.WHO_ADULT_SRC||{}).url||''}" target="_blank" rel="noopener">افتح المرجع (PDF)</a>`}</div>
-      <div class="ds-quote">${esc(d.dose)}</div>
+      <div class="ds-quote">${esc(d.full||d.dose)}</div>
       ${combo.setid? `<div class="ds-src" style="margin-top:6px;">تركيب الشراب من ملصق DailyMed/openFDA · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${encodeURIComponent(combo.setid)}" target="_blank" rel="noopener">افتح الملصق</a></div>`:''}
       <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">حساب آلي — راجع النشرة</span></div>
     </div>`;
   if(DS.mode==='adult'){
     const ad=combo.adult;
+    if(ad.src==='openFDA'){
+      return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار — مركب</div>
+        <div class="ds-quote" style="margin-top:6px;">${esc(ad.dose)}</div>
+        <div class="ds-hint" style="margin-top:6px;">الجرعة دي من نشرة المنتج المركّب نفسه (${esc(combo.label||'')}) — مش مجموع جرعات المكوّنات.</div>
+        ${srcBtn(ad)}`;
+    }
     const seg=String(ad.dose).match(/(ADULT[^;]*?(?:;|$))/i);
     return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار — ${esc(combo.baseAr)}</div>
       <div class="ds-quote" style="margin-top:6px;">${esc(seg? seg[1] : String(ad.dose).replace(/^\(?\s*\d+(\.\d+)*\s*(,\s*\d+(\.\d+)*\s*)*\)?\s*/,'').replace(/^\d+\.\d+\s+/,'').replace(/^[•·]\s*/,'').slice(0,320))}</div>
       ${note}${srcBtn(ad)}`;
+  }
+  if(!combo.child){
+    return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — مركب</div>
+      <div class="empty-state">جرعة الأطفال للمركّب ده مش متوفرة في المصادر الرسمية — راجع النشرة.</div>
+      <div class="ds-ref">ممنوع نعرض جرعة الكبار على الأطفال${combo.adult? ' — جرعة الكبار موجودة في تبويب «كبير»':''}.</div>`;
   }
   const w=dsWeight();
   const ageM=dsAgeMonths();
