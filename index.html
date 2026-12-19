@@ -2193,7 +2193,7 @@ function dgActiveLabel(a){
 function dgFoot(){
   const b = dgBuilt() ? new Date(dgBuilt()+'T00:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}) : '';
   return `<div class="dg-foot">
-    <div>آخر تحديث للداتا: ${esc(b)} · ${DG_ROWS.length.toLocaleString('en-US')} صنف</div>
+    <div>${DG_ROWS.length ? ('آخر تحديث للداتا: '+esc(b)+' · '+DG_ROWS.length.toLocaleString('en-US')+' صنف') : 'بيتحمل كتالوج الأصناف…'}</div>
     <div>بيانات الأدوية من Egyptian Drug Database (eg-drugs) وداتا الصيدلية</div>
   </div>`;
 }
@@ -2774,6 +2774,6 @@ initApp();
 <script src="supp-dose.js?v=1"></script>
 <script src="combo-label.js?v=1"></script>
 <script>window.DS_PREVIEW=false;window.DG_DOSE_VIEW=false;</script>
-<script src="dose-calc.js?v=8"></script>
+<script src="dose-calc.js?v=9"></script>
 </body>
 </html>

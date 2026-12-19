@@ -244,7 +244,11 @@ function dsLoadData(){
   const next=(k)=>{
     if(k>=files.length){ window.__dsLoading=false;
       DG_ROWS=(window.DRUGS_DATA&&window.DRUGS_DATA.rows)?window.DRUGS_DATA.rows.concat(window.DRUGS_EXTRA||[]):DG_ROWS;
-      DG_IDX=null; if(window.DG_DOSE_VIEW||window.DS_PREVIEW) dsRender(); return; }
+      DG_IDX=null;
+      if(window.DG_DOSE_VIEW||window.DS_PREVIEW){ dsRender(); return; }
+      try{ const f=document.querySelector('.dg-foot'); if(f&&typeof dgFoot==='function') f.outerHTML=dgFoot(); }catch(e){}
+      try{ if(typeof dgState!=='undefined'&&dgState.q&&typeof dgRenderResults==='function') dgRenderResults(document); }catch(e){}
+      return; }
     const sc=document.createElement('script'); sc.src=files[k]; sc.onload=()=>next(k+1); sc.onerror=()=>{window.__dsLoading=false;};
     document.body.appendChild(sc);
   };
