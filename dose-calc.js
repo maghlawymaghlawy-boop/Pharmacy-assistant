@@ -2368,6 +2368,66 @@ function dsDicPotassiumHtml(row){
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
 }
 
+// ===== جنتاميسين حقن — Gentamicin 40mg/ml Solution for Injection or Infusion SmPC 4.2 (emc 2394) =====
+window.DS_GENT={
+  src:'Gentamicin 40mg/ml Solution for Injection or Infusion — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/2394/smpc',
+  lines:[
+    ['عدوى عامة','3–5 مجم/كجم/يوم مقسّمة حسب شدة العدوى — تتظبط على الاستجابة والوزن'],
+    ['عدوى شديدة','5 مجم/كجم/يوم مقسّمة كل 6 أو 8 ساعات'],
+    ['عدوى المسالك البولية','زي العدوى العامة · أو 160 مجم مرة واحدة يوميًا لو الكلى سليمة'],
+    ['كلى ضعيفة (تصفية الكرياتينين)','أكبر من 70: كل 8 ساعات · 30–70: كل 12 ساعة · 10–30: مرة يوميًا · 5–10: كل 48 ساعة · أقل من 5: بعد الغسيل']
+  ],
+  cap:'الجرعة مش رقم جاهز — بتتظبط على الوزن ووظايفة الكلى ومستوى الدواء في الدم',
+  extra:'مراقبة إجبارية: وظايفة الكلى + مستوى الدواء في الدم (القمة ≤ 10 مجم/لتر والقاع < 2 مجم/لتر) + السمع · في الجدول: 80 مجم للوزن 60 كجم وأكثر و60 مجم لأقل من كده',
+  quote:'Adults: Systemic infections: if renal function is not impaired, 3-5 mg/kg/day in divided doses according to severity of infection, adjusting according to clinical response and body weight. Serious infections: if renal function is not impaired, 5mg/kg daily in divided doses at six or eight hourly intervals. Urinary tract infections: as systemic infections. Or, if renal function is not impaired, 160mg once daily may be used.',
+  quote2:'Renal impairment: Gentamicin is excreted by simple glomerular filtration. In impaired renal function, the recommended daily dose has to be decreased and adjusted to the renal function. Nomograms are available for the calculation of the dose, which depends on the patient\'s age, weight, and renal function.',
+  quote3:'Assay of peak serum levels gives confirmation of adequacy of dosage and also serves to detect levels above 10mg/l, at which the possibility of ototoxicity should be considered. One hour concentrations of gentamicin should not exceed 10mg/l (but should reach 4mg/l), while the pre-dose trough concentration should be less than 2mg/l.',
+  kidBig:'حسب الوزن — 3–6 مجم/كجم/يوم',
+  kidCap:'من سنة وأكثر: 3–6 مجم/كجم/يوم جرعة واحدة (أو 2) · من شهر لسنة: 4.5–7.5 مجم/كجم/يوم · حديثي الولادة: 4–7 مجم/كجم/يوم جرعة واحدة',
+  kidExtra:'الجرعة في الأطفال بتتحسب على الوزن، وبتتظبط على وظايفة الكلى ومستوى الدواء في الدم.',
+  kidQuote:'Paediatric Patients: The daily dose recommended in children (aged 1 year and above) and adolescents with normal renal function, is 3-6 mg/kg body weight per day as 1 single dose (preferred) or up to 2 single doses. The daily dose in infants after the first month of life is 4.5-7.5 mg/kg body weight per day as 1 single dose (preferred) or up to 2 single doses. The daily dose in neonates is 4-7 mg/kg body weight per day.'
+};
+function dsIsGentInj(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/gentamicin/.test(a)) return false;
+  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
+  const fam=(typeof dsFormFam==='function')? dsFormFam(row) : '';
+  if(fam!=='inj') return false;
+  const t=String(row&&row.form||'')+' '+String(row&&row.en||'').toLowerCase();
+  if(/قطرة|نقط|drops|eye|ear|ophthalm|otic|مرهم|ointment|كريم|cream|جل|gel|بخاخ|spray/i.test(t)) return false;
+  return true;
+}
+function dsGentHtml(row){
+  if(!dsIsGentInj(row)) return null;
+  const d=window.DS_GENT;
+  const isChild=(DS.mode!=='adult');
+  if(isChild){
+    return '<div class="ds-dose-big" style="font-size:19px;">'+esc(d.kidBig)+'</div>'+
+      '<div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">'+esc(d.kidCap)+'</b></div>'+
+      '<div class="ds-hint">'+esc(d.kidExtra)+'</div>'+
+      '<div class="ds-ref">حقن (وريد/عضل) — مضاد حيوي أمينوجليكوزيد.</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الأطفال · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>'+
+      '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  const rows=d.lines.map(function(x){
+    return '<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #dfe6e2;">'+
+      '<div style="flex:0 0 42%;font-size:13px;color:#3d5a4c;font-weight:600;">'+esc(x[0])+'</div>'+
+      '<div style="flex:1;font-size:14.5px;font-weight:700;color:#0d6b45;" dir="auto">'+esc(x[1])+'</div></div>';
+  }).join('');
+  return '<div class="ds-dose-big" style="font-size:17px;margin-bottom:2px;">الجرعة بالوزن — حسب الاستطباب ووظايفة الكلى</div>'+
+    '<div style="margin-top:4px;">'+rows+'</div>'+
+    '<div class="dg-kv" style="margin-top:8px;"><span>أقصى جرعة</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">حقن (وريد/عضل) — مضاد حيوي أمينوجليكوزيد.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الكبار · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote2)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote3)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
 function dsResultHtml(row, who){ const _h=dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
@@ -2451,6 +2511,8 @@ function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
+  // جنتاميسين حقن — SmPC 4.2 (emc)
+  try{ const _gn=dsGentHtml(row); if(_gn) return _gn; }catch(e){}
   // ديكلوفيناك بوتاسيوم فموي — SmPC 4.2 (emc)
   try{ const _dp=dsDicPotassiumHtml(row); if(_dp) return _dp; }catch(e){}
   // ميترونيدازول أقراص — SmPC 4.2 (emc)
