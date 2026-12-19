@@ -994,7 +994,7 @@ function dsConcLine(mgPerMl, ml, mg, mlLo, mgLo){
   if(!(mgPerMl>0) || !(ml>0)) return '';
   const c=Math.round(mgPerMl*10)/10;
   const m=Math.round(mg*10)/10;
-  const mlTxt=(mlLo && mlLo!==ml)? (mlLo+'–'+ml) : String(ml);
+  const mlTxt=(mlLo && mlLo!==ml)? (Number(mlLo)<Number(ml)? (mlLo+'–'+ml) : (ml+'–'+mlLo)) : String(ml);
   const mgTxt=(mgLo && mgLo!==mg)? (Math.round(mgLo*10)/10+'–'+m) : String(m);
   return `<div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;">التركيز ${c} مجم/مل — <span dir="ltr" style="unicode-bidi:isolate;">${mlTxt}</span> مل = <span dir="ltr" style="unicode-bidi:isolate;">${mgTxt}</span> مجم</div>`;
 }
@@ -1021,6 +1021,8 @@ function dsLiquidFirst(html, isLiquid){
   return out;
 }
 function dsProductsHtml(row, mg, times, mgLo){
+  // ضمان الترتيب: الرقم الأصغر الأول في أي مدى (كان بيطلع معكوس 9–4.5)
+  if(mgLo!=null && mgLo!=='' && isFinite(mgLo) && isFinite(mg) && Number(mgLo)>Number(mg)){ const _sw=mg; mg=mgLo; mgLo=_sw; }
   const _t=times||null;
   const _timesTxt=_t? (_t>1? _t+' مرات يوميًا' : 'مرة يوميًا') : null;
   const isLiquid = /شراب|معلق|نقط|قطرة|محلول/.test(String(row.form||''));
