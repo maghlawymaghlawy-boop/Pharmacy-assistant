@@ -854,7 +854,7 @@ function dsFormAgeIssue(row, ageMonths){
   if(ageMonths==null) return null;
   const f=String(row.form||''), nm=String(row.en||'');
   const liquid=/شراب|معلق|نقط|محلول|قطرة فموية/i.test(f);
-  const tablet=/أقراص|اقراص|قرص|كبسول|tab|cap/i.test(f+nm);
+  const tablet=/أقراص|اقراص|قرص|كبسول/i.test(f+nm) || /(^|[^a-z])(tab|tabs|tablet|tablets|cap|caps|capsule|capsules)([^a-z]|$)/i.test(f+' '+nm);
   const supp=/لبوس|تحاميل/i.test(f);
   const er=/(مديد|مغلف|retard|\bsr\b|\bxr\b|\ber\b|f\.c\.|sustained|extended)/i.test(f+' '+nm);
   if(liquid) return null;
