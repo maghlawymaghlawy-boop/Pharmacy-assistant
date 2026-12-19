@@ -1607,8 +1607,12 @@ function dsIsDicloNaIR(row){
   const f=String(row&&row.form||'')+' '+String(row&&row.en||'').toLowerCase();
   if(/retard|prolong|sr\b|xr\b|slow release|extended release|modified release/i.test(f)) return false;
   if(/لبوس|تحاميل|suppositor|كريم|مرهم|جل|gel|أمبول|امبول|vial|ampoule|حقن|injection|infusion|قطرة|drops|نقط|لوشن|lotion/i.test(f)) return false;
-  const st=String(row&&row.strength||'').toLowerCase();
-  const m=st.match(/(\d+(?:[.,]\d+)?)\s*mg/);
+  let st=String(row&&row.strength||'').toLowerCase();
+  let m=st.match(/(\d+(?:[.,]\d+)?)\s*mg/);
+  if(!m){ // التركيز ممكن يكون في الاسم بس
+    const nm=String(row&&row.en||'').toLowerCase();
+    m=nm.match(/(\d+(?:[.,]\d+)?)\s*mg/);
+  }
   const mg=m? parseFloat(m[1].replace(',','.')) : null;
   if(mg===null) return false;
   if(!(Math.abs(mg-25)<0.01 || Math.abs(mg-50)<0.01)) return false;
