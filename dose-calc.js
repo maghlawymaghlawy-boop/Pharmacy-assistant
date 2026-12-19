@@ -1704,6 +1704,49 @@ try{
   }
 }catch(e){}
 
+// ===== أسيتيل سيستايين 600 مجم فموي — NACSYS 600mg Effervescent Tablets SmPC 4.2 (emc 8576) =====
+window.DS_ACETYLCYS600={
+  src:'NACSYS 600 mg Effervescent Tablets — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/8576/smpc',
+  big:'قرص فوار واحد (600 مجم) مرة واحدة يوميًا',
+  cap:'مرة واحدة في اليوم',
+  extra:'يُذاب القرص في نص كوباية ماء ويُشرب فورًا · للمرضى اللي عندهم كحة ضعيفة يُفضّل الصباح.',
+  quote:'Adults: 1 effervescent tablet of 600 mg once daily. Dissolve NACSYS 600 mg effervescent tablets in half a glass of water. This produces a solution that may be consumed immediately.',
+  kidNote:'الفاعلية والسلامة مش متأسسة في الأطفال 2 سنة وأكثر — فيه أشكال تانية من الأسيتيل سيستايين أنسب للأطفال.',
+  kidQuote:'Children older than 2 years of age and adolescents: The safety and efficacy is not established in children aged 2 years and older and adolescents. Other forms and strengths of Acetylcysteine are more suitable for children >2 and adolescents.'
+};
+function dsIsAcetylcys600Oral(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/acetylcysteine/.test(a)) return false;
+  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
+  const f=String(row&&row.form||''), n=String(row&&row.en||'').toLowerCase();
+  const t=f+' '+n;
+  if(/nebuli|inhal|بخاخ|فيال|أمبول|امبول|vial|ampoule|i\.v\.?|\biv\b|i\.m\.?|\bim\b|inject|infusion|\binf\b|inf\.|وريد|حقن/i.test(t)) return false;
+  const st=(String(row&&row.strength||'')+' '+n).toLowerCase();
+  if(!/600\s*mg/.test(st)) return false;
+  // أقراص فوارة / أكياس / كبسولات فموية
+  if(!/فوار|effervesc|أقراص|اقراص|\btabs?\b|tablet|sachet|أكياس|اكياس|كبسول|capsul/i.test(t)) return false;
+  return true;
+}
+function dsAcetylcys600Html(row){
+  if(!dsIsAcetylcys600Oral(row)) return null;
+  const d=window.DS_ACETYLCYS600; if(!d) return null;
+  if(DS.mode==='adult'){
+    return '<div class="ds-dose-big" style="font-size:19px;">'+esc(d.big)+'</div>'+
+      '<div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
+      '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+      '<div class="ds-ref">مذيب للبلغم (موكوليتيك) — للاستخدام بالفم فقط.</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الكبار · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+      '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
+    '<div class="empty-state">'+esc(d.kidNote)+'</div>'+
+    '<div class="ds-ref">مفيش جرعة أطفال معتمدة للشكل ده — جرعة الكبار متعرضش على الأطفال.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(d.kidQuote)+'</div>';
+}
+
 function dsResultHtml(row, who){ return dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
@@ -1805,6 +1848,8 @@ function dsResultHtmlRaw(row, who){
   }catch(e){}
   try{ if(dsIsMeteredSalbutamol100(row)){ const _si=dsSalbInhalerHtml(row); if(_si) return _si; } }catch(e){}
   try{ if(dsIsAcetylcys200Sachet(row)){ const _ac=dsAcetylcys200Html(row); if(_ac) return _ac; } }catch(e){}
+  // أسيتيل سيستايين 600 مجم فموي (فوار/أكياس/كبسولات) — NACSYS SmPC 4.2
+  try{ const _a6=dsAcetylcys600Html(row); if(_a6) return _a6; }catch(e){}
   try{ const _ah=dsAhHtml(row); if(_ah) return _ah; }catch(e){}
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _h=dsMontelukastLeaflet(row); if(_h) return _h; } }catch(e){}
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('levocetirizine')>=0){ const _h=dsLevoCetHtml(row); if(_h) return _h; } }catch(e){}
