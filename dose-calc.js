@@ -2110,6 +2110,67 @@ function dsFormFix(html, row){
   return s;
 }
 
+// ===== كاربامازيبين أقراص — Tegretol 200mg Tablets SmPC 4.2 (emc 7845) =====
+window.DS_CARBA={
+  src:'Tegretol 200mg Tablets — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/7845/smpc',
+  lines:[
+    ['الصرع','يبدأ 100–200 مجم مرة أو مرتين يوميًا ويزيد بالتدريج · المعتاد 800–1200 مجم/يوم'],
+    ['ألم العصب الخامس','يبدأ 200–400 مجم/يوم ويزيد لحد ما الألم يخف · المعتاد 200 مجم 3–4 مرات'],
+    ['الوقاية من نوبة الهوس/الاكتئاب (لما الليثيوم ميفيدش)','يبدأ 400 مجم/يوم · المعتاد 400–600 مجم/يوم']
+  ],
+  cap:'السقف: 2000 مجم/يوم في الصرع · 1200 مجم/يوم في ألم العصب الخامس · 1600 مجم/يوم في الوقاية الوجدانية',
+  extra:'بيتبلع مع شوية ماء (مع الأكل أو بعده) · ممنوع يتوقف فجأة — لازم ينزّل بالتدريج · قياس مستوى الدواء في الدم بيساعد في ضبط الجرعة · لو الصنف CR/XR/SR (ممتد المفعول) يُبلع كامل ومش يتكسر',
+  quote:'Epilepsy — Adults: It is advised that with all formulations of Tegretol, a gradually increasing dosage scheme is used and this should be adjusted to suit the needs of the individual patient. Tegretol should be taken in a number of divided doses although initially 100-200mg once or twice daily is recommended. This may be followed by a slow increase until the best response is obtained, often 800-1200mg daily. In some instances, 1600mg or even 2000mg daily may be necessary.',
+  quote2:'Trigeminal neuralgia — Slowly raise the initial dosage of 200-400mg daily until freedom from pain is achieved (normally at 200mg 3-4 times daily). In the majority of patients a dosage of 200mg 3 or 4 times a day is sufficient to maintain a pain free state. In some instances, doses of 1600mg Tegretol daily may be needed. However, once the pain is in remission, the dosage should be gradually reduced to the lowest possible maintenance level. Maximum recommended dose is 1200mg/day.',
+  quote3:'For the prophylaxis of manic depressive psychosis in patients unresponsive to lithium therapy: Initial starting dose of 400mg daily, in divided doses, increasing gradually until symptoms are controlled or a total of 1600mg given in divided doses is reached. The usual dosage range is 400-600mg daily, given in divided doses.',
+  kidBig:'10–20 مجم/كجم/يوم مقسّمة على جرعات',
+  kidCap:'6–15 سنة: السقف 1000 مجم/يوم · أكبر من 15 سنة: 1200 مجم/يوم · أقل من 6 سنوات: 35 مجم/كجم/يوم',
+  kidExtra:'الأقراص مش موصى بيها للأطفال الصغيرين جدًا — استخدم الشكل المناسب لسن الطفل.',
+  kidQuote:'Paediatric population: Usual dosage 10-20mg/kg bodyweight daily taken in several divided doses. Maximum recommended dose — Up to 6 years of age: 35mg/kg/day; 6 to15 years of age: 1000mg/day; >15 years of age: 1200mg/day. Tegretol tablets are not recommended for very young children.'
+};
+function dsIsCarbaTab(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/carbamazepine/.test(a)) return false;
+  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
+  // أقراص بس (عادي/ممتد) — الشراب والمعلق واللبوس بره القاعدة
+  const fam=(typeof dsFormFam==='function')? dsFormFam(row) : '';
+  if(fam!=='tab' && fam!=='efftab') return false;
+  const t=String(row&&row.form||'')+' '+String(row&&row.en||'').toLowerCase();
+  if(/شراب|syrup|معلق|susp|لبوس|تحاميل|suppositor|قطرة|نقط|drops|حقن|injection|أمبول|vial/i.test(t)) return false;
+  return true;
+}
+function dsCarbaHtml(row){
+  if(!dsIsCarbaTab(row)) return null;
+  const d=window.DS_CARBA;
+  const isChild=(DS.mode!=='adult');
+  const am=isChild?((typeof dsAgeMonths==='function')?dsAgeMonths():null):null;
+  if(isChild){
+    return '<div class="ds-dose-big" style="font-size:19px;">'+esc(d.kidBig)+'</div>'+
+      '<div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">'+esc(d.kidCap)+'</b></div>'+
+      '<div class="ds-hint">'+esc(d.kidExtra)+'</div>'+
+      '<div class="ds-ref">أقراص فموية — مضاد للصرع.</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الأطفال · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>'+
+      '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  const rows=d.lines.map(function(x){
+    return '<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #dfe6e2;">'+
+      '<div style="flex:0 0 42%;font-size:13px;color:#3d5a4c;font-weight:600;">'+esc(x[0])+'</div>'+
+      '<div style="flex:1;font-size:15px;font-weight:700;color:#0d6b45;" dir="auto">'+esc(x[1])+'</div></div>';
+  }).join('');
+  return '<div class="ds-dose-big" style="font-size:17px;margin-bottom:2px;">الجرعة بتزيد بالتدريج — حسب الاستطباب</div>'+
+    '<div style="margin-top:4px;">'+rows+'</div>'+
+    '<div class="dg-kv" style="margin-top:8px;"><span>أقصى جرعة</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">أقراص فموية — مضاد للصرع (كاربامازيبين).</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الكبار · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote2)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote3)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
 function dsResultHtml(row, who){ const _h=dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
@@ -2193,6 +2254,8 @@ function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
+  // كاربامازيبين أقراص — SmPC 4.2 (emc)
+  try{ const _cb=dsCarbaHtml(row); if(_cb) return _cb; }catch(e){}
   // بيسوبرولول أقراص — SmPC 4.2 (emc)
   try{ const _bs=dsBisoHtml(row); if(_bs) return _bs; }catch(e){}
   // فلوكونازول 150 مجم كبسولات — SmPC 4.2 (emc)
