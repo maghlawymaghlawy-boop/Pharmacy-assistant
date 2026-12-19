@@ -941,8 +941,24 @@ function dsNonDrugHtml(row){
     <div class="empty-state">الصنف ده مستلزم/مستحضر تجميلي (${esc(row.form||'شكل غير محدد')}) — مفيش جرعة دوائية ليه.</div>
     <div class="ds-ref">الشكل المسجل: ${esc(row.form||'غير محدد')} · المادة الفعالة غير محددة في الكتالوج.</div>`;
 }
+function dsUnitHtml(row, B){
+  const c=(DS.mode==='adult')? B.unit.adult : B.unit.child;
+  if(!c) return null;
+  const other=(DS.mode==='adult')? B.unit.child : B.unit.adult;
+  return `<div class="ds-dose-big" style="font-size:17px;">الجرعة — ${esc(B.en||row.active||'')}</div>
+    <div class="dg-kv"><span>الفئة</span><b>${esc(c.age||'')}</b></div>
+    <div class="ds-quote" style="margin-top:8px;font-size:14px;font-weight:700;">${esc(c.text)}</div>
+    ${other? `<div class="ds-ref">الفئة التانية (${esc(other.age)}): ${esc(other.text)} — بدّل التبويب فوق.</div>`:''}
+    <div class="ds-src" style="margin-top:8px;">الجرعة منقولة حرفيًا من ${esc(c.src||'')} · <a href="${c.url||'#'}" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>
+    <div class="ds-quote">${esc(c.quote||'')}</div>
+    <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">جرعة ثابتة (مش بالوزن) — راجع النشرة</span></div>`;
+}
 function dsResultHtml(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
+  try{
+    const _bu=(()=>{ const B=window.BNF_DOSE||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].unit) return B[k]; } return null; })();
+    if(_bu){ const h=dsUnitHtml(row,_bu); if(h) return h; }
+  }catch(e){}
   if(DS.mode==='child'){
     const _ma=dsMatAgeIssue(row, dsAgeMonths());
     if(_ma){ dsLogMiss(row,'child','age'); return `<div class="ds-dose-big" style="font-size:17px;">الجرعة</div>

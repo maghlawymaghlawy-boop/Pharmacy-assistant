@@ -1,6 +1,18 @@
 // جرعات من مراجع رسمية مطبوعة غير WHO/openFDA (BNF for Children — NICE) — اقتباس حرفي + رابط الصفحة.
 // كل رقم هنا منقول حرفيًا؛ أي مادة مش موجودة = مفيش رقم.
 window.BNF_DOSE={
+ "bacterial lysate":{
+  "en":"Broncho-Vaxom (bacterial lysate)",
+  "unit":{
+   "child":{"age":"6 شهور – 12 سنة","text":"1 كيس/كبسولة 3.5 مجم يوميًا على الريق — 10 أيام متتالية شهريًا لمدة 3 شهور متتالية",
+     "quote":"Deti od 6 mesiacov do 12 rokov: 1 tvrdá kapsula 3,5 mg denne nalačno po dobu 10 po sebe nasledujúcich dní počas troch po sebe idúcich mesiacov.",
+     "src":"SÚKL — SPC BRONCHO-VAXOM","url":"https://www.adc.sk/databazy/produkty/spc/broncho-vaxom-pre-dospelych-261500.html"},
+   "adult":{"age":"12 سنة وأكثر","text":"1 كبسولة 7 مجم يوميًا على الريق — 10 أيام متتالية شهريًا لمدة 3 شهور متتالية",
+     "quote":"Dospelí a deti staršie ako 12 rokov: 1 tvrdá kapsula 7 mg denne nalačno po dobu 10 po sebe nasledujúcich dní počas troch po sebe idúcich mesiacov.",
+     "src":"SÚKL — SPC BRONCHO-VAXOM","url":"https://www.adc.sk/databazy/produkty/spc/broncho-vaxom-pre-dospelych-261500.html"}
+  }
+ },
+
  "chloral hydrate":{
   "en":"Chloral hydrate",
   "child":{
