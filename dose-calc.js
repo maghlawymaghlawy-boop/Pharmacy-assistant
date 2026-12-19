@@ -1018,7 +1018,8 @@ function dsMontelukastLeaflet(row){
     else { body=`<div class="ds-dose-big" style="font-size:16px;">استخدم قرص 10 مجم مرة يوميًا مساءً</div><div class="ds-hint">الجرعة للسن ده 10 مجم — الشكل اللي في إيدك مش 10 مجم.</div>`; }
     quote=L1;
   } else if(ageY>=2){
-    if(Math.abs(have-10)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">½</span> قرص 10 مجم (= 5 مجم) · مرة يوميًا مساءً</div>`; }
+    if(Math.abs(have-10)<0.01 && ageY>=6){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">½</span> قرص 10 مجم (= 5 مجم) · مرة يوميًا مساءً</div>`; }
+    else if(Math.abs(have-10)<0.01){ body=`<div class="ds-dose-big" style="font-size:16px;">استخدم قرص مضغ 5 مجم مرة يوميًا مساءً</div><div class="ds-hint">½ قرص 10 مجم مش مذكور في النشرة للفئة دي.</div>`; }
     else if(Math.abs(have-5)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص مضغ 5 مجم · مرة يوميًا مساءً</div>`; }
     else { body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> كيس ${esc(String(have))} مجم · مرة يوميًا مساءً</div>`; }
     quote=(ageY>=6)? L2 : L3;
