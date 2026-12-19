@@ -1144,7 +1144,14 @@ function dsResultHtml(row, who){
   }catch(e){}
   try{
     const _bu=(()=>{ const B=window.BNF_DOSE||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].unit) return B[k]; } return null; })();
-    if(_bu){ const h=dsUnitHtml(row,_bu); if(h) return h; }
+    if(_bu){
+      if(dsIsInjectForm(row)){
+        return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${DS.mode==='adult'?'الكبار':'الأطفال'} — ${esc(row.active||'')}</div>
+          <div class="empty-state">مفيش جرعة حقن/وريد للمادة دي في المرجع — الجرعة اللي عندنا فموية.</div>
+          <div class="ds-hint">الشكل اللي في إيدك ${esc(String(row.form||''))} — ممنوع نحوّل جرعة فموية لحقن. راجع النشرة.</div>`;
+      }
+      const h=dsUnitHtml(row,_bu); if(h) return h;
+    }
   }catch(e){}
   if(DS.mode==='child'){
     const _ma=dsMatAgeIssue(row, dsAgeMonths());
