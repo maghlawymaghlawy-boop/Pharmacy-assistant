@@ -2303,6 +2303,71 @@ function dsMetroHtml(row){
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
 }
 
+// ===== ديكلوفيناك بوتاسيوم فموي — Voltarol Rapid 50 mg Tablets SmPC 4.2 (emc 4333) =====
+window.DS_DICP={
+  src:'Voltarol Rapid 50 mg Tablets (diclofenac potassium) — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/4333/smpc',
+  lines:[
+    ['ألم أو التهاب عادي','100–150 مجم/يوم مقسّمة على مرتين أو 3 · الحالات الأخف: 75–100 مجم/يوم'],
+    ['الصداع النصفي (الشقيقة)','50 مجم أول ما تحس بالنوبة · ولو مفيش تحسن بعد ساعتين: 50 مجم كمان · جرعات إضافية كل 4–6 ساعات']
+  ],
+  cap:'السقف: 150 مجم/يوم في الألم العادي · 200 مجم/يوم في الشقيقة',
+  extra:'بيتبلع مع ماء، يفضّل مع الأكل أو بعده · أقل جرعة لأقل مدة · ممنوع في فشل القلب أو الكلى أو الكبد وقصور الشريان التاجي',
+  quote:'Adults: The recommended daily dose is 100-150mg in two or three divided doses. For milder cases, 75-100 mg daily in two or three divided doses is usually sufficient.',
+  quote2:'In migraine an initial dose of 50 mg should be taken at the first signs of an impending attack. In cases where relief 2 hours after the first dose is not sufficient, a further dose of 50 mg may be taken. If needed, further doses of 50 mg may be taken at intervals of 4-6 hours, not exceeding a total dose of 200 mg per day.',
+  quote3:'Undesirable effects may be minimised by using the lowest effective dose for the shortest duration necessary to control symptoms. It is recommended that the tablets be taken with fluid, preferably with or after food.',
+  kidBig:'للكبار والأطفال أكبر من 14 سنة',
+  kidCap:'أكبر من 14 سنة: 75–100 مجم/يوم مقسّمة على مرتين أو 3 · أقل من 14 سنة: مش موصى بيه',
+  kidExtra:'استخدام الدواء في نوبات الشقيقة عند الأطفال مش متأسس في المصدر.',
+  kidQuote:'Paediatrics: For children over 14 years of age, the recommended daily dose is 75-100 mg in two or three divided doses. Voltarol Rapid tablets are not recommended for children under 14 years of age. The use of Voltarol Rapid (all forms) in migraine attacks has not been established in children.'
+};
+function dsIsDicPotassium(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/diclofenac\s+potassium/.test(a)) return false;
+  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
+  const fam=(typeof dsFormFam==='function')? dsFormFam(row) : '';
+  if(!(fam==='tab'||fam==='efftab'||fam==='caps'||fam==='sachet')) return false;
+  const t=String(row&&row.form||'')+' '+String(row&&row.en||'').toLowerCase();
+  if(/لبوس|تحاميل|suppositor|أمبول|امبول|amp|فيال|vial|حقن|injection|جل|gel|emulgel|كريم|cream|مرهم|ointment|قطرة|نقط|drops|لاصق|patch/i.test(t)) return false;
+  return true;
+}
+function dsDicPotassiumHtml(row){
+  if(!dsIsDicPotassium(row)) return null;
+  const d=window.DS_DICP;
+  const isChild=(DS.mode!=='adult');
+  const am=isChild?((typeof dsAgeMonths==='function')?dsAgeMonths():null):null;
+  if(isChild && (am==null || am<168)){
+    return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
+      '<div class="empty-state">مش موصى بيه للأطفال أقل من 14 سنة</div>'+
+      '<div class="ds-ref">الجرعات فوق للكبار وأكبر من 14 سنة بس.</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>';
+  }
+  if(isChild){
+    return '<div class="ds-dose-big" style="font-size:19px;">'+esc(d.kidBig)+'</div>'+
+      '<div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">'+esc(d.kidCap)+'</b></div>'+
+      '<div class="ds-hint">'+esc(d.kidExtra)+'</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>'+
+      '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  const rows=d.lines.map(function(x){
+    return '<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #dfe6e2;">'+
+      '<div style="flex:0 0 40%;font-size:13px;color:#3d5a4c;font-weight:600;">'+esc(x[0])+'</div>'+
+      '<div style="flex:1;font-size:15px;font-weight:700;color:#0d6b45;" dir="auto">'+esc(x[1])+'</div></div>';
+  }).join('');
+  return '<div class="ds-dose-big" style="font-size:17px;margin-bottom:2px;">الجرعة حسب الاستطباب</div>'+
+    '<div style="margin-top:4px;">'+rows+'</div>'+
+    '<div class="dg-kv" style="margin-top:8px;"><span>أقصى جرعة</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">أقراص/كبسولات/أكياس فموية — مضاد للالتهاب غير ستيرويدي (ديكلوفيناك بوتاسيوم).</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الكبار · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote2)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote3)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
 function dsResultHtml(row, who){ const _h=dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
@@ -2386,6 +2451,8 @@ function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
+  // ديكلوفيناك بوتاسيوم فموي — SmPC 4.2 (emc)
+  try{ const _dp=dsDicPotassiumHtml(row); if(_dp) return _dp; }catch(e){}
   // ميترونيدازول أقراص — SmPC 4.2 (emc)
   try{ const _mt=dsMetroHtml(row); if(_mt) return _mt; }catch(e){}
   // أسيكلوفير أقراص/كبسولات — SmPC 4.2 (emc)
