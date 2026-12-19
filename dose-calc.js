@@ -891,7 +891,7 @@ function dsResultHtml(row, who){
         <div class="dg-kv"><span>الوزن المستخدم</span><b>${w.kg} كجم ${w.est?'<span class="dg-diff">تقديري من السن</span>':''}</b></div>
         <div class="ds-hint" style="font-size:13px;"><b>1)</b> الأساس بالوزن: ${lowTxt} مجم/كجم${perDay?'/يوم':'/جرعة'} × ${w.kg} كجم = <b>${lo===hi? lo : lo+'–'+hi} مجم${perDay?'/يوم':'/جرعة'}</b>${(!perDay&&times)? (dayLo===dayHi? ` = ${dayLo} مجم/يوم` : ` = ${dayLo}–${dayHi} مجم/يوم`):''}</div>
         ${parsed.intervalNote? `<div class="ds-hint" style="font-size:12.5px;">${esc(parsed.intervalNote)}</div>`:''}
-        ${(!perDay&&times)? `<div class="ds-hint" style="font-size:13px;"><b>2)</b> التقسيم: ${times} جرعات يوميًا = <b>${lo===hi? lo : lo+'–'+hi} مجم كل ${times===2?'12':(times===3?'8':Math.round(24/times))} ساعة</b></div>`:''}
+        ${(!perDay&&times)? `<div class="ds-hint" style="font-size:13px;"><b>2)</b> التقسيم: ${times===1?'مرة واحدة يوميًا':times+' جرعات يوميًا'} = <b>${lo===hi? lo : lo+'–'+hi} مجم كل ${times===2?'12':(times===3?'8':Math.round(24/times))} ساعة</b></div>`:''}
         ${(perDoseCap!=null||perDayCap!=null)? `<div class="dg-kv"><span>${esc(cfgC.capLabel||'السقف من المرجع')}</span><b dir="ltr" style="unicode-bidi:isolate;">${perDoseCap!=null? perDoseCap+' مجم/جرعة':''}${perDoseCap!=null&&perDayCap!=null? ' · ':''}${perDayCap!=null? Math.round(perDayCap*10)/10+' مجم/يوم':''}</b></div>`:''}
         ${capHit? `<div class="ds-hint" style="color:#B8443A;">الجرعة المحسوبة كانت فوق السقف — اتعرض السقف من المرجع.</div>`:''}
         ${cfgC.warn? `<div class="ds-hint" style="color:#B8443A;">${esc(cfgC.warn)}</div>`:''}
@@ -958,7 +958,7 @@ function dsLiquidFirst(html, isLiquid){
   if(!isLiquid) return html;
   let out=html;
   const mgDiv=out.match(/<div class="ds-dose-big">[\s\S]*?<\/div>/);
-  const mlDiv=out.match(/<div class="ds-ml">[\s\S]*?<\/div>/);
+  const mlDiv=out.match(/<div class="ds-ml">[\s\S]*?<\/div>(?:\s*<div class="ds-ml-sub"[\s\S]*?<\/div>)?/);
   if(!mgDiv) return out;
   const mgText=mgDiv[0].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   if(mlDiv){
