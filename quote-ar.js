@@ -451,6 +451,156 @@ window.QUOTE_AR={
 "DOSAGE AND ADMINISTRATION The dose of bisoprolol fumarate tablets must be individualized to the needs of the patient. The usual starting dose is 5 mg once daily. In some patients, 2.5 mg may be an appropriate starting dose (see Bronchospast",
 "جرعة أقراص بيسوبرولول فومارات بتتفصل حسب حالة المريض. جرعة البداية المعتادة 5 مجم مرة يوميًا، وفي بعض المرضى 2.5 مجم تكون مناسبة كبداية."
 ]
+],
+"q1em5h38": [
+[
+"Treatment of herpes simplex (including genital herpes), by mouth, ADULT and CHILD over 2 years, 200 mg (400 mg in the immunocompromised or if absorption is impaired) 5 times daily, usually for 5 days (longer if new 152 WHO Model Formulary 2",
+"علاج الهربس البسيط (بما فيه الهربس التناسلي)، عن طريق الفم — كبار وأطفال فوق سنتين: 200 مجم (400 مجم لو المناعة ضعيفة أو الامتصاص ضعيف) 5 مرات يوميًا، عادةً لمدة 5 أيام (وتطول لو فيه إصابات جديدة)."
+]
+],
+"q1xz63hy": [
+[
+"Benign gastric and duodenal ulceration, by mouth, ADULT, 150 mg twice daily or 300 mg at night for 4–8 weeks (up to 6 weeks in chronic episodic dyspepsia and up to 8 weeks in NSAIM-associated ulceration; in NSAIM-associated duodenal ulcerat",
+"قرحة المعدة والاثني عشر الحميدة، عن طريق الفم — كبار: 150 مجم مرتين يوميًا أو 300 مجم ليلًا لمدة 4–8 أسابيع (لحد 6 أسابيع في عسر الهضم المزمن النوبي، ولحد 8 أسابيع في القرحة المصاحبة لمضادات الالتهاب غير الستيرويدية)."
+]
+],
+"q1fbtrn6": [
+[
+"DIRECTIONS Place drops under tongue 30 minutes before/after meals. Adults and children 12 years and over: Take 10 drops up to 3 times per day. Consult a physician for use in children under 12 years of age.",
+"طريقة الاستخدام: نقط تحت اللسان قبل أو بعد الأكل بـ30 دقيقة. كبار وأطفال 12 سنة وأكثر: 10 نقط لحد 3 مرات يوميًا. أقل من 12 سنة: استشر الطبيب."
+]
+],
+"qwgiwhc": [
+[
+"Generalized tonic–clonic seizures, partial seizures, by mouth, ADULT, initially 100–200 mg 1–2 times daily, increased gradually according to response to usual maintenance dose of 0.8–1.2 g daily in divided doses; in some cases, up to 1.6–2 ",
+"النوبات التوترية الرمعية العامة والنوبات الجزئية، عن طريق الفم — كبار: مبدئيًا 100–200 مجم مرة أو مرتين يوميًا، وتزيد تدريجيًا حسب الاستجابة لحد جرعة الصيانة المعتادة 0.8–1.2 جم يوميًا مقسّمة؛ وفي بعض الحالات ممكن لـ1.6–2 جم يوميًا."
+]
+],
+"q11aoiff": [
+[
+"2 DOSAGE AND ADMINISTRATION Initial, Target and Maximum Daily Dose ( 2.1 ) (Acute and Maintenance/Extended Treatment) Body Weight Initial Daily Dose Target Total Daily Dose Maximum Total Daily Dose Children and adolescents up to 70 kg 0.5 m",
+"الجرعة اليومية المبدئية والمستهدفة والحد الأقصى (علاج حاد وصيانة/ممتد) حسب وزن الجسم: أطفال ومراهقين لحد 70 كجم — البداية 0.5 مجم/كجم، المستهدفة 1.2 مجم/كجم، الحد الأقصى 1.4 مجم/كجم."
+]
+],
+"q1lwkgkd": [
+[
+"Adults : clarithromycin tablets 250 mg or 500 mg every 12 hours for 7 to 14 days ( 2.2 ) H. pylori eradication (in combination with lansoprazole/amoxicillin, omeprazole/amoxicillin, or omeprazole): clarithromycin tablets 500 mg every 8 or 1",
+"كبار: أقراص كلاريثروميسين 250 أو 500 مجم كل 12 ساعة لمدة 7–14 يوم · استئصال جرثومة المعدة Helicobacter pylori (مع لانسوبرازول/أموكسيسيلين أو أوميبرازول/أموكسيسيلين): 500 مجم كل 8 أو 12 ساعة لمدة 10–14 يوم."
+]
+],
+"q1o1zxkt": [
+[
+"2 DOSAGE & ADMINISTRATION Reduction of risk of stroke and systemic embolism in nonvalvular atrial fibrillation: The recommended dose is 5 mg orally twice daily. ( 2.1 ) In patients with at least 2 of the following characteristics: age great",
+"تقليل خطر الجلطة الدماغية والانسداد في الرجفان الأذيني غير الصمامي: الجرعة الموصى بها 5 مجم فمويًا مرتين يوميًا. وفي المرضى اللي عندهم على الأقل اتنين من: السن 80 سنة أو أكثر · الوزن 60 كجم أو أقل · كرياتينين 1.5 أو أكثر — الجرعة 2.5 مجم مرتين يوميًا."
+]
+],
+"qz6825g": [
+[
+"Anogenital candidosis, ADULT, apply 1% cream to anogenital area 2–3 times daily. Vaginal candidosis, ADULT, vaginal administration, (10% vaginal cream), 5 g of as a single dose at night, repeated once if necessary. Vaginal candidosis, ADULT",
+"الكانديدا في المنطقة الشرجية التناسلية — كبار: يُدهن كريم 1% على المنطقة 2–3 مرات يوميًا · كانديدا مهبلية — كبار: كريم مهبلي 10%، 5 جم جرعة واحدة ليلًا، وتتكرر مرة لو لزم."
+]
+],
+"q13s6g2o": [
+[
+"The usual starting dose of amlodipine and olmesartan medoxomil tablets is 5/20 mg once daily. The dosage can be increased after 1 to 2 weeks of therapy to a maximum dose of one 10/40 mg tablet once daily as needed to control blood pressure ",
+"جرعة البداية المعتادة لأقراص أملوديبين/أولميسارتان 5/20 مجم مرة يوميًا، وتزيد بعد 1–2 أسبوع لحد 10/40 مجم مرة يوميًا حسب الحاجة لضبط الضغط."
+]
+],
+"q6wd5sj": [
+[
+"Anaerobic infections (usually treated for 7 days), by mouth, ADULT, 800 mg initially, then 400 mg every 8 hours or 500 mg every 8 hours; CHILD, 7.5 mg/kg every 8 hours. Anaerobic infections, by intravenous infusion over 20 minutes, ADULT, 5",
+"العدوى اللاهوائية (عادةً 7 أيام) — عن طريق الفم: كبار 800 مجم مبدئيًا ثم 400 مجم كل 8 ساعات أو 500 مجم كل 8 ساعات · أطفال 7.5 مجم/كجم كل 8 ساعات · بالتسريب الوريدي على 20 دقيقة: كبار 500 مجم كل 8 ساعات."
+]
+],
+"q1vb66gw": [
+[
+"2 DOSAGE AND ADMINISTRATION Assess renal function before initiating and as clinically indicated. Assess volume status and correct volume depletion before initiating. ( 2.1 ) Individualize the starting dosage based on the patient's current r",
+"قيّم وظائف الكلى قبل البدء وكل ما يلزم، وقيّم حالة السوائل وصلّح أي نقص قبل البدء. جرعة البداية بتتفصل حسب النظام العلاجي الحالي للمريض ووظائف الكلى."
+]
+],
+"q1ntfxno": [
+[
+"Indication Recommended Adult Dosage Omeprazole and Sodium Bicarbonate capsules Active Duodenal Ulcer 20 mg once daily for 4 weeks; some patients may require an additional 4 weeks Active Benign Gastric Ulcer 40 mg once daily for 4 to 8 weeks",
+"جرعة الكبار الموصى بها — قرحة الاثني عشر النشطة: 20 مجم مرة يوميًا لمدة 4 أسابيع، وبعض المرضى محتاجين 4 أسابيع كمان · قرحة المعدة الحميدة النشطة: 40 مجم مرة يوميًا لمدة 4–8 أسابيع · علاج الأعراض."
+]
+],
+"q1mpy82p": [
+[
+"2 DOSAGE AND ADMINISTRATION Dose once daily. Titrate as needed to a maximum dose of 320 mg/25 mg. (2) May be used as add-on/switch therapy for patients not adequately controlled on any of the components (valsartan or HCTZ). (2) May be subst",
+"مرة واحدة يوميًا، وتزيد حسب الحاجة لحد 320 مجم/25 مجم كحد أقصى. ممكن تُستخدم كإضافة أو بديل للمرضى اللي مش متضبطين على أي من المكونات لوحدها."
+]
+],
+"q1wl5vvq": [
+[
+"2 DOSAGE AND ADMINISTRATION Recommended dosage is 40 mg or 80 mg once daily. The recommended starting dosage is 40 mg once daily. For patients who do not achieve a serum uric acid (sUA) less than 6 mg/dL after 2 weeks, the recommended dosag",
+"الجرعة الموصى بها 40 أو 80 مجم مرة يوميًا. جرعة البداية 40 مجم، والمرضى اللي حامض اليوريك عندهم مش بيوصل لأقل من 6 مجم/دل بعد أسبوعين → 80 مجم مرة يوميًا."
+]
+],
+"q3ovhfo": [
+[
+"Rheumatoid arthritis, by mouth, ADULT, 7.5 mg once weekly (as a single dose or divided into 3 doses of 2.5 mg given at intervals of 12 hours), adjusted according to response; maximum total dose, 20 mg weekly. IMPORTANT. The doses are weekly",
+"الروماتويد، عن طريق الفم — كبار: 7.5 مجم مرة واحدة أسبوعيًا (جرعة واحدة أو مقسّمة 3 جرعات 2.5 مجم بفاصل 12 ساعة)، وتتعدل حسب الاستجابة؛ الحد الأقصى 20 مجم أسبوعيًا. مهم: الجرعات دي أسبوعية — خد بالك من الخلط بينها وبين جرعة يومية."
+]
+],
+"qk3cdqe": [
+[
+"Paracetamol overdosage. IV infusion: Neonate, Infant or Child up to 5 years and body weight under 20 kg initially 150 mg/kg in 3 ml/kg glucose 5% and given over 15 minutes, followed by 50 mg/kg in 7 ml/kg glucose 5% and given over 4 hours, ",
+"جرعة زائدة من الباراسيتامول — تسريب وريدي: الوليد أو الرضيع أو الطفل لحد 5 سنين ووزن أقل من 20 كجم: مبدئيًا 150 مجم/كجم في 3 مل/كجم جلوكوز 5% على 15 دقيقة، وبعدها 50 مجم/كجم في 7 مل/كجم جلوكوز 5% على 4 ساعات، وبعدها 100 مجم/كجم."
+]
+],
+"q1xgvcha": [
+[
+"Directions • apply one mL with dropper 2 times a day directly onto the scalp in the hair loss area • using more or more often will not improve results • continued use is necessary to increase and keep your hair regrowth, or hair loss will b",
+"طريقة الاستخدام: 1 مل بالقطارة مرتين يوميًا مباشرة على فروة الرأس في منطقة تساقط الشعر. الزيادة أو التكرار مش هتحسّن النتيجة، والاستمرار ضروري للحفاظ على نمو الشعر، وإلا التساقط يرجع تاني."
+]
+],
+"q1low9qx": [
+[
+"children 6-11 years of age take 1/2 tablet (2.5 mg) once daily in the evening do not take more than 1/2 tablet (2.5 mg) in 24 hours.",
+"أطفال 6–11 سنة: نص قرص (2.5 مجم) مرة يوميًا مساءً؛ ممنوع أكتر من نص قرص (2.5 مجم) في 24 ساعة."
+]
+],
+"q1obobal": [
+[
+"Severe infections due to sensitive organisms, by intramuscular injection, by slow intravenous injection or by intravenous infusion, ADULT, 500 mg every 4–6 hours; CHILD under 10 years, half the adult dose. Meningitis, by slow intravenous in",
+"العدوى الشديدة بالبكتيريا الحساسة: حقن عضلي أو وريدي بطيء أو تسريب وريدي — كبار: 500 مجم كل 4–6 ساعات · أطفال أقل من 10 سنين: نص جرعة الكبار · التهاب السحايا: وريدي بطيء — كبار 1–2 جم."
+]
+],
+"qovrmwm": [
+[
+"Schizophrenia in adults Oral: Start at 5 mg to 10 mg once daily;",
+"الفصام في الكبار — فمويًا: ابدأ بـ5–10 مجم مرة يوميًا."
+]
+],
+"qqzmtxv": [
+[
+"children 2 to under 6 years of age: chew and swallow 1 tablet (2.5 mg) once daily; if needed, dose can be increased to a maximum of 2 tablets (5 mg) once daily.",
+"أطفال 2 لأقل من 6 سنين: قرص واحد (2.5 مجم) يُمضغ ويُبلع مرة يوميًا؛ ولو لزم تزيد لحد قرصين (5 مجم) مرة يوميًا."
+]
+],
+"qdb9mrw": [
+[
+"DOSAGE & ADMINISTRATION Note: Contact of the undiluted concentrate with plasticized PVC equipment or devices used to prepare solutions for infusion is not recommended. In order to minimize patient exposure to the plasticizer DEHP [di-(2-eth",
+"ملاحظة: مينفعش يتلامس المركز غير المخفف مع أجهزة PVC الملدّنة المستخدمة في تحضير محاليل التسريب، لتقليل تعرض المريض للملدّن DEHP."
+]
+],
+"q5eiu92": [
+[
+"2. DOSAGE AND ADMINISTRATION • Hypertension: Initial dose is 2.5 mg to 20 mg once daily. Adjust dosage according to blood pressure response after 2–4 weeks of treatment. The usual maintenance dose following titration is 2.5 mg to 20 mg dail",
+"الضغط العالي: جرعة البداية 2.5–20 مجم مرة يوميًا، وتتعدل حسب استجابة الضغط بعد 2–4 أسابيع. جرعة الصيانة المعتادة بعد الضبط 2.5–20 مجم يوميًا مرة واحدة."
+]
+],
+"q1dawwfg": [
+[
+"The efficacy of Epzit in children less than 12 years of age has not been established (see section 5.1). The efficacy of Epzit in adolescents 12 years of age and older and weighing less than 35 kg has not been established.",
+"فاعلية Epzit في الأطفال أقل من 12 سنة مش متأكدة (راجع 5.1)، وفي المراهقين 12 سنة وأكثر ووزن أقل من 35 كجم برضه مش متأكدة."
+]
+],
+"q1el1xcr": [
+[
+"Dosage for Treatment of Major Depressive Disorder in Adults The recommended starting dosage in adults with MDD is 40 mg/day (given as 20 mg twice daily) to 60 mg/day (given either once daily or as 30 mg twice daily).",
+"جرعة علاج الاكتئاب في الكبار: جرعة البداية الموصى بها 40 مجم/يوم (20 مجم مرتين يوميًا) لحد 60 مجم/يوم (مرة واحدة أو 30 مجم مرتين يوميًا)."
+]
 ]
 };
 (function(){
