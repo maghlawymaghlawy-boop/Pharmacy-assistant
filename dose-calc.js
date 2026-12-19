@@ -764,6 +764,13 @@ function dsResultHtml(row, who){
     if(_src && (_src.dose||_src.text)) return dsTextOnly(_src, _lab) + `<div class="ds-ref">الشكل الصيدلي (${esc(_no)}) مش فموي — مفيش جرعة فموية بتعرض ليه. راجع النشرة.</div>`;
     return `<div class="ds-dose-big" style="font-size:15px;">${_lab}</div><div class="empty-state">الشكل الصيدلي (${esc(_no)}) مش فموي — مفيش جرعة فموية بتعرض ليه.</div><div class="ds-ref">راجع النشرة.</div>`;
   }
+  // AWaRe 2022 (Table 50.1) — لو المادة عندها صف في جدول الأطفال الرسمي، ده بياخد الأولوية
+  if(DS.mode!=='adult' && window.AWARE_RENDER){
+    try{
+      const _aw=window.AWARE_RENDER.for(row.active, row.form);
+      if(_aw) return window.AWARE_RENDER.html(_aw, row);
+    }catch(e){}
+  }
   if(dsIngredientList(row.active).length>1){
     try{ const c=dsComboHtml(row); if(c) return c; }catch(e){}
     return dsCompoundHtml(row);
@@ -869,6 +876,7 @@ function dsResultHtml(row, who){
         ${dsProductsHtml(row, hi, times)}`;
     }
   }
+  body = dsLiquidFirst(body, /شراب|معلق|نقط|قطرة|محلول/.test(String(row.form||'')));
   return `${body}
     <button type="button" class="ds-srcbtn" id="dsSrcBtn">${DS.srcOpen?'▾':'▸'} المرجع والنص الأصلي</button>
     <div class="ds-srcblock" id="dsSrcBlock" style="${DS.srcOpen?'':'display:none'}">
@@ -907,6 +915,15 @@ function dsSuppHtml(row, supp){
       <div class="ds-quote">${supp.rec.map(r=>esc(r[0])+': '+esc(r[1])).join('\n')}${supp.ul&&supp.ul.length? '\n\nحد الأمان:\n'+supp.ul.map(r=>esc(r[0])+': '+esc(r[1])).join('\n'):''}</div>
       <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">حساب آلي — راجع النشرة</span></div>
     </div>`;
+}
+
+// قاعدة المستخدم: الرقم الأساسي للسوائل = المللي، والمجم تفصيل صغير تحته.
+function dsLiquidFirst(html, isLiquid){
+  if(!isLiquid) return html;
+  let out=html;
+  out=out.replace('<div class="ds-dose-big">','<div class="ds-ml-sub" style="font-size:13px;color:var(--muted);font-weight:700;margin-top:2px;">');
+  if(out.indexOf('class="ds-ml"')>-1) out=out.replace('<div class="ds-ml">','<div class="ds-ml" style="font-size:28px;line-height:1.2;">');
+  return out;
 }
 function dsProductsHtml(row, mg, times){
   const _t=times||null;
