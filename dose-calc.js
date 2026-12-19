@@ -997,9 +997,9 @@ function dsMontelukastTab10(row){
   const st=String(row.st||row.strength||'');
   const m=st.match(/(\d+(?:\.\d+)?)\s*mg/i);
   const have=m?parseFloat(m[1]):null;
-  const form=String(row.form||'');
+  const form=[row.form,row.en,row.ar,row.name,row.trade].filter(Boolean).join(' ');
   if(have===null || Math.abs(have-10)>0.01) return null;
-  if(/مضغ|chewable|جرانول|granul|sachet|أكياس|اكياس|لبوس/i.test(form)) return null;
+  if(/مضغ|chewable|جرانول|granul|sachet|أكياس|اكياس|لبوس|نقط|قطرة|شراب|suspension|syrup|oral solution/i.test(form)) return null;
   const ageM=(typeof dsAgeMonths==='function')?dsAgeMonths():null;
   const src=`<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من نشرة الصنف المصرية (Asmakast) و BNF for Children · <a href="https://www.pharmatop1.com/asmakast-montelukast-to-control-the-symptoms-of-seasonal-allergic-rhinitis/" target="_blank" rel="noopener">افتح النشرة</a> · <a href="https://bnfc.nice.org.uk/drugs/montelukast/" target="_blank" rel="noopener">BNFc</a></div>`;
   if(ageM===null) return `<div class="ds-dose-big" style="font-size:17px;">جرعة Montelukast — قرص 10 مجم</div><div class="empty-state">اكتب السن عشان نختار الجرعة الصح.</div>`+src;
