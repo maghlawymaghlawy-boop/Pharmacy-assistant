@@ -748,11 +748,16 @@ function dsLogMiss(row, mode, kind){
     cur.q=q; cur.active=act; cur.hits=(cur.hits||0)+1; cur.last=new Date().toISOString().slice(0,19);
     store[key]=cur;
     try{ localStorage.setItem('ds_miss',JSON.stringify(store)); }catch(e){}
-    fetch(DS_AMT_URL+'drug_amounts?on_conflict=drug_key',{
+    const _push=()=>fetch(DS_AMT_URL+'drug_amounts?on_conflict=drug_key',{
       method:'POST',
       headers:Object.assign(dsAmtHeaders('resolution=merge-duplicates,return=minimal'),{}),
       body:JSON.stringify([{drug_key:key,amounts:cur}])
     }).catch(()=>{});
+    fetch(DS_AMT_URL+'drug_amounts?drug_key=eq.'+encodeURIComponent(key)+'&select=amounts',{headers:dsAmtHeaders()})
+      .then(r=>r.ok?r.json():[])
+      .then(rows=>{ try{ const prev=(rows&&rows[0]&&rows[0].amounts)||{};
+        if(prev.status){ cur.status=prev.status; if(prev.note) cur.note=prev.note; if(prev.at) cur.at=prev.at; } }catch(e){} _push(); })
+      .catch(()=>{ _push(); });
   }catch(e){}
 }
 
@@ -1023,6 +1028,13 @@ function dsMontelukastLeaflet(row){
     if(Math.abs(have-10)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص 10 مجم · مرة يوميًا مساءً</div>`; }
     else { body=`<div class="ds-dose-big" style="font-size:16px;">استخدم قرص 10 مجم مرة يوميًا مساءً</div><div class="ds-hint">الجرعة للسن ده 10 مجم — الشكل اللي في إيدك مش 10 مجم.</div>`; }
     quote=L1;
+  } else if(isGran && ageM<6){
+    body=`<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div><div class="ds-hint">مفيش جرعة معتمدة تحت 6 شهور.</div>`;
+    quote="Child 6 months\u20135 years: 4 mg once daily, dose to be taken in the evening.";
+  } else if(isGran && ageY<6){
+    body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> كيس ${esc(String(have))} مجم · مرة يوميًا مساءً</div>`;
+    quote="Child 6 months\u20135 years: 4 mg once daily, dose to be taken in the evening.";
+    note=`<div class="ds-hint">نشرة الصنف المصرية بتقول 5 مجم لأقراص المضغ لـ2–5 سنين؛ BNFc بيقول 4 مجم للجرانول — فرق بين المرجعين.</div>`;
   } else if(ageY>=2){
     if(Math.abs(have-10)<0.01 && ageY>=6){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">½</span> قرص 10 مجم (= 5 مجم) · مرة يوميًا مساءً</div>`; }
     else if(Math.abs(have-10)<0.01){ body=`<div class="ds-dose-big" style="font-size:16px;">استخدم قرص مضغ 5 مجم مرة يوميًا مساءً</div><div class="ds-hint">½ قرص 10 مجم مش مذكور في النشرة للفئة دي.</div>`; }
