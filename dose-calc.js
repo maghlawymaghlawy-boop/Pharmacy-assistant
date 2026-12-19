@@ -700,6 +700,28 @@ function dsWireAmt(){
     dsAmtPush(DS.row, cur).then(ok=>{ if(!ok){ const b=document.getElementById('dsResult'); if(b){ const n=document.createElement('div'); n.className='ds-ref'; n.style.marginTop='6px'; n.textContent='مش اتحفظ على السيرفر — جرّب تاني.'; b.appendChild(n);} } });
   };
 }
+
+// تسجيل أي بحث مطلعش جرعة — صامت تمامًا على الشاشة، وبيتحفظ في drug_amounts بمفتاح __miss__
+function dsLogMiss(row, mode){
+  try{
+    const q=String((typeof DS!=='undefined'&&DS.q)||'').trim().slice(0,80);
+    const act=String((row&&row.active)||'').trim().slice(0,120);
+    const name=String((row&&row.en)||q||'غير محدد').slice(0,80);
+    const slug=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'unknown';
+    const key='__miss__'+(mode||'child')+'__'+slug;
+    let store={};
+    try{ store=JSON.parse(localStorage.getItem('ds_miss')||'{}')||{}; }catch(e){ store={}; }
+    const cur=store[key]||{q:q,active:act,mode:(mode||'child'),hits:0};
+    cur.q=q; cur.active=act; cur.hits=(cur.hits||0)+1; cur.last=new Date().toISOString().slice(0,19);
+    store[key]=cur;
+    try{ localStorage.setItem('ds_miss',JSON.stringify(store)); }catch(e){}
+    fetch(DS_AMT_URL+'drug_amounts?on_conflict=drug_key',{
+      method:'POST',
+      headers:Object.assign(dsAmtHeaders('resolution=merge-duplicates,return=minimal'),{}),
+      body:JSON.stringify([{drug_key:key,amounts:cur}])
+    }).catch(()=>{});
+  }catch(e){}
+}
 function dsDoseAmbiguous(dose){
   const txt=String(dose||'').replace(/(?:maximum|max\.?|usual maximum|up to a maximum)[^.;]{0,90}/gi,' ');
   const re=/(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*(mg|microgram|mcg|micrograms)\s*\/\s*kg/gi;
@@ -799,8 +821,8 @@ function dsResultHtml(row, who){
   }
   if(DS.mode==='adult'){
     const ad=dsAdultFor(row.active);
-    if(!ad) return `<div class="empty-state">مفيش جرعة للكبار في المصادر للمادة: ${esc(row.active||'')}</div>
-      <div class="ds-ref">ممنوع نعرض جرعة الأطفال على الكبار.</div>`;
+    if(!ad){ dsLogMiss(row,'adult'); return `<div class="empty-state">مفيش جرعة للكبار في المصادر للمادة: ${esc(row.active||'')}</div>
+      <div class="ds-ref">ممنوع نعرض جرعة الأطفال على الكبار.</div>`; }
     if(!dsVerifiedAdult(row)) return dsTextOnly(ad, 'جرعة الكبار');
     const seg=ad.src==='openFDA' ? null : String(ad.dose).match(/(ADULT[^;]*?(?:;|$))/i);
     return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div>
@@ -830,6 +852,7 @@ function dsResultHtml(row, who){
   if(!who){
     if(topical) return `<div class="empty-state">المستحضر ده موضعي/تجميلي (${esc(row.form||'')}) — مفيش جرعة فموية ليه.</div>
       <div class="ds-ref">مفيش أي رقم من برّه المرجع.</div>`;
+    dsLogMiss(row,'child');
     return `<div class="empty-state">الجرعة مش متوفرة في المرجع (WHO Model Formulary for Children 2010) للمادة الفعالة: ${esc(row.active||'غير محددة')}</div>
       <div class="ds-ref">مفيش أي رقم من برّه المرجع.</div>`;
   }
