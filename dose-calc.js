@@ -994,10 +994,17 @@ function dsResultHtml(row, who){
     if(!dsVerifiedAdult(row)) return dsTextOnly(ad, 'جرعة الكبار');
     const _il=(()=>{ const L=window.IND_LINES||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(L[k]) return L[k]; } return null; })();
     if(_il && _il.length>=2){
-      const _body=_il.map(x=>`<div style="border-top:1px solid var(--border);padding:7px 0;">
-        <div style="font-size:12.5px;font-weight:800;color:var(--primary-dark);margin-bottom:2px;">${esc(x.label)}</div>
-        <div class="ds-quote" style="margin:0;">${esc(x.dose)}</div></div>`).join('');
-      return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار — حسب الاستطباب</div>
+      const _body=_il.map(x=>{
+        const _nm=(x.ar||x.label||'');
+        const _en=(x.en||(!x.ar? x.label : ''));
+        const _dose=String(x.dose||'').replace(/\s*(every\s*\d+\s*(?:to\s*\d+\s*)?hours?|once daily|twice daily|daily)\s*/ig,' ').trim();
+        const _parts=[_dose, x.freq].filter(Boolean).join(' · ');
+        return `<div style="border-top:1px solid var(--border);padding:8px 0;">
+          <div style="font-size:13.5px;font-weight:800;color:var(--primary-dark);">${esc(_nm)}</div>
+          ${_en? `<div dir="ltr" style="font-size:11px;color:var(--muted);font-weight:600;text-align:left;unicode-bidi:isolate;margin-top:1px;">${esc(_en)}</div>`:''}
+          <div class="ds-quote" style="margin:4px 0 0;font-weight:700;">${esc(_parts)}${x.dur? ` — لمدة ${esc(x.dur)}`:''}</div>
+        </div>`;}).join('');
+      return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار — حسب السبب</div>
         ${_body}
         <div class="ds-src" style="margin-top:8px;">${dsDoseSrcHtml(ad)}</div>
         <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي من النشرة — راجعها</span></div>`;
