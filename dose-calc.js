@@ -1467,8 +1467,49 @@ function dsAcetylcysCard(e,lab,d){
     <div class="ds-quote">${esc(e.quote)}</div>
     <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
 }
+// ===== زايلوميتازولين 0.1% بخاخ أنف — Otrivine SmPC 4.2 (emc، 13 نوفمبر 2026) =====
+window.DS_XYLO_NASAL01={
+  src:'Otrivine Congestion Relief 0.1% Nasal Spray — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/3314/smpc',
+  big:'بخة واحدة في كل فتحة أنف 1–3 مرات يوميًا عند اللزوم',
+  cap:'ممنوع أكتر من 3 جرعات في 24 ساعة · وبحد أقصى 5 أيام',
+  extra:'سيب 8 ساعات على الأقل بين الجرعات · ممنوع للأطفال أقل من 12 سنة · رشّه في الأنف بس، متبلعوش.',
+  quote:'Adults and children 12 years and above: 1 spray into each nostril 1-3 times a day as required, for a maximum of 5 days. Maximum daily use: no more than 3 doses should be given in any 24 hours. Otrivine Congestion Relief 0.1% Nasal Spray should not be used in children aged less than 12 years old. Leave at least 8 hours between doses.'
+};
+function dsIsXyloNasal01(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/xylometazoline/.test(a)) return false;
+  const f=String(row&&row.form||''), n=String(row&&row.en||'').toLowerCase();
+  if(!/أنف|انف|nasal|nose/i.test(f+' '+n)) return false;
+  const st=String(row&&row.strength||'').toLowerCase();
+  if(/0[.,]05/.test(st)) return false;                 // تركيز الأطفال — له نشرة تانية
+  return /0[.,]1\s*%/.test(st) || /1\s*mg\s*\/\s*ml/.test(st);
+}
+function dsXyloNasalHtml(row){
+  const d=window.DS_XYLO_NASAL01; if(!d) return null;
+  const lab=DS.mode==='adult'?'جرعة الكبار':'جرعة الأطفال (12 سنة وأكثر)';
+  if(DS.mode!=='adult'){
+    const am=(typeof dsAgeMonths==='function')?dsAgeMonths():null;
+    if(am!=null && am<144){
+      return `<div class="ds-dose-big" style="font-size:17px;">الجرعة</div>
+        <div class="empty-state">غير مناسب لهذا السن</div>
+        <div class="ds-ref">بخاخ الأنف تركيز 0.1% ممنوع للأطفال أقل من 12 سنة — استخدم تركيز الأطفال 0.05% أو راجع الطبيب.</div>
+        <div class="ds-src" style="margin-top:8px;">منقولة من ${esc(d.src)} · <a href="${d.url}" target="_blank" rel="noopener">افتح الصفحة</a></div>
+        <div class="ds-quote">${esc('Otrivine Congestion Relief 0.1% Nasal Spray should not be used in children aged less than 12 years old.')}</div>`;
+    }
+  }
+  return `<div class="ds-dose-big" style="font-size:19px;">${esc(d.big)}</div>
+    <div class="dg-kv"><span>أقصى استخدام</span><b dir="auto">${esc(d.cap)}</b></div>
+    <div class="ds-hint">${esc(d.extra)}</div>
+    <div class="ds-ref">بخاخ أنف — تعليمات استخدام موضعي (مش جرعة فموية).</div>
+    <div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(d.src)} — ${esc(lab)} · <a href="${d.url}" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>
+    <div class="ds-quote">${esc(d.quote)}</div>
+    <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
+}
 function dsResultHtml(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
+  // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
+  try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
   // حارس قاطع: نقط/قطرة/مرهم عين أو أنف أو أذن — ممنوع أي محتوى فموي (جرعة أو نص مرجع فموي)
   try{
     const _eenTop=dsEyeEarNoseForm(row);
