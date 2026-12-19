@@ -1,6 +1,25 @@
 // جرعات من مراجع رسمية مطبوعة غير WHO/openFDA (BNF for Children — NICE) — اقتباس حرفي + رابط الصفحة.
 // كل رقم هنا منقول حرفيًا؛ أي مادة مش موجودة = مفيش رقم.
 window.BNF_DOSE={
+ "betahistine":{
+  "en":"Betahistine",
+  "unit":{
+   "adult":{"age":"كبار","text":"8–16 مجم 3 مرات يوميًا مع الأكل · جرعة الصيانة 24–48 مجم يوميًا · أقصى 48 مجم/يوم",
+     "quote":"Adults: Initial oral treatment is 8 to 16 mg three times daily, taken preferably with meals. Maintenance doses are generally in the range 24 - 48 mg daily. The daily dose should be given in 2 or 3 divided doses throughout the day. Daily dose should not exceed 48 mg.",
+     "src":"SmPC — Betahistine 16 mg tablets (emc, UK)","url":"https://www.medicines.org.uk/emc/product/7053/smpc"}
+  }
+ },
+ "alfacalcidol":{
+  "en":"Alfacalcidol",
+  "unit":{
+   "adult":{"age":"كبار والمراهقين فوق 20 كجم","text":"1 ميكروجرام يوميًا · المسنين 0.5 ميكروجرام يوميًا · بتتعدل حسب الكالسيوم",
+     "quote":"Initial dose for all indications: Adults, adolescents and children > 20 kg bodyweight: 1 microgram/day; Elderly: 0.5 microgram/day; Children from 6 year of age and under 20 kg bodyweight: 0.05 microgram/kg/day.",
+     "src":"SmPC — Alfacalcidol 1.0 microgram soft capsules (emc, UK)","url":"https://www.medicines.org.uk/emc/product/14385/smpc"},
+   "child":{"age":"أطفال من 6 سنين وأقل من 20 كجم","text":"0.05 ميكروجرام/كجم/يوم · فوق 20 كجم: 1 ميكروجرام يوميًا",
+     "quote":"Children from 6 year of age and under 20 kg bodyweight: 0.05 microgram/kg/day. Adults, adolescents and children > 20 kg bodyweight: 1 microgram/day.",
+     "src":"SmPC — Alfacalcidol 1.0 microgram soft capsules (emc, UK)","url":"https://www.medicines.org.uk/emc/product/14385/smpc"}
+  }
+ },
  "ginkgo biloba":{
   "en":"Ginkgo biloba",
   "unit":{
