@@ -1916,6 +1916,47 @@ function dsClindaHtml(row){
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
 }
 
+// ===== فلوكونازول 150 مجم كبسولات — Fluconazole 150 mg Capsules SmPC 4.2 (emc 4438) =====
+window.DS_FLUC150={
+  src:'Fluconazole 150 mg Capsules — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/4438/smpc',
+  big:'150 مجم جرعة واحدة بالفم',
+  cap:'جرعة واحدة بس — مفيش جرعات متكررة للاستطباب ده',
+  extra:'للكانديدا المهبلية أو التهاب الحشفة الكانديدي · للكبار من 16 إلى 60 سنة · مش موصى بيه أقل من 16 سنة ولا أكبر من 60 سنة.',
+  quote:'In adults aged 16-60 years: Vaginal candidiasis or candidal balanitis – 150 mg single oral dose. Paediatric population: Not recommended in children aged under 16 years. Elderly: Not recommended in patients aged over 60 years.'
+};
+function dsIsFluc150(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/fluconazole/.test(a)) return false;
+  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
+  const t=(String(row&&row.form||'')+' '+String(row&&row.en||'')).toLowerCase();
+  if(/كريم|مرهم|جل|\bgel\b|لوشن|lotion|cream|ointment|بخاخ|spray|قطرة|نقط|drops|حقن|injection|infusion|أمبول|امبول|vial|ampoule|لبوس|تحاميل|suppositor|غسول|vaginal wash/i.test(t)) return false;
+  if(!/كبسول|capsul|\bcaps\b|أقراص|اقراص|\btabs?\b|tablet/i.test(t)) return false;
+  let st=String(row&&row.strength||'').toLowerCase();
+  if(!/\d/.test(st)) st=String(row&&row.en||'').toLowerCase();
+  return /150\s*mg/.test(st);
+}
+function dsFluc150Html(row){
+  if(!dsIsFluc150(row)) return null;
+  const d=window.DS_FLUC150;
+  const isChild=(DS.mode!=='adult');
+  const am=isChild?((typeof dsAgeMonths==='function')?dsAgeMonths():null):null;
+  if(isChild && (am==null || am<192)){
+    return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
+      '<div class="empty-state">مش موصى بيه للأطفال أقل من 16 سنة</div>'+
+      '<div class="ds-ref">نشرة كبسولة 150 مجم مخصصة للكبار 16–60 سنة في الاستطباب ده.</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc('Paediatric population: Not recommended in children aged under 16 years.')+'</div>';
+  }
+  return '<div class="ds-dose-big" style="font-size:19px;">'+esc(d.big)+'</div>'+
+    '<div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">كبسولة فموية — مضاد فطري (أزول).</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الكبار · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
 function dsResultHtml(row, who){ return dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
@@ -1999,6 +2040,8 @@ function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
+  // فلوكونازول 150 مجم كبسولات — SmPC 4.2 (emc)
+  try{ const _fl=dsFluc150Html(row); if(_fl) return _fl; }catch(e){}
   // كليندامايسين كبسولات — SmPC 4.2 (emc)
   try{ const _cl=dsClindaHtml(row); if(_cl) return _cl; }catch(e){}
   // تيربينافين أقراص 250 مجم — SmPC 4.2 (emc)
