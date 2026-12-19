@@ -2236,6 +2236,71 @@ function dsAcyHtml(row){
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
 }
 
+// ===== ميترونيدازول أقراص — Metronidazole 400 mg Tablets SmPC 4.2 (emc 12817) =====
+window.DS_METRO={
+  src:'Metronidazole 400 mg Tablets — SmPC 4.2 (emc)',
+  url:'https://www.medicines.org.uk/emc/product/12817/smpc',
+  lines:[
+    ['عدوى لاهوائية (علاج)','800 مجم أول جرعة ثم 400 مجم كل 8 ساعات · ~7 أيام'],
+    ['وقاية قبل جراحة القولون/الحوض','400 مجم كل 8 ساعات في الـ24 ساعة اللي قبل العملية'],
+    ['التريكوموناس','2000 مجم جرعة واحدة · أو 200 مجم 3 مرات/يوم · أو 400 مجم مرتين/يوم · 5–7 أيام'],
+    ['التهاب المهبل البكتيري','400 مجم مرتين يوميًا 5–7 أيام · أو 2000 مجم جرعة واحدة'],
+    ['الجيارديا','2000 مجم مرة واحدة يوميًا 3 أيام · أو 400 مجم 3 مرات/يوم'],
+    ['الأميبا المعوية','800 مجم 3 مرات يوميًا 5 أيام (المرض الغزوي) · أو 400 مجم 3 مرات/يوم'],
+    ['التهاب اللثة التقرحي الحاد','200 مجم 3 مرات يوميًا 3 أيام']
+  ],
+  cap:'السقف: 2400 مجم/يوم في الأميبا · و2000 مجم في الجرعة الواحدة (تريكوموناس/جيارديا/التهاب مهبل بكتيري)',
+  extra:'بيتبلع مع الأكل · ممنوع كحول أثناء العلاج ولمدة 48 ساعة بعده (تفاعل شبيه بالأنتابيوز)',
+  quote:'Anaerobic infections — Adults: 800 mg followed by 400 mg 8 hourly. The duration of a course of metronidazole treatment is about 7 days but it will depend upon the seriousness of the patient\'s condition as assessed clinically and bacteriologically.',
+  quote2:'Prophylaxis against anaerobic infection — Adults: 400 mg 8 hourly during 24 hours immediately preceding operation followed by post-operative intravenous or rectal administration until the patient is able to take tablets.',
+  quote3:'Protozoal and other infections — Urogenital trichomoniasis: Adults and children over 10 years: 2000 mg as a single dose, or 200 mg three times daily or 400 mg twice daily. Bacterial vaginosis: 400 mg twice daily or 2000 mg as a single dose. Amoebiasis (a) Invasive intestinal disease in susceptible subjects: 800 mg three times daily for 5 days. Giardiasis: 2000 mg once daily or 400 mg three times daily. Acute ulcerative gingivitis: 200 mg three times daily for 3 days.',
+  quote4:'Alcohol: Patients should be advised not to take alcohol during metronidazole therapy and for at least 48 hours afterwards because of the possibility of a disulfiram-like (antabuse effect) reaction.',
+  kidBig:'حسب الوزن والسن — 20–30 مجم/كجم/يوم',
+  kidCap:'العدوى اللاهوائية: 20–30 مجم/كجم/يوم (حتى 40 في الشديدة) · التريكوموناس: 40 مجم/كجم جرعة واحدة · الأميبا: 35–50 مجم/كجم/يوم مقسّمة (بحد أقصى 2400 مجم/يوم)',
+  kidExtra:'مدة العلاج ~7 أيام في العدوى اللاهوائية · أقل من 8 أسابيع: 15 مجم/كجم مرة يوميًا.',
+  kidQuote:'Paediatric population — Children > 8 weeks to 12 years of age: The usual daily dose is 20-30 mg/kg/day as a single dose or divided into 7.5 mg/kg every 8 hours. The daily dose may be increased to 40 mg/kg, depending on the severity of the infection. Duration of treatment is usually 7 days. Children < 8 weeks of age: 15 mg/kg as a single dose daily or divided into 7.5 mg/kg every 12 hours. Urogenital trichomoniasis — Children: 40 mg/kg orally as a single dose. Alternatively, doses may be expressed by body weight: 35 to 50 mg/kg daily in 3 divided doses for 5 to 10 days, not to exceed 2400 mg/day.'
+};
+function dsIsMetroTab(row){
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/metronidazole/.test(a)) return false;
+  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
+  const fam=(typeof dsFormFam==='function')? dsFormFam(row) : '';
+  if(fam!=='tab' && fam!=='efftab') return false;
+  const t=String(row&&row.form||'')+' '+String(row&&row.en||'').toLowerCase();
+  if(/لبوس|تحاميل|suppositor|بيتادين|كريم|مرهم|جل\b|gel|cream|ointment|قطرة|نقط|drops|فيال|vial|حقن|injection|i\.v|معلق|susp|شراب|syrup|غسول|vaginal wash/i.test(t)) return false;
+  return true;
+}
+function dsMetroHtml(row){
+  if(!dsIsMetroTab(row)) return null;
+  const d=window.DS_METRO;
+  const isChild=(DS.mode!=='adult');
+  if(isChild){
+    return '<div class="ds-dose-big" style="font-size:19px;">'+esc(d.kidBig)+'</div>'+
+      '<div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">'+esc(d.kidCap)+'</b></div>'+
+      '<div class="ds-hint">'+esc(d.kidExtra)+'</div>'+
+      '<div class="ds-ref">أقراص فموية — مضاد للعدوى اللاهوائية والطفيليات.</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الأطفال · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>'+
+      '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  const rows=d.lines.map(function(x){
+    return '<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #dfe6e2;">'+
+      '<div style="flex:0 0 40%;font-size:13px;color:#3d5a4c;font-weight:600;">'+esc(x[0])+'</div>'+
+      '<div style="flex:1;font-size:15px;font-weight:700;color:#0d6b45;" dir="auto">'+esc(x[1])+'</div></div>';
+  }).join('');
+  return '<div class="ds-dose-big" style="font-size:17px;margin-bottom:2px;">الجرعة حسب الاستطباب</div>'+
+    '<div style="margin-top:4px;">'+rows+'</div>'+
+    '<div class="dg-kv" style="margin-top:8px;"><span>أقصى جرعة</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">أقراص فموية — مضاد للعدوى اللاهوائية والطفيليات.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الكبار · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote2)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote3)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote4)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
 function dsResultHtml(row, who){ const _h=dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
@@ -2319,6 +2384,8 @@ function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
+  // ميترونيدازول أقراص — SmPC 4.2 (emc)
+  try{ const _mt=dsMetroHtml(row); if(_mt) return _mt; }catch(e){}
   // أسيكلوفير أقراص/كبسولات — SmPC 4.2 (emc)
   try{ const _ay=dsAcyHtml(row); if(_ay) return _ay; }catch(e){}
   // كاربامازيبين أقراص — SmPC 4.2 (emc)
