@@ -993,36 +993,47 @@ function dsAgeDoseHtml(row, B){
     <div class="ds-hint">الجرعة يومية ثابتة حسب السن (مش بالوزن).</div>`+src;
 }
 
-function dsMontelukastTab10(row){
+function dsMontelukastLeaflet(row){
   const st=String(row.st||row.strength||'');
   const m=st.match(/(\d+(?:\.\d+)?)\s*mg/i);
   const have=m?parseFloat(m[1]):null;
-  const form=[row.form,row.en,row.ar,row.name,row.trade].filter(Boolean).join(' ');
-  if(have===null || Math.abs(have-10)>0.01) return null;
-  if(/مضغ|chewable|جرانول|granul|sachet|أكياس|اكياس|لبوس|نقط|قطرة|شراب|suspension|syrup|oral solution/i.test(form)) return null;
+  if(have===null) return null;
+  const txt=[row.form,row.en,row.ar,row.name,row.trade].filter(Boolean).join(' ');
+  if(/نقط|قطرة|شراب|suspension|syrup|oral solution|لبوس/i.test(txt)) return null;
+  const isChew=/مضغ|chewable/i.test(txt);
+  const isGran=/جرانول|granul|sachet|أكياس|اكياس/i.test(txt);
+  if(!isChew && !isGran && Math.abs(have-10)>0.01) return null;
   const ageM=(typeof dsAgeMonths==='function')?dsAgeMonths():null;
-  const src=`<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من نشرة الصنف المصرية (Asmakast) و BNF for Children · <a href="https://www.pharmatop1.com/asmakast-montelukast-to-control-the-symptoms-of-seasonal-allergic-rhinitis/" target="_blank" rel="noopener">افتح النشرة</a> · <a href="https://bnfc.nice.org.uk/drugs/montelukast/" target="_blank" rel="noopener">BNFc</a></div>`;
-  if(ageM===null) return `<div class="ds-dose-big" style="font-size:17px;">جرعة Montelukast — قرص 10 مجم</div><div class="empty-state">اكتب السن عشان نختار الجرعة الصح.</div>`+src;
+  const L1="Adults 15 years of age and older : 10 mg (one Asmakast 10 tablet) daily to be taken at bedtime.";
+  const L2="Pediatric patients 6 to 14 years of age: 5 mg (one Asmakast 5 chewable tablet or half Asmakast 10 tablet) daily to be taken at bedtime. No dosage adjustment within this age group is necessary.";
+  const L3="Pediatric patients 2 to 5 years of age: 5 mg (one Asmakast 5 chewable tablet) daily to be taken at bedtime.";
+  const src=`<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من نشرة الصنف المصرية (Asmakast) · <a href="https://www.pharmatop1.com/asmakast-montelukast-to-control-the-symptoms-of-seasonal-allergic-rhinitis/" target="_blank" rel="noopener">افتح النشرة</a> · و BNFc <a href="https://bnfc.nice.org.uk/drugs/montelukast/" target="_blank" rel="noopener">BNFc</a></div>`;
+  const head=`<div class="ds-dose-big" style="font-size:17px;">جرعة Montelukast — ${esc(st||'')}</div>`;
+  if(ageM===null) return head+`<div class="empty-state">اكتب السن عشان نختار الجرعة الصح.</div>`+src;
   const ageY=ageM/12;
-  let body, quote;
-  if(ageY>=15){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص 10 مجم · مرة يوميًا مساءً</div>`;
-    quote="Adults 15 years of age and older : 10 mg (one Asmakast 10 tablet) daily to be taken at bedtime."; }
-  else if(ageY>=6){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">½</span> قرص 10 مجم (= 5 مجم) · مرة يوميًا مساءً</div>`;
-    quote="Pediatric patients 6 to 14 years of age: 5 mg (one Asmakast 5 chewable tablet or half Asmakast 10 tablet) daily to be taken at bedtime. No dosage adjustment within this age group is necessary."; }
-  else if(ageY>=2){ body=`<div class="ds-dose-big" style="font-size:16px;">استخدم أقراص مضغ 4 مجم</div><div class="ds-hint">مش نص قرص 10 مجم — جرعة السن ده 4 مجم في اليوم مساءً (BNFc).</div>`;
-    quote="Child 6 months\u20135 years: 4 mg once daily, dose to be taken in the evening."; }
-  else { body=`<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div><div class="ds-hint">مفيش جرعة لقرص 10 مجم تحت سنتين — راجع الطبيب والشكل المناسب.</div>`;
-    quote="Child 6 months\u20135 years: 4 mg once daily, dose to be taken in the evening."; }
-  return `<div class="ds-dose-big" style="font-size:17px;">جرعة Montelukast — قرص 10 مجم</div>
-    <div class="dg-kv"><span>السن</span><b>${Math.round(ageY*10)/10} سنة</b></div>
-    ${body}
-    ${src}
+  let body='', quote='', note='';
+  const unit=(have===10)? '10 مجم':'5 مجم';
+  if(ageY>=15){
+    if(Math.abs(have-10)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص 10 مجم · مرة يوميًا مساءً</div>`; }
+    else { body=`<div class="ds-dose-big" style="font-size:16px;">استخدم قرص 10 مجم مرة يوميًا مساءً</div><div class="ds-hint">الجرعة للسن ده 10 مجم — الشكل اللي في إيدك مش 10 مجم.</div>`; }
+    quote=L1;
+  } else if(ageY>=2){
+    if(Math.abs(have-10)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">½</span> قرص 10 مجم (= 5 مجم) · مرة يوميًا مساءً</div>`; }
+    else if(Math.abs(have-5)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص مضغ 5 مجم · مرة يوميًا مساءً</div>`; }
+    else { body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> كيس ${esc(String(have))} مجم · مرة يوميًا مساءً</div>`; }
+    quote=(ageY>=6)? L2 : L3;
+    note=`<div class="ds-hint">BNFc بيقول ${(ageY>=6)?'5':'4'} مجم — فرق بين المرجعين (النشرة المصرية الأساس).</div>`;
+  } else {
+    body=`<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div><div class="ds-hint">مفيش جرعة معتمدة تحت سنتين — راجع الطبيب.</div>`;
+    quote=L3;
+  }
+  return head+`<div class="dg-kv"><span>السن</span><b>${Math.round(ageY*10)/10} سنة</b></div>${body}${note}${src}
     <div class="ds-quote">${esc(quote)}</div>
     <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
 }
 function dsResultHtml(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
-  try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _h=dsMontelukastTab10(row); if(_h) return _h; } }catch(e){}
+  try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _h=dsMontelukastLeaflet(row); if(_h) return _h; } }catch(e){}
   try{
     const _ad=(()=>{ const B=window.BNF_DOSE||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].ageDose) return B[k]; } return null; })();
     if(_ad && DS.mode!=='adult') return dsAgeDoseHtml(row,_ad);
