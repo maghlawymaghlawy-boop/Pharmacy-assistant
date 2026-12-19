@@ -1646,7 +1646,8 @@ function dsDeviceGate(row, html){
     if(!qs.length) return html;
     const txt=qs.map(q=>q.replace(/<[^>]+>/g,' ')).join(' ');
     if(/overdosage|overdose|poisoning|antidote|intoxication/i.test(txt)){
-      return dsUnderReviewCard(row, 'نص المرجع بروتوكول تسمم/ترياق (overdosage/antidote) — مش جرعة علاجية للصنف ده.', txt);
+      // النص نفسه مايتعرضش: بروتوكول تسمم فيه أرقام مش جرعة علاجية (زي 150 g/kg)
+      return dsUnderReviewCard(row, 'نص المرجع بروتوكول تسمم/ترياق (overdosage/antidote) — مش جرعة علاجية للصنف ده. النص نفسه مش بيتعرض عشان مايتقريش كجرعة.', null);
     }
     const fam=dsItemFamily(row);
     if(fam==='other') return html;
