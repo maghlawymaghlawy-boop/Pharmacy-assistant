@@ -151,11 +151,162 @@ window.QUOTE_AR={
 "Birth to 12 months: 10 mcg (400 IU) Children 1–13 years: 15 mcg (600 IU) Teens 14–18 years: 15 mcg (600 IU) Adults 19–70 years: 15 mcg (600 IU) Adults 71 years and older: 20 mcg (800 IU) Pregnant and breastfeeding teens and women: 15 mcg (6",
 "من الولادة لـ12 شهر: 10 ميكروجرام (400 وحدة) · 1–13 سنة: 15 ميكروجرام (600 وحدة) · 14–18 سنة: 15 ميكروجرام · 19–70 سنة: 15 ميكروجرام · فوق 71 سنة: 20 ميكروجرام (800 وحدة) · الحوامل والمرضعات: 15 ميكروجرام. الحد الآمن: من الولادة لـ6 شهور 25 ميكروجرام (1000 وحدة)."
 ]
+],
+"q1s5iy33": [
+[
+"Allergy (short-term use), by mouth, ADULT and CHILD, initially up to 10–20 mg daily as a single dose in the morning (in severe allergy, up to 60 mg daily as a short course of 5–10 days).",
+"حساسية (استخدام قصير المدة)، عن طريق الفم — كبار وأطفال: مبدئيًا لحد 10–20 مجم يوميًا جرعة واحدة الصبح (في الحساسية الشديدة: لحد 60 مجم يوميًا كورس قصير 5–10 أيام)."
+]
+],
+"q1ac0gm": [
+[
+"Directions Apply liberally as often as needed.",
+"طريقة الاستخدام: يُدهن بسخاء كل ما تحتاج."
+]
+],
+"q154av3b": [
+[
+"Dosage in Adult Patients The dose of moxifloxacin is 400 mg (orally) once every 24 hours.",
+"الجرعة في الكبار: موكسيفلوكساسين 400 مجم (فمويًا) مرة كل 24 ساعة."
+]
+],
+"q1n1p48s": [
+[
+"Allergy (short-term use), by mouth, ADULT, usual range 0.5–10 mg daily as a single dose in the morning; CHILD, 10–100 micrograms/kg daily. Anaphylaxis (adjunct), by slow intravenous injection or infusion (as dexamethasone phosphate), ADULT,",
+"حساسية (استخدام قصير المدة)، عن طريق الفم — كبار: من 0.5 لـ10 مجم يوميًا جرعة واحدة الصبح · أطفال: 10–100 ميكروجرام/كجم يوميًا. صدمة تحسسية (علاج مساعد): بحقن وريدي بطيء أو تسريب (كداكساميثازون فوسفات)."
+]
+],
+"q1gu31rl": [
+[
+"Mild to moderate pain, pyrexia, inflammatory musculoskeletal disorders, by mouth with or after food, ADULT, 1.2–1.8 g daily in 3–4 divided doses, increased if necessary to maximum 2.4 g daily (3.2 g daily in inflammatory disease); maintenan",
+"ألم بسيط أو متوسط، حرارة، واضطرابات عضلية هيكلية التهابية: عن طريق الفم مع الأكل أو بعده — كبار 1.2–1.8 جم يوميًا على 3–4 جرعات، وتزيد لو لزم لحد 2.4 جم يوميًا كحد أقصى (3.2 جم يوميًا في الأمراض الالتهابية)."
+]
+],
+"qil4ofc": [
+[
+"For most patients, the recommended dose is 50 mg taken, as needed, approximately 1 hour before sexual activity. However, sildenafil tablets may be taken anywhere from 30 minutes to 4 hours before sexual activity ( 2.1 ) Based on effectivene",
+"لأغلب المرضى الجرعة الموصى بها 50 مجم تُؤخذ عند اللزوم قبل النشاط الجنسي بحوالي ساعة، لكن أقراص سيلدينافيل ممكن تُؤخذ في أي وقت من 30 دقيقة لـ4 ساعات قبل النشاط الجنسي. وتتعدل الجرعة حسب الحالة."
+]
+],
+"q1jb0m1n": [
+[
+"Infections due to susceptible organisms, by mouth, ADULT, 250–750 mg twice daily. Shigellosis, by mouth, ADULT, 500 mg twice daily for 3 days. Cholera, by mouth, ADULT, 1 g as a single dose. Acute uncomplicated cystitis, by mouth, ADULT, 10",
+"العدوى بالبكتيريا الحساسة، عن طريق الفم — كبار: 250–750 مجم مرتين يوميًا · الشيجيلا: 500 مجم مرتين يوميًا لمدة 3 أيام · الكوليرا: 1 جم جرعة واحدة · التهاب المثانة الحاد غير المعقد: 250 مجم مرتين يوميًا لمدة 3 أيام."
+]
+],
+"q1n6v7fc": [
+[
+"Adults and adolescents over 12 years — The usual dose in adults and adolescents is 2 to 6g cefotaxime daily. The daily dose should be divided in two single doses every 12 hours. Common infections…: 1g every 12 hours… Severe infection…: 2-3g",
+"كبار ومراهقين فوق 12 سنة — الجرعة المعتادة 2–6 جم سيفوتاكسيم يوميًا، مقسّمة على جرعتين كل 12 ساعة. العدوى الشائعة: 1 جم كل 12 ساعة · العدوى الشديدة: 2–3 جم كل 12 ساعة."
+]
+],
+"qbolivr": [
+[
+"Birth to 6 months: 40 mg Infants 7–12 months: 50 mg Children 1–3 years: 15 mg Children 4–8 years: 25 mg Children 9–13 years: 45 mg Teens 14–18 years (boys): 75 mg Teens 14–18 years (girls): 65 mg Adults (men): 90 mg Adults (women): 75 mg Pr",
+"من الولادة لـ6 شهور: 40 مجم · 7–12 شهر: 50 مجم · 1–3 سنين: 15 مجم · 4–8 سنين: 25 مجم · 9–13 سنة: 45 مجم · 14–18 سنة (أولاد): 75 مجم · 14–18 سنة (بنات): 65 مجم · كبار (رجال): 90 مجم · كبار (نساء): 75 مجم."
+]
+],
+"q1qfgaj4": [
+[
+"Take orally once daily with or without food ( 2.1 ). Assess LDL-C when clinically appropriate, as early as 4 weeks after initiating atorvastatin calcium tablets, and adjust dosage if necessary ( 2.1 ). Adults ( 2.2 ): Recommended starting d",
+"يُؤخذ فمويًا مرة يوميًا مع أو بدون أكل. يُقاس LDL بعد 4 أسابيع من بداية أتورفاستاتين ويتعدل لو لزم. كبار: جرعة البداية 10–20 مجم مرة يوميًا، والمدى 10–80 مجم يوميًا."
+]
+],
+"qs76nj6": [
+[
+"Dosage and Administration Apply Urea 40% to affected skin twice per day, or as directed by your physician. Rub in until completely absorbed. Apply to diseased or damaged nail(s) twice per day, or as directed by a physician.",
+"يُدهن يوريا 40% على الجلد المصاب مرتين يوميًا أو حسب توجيه الطبيب، ويُدلك لحد ما يتشرب تمامًا. على الظفر المصاب: مرتين يوميًا."
+]
+],
+"q17zkuxv": [
+[
+"Directions Preferably take on an empty stomach. May be taken with juice to improve taste. Adults and children 12 yrs. of age and older: 1 to 4 tablespoonfuls in a single daily dose or as directed by a doctor. Children 2 to under 12 yrs. of ",
+"يُفضّل على معدة فاضية، وممكن مع عصير لتحسين الطعم. كبار وأطفال 12 سنة وأكثر: 1–4 ملاعق كبيرة جرعة واحدة يوميًا أو حسب توجيه الطبيب · أطفال 2 لأقل من 12 سنة: جرعة أقل حسب العمر."
+]
+],
+"q9ds4et": [
+[
+"Infections due to sensitive organisms, by mouth, ADULT and CHILD over 10 years, 250 mg every 8 hours, doubled in severe infections; CHILD up to 10 years, 125 mg every 8 hours, doubled in severe infections. Severe or recurrent purulent respi",
+"العدوى بالبكتيريا الحساسة، عن طريق الفم — كبار وأطفال فوق 10 سنين: 250 مجم كل 8 ساعات، وتتضاعف في العدوى الشديدة · أطفال لحد 10 سنين: 125 مجم كل 8 ساعات، وتتضاعف في العدوى الشديدة."
+]
+],
+"q1b23anb": [
+[
+"Adults and children: At the onset of symptoms, dissolve 5 pellets under the tongue 3 times a day until symptoms are relieved or as directed by a doctor.",
+"كبار وأطفال: عند بداية الأعراض، يُحل 5 حبيبات تحت اللسان 3 مرات يوميًا لحد ما الأعراض تهدأ أو حسب توجيه الطبيب."
+]
+],
+"qapn1yn": [
+[
+"The “gasping syndrome” (characterized by central nervous system depression, metabolic acidosis, gasping respirations and high levels of benzyl alcohol and its metabolites found in the blood and urine) has been associated with benzyl alcohol",
+"«متلازمة اللهاث» (هبوط في الجهاز العصبي المركزي، حماض استقلابي، لهاث، ومستويات عالية من كحول البنزيل ومستقلباته في الدم والبول) مرتبطة بكحول البنزيل في محاليل الحقن عند الرضع."
+]
+],
+"q1aejhqv": [
+[
+"The children ages 1 year to 5 years with endoscopically diagnosed EE (defined as an endoscopic Hetzel-Dent score ≥2) were treated once daily for 8 weeks with one of two dose levels of pantoprazole sodium (approximating 0.6 mg/kg or 1.2 mg/k",
+"أطفال 1–5 سنين بتشخيص التهاب مريء إيوزينوفيلي منظاريًا (درجة Hetzel-Dent ≥2) اتعالجوا مرة يوميًا لمدة 8 أسابيع ببانتوبرازول (حوالي 0.6 مجم/كجم فمويًا)."
+]
+],
+"qh668ie": [
+[
+"Infections due to susceptible organisms, by intramuscular injection or by slow intravenous injection (over at least 3 minutes) or by intravenous infusion, ADULT, 3–5 mg/kg daily in divided doses every 8 hours; NEONATE up to 2 weeks, 3 mg/kg",
+"العدوى بالبكتيريا الحساسة: حقن عضلي أو وريدي بطيء (على 3 دقايق على الأقل) أو تسريب وريدي — كبار: 3–5 مجم/كجم يوميًا مقسّمة كل 8 ساعات · الوليد لحد أسبوعين: 3–5 مجم/كجم يوميًا كل 12 ساعة."
+]
+],
+"q1cdo0l8": [
+[
+"Anaphylaxis. IM or IV: Infant under 6 months initially 25 mg up to four times daily adjusted according to response. Infant or Child 6 months–6 years initially 50 mg up to four times daily adjusted according to response. Child 6–12 years ini",
+"صدمة تحسسية — عضلي أو وريدي: الرضيع أقل من 6 شهور 25 مجم مبدئيًا لحد 4 مرات يوميًا حسب الاستجابة · الرضيع أو الطفل 6 شهور–6 سنين 50 مجم لحد 4 مرات يوميًا · الطفل 6–12 سنة 100 مجم لحد 4 مرات يوميًا."
+]
+],
+"q1ocb3lk": [
+[
+"Systemic mycoses, by mouth or by intravenous infusion, ADULT, 200 mg daily for at least 6 months; CHILD over 2 years, 3–6 mg/kg daily for at least 6 months. Cryptococcal meningitis (following amphotericin B induction therapy), by mouth or b",
+"الفطريات الجهازية، عن طريق الفم أو التسريب الوريدي — كبار: 200 مجم يوميًا لمدة 6 شهور على الأقل · أطفال فوق سنتين: 3–6 مجم/كجم يوميًا لمدة 6 شهور على الأقل. التهاب السحايا الفطري (بعد تحضير بالأمفوتريسين ب): 400 مجم يوميًا."
+]
+],
+"q11vsejm": [
+[
+"2 DOSAGE & ADMINISTRATION · Quetiapine tablets, USP can be taken with or without food ( 2.1 ) Indication Initial Dose Recommended Dose Maximum Dose Schizophrenia-Adults (2.2) 25 mg twice daily 150 to 750 mg/day 750 mg/day Schizophrenia-Adol",
+"أقراص كويتيابين تُؤخذ مع أو بدون أكل. الفصام — كبار: جرعة البداية 25 مجم مرتين يوميًا، والجرعة الموصى بها 150–750 مجم/يوم، والحد الأقصى 750 مجم/يوم."
+]
+],
+"q1ea4z4h": [
+[
+"may be titrated up to 600 mg three times daily Patients 3 to 11 years of age: starting dose range is 10 to 15 mg/kg/day, given in three divided doses;",
+"ممكن تزيد لحد 600 مجم 3 مرات يوميًا · مرضى 3–11 سنة: جرعة البداية 10–15 مجم/كجم/يوم على 3 جرعات."
+]
+],
+"q1wnpf2o": [
+[
+"The maximum daily dose is 200mg. Adults: 100 - 200 mg daily depending on patient weight and on severity of symptoms, to be taken preferably with food.",
+"الحد الأقصى للجرعة اليومية 200 مجم. كبار: 100–200 مجم يوميًا حسب وزن المريض وشدة الأعراض، ويُفضّل مع الأكل."
+]
+],
+"q4mzj48": [
+[
+"Pediatric patients 6 to 14 years of age: 5 mg (one Asmakast 5 chewable tablet or half Asmakast 10 tablet) daily to be taken at bedtime. No dosage adjustment within this age group is necessary.",
+"أطفال 6–14 سنة: 5 مجم (قرص مضغ Asmakast 5 أو نص قرص Asmakast 10) مرة يوميًا عند النوم، ومفيش حاجة لتعديل الجرعة في الفئة العمرية دي."
+]
+],
+"q11z6e49": [
+[
+"2 DOSAGE AND ADMINISTRATION Recommended starting dose is 1 or 2 mg once daily. Increase in 1 or 2 mg increments no more frequently than every 1 to 2 weeks based on glycemic response. Maximum recommended dose is 8 mg once daily ( 2.1 ). Admi",
+"جرعة البداية الموصى بها 1 أو 2 مجم مرة يوميًا، وتزيد بزيادات 1 أو 2 مجم بفاصل لا يقل عن أسبوع لأسبوعين حسب استجابة السكر. الحد الأقصى الموصى به 8 مجم مرة يوميًا."
+]
+],
+"q1d19gro": [
+[
+"Birth to 6 months: 0.27 mg Infants 7–12 months: 11 mg Children 1–3 years: 7 mg Children 4–8 years: 10 mg Children 9–13 years: 8 mg Teen boys 14–18 years: 11 mg Teen girls 14–18 years: 15 mg Adult men 19–50 years: 8 mg Adult women 19–50 year",
+"من الولادة لـ6 شهور: 0.27 مجم · 7–12 شهر: 11 مجم · 1–3 سنين: 7 مجم · 4–8 سنين: 10 مجم · 9–13 سنة: 8 مجم · أولاد 14–18 سنة: 11 مجم · بنات 14–18 سنة: 15 مجم · رجال 19–50 سنة: 8 مجم · نساء 19–50 سنة: 18 مجم."
+]
 ]
 };
-
 (function(){
   var AR=window.QUOTE_AR||{}, KEY=window.dsQuoteKey;
+  var CAVEAT='الرقم ده من المرجع — مش محسوب للصنف ده';
+  var PREFIX='نص المرجع (مترجم): ';
   function norm(s){return String(s||'').replace(/\s+/g,' ').trim();}
   function pick(t){
     var arr=AR[KEY(t)]; if(!arr||!arr.length) return null;
@@ -167,16 +318,36 @@ window.QUOTE_AR={
     if(!best&&arr.length===1) best=arr[0];
     return best?best[1]:null;
   }
+  function isReview(el){
+    var s=el.nextElementSibling;
+    if(s && /ds-ref/.test(s.className||'') && /تحت المراجعة/.test(s.textContent||'')) return true;
+    var p=el.parentElement, d=0;
+    while(p && d<4){
+      if(p.querySelectorAll('.ds-quote').length>1) break;
+      if(/تحت المراجعة/.test(p.textContent||'')) return true;
+      p=p.parentElement; d++;
+    }
+    return false;
+  }
+  function hasDoseNum(ar){ return /\d/.test(ar) && /(مجم|ميكروجرام|جم\b|مل\b|وحدة|كجم)/.test(ar); }
   function apply(el){
     if(!el||el.getAttribute('data-qar')) return;
     var t=norm(el.textContent); if(!t) return;
     var ar=pick(t); if(!ar) return;
     el.setAttribute('data-qar','1');
+    var rev=isReview(el);
     var d=document.createElement('div');
     d.className='ds-quote-ar';
-    d.textContent=ar;
+    d.textContent=(rev?PREFIX:'')+ar;
     d.style.cssText='font-size:13.5px;font-weight:800;color:var(--text,#16202b);margin-bottom:5px;line-height:1.65;';
     el.insertBefore(d, el.firstChild);
+    if(rev && hasDoseNum(ar)){
+      var c=document.createElement('div');
+      c.className='ds-quote-ar-note';
+      c.textContent=CAVEAT;
+      c.style.cssText='font-size:11px;font-weight:700;color:#B8443A;margin:4px 0 6px;line-height:1.5;';
+      d.parentNode.insertBefore(c, d.nextSibling);
+    }
     el.style.fontSize='11px'; el.style.fontWeight='400'; el.style.opacity='.55';
   }
   function scan(root){
