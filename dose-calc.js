@@ -519,14 +519,14 @@ function dsComboHtml(row){
     if(comp && comp.liquid){
       const perMl=comp.base/5;
       const mlo=Math.round((loD/perMl)*10)/10, mhi=Math.round((hiD/perMl)*10)/10;
-      volHtml=`<div class="ds-ml">${mlo===mhi? mlo : mlo+' – '+mhi} مل · ${t} مرات يوميًا <span>(التركيز ${comp.base} مجم ${esc(combo.base)} في 5 مل)</span></div><div class="ds-hint">الإجمالي: ${Math.round(lo*5/comp.base*10)/10}–${Math.round(hi*5/comp.base*10)/10} مل في اليوم</div>`;
+      volHtml=`<div class="ds-ml">${mlo===mhi? mlo : mlo+' – '+mhi} مل · ${t} مرات يوميًا </div><div class="ds-hint">الإجمالي: ${Math.round(lo*5/comp.base*10)/10}–${Math.round(hi*5/comp.base*10)/10} مل في اليوم</div>`;
     } else if(comp){
       volHtml=`<div class="ds-hint">الجرعة بالوحدة: ${Math.round(loD)}–${Math.round(hiD)} مجم ${esc(combo.base)} — قارنها بتركيز العلبة.</div>`;
     } else {
       const savedC=dsAmtGet(row)||{}; const cObj=savedC['__baseconc']||null; const conc=cObj? parseFloat(cObj.v):null;
       if(conc){
         const mlo=Math.round((loD*5/conc)*10)/10, mhi=Math.round((hiD*5/conc)*10)/10;
-        volHtml=`<div class="ds-ml">${mlo===mhi? mlo : mlo+' – '+mhi} مل · ${t} مرات يوميًا <span>(التركيز ${esc(String(conc))} مجم ${esc(combo.base)} في 5 مل)</span></div>`;
+        volHtml=`<div class="ds-ml">${mlo===mhi? mlo : mlo+' – '+mhi} مل · ${t} مرات يوميًا </div>`;
       } else {
         volHtml=`<div class="ds-hint">تركيز ${esc(combo.baseAr)} مش مسجل في الكارت — اكتبه من العلبة:</div>
           <div style="display:flex;gap:6px;align-items:center;margin-top:6px;">
@@ -574,7 +574,7 @@ function dsComboHtml(row){
   if(comp && comp.liquid){
     const mgPerMl = comp.base/5;
     const ml = Math.round((mgPerDose/mgPerMl)*10)/10;
-    volHtml=`<div class="ds-ml">${ml} مل · ${times} مرات يوميًا <span>(التركيز ${comp.base} مجم ${esc(combo.base)} في 5 مل)</span></div>`;
+    volHtml=`<div class="ds-ml">${ml} مل · ${times} مرات يوميًا </div>`;
   } else if(comp && !comp.liquid){
     volHtml=`<div class="ds-hint">الجرعة بالقرص/الكيس: ${comp.base} مجم ${esc(combo.base)} في الوحدة — قارنها بالتركيز المكتوب على العلبة.</div>`;
   } else {
@@ -583,7 +583,7 @@ function dsComboHtml(row){
     const conc=cObj? parseFloat(cObj.v):null;
     if(conc){
       const ml=Math.round((mgPerDose*5/conc)*10)/10;
-      volHtml=`<div class="ds-ml">${ml} مل · ${times} مرات يوميًا <span>(التركيز ${esc(String(conc))} مجم ${esc(combo.base)} في 5 مل)</span></div>`;
+      volHtml=`<div class="ds-ml">${ml} مل · ${times} مرات يوميًا </div>`;
     } else {
       volHtml=`<div class="ds-hint">تركيز ${esc(combo.baseAr)} مش مسجل في الكارت — اكتبه من العلبة:</div>
         <div style="display:flex;gap:6px;align-items:center;margin-top:6px;">
@@ -1027,7 +1027,7 @@ function dsProductsHtml(row, mg, times, mgLo){
         <span style="font-size:12.5px;">مجم/مل</span>
         <button type="button" class="btn small" id="dsConcSave">حفظ التركيز</button>
       </div>
-      ${conc? `<div class="ds-ml">${dsVolume(mg, conc+' mg/ml')} مل${_timesTxt? ' · '+_timesTxt:''} <span>(التركيز ${esc(String(conc))} مجم/مل)</span></div>${dsConcLine(conc, dsVolume(mg, conc+' mg/ml'), mg)}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(dsVolume(mg, conc+' mg/ml'))*_t*10)/10} مل في اليوم</div>`:''}`:''}
+      ${conc? `<div class="ds-ml">${dsVolume(mg, conc+' mg/ml')} مل${_timesTxt? ' · '+_timesTxt:''} </div>${dsConcLine(conc, dsVolume(mg, conc+' mg/ml'), mg)}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(dsVolume(mg, conc+' mg/ml'))*_t*10)/10} مل في اليوم</div>`:''}`:''}
     </div>`;
     return box;
   }
@@ -1041,7 +1041,7 @@ function dsProductsHtml(row, mg, times, mgLo){
     <select id="dsProd">
       ${prods.map(p=>`<option value="${p.i}"${p.i===selIdx?' selected':''}>${esc(p.en)} — ${esc(p.st)}</option>`).join('')}
     </select>
-    ${sel? `<div class="ds-ml"><span dir="ltr" style="unicode-bidi:isolate;">${(mgLo&&mgLo!==mg)? (dsVolume(mgLo, sel.st)+'–'+dsVolume(mg, sel.st)) : dsVolume(mg, sel.st)}</span> مل${_timesTxt? ' · '+_timesTxt:''} <span>(التركيز ${esc(sel.st)})</span></div>${dsConcLine(dsMgPerMl(sel.st), dsVolume(mg, sel.st), mg, (mgLo&&mgLo!==mg)? dsVolume(mgLo, sel.st):null, mgLo)}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(dsVolume(mg, sel.st))*_t*10)/10} مل في اليوم</div>`:''}`:''}
+    ${sel? `<div class="ds-ml"><span dir="ltr" style="unicode-bidi:isolate;">${(mgLo&&mgLo!==mg)? (dsVolume(mgLo, sel.st)+'–'+dsVolume(mg, sel.st)) : dsVolume(mg, sel.st)}</span> مل${_timesTxt? ' · '+_timesTxt:''} </div>${dsConcLine(dsMgPerMl(sel.st), dsVolume(mg, sel.st), mg, (mgLo&&mgLo!==mg)? dsVolume(mgLo, sel.st):null, mgLo)}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(dsVolume(mg, sel.st))*_t*10)/10} مل في اليوم</div>`:''}`:''}
   </div>`;
 }
 function dsWireSrc(){
