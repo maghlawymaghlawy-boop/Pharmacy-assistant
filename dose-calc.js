@@ -700,7 +700,10 @@ function dsTextOnly(who, label){
   const src = who.src==='openFDA'
     ? `الجرعة منقولة من ملصق الدواء على DailyMed/openFDA · <a href="${esc(who.link||'')}" target="_blank" rel="noopener">افتح الملصق</a>`
     : `النص من WHO Model Formulary — صفحة ${who.page} · <a href="${WHO_PDF}" target="_blank" rel="noopener">افتح المرجع (PDF)</a>`;
-  return `<div class="ds-dose-big" style="font-size:15px;">${esc(label)} — نص المرجع</div>
+  return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+      <span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">تحت المراجعة</span>
+      <span style="font-size:13px;font-weight:800;color:var(--primary-dark);">${esc(label)} — نص المرجع</span>
+    </div>
     <div class="ds-quote" style="margin-top:6px;">${esc(String(who.dose||'').slice(0,600))}</div>
     <div class="ds-ref">المادة دي لسه تحت المراجعة — مفيش حساب آلي. راجع النشرة.</div>
     <div class="ds-src" style="margin-top:6px;">${src}</div>`;
