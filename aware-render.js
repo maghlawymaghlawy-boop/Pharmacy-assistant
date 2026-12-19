@@ -79,6 +79,11 @@
     if(!times && /q24h|once daily/i.test(t)) times=1;
     return {mg, times, alt: (t.match(/or\s+([^;]+)$/i)||[])[1]||null};
   }
+  function concLine(mg, ml){
+    if(!(mg>0)||!(ml>0)) return '';
+    const c=Math.round((mg/ml)*10)/10;
+    return `<div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;">التركيز ${c} مجم/مل — ${ml} مل = ${Math.round(mg*10)/10} مجم</div>`;
+  }
   function timesTxt(n){
     if(n===1) return 'مرة واحدة يوميًا';
     if(n===2) return 'مرتين يوميًا';
@@ -132,7 +137,7 @@
         out+=`<div class="ds-quote" style="margin-top:4px;">${esc(band.txt)}</div>`;
         if(bd && bd.times){
           const L=mlLine(bd.mg, bd.times, product);
-          if(L) out+=`<div class="ds-dose-big" style="margin-top:6px;">${L.ml} مل · ${timesTxt(bd.times)}</div><div class="ds-ml-sub" style="font-size:12.5px;color:var(--muted);font-weight:700;">≈ ${Math.round(bd.mg)} مجم للجرعة · تركيز ${esc(L.conc)}</div>`;
+          if(L) out+=`<div class="ds-dose-big" style="margin-top:6px;">${L.ml} مل · ${timesTxt(bd.times)}</div>${concLine(bd.mg, L.ml)}`;
           else out+=`<div class="ds-dose-big" style="margin-top:6px;">${Math.round(bd.mg)} مجم للجرعة · ${timesTxt(bd.times)}</div><div class="ds-hint">التركيز مش مسجل — اكتب تركيز الشراب من العلبة عشان يطلع بالمل.</div>`;
         } else {
           out+=`<div class="ds-hint">الـband المطبوع ده مكتوب بصيغة مش قابلة للحساب — راجع نص الجدول فوق.</div>`;
@@ -157,7 +162,7 @@
           if(cap) perDose=Math.min(perDose, cap/times);
           const lbl=(ageM!=null && ageM<1)? 'الوليد' : 'الطفل';
           const L=mlLine(perDose, times, product);
-          if(L) out+=`<div class="ds-dose-big" style="margin-top:6px;">${L.ml} مل · ${timesTxt(times)}</div><div class="ds-ml-sub" style="font-size:12.5px;color:var(--muted);font-weight:700;">≈ ${Math.round(perDose)} مجم للجرعة · تركيز ${esc(L.conc)}</div>`;
+          if(L) out+=`<div class="ds-dose-big" style="margin-top:6px;">${L.ml} مل · ${timesTxt(times)}</div>${concLine(perDose, L.ml)}`;
           else out+=`<div class="ds-dose-big" style="margin-top:6px;">${Math.round(perDose)} مجم للجرعة · ${timesTxt(times)}</div><div class="ds-hint">التركيز مش مسجل للصنف ده — اكتب تركيز الشراب من العلبة عشان يطلع بالمل.</div>`;
           out+=`<div class="ds-hint">حساب ${lbl}: ${sc.mgKg} مجم/كجم كل ${sc.everyH} ساعة${cap? ' — السقف اليومي '+esc(row.max):''}.</div>`;
         }
@@ -165,13 +170,13 @@
         const perDose=p.mgKgDay[1]*kg/p.times;
         const capped=cap? Math.min(perDose, cap/p.times) : perDose;
         { const L=mlLine(capped, p.times, product);
-        if(L) out+=`<div class="ds-dose-big" style="margin-top:6px;">${L.ml} مل · ${timesTxt(p.times)}</div><div class="ds-ml-sub" style="font-size:12.5px;color:var(--muted);font-weight:700;">≈ ${Math.round(capped)} مجم للجرعة · تركيز ${esc(L.conc)}</div>`;
+        if(L) out+=`<div class="ds-dose-big" style="margin-top:6px;">${L.ml} مل · ${timesTxt(p.times)}</div>${concLine(capped, L.ml)}`;
         else out+=`<div class="ds-dose-big" style="margin-top:6px;">${Math.round(capped)} مجم للجرعة · ${timesTxt(p.times)}</div><div class="ds-hint">التركيز مش مسجل — اكتب تركيز الشراب من العلبة عشان يطلع بالمل.</div>`; }
       } else if(p.mgKgDose && p.times){
         const perDose=p.mgKgDose[1]*kg;
         const capped=cap? Math.min(perDose, cap/p.times) : perDose;
         { const L=mlLine(capped, p.times, product);
-        if(L) out+=`<div class="ds-dose-big" style="margin-top:6px;">${L.ml} مل · ${timesTxt(p.times)}</div><div class="ds-ml-sub" style="font-size:12.5px;color:var(--muted);font-weight:700;">≈ ${Math.round(capped)} مجم للجرعة · تركيز ${esc(L.conc)}</div>`;
+        if(L) out+=`<div class="ds-dose-big" style="margin-top:6px;">${L.ml} مل · ${timesTxt(p.times)}</div>${concLine(capped, L.ml)}`;
         else out+=`<div class="ds-dose-big" style="margin-top:6px;">${Math.round(capped)} مجم للجرعة · ${timesTxt(p.times)}</div><div class="ds-hint">التركيز مش مسجل — اكتب تركيز الشراب من العلبة عشان يطلع بالمل.</div>`; }
       } else {
         out+=`<div class="ds-hint">الجرعة في الجدول موزّعة على نطاقات وزن — شوف نطاق الوزن في الجدول.</div>`;

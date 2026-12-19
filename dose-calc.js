@@ -116,7 +116,7 @@ function dsAdultFor(active){
 // مقتطف قصير من نص النشرة: أول جملتين (أو جملة الجرعة المعتادة لو موجودة) + «…» — من غير أي إعادة صياغة.
 function dsAdultShort(text){
   let t=String(text||'').replace(/\s+/g,' ').trim();
-  t=t.replace(/^\d*\.?\s*DOSAGE (AND|&) ADMINISTRATION\s*/i,'').trim();
+  t=t.replace(/^\d*\.?\s*DOSAGE\s*(AND|&)?\s*ADM[A-Za-z]*\s*/i,'').trim();
   if(!t) return '';
   const all=t.split(/(?<=[.;:])\s+/).filter(x=>x.trim());
   // جرعة الكبار: نستبعد جمل الأطفال (mg/kg أو فئات سنية) إلا لو مفيش غيرها
@@ -940,6 +940,20 @@ function dsSuppHtml(row, supp){
 }
 
 // قاعدة المستخدم: الرقم الأساسي للسوائل = المللي، والمجم تفصيل صغير تحته.
+
+// سطر التركيز تحت رقم المللي: «التركيز X مجم/مل — Y مل = Z مجم»
+function dsConcLine(mgPerMl, ml, mg){
+  if(!(mgPerMl>0) || !(ml>0)) return '';
+  const c=Math.round(mgPerMl*10)/10;
+  const m=Math.round(mg*10)/10;
+  return `<div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;">التركيز ${c} مجم/مل — ${ml} مل = ${m} مجم</div>`;
+}
+function dsMgPerMl(strength){
+  const m=String(strength||'').match(/(\d+(?:\.\d+)?)\s*mg\s*(?:\/\s*(\d+(?:\.\d+)?)\s*ml|\/\s*ml)/i);
+  if(!m) return null;
+  const mg=parseFloat(m[1]), ml=m[2]?parseFloat(m[2]):1;
+  return (mg>0&&ml>0)? mg/ml : null;
+}
 function dsLiquidFirst(html, isLiquid){
   if(!isLiquid) return html;
   let out=html;
@@ -974,7 +988,7 @@ function dsProductsHtml(row, mg, times){
         <span style="font-size:12.5px;">مجم/مل</span>
         <button type="button" class="btn small" id="dsConcSave">حفظ التركيز</button>
       </div>
-      ${conc? `<div class="ds-ml">${dsVolume(mg, conc+' mg/ml')} مل${_timesTxt? ' · '+_timesTxt:''} <span>(التركيز ${esc(String(conc))} مجم/مل)</span></div>${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(dsVolume(mg, conc+' mg/ml'))*_t*10)/10} مل في اليوم</div>`:''}`:''}
+      ${conc? `<div class="ds-ml">${dsVolume(mg, conc+' mg/ml')} مل${_timesTxt? ' · '+_timesTxt:''} <span>(التركيز ${esc(String(conc))} مجم/مل)</span></div>${dsConcLine(conc, dsVolume(mg, conc+' mg/ml'), mg)}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(dsVolume(mg, conc+' mg/ml'))*_t*10)/10} مل في اليوم</div>`:''}`:''}
     </div>`;
     return box;
   }
@@ -988,7 +1002,7 @@ function dsProductsHtml(row, mg, times){
     <select id="dsProd">
       ${prods.map(p=>`<option value="${p.i}"${p.i===selIdx?' selected':''}>${esc(p.en)} — ${esc(p.st)}</option>`).join('')}
     </select>
-    ${sel? `<div class="ds-ml">${dsVolume(mg, sel.st)} مل${_timesTxt? ' · '+_timesTxt:''} <span>(التركيز ${esc(sel.st)})</span></div>${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(dsVolume(mg, sel.st))*_t*10)/10} مل في اليوم</div>`:''}`:''}
+    ${sel? `<div class="ds-ml">${dsVolume(mg, sel.st)} مل${_timesTxt? ' · '+_timesTxt:''} <span>(التركيز ${esc(sel.st)})</span></div>${dsConcLine(dsMgPerMl(sel.st), dsVolume(mg, sel.st), mg)}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(dsVolume(mg, sel.st))*_t*10)/10} مل في اليوم</div>`:''}`:''}
   </div>`;
 }
 function dsWireSrc(){
