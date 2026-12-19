@@ -301,6 +301,156 @@ window.QUOTE_AR={
 "Birth to 6 months: 0.27 mg Infants 7–12 months: 11 mg Children 1–3 years: 7 mg Children 4–8 years: 10 mg Children 9–13 years: 8 mg Teen boys 14–18 years: 11 mg Teen girls 14–18 years: 15 mg Adult men 19–50 years: 8 mg Adult women 19–50 year",
 "من الولادة لـ6 شهور: 0.27 مجم · 7–12 شهر: 11 مجم · 1–3 سنين: 7 مجم · 4–8 سنين: 10 مجم · 9–13 سنة: 8 مجم · أولاد 14–18 سنة: 11 مجم · بنات 14–18 سنة: 15 مجم · رجال 19–50 سنة: 8 مجم · نساء 19–50 سنة: 18 مجم."
 ]
+],
+"qxbygzw": [
+[
+"Insomnia in patients with ADHD [where sleep hygiene measures have been insufficient] — By mouth using immediate-release medicines — Child 6–17 years: Initially 1–2 mg once daily, dose to be taken 30–60 minutes before bedtime, increased if n",
+"الأرق في مرضى فرط الحركة ونقص الانتباه [لما إجراءات نظافة النوم متكنش كافية] — عن طريق الفم بأدوية فورية الإفراج — الطفل 6–17 سنة: مبدئيًا 1–2 مجم مرة يوميًا قبل النوم بـ30–60 دقيقة، وتزيد لحد 5 مجم يوميًا (زيادة 1 مجم كل أسبوع)."
+]
+],
+"q1kywcif": [
+[
+"2 DOSAGE AND ADMINISTRATION Nonvalvular Atrial Fibrillation : 15 or 20 mg, once daily with food ( 2.1 ) Treatment of DVT and/or PE : 15 mg orally twice daily with food for the first 21 days followed by 20 mg orally once daily with food for ",
+"الرجفان الأذيني غير الصمامي: 15 أو 20 مجم مرة يوميًا مع الأكل · علاج الجلطات الوريدية العميقة والانسداد الرئوي: 15 مجم فمويًا مرتين يوميًا مع الأكل أول 21 يوم، وبعدها 20 مجم مرة يوميًا مع الأكل."
+]
+],
+"qrldqcs": [
+[
+"Conditions requiring reduced gastric acid production. Oral: Neonate 700 micrograms/kg once daily, increased if necessary after 7–14 days to 1.4 mg/kg; some neonates may require up to 2.8 mg/kg once daily. Infant or Child 1 month–2 years 700",
+"الحالات اللي محتاجة تقليل حمض المعدة. فمويًا: الوليد 700 ميكروجرام/كجم مرة يوميًا، وتزيد لو لزم بعد 7–14 يوم لـ1.4 مجم/كجم؛ وبعض الولدان ممكن يحتاج لحد 2.8 مجم/كجم مرة يوميًا · الرضيع أو الطفل من شهر لسنتين: الجرعة حسب العمر والوزن."
+]
+],
+"q1hq04g4": [
+[
+"Bipolar I Disorder Acute Treatment of Manic and Mixed Episodes Adults: The recommended starting dose in adults is 15 mg given once daily as monotherapy and 10 mg to 15 mg given once daily as adjunctive therapy with lithium or valproate.",
+"اضطراب ثنائي القطب — علاج نوبة الهوس أو النوبة المختلطة: كبار — جرعة البداية 15 مجم مرة يوميًا كعلاج وحيد، أو 10–15 مجم مرة يوميًا كعلاج مساعد مع الليثيوم أو الفالبروات."
+]
+],
+"q18695hg": [
+[
+"Birth to 6 months: 2 mg Infants 7–12 months: 3 mg Children 1–3 years: 3 mg Children 4–8 years: 5 mg Children 9–13 years: 8 mg Teen males 14–18 years: 11 mg Teen females 14–18 years: 9 mg Adult males: 11 mg Adult females: 8 mg Pregnant teens",
+"من الولادة لـ6 شهور: 2 مجم · 7–12 شهر: 3 مجم · 1–3 سنين: 3 مجم · 4–8 سنين: 5 مجم · 9–13 سنة: 8 مجم · أولاد 14–18 سنة: 11 مجم · بنات 14–18 سنة: 9 مجم · رجال: 11 مجم · نساء: 8 مجم · الحوامل والمرضعات: حسب توصية الطبيب."
+]
+],
+"qg7x5yt": [
+[
+"2 DOSAGE & ADMINISTRATION Vardenafil orally disintegrating tablet is not interchangeable with vardenafil 10 mg film-coated tablets (LEVITRA). Vardenafil orally disintegrating tablet provides higher systemic exposure compared to vardenafil 1",
+"أقراص فاردينافيل سريعة الذوبان مش بديل عن أقراص فاردينافيل 10 مجم المغلفة (LEVITRA)، لأنها بتدي تعرضًا أعلى للدواء في الدم، فمينفعش تبديلهم بنفس الجرعة."
+]
+],
+"q8shtu1": [
+[
+"Recommended Dosage Healing of Erosive Esophagitis The recommended adult oral dosage is VOQUEZNA 20 mg once daily for 8 weeks for the treatment of healing of erosive esophagitis and relief of associated heartburn.",
+"الجرعة الموصى بها — علاج التهاب المريء التآكلي: جرعة الكبار الفموية VOQUEZNA 20 مجم مرة يوميًا لمدة 8 أسابيع، ومعاها تخفيف الحرقان المصاحب."
+]
+],
+"qu1brad": [
+[
+"Directions adults and children 12 years of age and take one 180 mg tablet with water once a day; do not take more than 1 tablet in 24 hours",
+"طريقة الاستخدام: كبار وأطفال 12 سنة وأكثر — قرص واحد 180 مجم مع ماء مرة يوميًا؛ ممنوع أكتر من قرص واحد في 24 ساعة."
+]
+],
+"q17jz8cu": [
+[
+"2 DOSAGE AND ADMINISTRATION Table 1. Recommended Daily Dosage by Indication Initial Dose Titration (Increments) Target Dose Effective Dose Range Schizophrenia: adults (2.1) 2 mg 1 to 2 mg 4 to 8 mg 4 to 16 mg Schizophrenia: adolescents (2.2",
+"جرعة البداية والمستهدفة حسب الحالة — الفصام في الكبار: البداية 2 مجم، بزيادات 1–2 مجم، والجرعة المستهدفة 4–8 مجم (المدى الفعّال 4–16 مجم)."
+]
+],
+"q1kbxxqu": [
+[
+"2 DOSAGE AND ADMINISTRATION • See full prescribing information for the recommended dosage in adults and pediatrics. ( 2 ) • Patients with severe hepatic impairment: do not exceed a total daily dose of 8 mg. ( 2.2 , 8.6 ) 2.1 Recommended Dos",
+"راجع معلومات الوصفة الكاملة لجرعة الكبار والأطفال · في ضعف الكبد الشديد: متعديش إجمالي الجرعة اليومية 8 مجم."
+]
+],
+"q1uam9a7": [
+[
+"2 DOSAGE AND ADMINISTRATION • Dose range is 10 mg/10 mg/day to 10 mg/40 mg/day. ( 2.1 ) • Recommended usual starting dose is 10 mg/10 mg or 10 mg/20 mg/day. ( 2.1 ) • Due to the increased risk of myopathy, including rhabdomyolysis, use of t",
+"مدى الجرعة من 10/10 مجم/يوم لـ10/40 مجم/يوم، وجرعة البداية المعتادة 10/10 أو 10/20 مجم/يوم. وبسبب زيادة خطر اعتلال العضلات (بما فيه انحلال الربيدات) لازم مراقبة الأعراض العضلية."
+]
+],
+"q16pxfut": [
+[
+"Birth to 6 months: 200 mg Infants 7–12 months: 260 mg Children 1–3 years: 700 mg Children 4–8 years: 1,000 mg Children 9–13 years: 1,300 mg Teens 14–18 years: 1,300 mg Adults 19–50 years: 1,000 mg Adult men 51–70 years: 1,000 mg Adult women",
+"من الولادة لـ6 شهور: 200 مجم · 7–12 شهر: 260 مجم · 1–3 سنين: 700 مجم · 4–8 سنين: 1,000 مجم · 9–13 سنة: 1,300 مجم · 14–18 سنة: 1,300 مجم · 19–50 سنة: 1,000 مجم · رجال 51–70 سنة: 1,000 مجم · فوق 70 سنة: 1,200 مجم."
+]
+],
+"q7zsvot": [
+[
+"Consult specialist literature.",
+"راجع أدبيات التخصص."
+]
+],
+"qorsgm4": [
+[
+"Dosage (by age): Adults and Adolescents 12 Years of Age and Over: • Desloratadine Tablets - one 5 mg tablet once daily 2.1 Adults and Adolescents 12 Years of Age and Over The recommended dose of Desloratadine Tablets is one 5-mg tablet once",
+"الجرعة (حسب السن): كبار ومراهقين 12 سنة وأكثر — أقراص ديسلوراتادين 5 مجم، قرص واحد مرة يوميًا."
+]
+],
+"q14tblhh": [
+[
+"Directions Clean the affected area and dry thoroughly Apply a thin layer of powder over affected area twice daily (morning and night) or as directed by a doctor Supervise children in the use of this product For athlete's foot, pay special a",
+"نظّف المنطقة المصابة وجفّفها كويس، وحط طبقة رقيقة من البودرة على المنطقة المصابة مرتين يوميًا (صبح وليل) أو حسب توجيه الطبيب. راقب الأطفال أثناء الاستخدام. في قدم الرياضي غيّر الشراب يوميًا."
+]
+],
+"q1v34yz1": [
+[
+"2 DOSAGE AND ADMINISTRATION Generalized Anxiety Disorder : ( 2.1 ) Recommended starting oral dosage is 0.25 mg to 0.5 mg three times daily. Dosage may be increased, at intervals of every 3 to 4 days, to a maximum recommended daily dose of 4",
+"اضطراب القلق العام: جرعة البداية الفموية الموصى بها 0.25–0.5 مجم 3 مرات يوميًا، وتزيد بفواصل 3–4 أيام لحد الحد الأقصى الموصى به يوميًا."
+]
+],
+"qrfsgwz": [
+[
+"Adult men (aged 18 to 64 years) — The recommended starting dose for all patients is 30 mg, taken as needed approximately 1 to 3 hours prior to sexual activity. Treatment with dapoxetine should not be initiated with the 60 mg dose. Dapoxetin",
+"رجال 18–64 سنة — جرعة البداية لكل المرضى 30 مجم تُؤخذ عند اللزوم قبل النشاط الجنسي بحوالي 1–3 ساعات، وممنوع البدء بجرعة 60 مجم."
+]
+],
+"qn0utbi": [
+[
+"Adults Urinary Tract Infections: For uncomplicated lower urinary tract infections (i.e., cystitis) the usual dosage is 1 or 2 g per day in a single (q.d.) or divided doses (b.i.d.).",
+"كبار — التهاب المسالك البولية: في التهاب المسالك السفلي غير المعقد (التهاب المثانة) الجرعة المعتادة 1 أو 2 جم يوميًا، جرعة واحدة أو مقسّمة على جرعتين."
+]
+],
+"qxuo8nf": [
+[
+"Adults and children weighing > 40 kg with normal renal function: Mild to moderate urinary tract infections (UTI) — 500 mg to 1 g IV or IM every 12 h; Other mild to moderate infections (non UTI) — 1 g IV or IM every 12 h; Severe infections —",
+"كبار وأطفال فوق 40 كجم بوظائف كلى طبيعية: التهاب المسالك البولية البسيط أو المتوسط — 500 مجم لـ1 جم وريدي أو عضلي كل 12 ساعة · عدوى أخرى بسيطة أو متوسطة (غير بولية) — 1 جم وريدي أو عضلي كل 12 ساعة · العدوى الشديدة: جرعة أعلى حسب الحالة."
+]
+],
+"q1gxzkc2": [
+[
+"Recommended Dosage for Glycemic Control in Adults with Type 2 Diabetes Mellitus In adults with type 2 diabetes mellitus, the recommended starting dosage of dapagliflozin tablets is 5 mg orally once daily to improve glycemic control.",
+"الجرعة الموصى بها لضبط السكر في الكبار المصابين بالسكري من النوع 2: جرعة البداية 5 مجم فمويًا مرة يوميًا لتحسين ضبط السكر."
+]
+],
+"q1dmudsu": [
+[
+"Acute asthma. Inhaler: Infant or Child less than 6 years 4–6 puffs (400–600 micrograms) via small volume spacer and face mask; repeat dose as above. Give up to three doses in first hour if moderate or severe attack, then every 1–4 hours as ",
+"الربو الحاد — بخاخ: الرضيع أو الطفل أقل من 6 سنين 4–6 بخات (400–600 ميكروجرام) عن طريق سبيسر صغير وقناع وش، وتتكرر الجرعة. تُعطى لحد 3 جرعات في الساعة الأولى لو النوبة متوسطة أو شديدة، وبعدها كل 1–4 ساعات."
+]
+],
+"q1n7uk42": [
+[
+"DOSAGE AND ADMINISTRATION Ampicillin and Sulbactam for Injection may be administered by either the IV or the IM routes. For IV administration, the dose can be given by slow intravenous injection over at least 10 to 15 minutes or can also be",
+"حقن أمبيسيلين/سولباكتام ممكن تُعطى وريدي أو عضلي. للوريدي: جرعة بطيئة على 10–15 دقيقة على الأقل أو بالتسريب الوريدي."
+]
+],
+"qowercy": [
+[
+"2 DOSAGE AND ADMINISTRATION Before Extraction: Administer 10 mg/kg actual body weight of tranexamic acid injection intravenously with replacement therapy. ( 2.1 ) After Extraction: Administer 10 mg/kg actual body weight 3 to 4 times daily f",
+"قبل خلع الضرس: 10 مجم/كجم من وزن الجسم الفعلي من حقن ترانيكساميك أسيد وريديًا مع العلاج التعويضي · بعد الخلع: 10 مجم/كجم 3–4 مرات يوميًا."
+]
+],
+"qprp9xo": [
+[
+"The dose recommendation for the solution for infusion and the tablets/granules for oral suspension are identical and are as follows: Nosocomial pneumonia / Community acquired pneumonia / Complicated skin and soft tissue infections — 600 mg ",
+"جرعة محلول التسريب والأقراص/الحبيبات للمعلق الفموي واحدة: الالتهاب الرئوي المكتسب من المستشفى / المكتسب من المجتمع / عدوى الجلد والأنسجة الرخوة المعقدة — حسب الحالة."
+]
+],
+"qavuesh": [
+[
+"DOSAGE AND ADMINISTRATION The dose of bisoprolol fumarate tablets must be individualized to the needs of the patient. The usual starting dose is 5 mg once daily. In some patients, 2.5 mg may be an appropriate starting dose (see Bronchospast",
+"جرعة أقراص بيسوبرولول فومارات بتتفصل حسب حالة المريض. جرعة البداية المعتادة 5 مجم مرة يوميًا، وفي بعض المرضى 2.5 مجم تكون مناسبة كبداية."
+]
 ]
 };
 (function(){
