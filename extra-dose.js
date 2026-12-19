@@ -5,6 +5,8 @@ window.ADULT_LABELS=Object.assign(window.ADULT_LABELS||{},{
  "levocetirizine":{"adult":{"en":"levocetirizine","brand":"levocetirizine dihydrochloride",
    "dose":"Directions adults 65 years of age and older ask a doctor adults and children 12-64 years of age take 1 tablet (5 mg) once daily in the evening do not take more than 1 tablet (5 mg) in 24 hours 1/2 tablet (2.5 mg) once daily in the evening may be appropriate for less severe symptoms",
    "setid":"0216f644-767c-ae88-f48f-cd29ac1547ed","src":"openFDA","effective":"20261202"}},
+ "linezolid":{"adult":{"en":"linezolid","brand":"Linezolid","dose":"The dose recommendation for the solution for infusion and the tablets/granules for oral suspension are identical and are as follows: Nosocomial pneumonia / Community acquired pneumonia / Complicated skin and soft tissue infections — 600 mg twice daily, 10-14 Consecutive days. The maximum treatment duration is 28 days.",
+   "src":"SmPC — Linezolid 2 mg/ml solution for infusion (emc, UK)","url":"https://www.medicines.org.uk/emc/product/5120/smpc"}},
  "fexofenadine":{"adult":{"en":"fexofenadine","brand":"Fexofenadine HCL",
    "dose":"Directions adults and children 12 years of age and take one 180 mg tablet with water once a day; do not take more than 1 tablet in 24 hours",
    "setid":"013ef192-5184-b720-e063-6394a90a98c4","src":"openFDA","effective":"20261211"}}
