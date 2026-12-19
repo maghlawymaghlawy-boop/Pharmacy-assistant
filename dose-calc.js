@@ -111,7 +111,7 @@ function dsAdultFor(active){
 }
 function dsDoseSrcHtml(d){
   const link='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+encodeURIComponent(d.setid||'');
-  if(d.src==='openFDA') return `الجرعة منقولة من ملصق الدواء على DailyMed/openFDA${d.brand? ' — '+esc(d.brand):''}${d.effective? ' (تحديث '+esc(d.effective)+')':''} · <a href="${link}" target="_blank" rel="noopener">افتح الملصق</a>`;
+  if(d.src==='openFDA') return `الجرعة منقولة من ملصق الدواء على DailyMed/openFDA (مقتطف من النشرة)${d.brand? ' — '+esc(d.brand):''}${d.effective? ' (تحديث '+esc(d.effective)+')':''} · <a href="${link}" target="_blank" rel="noopener">افتح الملصق</a>`;
   return `الجرعة منقولة من WHO Model Formulary 2008 — صفحة ${d.page} · <a href="${(window.WHO_ADULT_SRC||{}).url||''}" target="_blank" rel="noopener">افتح المرجع (PDF)</a>`;
 }
 function dsBandHtml(row, fdc){
@@ -884,7 +884,7 @@ function dsResultHtml(row, who){
     <button type="button" class="ds-srcbtn" id="dsSrcBtn">${DS.srcOpen?'▾':'▸'} المرجع والنص الأصلي</button>
     <div class="ds-srcblock" id="dsSrcBlock" style="${DS.srcOpen?'':'display:none'}">
     <div class="ds-src">${who.src==='openFDA'
-      ? `الجرعة منقولة من ملصق الدواء على DailyMed/openFDA · <a href="${esc(who.link||'')}" target="_blank" rel="noopener">افتح الملصق</a>`
+      ? `الجرعة منقولة من ملصق الدواء على DailyMed/openFDA (مقتطف من النشرة) · <a href="${esc(who.link||'')}" target="_blank" rel="noopener">افتح الملصق</a>`
       : `الجرعة منقولة من WHO Model Formulary for Children 2010 — صفحة ${who.page} · <a href="${WHO_PDF}" target="_blank" rel="noopener">افتح المرجع (PDF)</a>`}</div>
     <div class="ds-quote">${esc(who.dose)}</div>
     <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">حساب آلي — راجع النشرة</span></div>
