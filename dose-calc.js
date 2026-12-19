@@ -2065,7 +2065,7 @@ function dsFormFix(html, row){
   if(!fam) return html;
   // افصل الاقتباس الحرفي — عمره ما بيتغير
   const quotes=[];
-  let s=String(html).replace(/<div class="ds-quote">[\s\S]*?<\/div>/g, function(m){ quotes.push(m); return '\u0000Q'+(quotes.length-1)+'\u0000'; });
+  let s=String(html).replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g, function(m){ quotes.push(m); return '\u0000Q'+(quotes.length-1)+'\u0000'; });
   const solid=/^(tab|efftab|caps|sachet|supp)$/.test(fam);
   if(!solid && fam!==''){
     // شكل غير فموي صلبة والكارت بيتكلم عن قرص/كبسولة/كيس → تحت المراجعة (مش تخمين)
@@ -2088,6 +2088,19 @@ function dsFormFix(html, row){
 
   }
   s=s.replace(/\u0000Q(\d+)\u0000/g, function(_,i){ return quotes[Number(i)]; });
+  // لو الاقتباس الحرفي نفسه عن شكل تاني، نوضّح إن الجرعة واحدة والاستخدام فوق حسب شكل الصنف
+  if(solid){
+    const qt=quotes.join(' ').replace(/<[^>]+>/g,' ');
+    const srcForm = /effervesc|فوار/i.test(qt) ? 'قرص فوار' :
+                    (/sachet|granul|كيس/i.test(qt) ? 'كيس' :
+                    (/capsul|كبسول/i.test(qt) ? 'كبسولة' :
+                    (/suppositor|لبوس/i.test(qt) ? 'لبوس' :
+                    (/tablet|tab\b|قرص/i.test(qt) ? 'قرص' : ''))));
+    const myNoun=dsFormNoun(fam);
+    if(srcForm && myNoun && srcForm!==myNoun){
+      s += '<div class="ds-hint" style="margin-top:6px;">الاقتباس اللي فوق من نشرة '+srcForm+' — الجرعة هي هي، وطريقة الاستخدام المكتوبة فوق متظبطة على شكل الصنف ('+myNoun+').</div>';
+    }
+  }
   return s;
 }
 
