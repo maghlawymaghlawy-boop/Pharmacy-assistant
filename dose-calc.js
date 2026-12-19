@@ -2016,7 +2016,82 @@ function dsBisoHtml(row){
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
 }
 
-function dsResultHtml(row, who){ return dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); }
+// ===== توحيد اسم الشكل وطريقة الاستخدام مع خانة الشكل الفعلية للصنف =====
+// قاعدة: نص الكارت (خارج الاقتباس الحرفي) لازم يطابق شكل الصنف.
+// قرص · قرص فوار · كبسولة · كيس · لبوس — ومعاهم طريقة الاستخدام الصح.
+function dsFormFam(row){
+  const f=String(row&&row.form||'').trim(), n=String(row&&row.en||'').toLowerCase();
+  const eff=/فوار|effervesc|eff\./.test(f+' '+n);
+  if(/كيس|أكياس|اكياس/.test(f)) return 'sachet';
+  if(/كبسول/.test(f)) return 'caps';
+  if(/أقراص|اقراص/.test(f)) return eff?'efftab':'tab';
+  if(/لبوس|تحاميل/.test(f)) return 'supp';
+  if(/قطرة|نقط/.test(f)) return 'drop';
+  if(/مرهم|كريم|جل|لوشن|بخاخ/.test(f)) return 'top';
+  if(/معلق|محلول|شراب|سائل/.test(f)) return /eye|ear|ophthalm|otic|nasal/.test(f+' '+n)?'drop':'liq';
+  if(/حقن|أمبول|امبول|فيال/.test(f)) return 'inj';
+  if(/sachet|granul/.test(n)) return 'sachet';
+  if(/capsul|caps\b/.test(n)) return 'caps';
+  if(/tablet|tab\b|f\.c\.tab/.test(n)) return eff?'efftab':'tab';
+  if(/suppositor/.test(n)) return 'supp';
+  if(/drops|ophthalm|eye drop|ear drop/.test(n)) return 'drop';
+  if(/injection|infusion|vial|ampoule/.test(n)) return 'inj';
+  if(/cream|ointment|gel\b|lotion|spray/.test(n)) return 'top';
+  if(/syrup|suspension/.test(n)) return 'liq';
+  return '';
+}
+// أسماء الأشكال الصلبة الفموية اللي بنصححها (آمنة: نفس الجرعة، وطريقة الاستخدام معروفة)
+const DS_SOLID_NOUN=/قرص فوار|أقراص فوارة|قرص|أقراص|كبسولة|كبسولات|كبسول|كيس|أكياس|اكياس/g;
+const DS_SOLID_TEST=/قرص|أقراص|كبسولة|كبسولات|كبسول|كيس|أكياس|اكياس/;
+function dsFormNoun(fam){
+  if(fam==='tab') return 'قرص';
+  if(fam==='efftab') return 'قرص فوار';
+  if(fam==='caps') return 'كبسولة';
+  if(fam==='sachet') return 'كيس';
+  if(fam==='supp') return 'لبوس';
+  return '';
+}
+function dsFormHowTo(fam){
+  if(fam==='caps') return 'تُبلع كاملة مع كوباية ماء';
+  if(fam==='sachet') return 'يُذاب الكيس في شوية ماء ويُشرب فورًا';
+  if(fam==='efftab') return 'يُذاب القرص في نص كوباية ماء ويُشرب فورًا';
+  if(fam==='tab') return 'يُبلع مع كوباية ماء';
+  if(fam==='supp') return 'يُدخل في فتحة الشرج';
+  return '';
+}
+function dsFormFix(html, row){
+  if(!html) return html;
+  const fam=dsFormFam(row);
+  if(!fam) return html;
+  // افصل الاقتباس الحرفي — عمره ما بيتغير
+  const quotes=[];
+  let s=String(html).replace(/<div class="ds-quote">[\s\S]*?<\/div>/g, function(m){ quotes.push(m); return '\u0000Q'+(quotes.length-1)+'\u0000'; });
+  const solid=/^(tab|efftab|caps|sachet|supp)$/.test(fam);
+  if(!solid && fam!==''){
+    // شكل غير فموي صلبة والكارت بيتكلم عن قرص/كبسولة/كيس → تحت المراجعة (مش تخمين)
+    const _plain=s.replace(/<[^>]+>/g,' ');
+    if(DS_SOLID_TEST.test(_plain)){
+      s='<div class="empty-state" style="font-weight:700;">تحت المراجعة</div>'+
+        '<div class="ds-hint">نص المرجع بيتكلم عن شكل فموي والصنف شكل مختلف ('+esc(String(row&&row.form||row&&row.en||''))+') — محتاج مراجعة بشرية.</div>';
+    }
+  } else {
+    const noun=dsFormNoun(fam), how=dsFormHowTo(fam);
+    // 1) طريقة الاستخدام الأول (قبل ما نغيّر الأسماء عشان الجُملة الأصلية معروفة)
+    s=s.replace(/(تُذاب|يُذاب|تذاب|يذاب|تُبلع|يُبلع|تبلع|يبلع)\s+(ال)?(قرص|كبسولة|كبسول|كيس)[^·<]{0,70}/g, how);
+    // 2) اسم الشكل
+    s=s.replace(DS_SOLID_NOUN, noun);
+    // 3) تصحيح الجُملة اللي بقت مكررة أو ناقصة
+    s=s.replace(/(تُبلع كاملة مع كوباية ماء)\s*(ال)?(كبسولة|قرص|كيس)/g,'$1');
+    // مطابقة النوع: كبسولة واحدة · كيس واحد · قرص واحد · لبوس واحد
+    if(fam==='caps') s=s.replace(/كبسولة\s+واحد(?!ة)/g,'كبسولة واحدة');
+    if(fam==='sachet'||fam==='tab'||fam==='efftab') s=s.replace(/(كيس|قرص)\s+واحدة/g,'$1 واحد');
+
+  }
+  s=s.replace(/\u0000Q(\d+)\u0000/g, function(_,i){ return quotes[Number(i)]; });
+  return s;
+}
+
+function dsResultHtml(row, who){ const _h=dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
   const f=String(row&&row.form||''), n=String(row&&row.en||'').toLowerCase(), t=f+' '+n;
