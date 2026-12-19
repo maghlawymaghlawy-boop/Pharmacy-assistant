@@ -74,5 +74,38 @@ window.IV_DOSE={
    "src": "SmPC — Fosaprepitant 150 mg powder for solution for infusion (emc, UK)",
    "url": "https://www.medicines.org.uk/emc/product/100432/smpc"
   }
+ },
+ "paclitaxel": {
+  "adult": {
+   "text": "175 مجم/م² تسريب وريدي على 3 ساعات كل 3 أسابيع (مع سيسبلاتين 75 مجم/م²) — أو 135 مجم/م² على 24 ساعة",
+   "quote": "Depending on the duration of infusion, two different dosages are recommended for paclitaxel treatment: 175 mg/m2 of paclitaxel is administered as an intravenous infusion over a period of three hours followed thereafter by 75 mg/m2 of cisplatin and the therapy is repeated at 3-week intervals, or 135 mg/m2 of paclitaxel is administered as an intravenous infusion over a period of 24 hours followed thereafter by 75 mg/m2 of cisplatin and the therapy is repeated at 3-week intervals.",
+   "src": "SmPC — Paclitaxel 6 mg/ml concentrate for solution for infusion (emc, UK)",
+   "url": "https://www.medicines.org.uk/emc/product/3891/smpc"
+  }
+ },
+ "carboplatin": {
+  "adult": {
+   "text": "400 مجم/م² تسريب وريدي قصير 15–60 دقيقة (للمرضى غير المعالجين بوظائف كلى طبيعية) — أو حسب معادلة Calvert بـAUC 4–8",
+   "quote": "The recommended dose of carboplatin in previously untreated adults with normal renal function is 400 mg/m2, given as a single short term intravenous infusion over 15 to 60 minutes. Alternatively, the Calvert formula shown below may be used to obtain a recommended AUC level, usually in the range of 4-8 mg/ml.min.",
+   "src": "SmPC — Carboplatin 10 mg/ml Concentrate for Solution for Infusion (emc, UK)",
+   "url": "https://www.medicines.org.uk/emc/product/3787/smpc"
+  }
+ },
+ "granisetron": {
+  "adult": {
+   "text": "1–3 مجم (10–40 ميكروجرام/كجم) حقن وريدي بطيء أو تسريب قبل الكيماوي بـ5 دقايق · أقصى 9 مجم في 24 ساعة",
+   "max": "9 مجم/24 ساعة",
+   "quote": "A dose of 1 – 3 mg (10 – 40 µg/kg) of Granisetron should be administered either as a slow intravenous injection or as a diluted intravenous infusion 5 minutes prior to the start of chemotherapy or radiotherapy. The maximum dose to be administered over 24 hours should not exceed 9 mg.",
+   "src": "SmPC — Granisetron 1 mg/ml concentrate for solution for injection or infusion (emc, UK)",
+   "url": "https://www.medicines.org.uk/emc/product/6423/smpc"
+  }
+ },
+ "zoledronic acid": {
+  "adult": {
+   "text": "4 مجم وريدياً كل 3–4 أسابيع (منع مضاعفات العظام في الأورام المتقدمة) + كالسيوم فموي 500 مجم وفيتامين د 400 وحدة يوميًا",
+   "quote": "The recommended dose in the prevention of skeletal related events in patients with advanced malignancies involving bone is 4 mg zoledronic acid every 3 to 4 weeks. Patients should also be administered an oral calcium supplement of 500 mg and 400 IU vitamin D daily.",
+   "src": "SmPC — Zoledronic acid 4 mg/5 ml concentrate for solution for infusion (emc, UK)",
+   "url": "https://www.medicines.org.uk/emc/product/2597/smpc"
+  }
  }
 };
