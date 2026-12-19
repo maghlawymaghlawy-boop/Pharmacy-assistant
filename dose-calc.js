@@ -863,7 +863,7 @@ window.dsPrePublish=function(){
       if(!childCov&&dsSuppFor(act)) childCov=true;
       if(!childCov){ const F=window.FDA_DOSE||{}; for(const bb of dsBaseActives(act)){ const k=DS_SYN[bb]||bb; if((F[k]&&F[k].child)||(F[bb]&&F[bb].child)){ childCov=true; break; } } }
       if(!childCov){ const BL=window.DS_CHILD_BLOCK||{}; for(const bb of dsBaseActives(act)){ if(BL[DS_SYN[bb]||bb]) childCov=true; } }
-      if(!childCov){ const B=window.BNF_DOSE||{}; for(const bb of dsBaseActives(act)){ if(B[DS_SYN[bb]||bb]) childCov=true; } }
+      if(!childCov){ const B=window.BNF_DOSE||{}; for(const bb of dsBaseActives(act)){ const e=B[DS_SYN[bb]||bb]; if(e&&((e.unit&&e.unit.child)||e.child||e.ageDose)) childCov=true; } }
       if(!adultCov){ const ad=dsAdultFor(act); if(ad) adultCov=true; }
       if(!adultCov){ const B=window.BNF_DOSE||{}; for(const bb of dsBaseActives(act)){ const e=B[DS_SYN[bb]||bb]; if(e&&e.unit&&e.unit.adult) adultCov=true; } }
     }catch(e){}
