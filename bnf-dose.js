@@ -1,6 +1,36 @@
 // جرعات من مراجع رسمية مطبوعة غير WHO/openFDA (BNF for Children — NICE) — اقتباس حرفي + رابط الصفحة.
 // كل رقم هنا منقول حرفيًا؛ أي مادة مش موجودة = مفيش رقم.
 window.BNF_DOSE={
+ "cephradine":{
+  "en":"Cephradine (cefradine)",
+  "unit":{
+   "adult":{"age":"كبار","text":"250–500 مجم 4 مرات يوميًا أو 500 مجم–1 جم مرتين يوميًا حسب الشدة · التهابات المسالك: 500 مجم 4 مرات أو 1 جم مرتين · أقصى 4 جم/يوم",
+     "quote":"Adults — Respiratory tract infections and skin and soft tissue infections - the usual dose is 250mg or 500mg four times daily or 500mg or 1g twice daily depending on the severity and site of infection. Urinary tract infections - the usual dose is 500mg four times daily or 1g twice daily.",
+     "src":"SmPC — Cefradine 500mg Capsules (UK SmPC, Kent Pharma)","url":"https://medicines.kentpharma.co.uk/wp-content/uploads/2022/12/uk-spc-500-22107-0011.pdf"},
+   "child":{"age":"أطفال","text":"25–50 مجم/كجم/يوم مقسّمة على جرعتين أو 4 جرعات · التهاب الأذن الوسطى: 75–100 مجم/كجم/يوم · أقصى 4 جم/يوم",
+     "quote":"Paediatric population — The usual dose is 25 to 50 mg/kg/day total, given in two or four equally divided doses. For otitis media daily doses from 75 to 100mg/kg in divided doses every 6 to 12 hours are recommended. Maximum dose 4g per day.",
+     "src":"SmPC — Cefradine 500mg Capsules (UK SmPC, Kent Pharma)","url":"https://medicines.kentpharma.co.uk/wp-content/uploads/2022/12/uk-spc-500-22107-0011.pdf"}
+  }
+ },
+ "ketoprofen":{
+  "en":"Ketoprofen",
+  "unit":{
+   "adult":{"age":"كبار","text":"100–200 مجم يوميًا حسب الوزن وشدة الأعراض، مع الأكل · أقصى 200 مجم/يوم",
+     "quote":"The maximum daily dose is 200mg. Adults: 100 - 200 mg daily depending on patient weight and on severity of symptoms, to be taken preferably with food.",
+     "src":"SmPC — Tiloket CR 100 mg Capsules (ketoprofen)","url":"https://patient-info.co.uk/tiloket-cr-100-mg-capsules-95426/summary-of-medicine-characteristics"}
+  }
+ },
+ "levocetirizine":{
+  "en":"Levocetirizine",
+  "unit":{
+   "adult":{"age":"12 سنة وأكثر","text":"قرص واحد 5 مجم مرة يوميًا مساءً · أقصى 5 مجم/يوم",
+     "quote":"Directions adults and children 12-64 years of age take 1 tablet (5 mg) once daily in the evening do not take more than 1 tablet (5 mg) in 24 hours.",
+     "src":"openFDA — ملصق levocetirizine dihydrochloride","url":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0216f644-767c-ae88-f48f-cd29ac1547ed"},
+   "child":{"age":"6–11 سنة","text":"نصف قرص 2.5 مجم مرة يوميًا مساءً · أقل من 6 سنين: ممنوع بدون طبيب",
+     "quote":"children 6-11 years of age take 1/2 tablet (2.5 mg) once daily in the evening do not take more than 1/2 tablet (2.5 mg) in 24 hours children under 6 years of age do not use.",
+     "src":"openFDA — ملصق levocetirizine dihydrochloride","url":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0216f644-767c-ae88-f48f-cd29ac1547ed"}
+  }
+ },
  "betahistine":{
   "en":"Betahistine",
   "unit":{
