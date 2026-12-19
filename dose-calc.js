@@ -1138,8 +1138,65 @@ function dsLevoCetHtml(row){
     <div class="ds-quote">${esc(quote)}</div>
     <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
 }
+const DS_AH={
+ desloratadine:{
+  liquid:{conc:0.5,bands:[{minY:12,ml:10,mg:5},{minY:6,ml:5,mg:2.5},{minY:1,ml:2.5,mg:1.25}],minY:1},
+  solid:{bands:[{minY:12,mg:5,label:'1 قرص 5 مجم'}],minY:12},
+  q:{adult:"Adults and adolescents (12 years of age and over) — The recommended dose of Neoclarityn is 10 ml (5 mg) oral solution once a day. The recommended dose of Neoclarityn is one tablet once a day.",
+     c6:"Children 6 through 11 years of age: 5 ml (2.5 mg) Neoclarityn oral solution once a day.",
+     c1:"Children 1 through 5 years of age: 2.5 ml (1.25 mg) Neoclarityn oral solution once a day.",
+     no:"The safety and efficacy of Neoclarityn 5 mg film-coated tablets in children below the age of 12 years have not been established."},
+  src:"SmPC — Neoclarityn (desloratadine) 5 mg tablets / Oral Solution (emc, UK)",
+  url:"https://www.medicines.org.uk/emc/product/6510/smpc"
+ },
+ fexofenadine:{
+  liquid:null,
+  solid:{bands:[{minY:12,mg:120,label:'1 قرص 120 مجم · مرة يوميًا قبل الأكل'},{minY:6,mg:30,label:'1 قرص 30 مجم · مرتين يوميًا'}],minY:6},
+  q:{adult:"The recommended dose of fexofenadine hydrochloride for adults is 120 mg once daily taken before a meal.",
+     c6:"The recommended dose of Fexofenadine hydrochloride in children aged 6 to 11 years is 30 mg twice daily.",
+     no:"The efficacy of Fexofenadine hydrochloride has not been established in children under 6 years of age."},
+  src:"SmPC — Telfast 120 mg / 30 mg film-coated tablets (fexofenadine, emc UK)",
+  url:"https://www.medicines.org.uk/emc/product/1433/smpc"
+ }
+};
+function dsAhHtml(row){
+  const act=(()=>{ for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(DS_AH[k]) return k; } return null; })();
+  if(!act) return null;
+  const cfg=DS_AH[act];
+  const txt=[row.form,row.en,row.ar].filter(Boolean).join(' ');
+  const liquid=/شراب|معلق|نقط|syrup|susp|drops|solution|oral sol/i.test(txt);
+  const st=String(row.st||row.strength||'');
+  const stMg=(()=>{ const m=st.match(/(\d+(?:\.\d+)?)\s*mg/i); return m?parseFloat(m[1]):null; })();
+  const form=(liquid&&cfg.liquid)?cfg.liquid:cfg.solid;
+  const head=`<div class="ds-dose-big" style="font-size:17px;">جرعة ${act==='desloratadine'?'Desloratadine':'Fexofenadine'} — ${esc(st||'')}</div>`;
+  const src=`<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(cfg.src)} · <a href="${cfg.url}" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>`;
+  const ageM=(typeof dsAgeMonths==='function')?dsAgeMonths():null;
+  if(ageM===null) return head+`<div class="empty-state">اكتب السن عشان نختار الجرعة الصح.</div>`+src;
+  const ageY=ageM/12;
+  if(!form || ageY<form.minY){
+    return head+`<div class="ds-dose-big" style="font-size:16px;color:#B8443A;">مش معتمد للسن ده</div>
+      <div class="empty-state">${ageY<cfg.solid.minY?'الملصق مش معتمد تحت '+cfg.solid.minY+' سنة للشكل ده.':'مفيش شكل مناسب للسن ده.'}</div>
+      <div class="dg-kv"><span>السن</span><b>${Math.round(ageY*10)/10} سنة</b></div>`+src+
+      `<div class="ds-quote">${esc(cfg.q.no)}</div>`;
+  }
+  const band=form.bands.find(b=>ageY>=b.minY)||form.bands[form.bands.length-1];
+  let body='', quote=cfg.q.adult;
+  if(liquid && form.conc){
+    body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">${band.ml}</span> مل · مرة يوميًا</div>
+      <div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;">${band.mg} مجم — التركيز ${form.conc} مجم/مل</div>`;
+    quote=(ageY>=12)?cfg.q.adult:((ageY>=6)?cfg.q.c6:cfg.q.c1);
+  } else {
+    body=`<div class="ds-ml" style="margin-top:4px;">${esc(band.label)}</div>`;
+    if(stMg && band.mg && stMg!==band.mg){ body+=`<div class="ds-hint">الجرعة ${band.mg} مجم — التركيز اللي في الصنف ده ${stMg} مجم، راجع العلبة.</div>`; }
+    quote=(ageY>=12)?cfg.q.adult:cfg.q.c6;
+  }
+  return head+`<div class="dg-kv"><span>السن</span><b>${Math.round(ageY*10)/10} سنة</b></div>${body}${src}
+    <div class="ds-quote">${esc(quote)}</div>
+    <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
+}
 function dsResultHtml(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
+  try{ const _ah=dsAhHtml(row); if(_ah) return _ah; }catch(e){}
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _h=dsMontelukastLeaflet(row); if(_h) return _h; } }catch(e){}
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('levocetirizine')>=0){ const _h=dsLevoCetHtml(row); if(_h) return _h; } }catch(e){}
   try{
