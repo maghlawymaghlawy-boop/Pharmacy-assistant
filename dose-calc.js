@@ -98,6 +98,7 @@ function dsAdultFor(active){
   const D=window.WHO_ADULT||{};
   const F=window.FDA_DOSE||{};
   const A=window.ADULT_DOSE||{};
+  const L=window.ADULT_LABELS||{};
   for(const b of dsBaseActives(active)){
     const k=DS_SYN[b]||b;
     if(D[k]) return D[k];
@@ -106,6 +107,8 @@ function dsAdultFor(active){
     if(F[b] && F[b].adult) return F[b].adult;
     if(A[k] && A[k].adult) return A[k].adult;
     if(A[b] && A[b].adult) return A[b].adult;
+    if(L[k] && L[k].adult) return L[k].adult;
+    if(L[b] && L[b].adult) return L[b].adult;
   }
   return null;
 }
@@ -694,7 +697,7 @@ function dsChildCfg(active){
   for(const b of dsIngredientList(active)){ const k=DS_SYN[b]||b; if(C[k]) return C[k]; if(C[b]) return C[b]; }
   return null;
 }
-const DS_VERIFIED_ADULT = new Set(['metformin','chlorphenamine','amlodipine','paracetamol','solifenacin','rosuvastatin','atorvastatin','pregabalin','empagliflozin'].concat(Object.keys(window.FDA_DOSE||{})).concat(Object.keys(window.ADULT_DOSE||{})));
+const DS_VERIFIED_ADULT = new Set(['metformin','chlorphenamine','amlodipine','paracetamol','solifenacin','rosuvastatin','atorvastatin','pregabalin','empagliflozin'].concat(Object.keys(window.FDA_DOSE||{})).concat(Object.keys(window.ADULT_DOSE||{})).concat(Object.keys(window.ADULT_LABELS||{})));
 function dsVerifiedChild(row){
   if(!dsChildCfg(row.active)) return false;
   const who=dsWhoFor(row.active);
