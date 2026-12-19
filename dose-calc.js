@@ -97,12 +97,15 @@ function dsIngredientList(active){
 function dsAdultFor(active){
   const D=window.WHO_ADULT||{};
   const F=window.FDA_DOSE||{};
+  const A=window.ADULT_DOSE||{};
   for(const b of dsBaseActives(active)){
     const k=DS_SYN[b]||b;
     if(D[k]) return D[k];
     if(D[b]) return D[b];
     if(F[k] && F[k].adult) return F[k].adult;
     if(F[b] && F[b].adult) return F[b].adult;
+    if(A[k] && A[k].adult) return A[k].adult;
+    if(A[b] && A[b].adult) return A[b].adult;
   }
   return null;
 }
@@ -691,7 +694,7 @@ function dsChildCfg(active){
   for(const b of dsIngredientList(active)){ const k=DS_SYN[b]||b; if(C[k]) return C[k]; if(C[b]) return C[b]; }
   return null;
 }
-const DS_VERIFIED_ADULT = new Set(['metformin','chlorphenamine','amlodipine','paracetamol','solifenacin','rosuvastatin','atorvastatin','pregabalin','empagliflozin'].concat(Object.keys(window.FDA_DOSE||{})));
+const DS_VERIFIED_ADULT = new Set(['metformin','chlorphenamine','amlodipine','paracetamol','solifenacin','rosuvastatin','atorvastatin','pregabalin','empagliflozin'].concat(Object.keys(window.FDA_DOSE||{})).concat(Object.keys(window.ADULT_DOSE||{})));
 function dsVerifiedChild(row){
   if(!dsChildCfg(row.active)) return false;
   const who=dsWhoFor(row.active);
