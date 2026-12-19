@@ -856,6 +856,37 @@ window.dsCoverage=function(){
   st.pctWithNonDrug = N? Math.round(st.coveredWithNonDrug*1000/N)/10 : 0;
   return st;
 };
+function dsBnfHtml(row, B){
+  const c=B.child||{};
+  const kg=dsWeight().kg;
+  const pct=(st)=>{ const m=String(st||'').match(/(\d+(?:\.\d+)?)\s*%/); return m? parseFloat(m[1])*10 : null; };
+  let concs=[];
+  try{ for(const pr of dsLiquids(row.active)){ const v=pct(pr.st); if(v) concs.push({st:pr.st, mgPerMl:v, en:pr.en}); } }catch(e){}
+  if(!concs.length){ concs=[{st:'5 %',mgPerMl:50,en:''},{st:'7.5 %',mgPerMl:75,en:''},{st:'10 %',mgPerMl:100,en:''}]; }
+  const seen={}; concs=concs.filter(x=>{ const k=Math.round(x.mgPerMl*100)/100; if(seen[k]) return false; seen[k]=1; return true; }).sort((a,b)=>a.mgPerMl-b.mgPerMl);
+  const capMg=(()=>{ const m=String(c.maxPerDose||'').match(/(\d+(?:\.\d+)?)\s*(g|mg)/i); if(!m) return null; return /g/i.test(m[2])? parseFloat(m[1])*1000 : parseFloat(m[1]); })();
+  const src=`<div class="ds-src" style="margin-top:8px;">الجرعة والسقف منقولين حرفيًا من ${esc(c.src||'')} — ${esc(c.ind||'')} · <a href="${c.url||'#'}" target="_blank" rel="noopener">افتح الصفحة</a></div>
+    <div class="ds-quote">${esc(c.quote||'')}</div>${c.note? `<div class="ds-ref">${esc(c.note)}</div>`:''}
+    <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">حساب آلي — راجع النشرة</span></div>`;
+  const head=`<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(B.en||row.active||'')}</div>
+    <div class="dg-kv"><span>الفئة العمرية</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(c.ageRange||'')}</b></div>
+    <div class="dg-kv"><span>الجرعة في المرجع</span><b dir="ltr" style="unicode-bidi:isolate;">${c.mgKgDose[0]}–${c.mgKgDose[1]} mg/kg</b></div>
+    ${capMg? `<div class="dg-kv"><span>أقصى جرعة للجرعة الواحدة</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(c.maxPerDose)}</b></div>`:''}
+    <div class="dg-kv"><span>التكرار</span><b>${esc(c.freq||'')}</b></div>`;
+  if(!kg) return head+`<div class="empty-state">اكتب الوزن (أو السن) عشان نحسب الجرعة.</div>`+src;
+  let lo=c.mgKgDose[0]*kg, hi=c.mgKgDose[1]*kg;
+  if(capMg){ lo=Math.min(lo,capMg); hi=Math.min(hi,capMg); }
+  const rows=concs.map(x=>{
+    const mlo=Math.round((lo/x.mgPerMl)*10)/10, mhi=Math.round((hi/x.mgPerMl)*10)/10;
+    const big=(mlo===mhi? String(mlo) : mlo+' – '+mhi);
+    return `<div style="border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin:8px 0;">
+      <div class="dg-kv" style="margin:0;"><span>تركيز ${esc(x.st)}</span><b dir="ltr" style="unicode-bidi:isolate;">${x.mgPerMl} مجم/مل</b></div>
+      <div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">${big}</span> مل · مرة واحدة</div>
+      <div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;">${esc(x.en||'')} — ${Math.round(lo)}–${Math.round(hi)} مجم</div>
+    </div>`;
+  }).join('');
+  return head+`<div class="ds-hint" style="margin-top:6px;">الوزن ${kg} كجم — نفس الجرعة بالمجم بتطلع مللي مختلف حسب التركيز:</div>`+rows+src;
+}
 function dsResultHtml(row, who){
   if(DS.mode==='child'){
     const _ma=dsMatAgeIssue(row, dsAgeMonths());
@@ -913,6 +944,11 @@ function dsResultHtml(row, who){
       const f=(F[k]&&F[k].child)||(F[b]&&F[b].child);
       if(f) return dsBandHtml(row, f);
     }
+  }catch(e){}
+  try{
+    const _bp=dsBaseActives(row.active)[0];
+    const B=(window.BNF_DOSE||{})[DS_SYN[_bp]||_bp]||(window.BNF_DOSE||{})[String(row.active||'').toLowerCase().trim()];
+    if(B && B.child) return dsBnfHtml(row, B);
   }catch(e){}
   const topical=/كريم|مرهم|جل|لوشن|شامبو|غسول|صابون|مرطب/.test(String(row.form||''));
   if(!who){
