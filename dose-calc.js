@@ -878,6 +878,22 @@ function dsFormNotOral(row){
   try{ const no=dsNonOralForm(row); if(no) return no; }catch(e){}
   return null;
 }
+// جهاز الشكل الصيدلي — أي كارت لازم يطابق جهاز الصنف (بخاخ ≠ نقط ≠ جهاز استنشاق ≠ نبولايزر)
+function dsDeviceOf(row){
+  const f=String(row&&row.form||'').toLowerCase();
+  const n=String(row&&row.en||'').toLowerCase();
+  const t=f+' '+n;
+  if(/nebuli|nebulis|نبولايزر|أمبول|امبول|vial|ampoule|respirator solution|unit dose/i.test(t)) return 'nebuliser';
+  if(/diskus|accuhaler|turbuhaler|ellipta|handihaler|rotacaps|inh\.?\s*caps|inhalation capsules/i.test(t)) return 'drypowder';
+  if(/بخاخ أنف|بخاخ للأنف|nasal spray|nasal spray\/|nose spray/i.test(t)) return 'nasal-spray';
+  if(/نقط أنف|نقط للأنف|nasal drop|nose drop|nasal drops/i.test(t)) return 'nasal-drops';
+  if(/بخاخ|inhaler|aerosol|evohaler|mdi/i.test(t)) return 'inhaler';
+  if(/أكياس|اكياس|sachet|sach\.|powder for oral solution/i.test(t)) return 'sachet';
+  if(/لبوس|تحاميل|suppositor/i.test(t)) return 'suppository';
+  if(/كريم|مرهم|جل|لوشن|دهان|cream|ointment|gel|lotion/i.test(t)) return 'topical';
+  if(/نقط|قطرة|drops/i.test(t)) return 'drops';
+  return 'other';
+}
 // نقط/قطرة/مرهم عين أو أنف أو أذن — ممنوع تعرض جرعة فموية مهما كان المصدر
 function dsEyeMats(){
   if(window.__DS_EYE_MATS) return window.__DS_EYE_MATS;
@@ -932,7 +948,7 @@ window.dsPrePublish=function(){
   const prevNoLog=window.__DS_NOLOG; window.__DS_NOLOG=true; const prevMode=DS.mode;
   const EMPTY=/مش متوفرة في المرجع|مفيش جرعة للكبار في المصادر|مفيش جرعة أطفال في المصادر|الشكل الصيدلي \([^)]*\) مش فموي/;
   const REVIEW=/تحت المراجعة/;
-  const childMiss=[], adultMiss=[], ivOral=[], formM=[], review=[], eyeOral=[];
+  const childMiss=[], adultMiss=[], ivOral=[], formM=[], review=[], eyeOral=[], devMis=[];
   for(let i=0;i<N;i++){
     let row; try{ row=dgRow(i); }catch(e){ continue; }
     const act=String(row.active||'').trim(); const parts=dsIngredientList(act); if(!parts.length) continue;
@@ -963,6 +979,11 @@ window.dsPrePublish=function(){
     if((REVIEW.test(hc)||REVIEW.test(ha))) review.push({i:i,en:row.en,active:act});
     if(dsIsInjectForm(row) && (EMPTY.test(hc)||EMPTY.test(ha)) && !routeNote) formM.push({i:i,en:row.en,active:act});
     try{
+      const _dm=String(hc||'').match(/data-dev="([^"]+)"/) || String(ha||'').match(/data-dev="([^"]+)"/);
+      if(_dm){ const _want=_dm[1]; let _got=''; try{ _got=dsDeviceOf(row); }catch(e){}
+        if(_got!==_want) devMis.push({i:i,en:row.en,active:act,src:_want,item:_got}); }
+    }catch(e){}
+    try{
       if(dsEyeEarNoseForm(row)){
         const _strip=(h)=>{ let hh=String(h||''); let g=0;
           while(hh.indexOf('<div class="ds-quote"')>=0 && g++<50){ const a=hh.indexOf('<div class="ds-quote"'); const b=hh.indexOf('</div>',a); if(b<0) break; hh=hh.slice(0,a)+hh.slice(b+6); }
@@ -978,9 +999,9 @@ window.dsPrePublish=function(){
   }
   DS.mode=prevMode||'child'; window.__DS_NOLOG=prevNoLog;
   const loading=!window.DRUG_DESC_EXTRA;
-  const counts={childEmpty:childMiss.length, adultEmpty:adultMiss.length, ivOral:ivOral.length, injectNoDose:formM.length, eyeOral:eyeOral.length, review:review.length, loading:loading?1:0};
-  return {ok:!(counts.childEmpty||counts.adultEmpty||counts.ivOral||counts.injectNoDose||counts.eyeOral||counts.loading), counts:counts,
-    samples:{childEmpty:childMiss.slice(0,12), adultEmpty:adultMiss.slice(0,12), ivOral:ivOral.slice(0,12), injectNoDose:formM.slice(0,12), eyeOral:eyeOral.slice(0,12)}};
+  const counts={childEmpty:childMiss.length, adultEmpty:adultMiss.length, ivOral:ivOral.length, injectNoDose:formM.length, eyeOral:eyeOral.length, deviceMismatch:devMis.length, review:review.length, loading:loading?1:0};
+  return {ok:!(counts.childEmpty||counts.adultEmpty||counts.ivOral||counts.injectNoDose||counts.eyeOral||counts.deviceMismatch||counts.loading), counts:counts,
+    samples:{childEmpty:childMiss.slice(0,12), adultEmpty:adultMiss.slice(0,12), ivOral:ivOral.slice(0,12), injectNoDose:formM.slice(0,12), eyeOral:eyeOral.slice(0,12), deviceMismatch:devMis.slice(0,12)}};
 };
 window.dsCoverage=function(){
   const N=(typeof DG_ROWS!=='undefined')?DG_ROWS.length:0;
@@ -1418,7 +1439,7 @@ function dsSalbInhalerHtml(row){
   const m=(DS.mode==='adult')?'adult':'child';
   const e=d[m];
   const lab=(m==='adult')?'جرعة الكبار':'جرعة الأطفال';
-  return `<div class="ds-dose-big" style="font-size:19px;">${esc(e.big)}</div>
+  return `<div class="ds-rule" data-dev="inhaler"></div><div class="ds-dose-big" style="font-size:19px;">${esc(e.big)}</div>
     <div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">${esc(e.cap)}</b></div>
     <div class="ds-hint">${esc(e.extra)}</div>
     <div class="ds-ref">بخاخ استنشاق بالجرعة المحددة (100 ميكروجرام/بخة) — يُستنشق عن طريق الفم فقط، ومش بديل عن كورتيزون الاستنشاق في الربو.</div>
@@ -1459,7 +1480,7 @@ function dsAcetylcys200Html(row){
   return dsAcetylcysCard(d.adult,'جرعة الأطفال (12 سنة وأكثر)',d);
 }
 function dsAcetylcysCard(e,lab,d){
-  return `<div class="ds-dose-big" style="font-size:19px;">${esc(e.big)}</div>
+  return `<div class="ds-rule" data-dev="sachet"></div><div class="ds-dose-big" style="font-size:19px;">${esc(e.big)}</div>
     <div class="dg-kv"><span>أقصى جرعة</span><b dir="auto">${esc(e.cap)}</b></div>
     <div class="ds-hint">${esc(e.extra)}</div>
     <div class="ds-ref">مذيب للبلغم (موكوليتيك) — للاستخدام بالفم فقط.</div>
@@ -1481,9 +1502,11 @@ function dsIsXyloNasal01(row){
   if(!/xylometazoline/.test(a)) return false;
   const f=String(row&&row.form||''), n=String(row&&row.en||'').toLowerCase();
   if(!/أنف|انف|nasal|nose/i.test(f+' '+n)) return false;
+  // المصدر ده بخاخ — النقط شكل تاني (بيعد بالقطرات) وله نشرة مختلفة
+  if(dsDeviceOf(row)!=='nasal-spray') return false;
   const st=String(row&&row.strength||'').toLowerCase();
   if(/0[.,]05/.test(st)) return false;                 // تركيز الأطفال — له نشرة تانية
-  return /0[.,]1\s*%/.test(st) || /1\s*mg\s*\/\s*ml/.test(st);
+  return /0[.,]0?1\s*%/.test(st) || /1\s*mg\s*\/\s*ml/.test(st);
 }
 function dsXyloNasalHtml(row){
   const d=window.DS_XYLO_NASAL01; if(!d) return null;
@@ -1498,7 +1521,7 @@ function dsXyloNasalHtml(row){
         <div class="ds-quote">${esc('Otrivine Congestion Relief 0.1% Nasal Spray should not be used in children aged less than 12 years old.')}</div>`;
     }
   }
-  return `<div class="ds-dose-big" style="font-size:19px;">${esc(d.big)}</div>
+  return `<div class="ds-rule" data-dev="nasal-spray"></div><div class="ds-dose-big" style="font-size:19px;">${esc(d.big)}</div>
     <div class="dg-kv"><span>أقصى استخدام</span><b dir="auto">${esc(d.cap)}</b></div>
     <div class="ds-hint">${esc(d.extra)}</div>
     <div class="ds-ref">بخاخ أنف — تعليمات استخدام موضعي (مش جرعة فموية).</div>
