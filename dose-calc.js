@@ -1054,6 +1054,21 @@ function dsResultHtml(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _h=dsMontelukastLeaflet(row); if(_h) return _h; } }catch(e){}
   try{
+    if(DS.mode!=='adult'){
+      const _cbE=(()=>{ const B=window.DS_CHILD_BLOCK||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]) return B[k]; } return null; })();
+      if(_cbE){
+        const _f=[row.form,row.en,row.ar].filter(Boolean).join(' ');
+        const _iv=/وريد|حقن|فيال|أمبول|امبول|infusion|injection|vial|ampoule|i\.v/i.test(_f);
+        const _c=(_iv&&_cbE.iv)? _cbE.iv : _cbE;
+        return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.active||'')}</div>
+        <div class="empty-state">${esc(_c.text)}</div>
+        <div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(_c.src||'')}${_c.url? ' · <a href="'+_c.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a>':''}</div>
+        <div class="ds-quote">${esc(_c.quote||'')}</div>
+        <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
+      }
+    }
+  }catch(e){}
+  try{
     const _ad=(()=>{ const B=window.BNF_DOSE||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].ageDose) return B[k]; } return null; })();
     if(_ad && DS.mode!=='adult') return dsAgeDoseHtml(row,_ad);
   }catch(e){}
