@@ -1460,7 +1460,8 @@ function dsIsAcetylcys200Sachet(row){
   if(!/acetylcysteine/.test(a)) return false;
   try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
   const f=String(row&&row.form||''), n=String(row&&row.en||'').toLowerCase();
-  if(/nebuli|inhal|بخاخ|فيال|أمبول|امبول|vial|ampoule|iv\b|injection/i.test(f+' '+n)) return false;
+  if(/nebuli|inhal|بخاخ|فيال|أمبول|امبول|vial|ampoule|i\.v\.?|\biv\b|i\.m\.?|\bim\b|inject|infusion|\binf\b|inf\.|وريد|حقن/i.test(f+' '+n)) return false;
+  try{ if(dsDeviceOf(row)!=='sachet') return false; }catch(e){ return false; }
   const st=String(row&&row.strength||'').toLowerCase();
   if(!st.trim()) return false;
   if(/200\s*mg/.test(st) && !/\d+\s*mg\s*\/\s*\d/.test(st)) return true;
@@ -1529,7 +1530,69 @@ function dsXyloNasalHtml(row){
     <div class="ds-quote">${esc(d.quote)}</div>
     <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
 }
-function dsResultHtml(row, who){
+function dsResultHtml(row, who){ return dsDeviceGate(row, dsResultHtmlRaw(row, who)); }
+// ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
+function dsItemFamily(row){
+  const f=String(row&&row.form||''), n=String(row&&row.en||'').toLowerCase(), t=f+' '+n;
+  if(/nebuli|nebulis|respirator solution|unit dose vial/i.test(t)) return 'neb';
+  if(/diskus|accuhaler|turbuhaler|handihaler|rotacaps|ellipta/i.test(t)) return 'inhaler';
+  if(/بخاخ أنف|nasal spray/i.test(t)) return 'nasalspray';
+  if(/نقط أنف|nasal drop/i.test(t)) return 'nasaldrops';
+  if(/بخاخ|inhaler|aerosol|evohaler/i.test(t)) return 'inhaler';
+  if(/لبوس|تحاميل|suppositor/i.test(t)) return 'supp';
+  if(/كريم|مرهم|جل|لوشن|دهان|cream|ointment|\bgel\b|lotion/i.test(t)) return 'topical';
+  if(/نقط|قطرة|\bdrops?\b/i.test(t)) return 'drops';
+  if(/أكياس|اكياس|sachet|powder/i.test(t)) return 'sachet';
+  if(/شراب|syrup|susp|معلق|oral solution|شربة/i.test(t)) return 'liquid';
+  if(/أقراص|اقراص|قرص|كبسول|\btab\b|tablet|capsul/i.test(t)) return 'oral';
+  return 'other';
+}
+function dsQuoteDevices(txt){
+  const t=String(txt||'').toLowerCase(); const s=new Set();
+  if(/nebulis|nebuliz/.test(t)) s.add('neb');
+  if(/nasal spray/.test(t)) s.add('nasalspray');
+  if(/nasal drop|nose drop/.test(t)) s.add('nasaldrops');
+  if(/inhaler|inhalation|inhal|aerosol|evohaler|actuation|\bpuffs?\b/.test(t)) s.add('inhaler');
+  if(/suppositor|\brectal\b/.test(t)) s.add('supp');
+  if(/\bcream\b|\bointment\b|\blotion\b|topical/.test(t)) s.add('topical');
+  if(/\beye drop|ear drop|\bdrops?\b/.test(t)) s.add('drops');
+  if(/sachet|\bpowder\b/.test(t)) s.add('sachet');
+  if(/\bsyrup\b|suspension|oral solution|\belixir\b/.test(t)) s.add('liquid');
+  if(/\btablets?\b|\bcapsules?\b|\bcaps\b|\btabs\b|chewable|lozenge|disintegrating/.test(t)) s.add('oral');
+  if(/intravenous|intramuscular|injection|infusion|\bi\.v\.?\b|\bi\.m\.?\b/.test(t)) s.add('inj');
+  return s;
+}
+const DS_FAM_COMPAT={ oral:['oral','liquid','sachet'], liquid:['oral','liquid'], sachet:['oral','sachet'], drops:['drops'], topical:['topical'], supp:['supp'], inhaler:['inhaler'], neb:['neb'], nasalspray:['nasalspray'], nasaldrops:['nasaldrops'], inj:['inj'], other:[] };
+const DS_FAM_AR={ oral:'أقراص/كبسولات', liquid:'شراب/معلق', sachet:'أكياس', drops:'نقط', topical:'كريم/مرهم/لوشن', supp:'لبوس', inhaler:'بخاخ استنشاق', neb:'نبولايزر', nasalspray:'بخاخ أنف', nasaldrops:'نقط أنف', inj:'حقن/وريد' };
+function dsUnderReviewCard(row, why, quote){
+  const chip='<span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">تحت المراجعة</span>';
+  return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">${chip}<span style="font-size:13px;font-weight:800;color:var(--primary-dark);">مش جرعة معتمدة للشكل ده</span></div>
+    <div class="empty-state">${esc(why)}</div>
+    ${quote? `<div class="ds-quote">${esc(String(quote).slice(0,600))}</div>`:''}
+    <div class="ds-ref">مفيش رقم بيتعرض لحد ما نراجع المصدر — راجع النشرة.</div>`;
+}
+function dsDeviceGate(row, html){
+  try{
+    if(!html) return html;
+    if(/data-dev="/.test(html)) return html;                        // قاعدة جهاز مضبوطة أصلًا
+    const qs=html.match(/<div class="ds-quote"[^>]*>([\s\S]*?)<\/div>/g)||[];
+    if(!qs.length) return html;
+    const txt=qs.map(q=>q.replace(/<[^>]+>/g,' ')).join(' ');
+    if(/overdosage|overdose|poisoning|antidote|intoxication/i.test(txt)){
+      return dsUnderReviewCard(row, 'نص المرجع بروتوكول تسمم/ترياق (overdosage/antidote) — مش جرعة علاجية للصنف ده.', txt);
+    }
+    const fam=dsItemFamily(row);
+    if(fam==='other') return html;
+    const devs=dsQuoteDevices(txt);
+    if(devs.size===1){
+      const d=[...devs][0];
+      const ok=(DS_FAM_COMPAT[fam]||[]).indexOf(d)>=0;
+      if(!ok) return dsUnderReviewCard(row, 'نص المرجع بيتكلم عن '+ (DS_FAM_AR[d]||d) +' — والشكل المسجل للصنف '+ (DS_FAM_AR[fam]||fam) +'. مفيش رقم من مصدر شكله مختلف.', txt);
+    }
+    return html;
+  }catch(e){ return html; }
+}
+function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
