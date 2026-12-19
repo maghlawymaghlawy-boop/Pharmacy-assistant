@@ -2544,6 +2544,9 @@ function dgOpenDetail(root, i){
       <div class="dg-kv"><span>الشكل الدوائي</span><b>${esc(r.form||'غير محدد')}</b></div>
       <div class="dg-kv"><span>الجرعة</span><b>${esc(r.strength||'غير محددة')}</b></div>
       <div class="dg-kv"><span>الشركة</span><b>${esc(r.comp||'غير محددة')}</b></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;">
+        <button type="button" class="btn small" data-dose-i="${i}" style="font-weight:800;">احسب الجرعة</button>
+      </div>
     </div>
     <div class="card">${dgUseBlock(r, i)}</div>
     <div class="card">
@@ -2557,6 +2560,7 @@ function dgOpenDetail(root, i){
                 <div class="title" dir="ltr">${esc(s.en)}</div>
                 ${(diff||salt)? `<div class="dg-flags">${diff? '<span class="dg-diff">تركيز مختلف</span>':''}${salt? '<span class="dg-salt">راجع المواد الفعالة</span>':''}</div>`:''}
                 <div class="sub" dir="rtl">${esc(s.ar||'')}${s.comp? ' · '+esc(s.comp):''}${diff? ' · <span dir="ltr">'+esc(st)+'</span>':''}</div>
+                <div style="margin-top:7px;"><button type="button" class="btn small" data-dose-i="${x}" style="font-weight:800;">احسب الجرعة</button></div>
               </div>`; }).join('')
             + (sibs.length>40? `<div class="dg-more">+${sibs.length-40} صنف تاني بنفس التركيبة</div>`:'')
           : (noActive
@@ -2569,10 +2573,17 @@ function dgOpenDetail(root, i){
   `;
   dgWireUseToggles(root);
   root.querySelector('#dgBack').onclick = ()=>{ dgState.view='search'; mountDrugsTab(root); };
+  root.querySelectorAll('[data-dose-i]').forEach(b=>{
+    b.onclick = (e)=>{ e.stopPropagation(); e.preventDefault();
+      if(window.dsOpenRow) window.dsOpenRow(Number(b.getAttribute('data-dose-i'))); };
+  });
   root.querySelectorAll('.dg-eq').forEach(el=>{
-    const go = ()=> dgOpenDetail(root, Number(el.dataset.i));
+    const go = (e)=>{
+      if(e && e.target && e.target.closest && e.target.closest('[data-dose-i]')) return;
+      dgOpenDetail(root, Number(el.dataset.i));
+    };
     el.onclick = go;
-    el.onkeydown = (e)=>{ if(e.key==='Enter'||e.key===' ') go(); };
+    el.onkeydown = (e)=>{ if(e.key==='Enter'||e.key===' ') dgOpenDetail(root, Number(el.dataset.i)); };
   });
   window.scrollTo({top:0,behavior:'auto'});
 }
