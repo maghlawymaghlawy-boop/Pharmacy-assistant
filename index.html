@@ -234,6 +234,53 @@
     flex:0 0 auto;background:var(--danger-light);color:var(--danger);border:none;
     border-radius:8px;width:34px;height:34px;font-size:16px;cursor:pointer;
   }
+  .day-btn{
+    flex:0 0 auto;min-width:56px;max-width:72px;height:38px;padding:0 6px;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
+    font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;color:var(--muted);
+    cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .day-btn.on{background:var(--primary-light);border-color:var(--primary);color:var(--primary-dark);}
+  #mcItemsWrap .draft-row{display:grid;grid-template-columns:56px 80px minmax(0,1fr) auto;gap:6px 4px;}
+  #mcItemsWrap .draft-row > input[data-f=name]{grid-column:1 / -1;min-width:0;}
+  #mcItemsWrap .draft-row > input[data-f=qty],#mcItemsWrap .draft-row > .mc-unit{min-width:0;text-align:center;font-size:13px;padding:0 5px;height:38px;}
+  #mcItemsWrap .draft-row > .mc-unit{text-align:start;padding:8px 4px;font-size:12px;max-width:80px;}
+  #mcItemsWrap .draft-row > .day-btn{max-width:none;min-width:0;}
+  #mcItemsWrap .draft-row > .rm{width:30px;height:38px;}
+  .day-pop{
+    position:fixed;z-index:120;background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:8px;box-shadow:0 10px 26px rgba(15,35,28,.18);
+    opacity:0;transform:scale(.94);transition:opacity .13s ease,transform .13s ease;
+  }
+  .day-pop.show{opacity:1;transform:scale(1);}
+  .day-grid{display:grid;grid-template-columns:repeat(7,30px);gap:4px;}
+  .day-chip{
+    height:30px;padding:0;border:1px solid var(--border);background:var(--surface);
+    border-radius:8px;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;
+    color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .day-chip.on{background:var(--primary);border-color:var(--primary);color:#fff;}
+  .mc-card-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:8px;}
+  .mc-card-actions .btn.danger{background:var(--danger-light);color:var(--danger);}
+  .mc-edit-actions{display:flex;gap:8px;}
+  .mc-confirm{width:min(calc(100% - 28px),350px);border:1px solid var(--border);border-radius:var(--radius);padding:16px;background:var(--surface);color:var(--text);font:700 14px Cairo,sans-serif;animation:mc-confirm-in .14s ease-out;}
+  .mc-confirm::backdrop{background:rgba(15,25,22,.6);}
+  .mc-confirm p{margin:0;overflow-wrap:anywhere;}
+  @keyframes mc-confirm-in{from{opacity:.4;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+  .msub-row{display:flex;gap:6px;margin-bottom:12px;}
+  .msub-row .btn{flex:1 1 0;min-width:0;width:auto;margin:0;padding:7px 4px;font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .today-sec{margin-bottom:10px;}
+  .today-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:800;color:var(--primary-dark);margin:0 2px 6px;}
+  .today-date{font-size:11.5px;font-weight:700;color:var(--muted);}
+  .today-row{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:9px 10px;margin-bottom:6px;}
+  .today-name{font-size:13.5px;font-weight:800;color:var(--text);}
+  .today-meds{list-style:none;margin:6px 0 0;padding:0;}
+  .today-meds li{display:flex;align-items:center;gap:7px;padding:4px 0;border-top:1px solid rgba(0,0,0,.05);}
+  .today-meds li:first-child{border-top:0;padding-top:2px;}
+  .tm-name{flex:0 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--text);overflow-wrap:anywhere;}
+  .tm-qty{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--primary-dark);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:1px 8px;min-width:24px;text-align:center;}
+  .today-none{font-size:12px;color:var(--muted);padding:0 4px 4px;}
   .modal-overlay{
     position:fixed;inset:0;background:rgba(15,25,22,.6);display:flex;align-items:center;
     justify-content:center;z-index:100;padding:20px;
@@ -706,16 +753,16 @@ function buildReservationRow(o){
 }
 
 function monthlyItemsPayload(c){
-  return { dueDay:c.dueDay, companyName:c.companyName||'', cardNo:c.cardNo||'', hasCardImage:!!c.hasCardImage, cardImageData:c.cardImageData||null, cycle:c.cycle, list:c.items||[] };
+  return { ...(c.itemsMeta||{}), dueDay:c.dueDay, companyName:c.companyName||'', cardNo:c.cardNo||'', hasCardImage:!!c.hasCardImage, cardImageData:c.cardImageData||null, cycle:c.cycle, list:c.items||[] };
 }
 function mapMonthlyRow(r){
   const it = r.items || {};
   return {
     id:r.id||uid(), name:r.customer_name||r.name, phone:r.phone, staffCode:r.staff_code||r.staffCode||'',
     isContract: r.contract_type==='contract',
-    dueDay: it.dueDay || 1, companyName: it.companyName || '', cardNo: it.cardNo || '',
+    itemsMeta: it, dueDay: it.dueDay || 1, companyName: it.companyName || '', cardNo: it.cardNo || '',
     hasCardImage: !!it.hasCardImage, cardImageData: it.cardImageData || null,
-    items: it.list || [],
+    items: Array.isArray(it.list) ? it.list.filter(x=>x && typeof x==='object').map(x=>({ ...x, days:Array.isArray(x.days) ? [...new Set(x.days.map(Number).filter(d=>Number.isInteger(d)&&d>=1&&d<=31))].sort((a,b)=>a-b) : [] })) : [],
     cycle: it.cycle || { monthKey: todayInfo().monthKey, contacted:false, dispensed:false },
     history: r.history || [], createdAt: r.created_at || new Date().toISOString()
   };
@@ -736,6 +783,21 @@ async function fetchReservations(){
   const res = await sbGet('reservations');
   return res.map(mapReservationRow); 
 }
+async function changeMonthlyCustomer(id,patch){
+  paWritesInFlight++;
+  try{
+    const res=await fetch(SUPABASE_URL+'monthly_customers?id=eq.'+encodeURIComponent(id), {
+      method:patch?'PATCH':'DELETE', headers:sbHeaders('return=representation'), ...(patch?{body:JSON.stringify(patch)}:{})
+    });
+    if(!res.ok) throw paSyncError('السيرفر رفض التعديل');
+    const rows=await res.json();
+    if(!Array.isArray(rows)||rows.length!==1||String(rows[0].id)!==String(id)) throw paSyncError('السجل غير موجود');
+    paClearSyncProblem();
+    localStorage.removeItem('ph_cache_monthly_customers');
+    return rows[0];
+  }finally{paWritesInFlight--;}
+}
+
 async function fetchMonthlyCustomers(){ 
   const res = await sbGet('monthly_customers');
   return res.map(mapMonthlyRow); 
@@ -1735,34 +1797,97 @@ function renderDbItemsList(query=''){
 }
 
 /* TAB 5: عميل شهري */
-let monthlyDraftItems = [{name:'', qty:'', freq:'يومي'}];
+const MONTHLY_UNITS = ['علبة','شريط','امبول','وحدة'];
+const monthlyUnit = value => MONTHLY_UNITS.includes(value) ? value : '';
+const monthlyQty = it => it.qty === '' || it.qty == null ? '' : [it.qty, monthlyUnit(it.unit)].filter(x=>x !== '').join(' ');
+let monthlyDraftItems = [{name:'', qty:'', unit:'علبة', days:[]}];
+
+let monthlyEditing = null;
+let monthlySaving = false;
+
+function goMonthlySub(sub){
+  if(monthlySaving) return;
+  if(monthlyEditing){
+    monthlyEditing = null;
+    monthlyDraftItems = [{name:'',qty:'',unit:'علبة',days:[]}];
+  }
+  state.monthlySub = sub;
+  renderMonthlySub();
+}
+
+function editMonthlyCustomer(m){
+  monthlyEditing = m;
+  monthlyDraftItems = m.items.length ? m.items.map(it=>({...it, name:String(it.name??''), qty:String(it.qty??''), unit:monthlyUnit(it.unit), days:[...it.days]})) : [{name:'',qty:'',unit:'علبة',days:[]}];
+  state.monthlySub='new';
+  renderMonthlySub();
+  document.getElementById('mcName')?.scrollIntoView({block:'center'});
+}
+
+function confirmMonthlyDelete(m){
+  if(document.querySelector('.mc-confirm')) return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'mc-confirm';
+  dialog.setAttribute('aria-labelledby','mcDeleteMessage');
+  dialog.innerHTML = `<p id="mcDeleteMessage">تحذف «${esc(m.name)}» من قائمة العملاء؟</p>
+    <div class="modal-actions"><button type="button" class="btn secondary" autofocus>لا</button><button type="button" class="btn danger">نعم، احذف</button></div>`;
+  document.body.appendChild(dialog);
+  const no=dialog.querySelector('.secondary'), yes=dialog.querySelector('.danger');
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  dialog.addEventListener('cancel',ev=>{if(yes.disabled) ev.preventDefault();});
+  no.onclick=()=>dialog.close();
+  yes.onclick=async()=>{
+    if(yes.disabled) return;
+    yes.disabled=no.disabled=true;
+    try{
+      await changeMonthlyCustomer(m.id,null);
+      state.monthly=state.monthly.filter(c=>c.id!==m.id);
+      dialog.close();
+      renderMonthlyList();
+      showToast('تم حذف العميل');
+    }catch(e){
+      yes.disabled=no.disabled=false;
+      showToast('الحذف ما تمّش. جرّب تحديث القائمة.');
+    }
+  };
+  dialog.showModal();
+}
 
 function mountMonthlyTab(root){
-  monthlyDraftItems = [{name:'', qty:'', freq:'يومي'}];
+  if(!monthlyEditing && !monthlySaving) monthlyDraftItems = [{name:'', qty:'', unit:'علبة', days:[]}];
   root.innerHTML = `
-    <div class="pillnav" style="display:flex;gap:6px;margin-bottom:12px;">
-      <button id="mSubNew" class="btn small ${state.monthlySub==='new'?'':'secondary'}" style="flex:1;">تسجيل عميل جديد</button>
-      <button id="mSubList" class="btn small ${state.monthlySub==='list'?'':'secondary'}" style="flex:1;">قائمة العملاء</button>
+    <div class="pillnav msub-row">
+      <button id="mSubNew" class="btn small ${state.monthlySub==='new'?'':'secondary'}">تسجيل عميل جديد</button>
+      <button id="mSubList" class="btn small ${state.monthlySub==='list'?'':'secondary'}">قائمة العملاء</button>
+      <button id="mSubToday" class="btn small ${state.monthlySub==='today'?'':'secondary'}">عملاء اليوم</button>
     </div>
     <div id="monthlySubContent"></div>
   `;
-  root.querySelector('#mSubNew').onclick = ()=>{ state.monthlySub='new'; renderMonthlySub(); };
-  root.querySelector('#mSubList').onclick = ()=>{ state.monthlySub='list'; renderMonthlySub(); };
+  root.querySelector('#mSubNew').onclick = ()=>goMonthlySub('new');
+  root.querySelector('#mSubList').onclick = ()=>goMonthlySub('list');
+  root.querySelector('#mSubToday').onclick = ()=>goMonthlySub('today');
   renderMonthlySub();
 }
 
 function renderMonthlySub(){
   const wrap = document.getElementById('monthlySubContent');
   if(!wrap) return;
+  closeDayPicker();
+  for(const [id, sub] of [['mSubNew','new'],['mSubList','list'],['mSubToday','today']]){
+    const btn = document.getElementById(id);
+    btn.classList.toggle('secondary', state.monthlySub!==sub);
+    btn.setAttribute('aria-pressed', String(state.monthlySub===sub));
+  }
   wrap.innerHTML = '';
   if(state.monthlySub==='new') mountMonthlyNewSub(wrap);
+  else if(state.monthlySub==='today') mountMonthlyTodaySub(wrap);
   else mountMonthlyListSub(wrap);
 }
 
 function mountMonthlyNewSub(root){
+  const customer = monthlyEditing;
   root.innerHTML = `
     <div class="card">
-      <p class="section-title">إضافة عميل صرف شهري جديد</p>
+      <p class="section-title">${customer?'تعديل عميل الصرف الشهري':'إضافة عميل صرف شهري جديد'}</p>
       <label>اسم العميل</label>
       <input type="text" id="mcName" placeholder="اسم العميل">
       <label>رقم الموبايل</label>
@@ -1787,31 +1912,45 @@ function mountMonthlyNewSub(root){
 
       <label>كود الزميل (القائم بالإدخال) *</label>
       <input type="text" id="mcStaffCode" placeholder="أدخل كودك الوظيفي">
-      <button class="btn" id="mcSaveBtn">حفظ عميل الصرف الشهري</button>
+      <div class="mc-edit-actions">${customer?'<button type="button" class="btn secondary" id="mcCancelEdit">إلغاء</button>':''}
+      <button type="button" class="btn" id="mcSaveBtn">${customer?'حفظ التعديلات':'حفظ عميل الصرف الشهري'}</button></div>
     </div>
   `;
 
   const isContractChk = root.querySelector('#mcIsContract');
   const contractFields = root.querySelector('#mcContractFields');
   isContractChk.onchange = ()=>{ contractFields.style.display = isContractChk.checked ? 'block':'none'; };
+  if(customer){
+    for(const [id,value] of Object.entries({mcName:customer.name,mcPhone:customer.phone,mcStaffCode:customer.staffCode,mcDueDay:customer.dueDay,mcCompanyName:customer.companyName,mcCardNo:customer.cardNo})) root.querySelector('#'+id).value=value??'';
+    isContractChk.checked=customer.isContract;
+    isContractChk.onchange();
+    root.querySelector('#mcCancelEdit').onclick=()=>goMonthlySub('list');
+  }
 
   renderMonthlyDraftRows();
-  root.querySelector('#mcAddRow').onclick = ()=>{ monthlyDraftItems.push({name:'',qty:'',freq:'يومي'}); renderMonthlyDraftRows(); };
+  root.querySelector('#mcAddRow').onclick = ()=>{
+    const first = monthlyDraftItems[0];
+    monthlyDraftItems.push({ name:'', qty:'', unit:monthlyUnit(first?.unit)||'علبة', days: first && first.days ? first.days.slice() : [] });
+    renderMonthlyDraftRows();
+  };
   root.querySelector('#mcSaveBtn').onclick = onSaveMonthlyCustomer;
+}
+
+function dayLabel(days){
+  const d = (days||[]).slice().sort((a,b)=>a-b);
+  return d.length ? d.join('،') : 'أيام';
 }
 
 function renderMonthlyDraftRows(){
   const wrap = document.getElementById('mcItemsWrap');
   if(!wrap) return;
+  closeDayPicker();
   wrap.innerHTML = monthlyDraftItems.map((row,i)=>`
     <div class="draft-row" style="margin-bottom:6px;">
       <input type="text" placeholder="اسم الدواء" value="${esc(row.name)}" data-i="${i}" data-f="name" class="draftInput">
-      <input type="text" placeholder="الكمية" value="${esc(row.qty)}" data-i="${i}" data-f="qty" class="draftInput" style="max-width:70px;">
-      <select data-i="${i}" data-f="freq" class="draftInput" style="max-width:100px;">
-        <option value="يومي" ${row.freq==='يومي'?'selected':''}>يومي</option>
-        <option value="أسبوعي" ${row.freq==='أسبوعي'?'selected':''}>أسبوعي</option>
-        <option value="شهري" ${row.freq==='شهري'?'selected':''}>شهري</option>
-      </select>
+      <input type="text" placeholder="الكمية" aria-label="الكمية" value="${esc(row.qty)}" data-i="${i}" data-f="qty" class="draftInput">
+      <select aria-label="الوحدة" class="draftInput mc-unit" data-i="${i}" data-f="unit">${row.unit?'':'<option value="">الوحدة</option>'}${MONTHLY_UNITS.map(unit=>`<option value="${unit}" ${row.unit===unit?'selected':''}>${unit}</option>`).join('')}</select>
+      <button type="button" class="day-btn ${(row.days&&row.days.length)?'on':''}" data-i="${i}">${esc(dayLabel(row.days))}</button>
       ${monthlyDraftItems.length>1 ? `<button class="rm" data-i="${i}">✕</button>` : ''}
     </div>
   `).join('');
@@ -1819,9 +1958,69 @@ function renderMonthlyDraftRows(){
     inp.oninput = ()=>{ monthlyDraftItems[inp.dataset.i][inp.dataset.f] = inp.value; };
     inp.onchange = ()=>{ monthlyDraftItems[inp.dataset.i][inp.dataset.f] = inp.value; };
   });
+  wrap.querySelectorAll('.day-btn').forEach(btn=>{
+    btn.onclick = (ev)=>{
+      ev.stopPropagation();
+      const i = Number(btn.dataset.i);
+      if(dayPop && dayPop.dataset.idx===String(i)){ closeDayPicker(); return; }
+      openDayPicker(btn, i);
+    };
+  });
   wrap.querySelectorAll('.rm').forEach(btn=>{
     btn.onclick = ()=>{ monthlyDraftItems.splice(Number(btn.dataset.i),1); renderMonthlyDraftRows(); };
   });
+}
+
+/* أيام الصرف: شبكة 1..31 تفتح ملتصقة بالزرار، والتقفيل بدوسة برّه */
+let dayPop = null;
+function closeDayPicker(){
+  if(dayPop){ dayPop.remove(); dayPop = null; }
+  document.removeEventListener('click', dayOutsideClick, true);
+  window.removeEventListener('scroll', closeDayPicker, true);
+  window.removeEventListener('resize', closeDayPicker);
+}
+function dayOutsideClick(ev){
+  if(dayPop && dayPop.contains(ev.target)) return;
+  if(ev.target.closest && ev.target.closest('.day-btn')) return;
+  closeDayPicker();
+}
+function openDayPicker(anchor, idx){
+  closeDayPicker();
+  const row = monthlyDraftItems[idx];
+  if(!row) return;
+  row.days = row.days || [];
+  const pop = document.createElement('div');
+  pop.className = 'day-pop';
+  pop.dataset.idx = idx;
+  pop.innerHTML = `<div class="day-grid">${Array.from({length:31},(_,k)=>k+1).map(d=>`<button type="button" class="day-chip${row.days.includes(d)?' on':''}" data-d="${d}">${d}</button>`).join('')}</div>`;
+  document.body.appendChild(pop);
+  const r = anchor.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  let left = r.left + r.width/2 - w/2;
+  left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+  let top = r.bottom + 6;
+  if(top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+  pop.style.left = left+'px';
+  pop.style.top = top+'px';
+  dayPop = pop;
+  requestAnimationFrame(()=>{ if(dayPop===pop) pop.classList.add('show'); });
+  pop.addEventListener('click', (ev)=>{
+    ev.stopPropagation();
+    const chip = ev.target.closest('.day-chip');
+    if(!chip) return;
+    const d = Number(chip.dataset.d);
+    const at = row.days.indexOf(d);
+    if(at>=0) row.days.splice(at,1); else row.days.push(d);
+    row.days.sort((a,b)=>a-b);
+    chip.classList.toggle('on', at<0);
+    anchor.textContent = dayLabel(row.days);
+    anchor.classList.toggle('on', row.days.length>0);
+  });
+  setTimeout(()=>{
+    if(dayPop!==pop) return;
+    document.addEventListener('click', dayOutsideClick, true);
+    window.addEventListener('scroll', closeDayPicker, true);
+    window.addEventListener('resize', closeDayPicker);
+  }, 0);
 }
 
 async function onSaveMonthlyCustomer(){
@@ -1833,23 +2032,90 @@ async function onSaveMonthlyCustomer(){
   const companyName = document.getElementById('mcCompanyName').value.trim();
   const cardNo = document.getElementById('mcCardNo').value.trim();
 
-  const items = monthlyDraftItems.filter(r=>r.name.trim()).map(r=>({ name:r.name.trim(), qty:r.qty.trim(), freq:r.freq }));
+  const items = monthlyDraftItems.filter(r=>r.name.trim()).map(r=>({ ...r, name:r.name.trim(), qty:r.qty.trim(), unit:monthlyUnit(r.unit), days:(r.days||[]).slice().sort((a,b)=>a-b) }));
 
   if(!name || !phone){ showToast('من فضلك ادخل اسم العميل ورقم الموبايل'); return; }
   if(items.length===0){ showToast('من فضلك ادخل دواء واحد على الأقل'); return; }
   if(!staffCode){ showToast('من فضلك ادخل كود الزميل القائم بالإدخال'); return; }
 
+  const editing = monthlyEditing;
   const payload = {
-    id: uid(), name, phone, staffCode, isContract, dueDay, companyName, cardNo,
-    hasCardImage: false, cardImageData: null, items,
-    history: [], cycle: { monthKey: todayInfo().monthKey, contacted: false, dispensed: false },
-    createdAt: new Date().toISOString()
+    id: uid(), hasCardImage:false, cardImageData:null,
+    history:[], cycle:{monthKey:todayInfo().monthKey,contacted:false,dispensed:false}, createdAt:new Date().toISOString(),
+    ...editing, name, phone, staffCode, isContract, dueDay, companyName, cardNo, items
   };
 
-  await sbInsert('monthly_customers', buildMonthlyRow(payload));
-  state.monthly.unshift(payload);
-  showToast('تم حفظ عميل الصرف الشهري بنجاح');
+  const save = document.getElementById('mcSaveBtn');
+  if(monthlySaving || save.disabled) return;
+  monthlySaving = save.disabled = true;
+  try {
+    const row=buildMonthlyRow(payload);
+    if(editing){
+      const {id,history,...patch}=row;
+      const updated=mapMonthlyRow(await changeMonthlyCustomer(id,patch));
+      state.monthly=state.monthly.map(c=>c.id===id?updated:c);
+    }else{
+      await sbInsert('monthly_customers',row);
+      state.monthly.unshift(payload);
+    }
+  }catch(e){
+    showToast('الحفظ ما تمّش. جرّب تاني.');
+    return;
+  }finally{ monthlySaving = save.disabled = false; }
+  monthlyEditing = null;
+  monthlyDraftItems = [{name:'',qty:'',unit:'علبة',days:[]}];
+  showToast(editing?'تم حفظ التعديلات':'تم حفظ عميل الصرف الشهري بنجاح');
   state.monthlySub = 'list'; renderMonthlySub();
+}
+
+/* عملاء اليوم: الأدوية المستحقة النهاردة وبكرة وبعد بكرة */
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+function monthlyDueSlots(){
+  const parts = new Intl.DateTimeFormat('en-GB', {timeZone:'Africa/Cairo', year:'numeric', month:'numeric', day:'numeric'}).formatToParts(new Date());
+  const part = type => Number(parts.find(p=>p.type===type).value);
+  const year=part('year'), month=part('month')-1, day=part('day');
+  const labels = ['النهاردة','بكرة','بعد بكرة'];
+  return labels.map((label,k)=>{
+    const d = new Date(Date.UTC(year, month, day+k));
+    return { label, day:d.getUTCDate(), month:d.getUTCMonth(), year:d.getUTCFullYear(),
+             sameMonth: d.getUTCMonth()===month && d.getUTCFullYear()===year };
+  });
+}
+
+function renderMonthlyToday(){
+  const wrap = document.getElementById('mcToday');
+  if(!wrap) return;
+  const slots = monthlyDueSlots();
+  const customers = state.monthly || [];
+  wrap.innerHTML = slots.map(slot=>{
+    const rows = [];
+    customers.forEach(m=>{
+      const meds = (m.items||[]).filter(it=>Array.isArray(it.days) && it.days.includes(slot.day));
+      if(meds.length) rows.push({ m, meds });
+    });
+    return `
+      <div class="today-sec">
+        <div class="today-head">
+          <span>${slot.label}</span>
+          <span class="today-date">${slot.day}${slot.sameMonth?'':' '+AR_MONTHS[slot.month]}</span>
+        </div>
+        ${rows.length ? rows.map(({m,meds})=>`
+          <div class="today-row">
+            <div class="today-name">${esc(m.name)}</div>
+            <ul class="today-meds">${meds.map(it=>`<li><span class="tm-name">${esc(it.name)}</span>${monthlyQty(it)?`<span class="tm-qty">${esc(monthlyQty(it))}</span>`:''}</li>`).join('')}</ul>
+          </div>`).join('') : `<div class="today-none">لا يوجد</div>`}
+      </div>`;
+  }).join('');
+}
+
+function mountMonthlyTodaySub(root){
+  root.innerHTML = `<div class="card"><div id="mcToday"></div></div>`;
+  renderMonthlyToday();
+  fetchMonthlyCustomers().then(list=>{
+    state.monthly = list;
+    if(state.monthlySub==='today') renderMonthlyToday();
+  }).catch(()=>{});
 }
 
 function mountMonthlyListSub(root){
@@ -1869,6 +2135,8 @@ function mountMonthlyListSub(root){
       <div id="mcList"></div>
     </div>
   `;
+  root.querySelector('#mcSearch').value = state.search.monthly;
+  root.querySelector('#mcFilterType').value = state.filters.monthlyType;
   root.querySelector('#mcSearch').oninput = (e)=>{ state.search.monthly = e.target.value; renderMonthlyList(); };
   root.querySelector('#mcFilterType').onchange = (e)=>{ state.filters.monthlyType = e.target.value; renderMonthlyList(); };
   root.querySelector('#mcRefresh').onclick = async ()=>{
@@ -1878,7 +2146,7 @@ function mountMonthlyListSub(root){
     const data = state.monthly.map((m, idx)=>({
       'م': idx+1, 'اسم العميل': m.name, 'الموبايل': m.phone, 'النوع': m.isContract?'تعاقد':'عادي',
       'يوم الاستحقاق': m.dueDay||'-', 'الشركة': m.companyName||'-', 'رقم الكارنيه': m.cardNo||'-',
-      'الأدوية': m.items.map(it=>`${it.name} (${it.qty} - ${it.freq})`).join(' | '),
+      'الأدوية': m.items.map(it=>`${it.name} (${monthlyQty(it)}${(it.days&&it.days.length)?' - أيام '+it.days.join('، '):''})`).join(' | '),
       'كود الزميل': m.staffCode, 'تاريخ الإضافة': fmtDate(m.createdAt)
     }));
     exportToExcel('عملاء_الصرف_الشهري', data);
@@ -1893,29 +2161,37 @@ function renderMonthlyList(){
   const customers = state.monthly.filter(m=>{
     if(state.filters.monthlyType==='contract' && !m.isContract) return false;
     if(state.filters.monthlyType==='normal' && m.isContract) return false;
-    if(q && !(m.name.toLowerCase().includes(q) || m.phone.includes(q) || (m.companyName && m.companyName.toLowerCase().includes(q)))) return false;
+    if(q && !(String(m.name??'').toLowerCase().includes(q) || String(m.phone??'').includes(q) || (m.companyName && m.companyName.toLowerCase().includes(q)))) return false;
     return true;
   });
 
   if(customers.length===0){ list.innerHTML = `<div class="empty-state">لا توجد عملاء صرف شهري مطابقين</div>`; return; }
 
   list.innerHTML = customers.map((m, idx)=>`
-    <div class="item-card">
+    <div class="item-card" data-monthly-id="${esc(m.id)}">
       <div class="top-row">
         <div>
           <div class="title">
             <span>#${idx+1} ${esc(m.name)}</span>
             <span class="badge ${m.isContract?'green':'grey'}">${m.isContract?'تعاقد ('+esc(m.companyName||'شركة')+')':'صرف عادي'}</span>
           </div>
-          <div class="sub">📞 موبايل: <a href="tel:${esc(m.phone)}" style="color:var(--primary);font-weight:700;">${esc(m.phone)}</a> ${m.isContract?'· الاستحقاق يوم: <strong>'+m.dueDay+'</strong>':''}</div>
+          <div class="sub">📞 موبايل: <a href="tel:${esc(m.phone)}" style="color:var(--primary);font-weight:700;">${esc(m.phone)}</a> ${m.isContract?'· الاستحقاق يوم: <strong>'+esc(m.dueDay)+'</strong>':''}</div>
           <div class="staff-tag">القائم بالإدخال: ${esc(m.staffCode || 'غير محدد')}</div>
         </div>
       </div>
       <ul class="med-list">
-        ${m.items.map(it=>`<li><b>${esc(it.name)}</b> - كمية: ${esc(it.qty)} (${esc(it.freq)})</li>`).join('')}
+        ${m.items.map(it=>`<li><b>${esc(it.name)}</b> - كمية: ${esc(monthlyQty(it))}${(it.days&&it.days.length)?` · أيام: ${esc(it.days.join('،'))}`:''}</li>`).join('')}
       </ul>
+      <div class="mc-card-actions"><button type="button" class="btn small secondary" data-mc-action="edit">تعديل</button><button type="button" class="btn small danger" data-mc-action="delete">حذف</button></div>
     </div>
   `).join('');
+  list.onclick=ev=>{
+    const btn=ev.target.closest('button[data-mc-action]');
+    if(!btn) return;
+    const m=state.monthly.find(c=>String(c.id)===btn.closest('[data-monthly-id]').dataset.monthlyId);
+    if(m && btn.dataset.mcAction==='edit') editMonthlyCustomer(m);
+    if(m && btn.dataset.mcAction==='delete') confirmMonthlyDelete(m);
+  };
 }
 
 
@@ -2763,12 +3039,13 @@ function paRestoreInputs(map){
 
 async function paRefreshOnFocus(){
   if(document.visibilityState !== 'visible') return;
-  if(paWritesInFlight > 0) return;
+  if(paWritesInFlight > 0 || (state.activeTab==='monthly' && state.monthlySub==='new') || document.querySelector('.mc-confirm')) return;
   const typed = paSnapshotInputs();
   try{
     const [stock, reservations, monthly] = await Promise.all([
       fetchStockIssues(), fetchReservations(), fetchMonthlyCustomers()
     ]);
+    if(paWritesInFlight > 0 || (state.activeTab==='monthly' && state.monthlySub==='new') || document.querySelector('.mc-confirm')) return;
     state.stock = stock; state.reservations = reservations; state.monthly = monthly;
     renderActiveTab();
     paRestoreInputs(typed);
