@@ -844,33 +844,36 @@ function dsNonOralForm(row){
 }
 // إحصاء تغطية حقيقي على كل أصناف الكتالوج — بدون أي تسجيل misses (قراءة فقط).
 // فحص ما-قبل-النشر: بيرجع {ok, counts, samples}. ok=false يعني ممنوع النشر.
+// القاعدة: مادة مغطاة في وضع (كبار/أطفال) لازم ترجع كارت مش فاضي في نفس الوضع.
 window.dsPrePublish=function(){
   const N=(typeof DG_ROWS!=='undefined'&&DG_ROWS)?DG_ROWS.length:0;
   if(!N) return {ok:false, error:'catalogue-not-loaded', counts:{}, samples:{}};
   const prevNoLog=window.__DS_NOLOG; window.__DS_NOLOG=true; const prevMode=DS.mode;
-  const EMPTY=/مش متوفرة في المرجع|مفيش جرعة|تحت المراجعة|غير مناسب لهذا السن/;
+  const EMPTY=/مش متوفرة في المرجع|مفيش جرعة|تحت المراجعة|غير مناسب لهذا السن|الشكل مش مناسب للسن|الشكل ده/;
   const FORM=/الشكل مش مناسب للسن|الشكل ده/;
-  const both=[], ivOral=[], formM=[];
+  const childMiss=[], adultMiss=[], ivOral=[], formM=[];
   for(let i=0;i<N;i++){
     let row; try{ row=dgRow(i); }catch(e){ continue; }
-    const act=String(row.active||'').trim(); if(!dsIngredientList(act).length) continue;
-    let cov=false;
+    const act=String(row.active||'').trim(); const parts=dsIngredientList(act); if(!parts.length) continue;
+    let childCov=false, adultCov=false;
     try{
-      if(dsIngredientList(act).length>1){ const c=dsComboFor(act); if(c&&(c.child||c.adult)) cov=true; }
-      if(!cov&&window.AWARE_RENDER){ try{ if(window.AWARE_RENDER.for(act,row.form)) cov=true; }catch(e){} }
-      if(!cov&&dsWhoFor(act)) cov=true;
-      if(!cov&&dsSuppFor(act)) cov=true;
-      if(!cov){ const F=window.FDA_DOSE||{}; for(const bb of dsBaseActives(act)){ const k=DS_SYN[bb]||bb; if((F[k]&&F[k].child)||(F[bb]&&F[bb].child)){ cov=true; break; } } }
-      if(!cov&&dsAdultFor(act)) cov=true;
-      if(!cov){ const BL=window.DS_CHILD_BLOCK||{}; for(const bb of dsBaseActives(act)){ if(BL[DS_SYN[bb]||bb]) cov=true; } }
-      if(!cov){ const B=window.BNF_DOSE||{}; for(const bb of dsBaseActives(act)){ if(B[DS_SYN[bb]||bb]) cov=true; } }
+      if(parts.length>1){ const c=dsComboFor(act); if(c){ childCov=!!c.child; adultCov=!!c.adult; } }
+      if(!childCov&&window.AWARE_RENDER){ try{ if(window.AWARE_RENDER.for(act,row.form)) childCov=true; }catch(e){} }
+      if(!childCov&&dsWhoFor(act)) childCov=true;
+      if(!childCov&&dsSuppFor(act)) childCov=true;
+      if(!childCov){ const F=window.FDA_DOSE||{}; for(const bb of dsBaseActives(act)){ const k=DS_SYN[bb]||bb; if((F[k]&&F[k].child)||(F[bb]&&F[bb].child)){ childCov=true; break; } } }
+      if(!childCov){ const BL=window.DS_CHILD_BLOCK||{}; for(const bb of dsBaseActives(act)){ if(BL[DS_SYN[bb]||bb]) childCov=true; } }
+      if(!childCov){ const B=window.BNF_DOSE||{}; for(const bb of dsBaseActives(act)){ if(B[DS_SYN[bb]||bb]) childCov=true; } }
+      if(!adultCov){ const ad=dsAdultFor(act); if(ad) adultCov=true; }
+      if(!adultCov){ const B=window.BNF_DOSE||{}; for(const bb of dsBaseActives(act)){ const e=B[DS_SYN[bb]||bb]; if(e&&e.unit&&e.unit.adult) adultCov=true; } }
     }catch(e){}
-    if(!cov) continue;
-    const who=dsWhoFor(act);
-    DS.mode='child'; let hc=''; try{ hc=dsResultHtml(row,who); }catch(e){ hc='ERR'; }
-    DS.mode='adult'; let ha=''; try{ ha=dsResultHtml(row,null); }catch(e){ ha='ERR'; }
-    if(EMPTY.test(hc)&&EMPTY.test(ha)) both.push({i:i,en:row.en,active:act});
-    if(FORM.test(hc)||FORM.test(ha)) formM.push({i:i,en:row.en,active:act});
+    if(!childCov && !adultCov) continue;
+    let hc='', ha='';
+    if(childCov){ DS.mode='child'; try{ hc=dsResultHtml(row,dsWhoFor(act)); }catch(e){ hc='ERR'; } }
+    if(adultCov){ DS.mode='adult'; try{ ha=dsResultHtml(row,null); }catch(e){ ha='ERR'; } }
+    if(childCov && EMPTY.test(hc)) childMiss.push({i:i,en:row.en,active:act});
+    if(adultCov && EMPTY.test(ha)) adultMiss.push({i:i,en:row.en,active:act});
+    if((FORM.test(hc)||FORM.test(ha)) && dsIsInjectForm(row)) formM.push({i:i,en:row.en,active:act});
     if(dsIsInjectForm(row)){
       const aw=(()=>{ try{ return window.AWARE_RENDER&&window.AWARE_RENDER.for(act,row.form); }catch(e){ return null; } })();
       if(aw && !/iv|im/i.test(String(aw.form||'')) && !/مفيش جرعة حقن\/وريد/.test(hc)) ivOral.push({i:i,en:row.en,active:act});
@@ -878,9 +881,9 @@ window.dsPrePublish=function(){
   }
   DS.mode=prevMode||'child'; window.__DS_NOLOG=prevNoLog;
   const loading=!window.DRUG_DESC_EXTRA;
-  const counts={bothEmpty:both.length, ivOral:ivOral.length, formMismatch:formM.length, loading:loading?1:0};
-  return {ok:!(counts.bothEmpty||counts.ivOral||counts.formMismatch||counts.loading), counts:counts,
-    samples:{bothEmpty:both.slice(0,10), ivOral:ivOral.slice(0,10), formMismatch:formM.slice(0,10)}};
+  const counts={childEmpty:childMiss.length, adultEmpty:adultMiss.length, ivOral:ivOral.length, injectFormMismatch:formM.length, loading:loading?1:0};
+  return {ok:!(counts.childEmpty||counts.adultEmpty||counts.ivOral||counts.injectFormMismatch||counts.loading), counts:counts,
+    samples:{childEmpty:childMiss.slice(0,12), adultEmpty:adultMiss.slice(0,12), ivOral:ivOral.slice(0,12), injectFormMismatch:formM.slice(0,12)}};
 };
 window.dsCoverage=function(){
   const N=(typeof DG_ROWS!=='undefined')?DG_ROWS.length:0;
