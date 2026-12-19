@@ -2372,6 +2372,7 @@ function dgUseBlock(r, i){
     }
   }
   if(!inds && !desc){
+    if(!window.DRUG_DESC_EXTRA) return `<div class="dg-use dg-use-none">بيستخدم في إيه: بيتحمّل…</div>`;
     return `<div class="dg-use dg-use-none">بيستخدم في إيه: الملخص مش متوفر</div>`;
   }
   let html = `<div class="dg-use" data-arkey="${esc(dgUseKeyOf(r, i))}"><div class="dg-use-h">بيستخدم في إيه</div>`;
@@ -2540,11 +2541,10 @@ function dgLoadExtra(){
   if(window.__dgExtraLoading || window.DRUGS_EXTRA) return;
   window.__dgExtraLoading = true;
   const sc = document.createElement('script');
-  sc.src = 'drugs-extra.js?v=1797634200';
+  sc.src = 'drugs-extra.js?v=1797634400';
   sc.onload = ()=>{
     try{
       if(window.DRUGS_EXTRA && window.DRUGS_EXTRA.length){
-        if(window.DRUG_DESC_EXTRA){ window.DRUG_DESC = Object.assign(window.DRUG_DESC||{}, window.DRUG_DESC_EXTRA); }
         window.__dgMerged = false;
         DG_IDX = null;
         DG_BORROW = null;
@@ -2554,7 +2554,30 @@ function dgLoadExtra(){
         if(f) f.outerHTML = dgFoot();
         const box = document.querySelector('#dgResults');
         if(box && dgState.q) dgRenderResults(document);
+        dgLoadDescExtra();
       }
+    }catch(e){}
+  };
+  document.body.appendChild(sc);
+}
+
+function dgLoadDescExtra(){
+  if(window.__dgDescLoading || window.DRUG_DESC_EXTRA) return;
+  window.__dgDescLoading = true;
+  const sc = document.createElement('script');
+  sc.src = 'drugs-desc-extra.js?v=1797634400';
+  sc.onload = ()=>{
+    try{
+      if(window.DRUG_DESC_EXTRA){ window.DRUG_DESC = Object.assign(window.DRUG_DESC||{}, window.DRUG_DESC_EXTRA); }
+      window.__dgMerged = false;
+      DG_IDX = null;
+      DG_BORROW = null;
+      DG_NDSET = null;
+      dgRefreshRows();
+      const f = document.querySelector('.dg-foot');
+      if(f) f.outerHTML = dgFoot();
+      if(dgState.view==='detail' && dgState.id>=0) dgOpenDetail(document, dgState.id);
+      else { const box = document.querySelector('#dgResults'); if(box && dgState.q) dgRenderResults(document); }
     }catch(e){}
   };
   document.body.appendChild(sc);
