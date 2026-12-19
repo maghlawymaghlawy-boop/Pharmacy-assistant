@@ -936,6 +936,16 @@ function dsResultHtml(row, who){
     if(!ad){ dsLogMiss(row,'adult'); return `<div class="empty-state">مفيش جرعة للكبار في المصادر للمادة: ${esc(row.active||'')}</div>
       <div class="ds-ref">ممنوع نعرض جرعة الأطفال على الكبار.</div>`; }
     if(!dsVerifiedAdult(row)) return dsTextOnly(ad, 'جرعة الكبار');
+    const _il=(()=>{ const L=window.IND_LINES||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(L[k]) return L[k]; } return null; })();
+    if(_il && _il.length>=2){
+      const _body=_il.map(x=>`<div style="border-top:1px solid var(--border);padding:7px 0;">
+        <div style="font-size:12.5px;font-weight:800;color:var(--primary-dark);margin-bottom:2px;">${esc(x.label)}</div>
+        <div class="ds-quote" style="margin:0;">${esc(x.dose)}</div></div>`).join('');
+      return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار — حسب الاستطباب</div>
+        ${_body}
+        <div class="ds-src" style="margin-top:8px;">${dsDoseSrcHtml(ad)}</div>
+        <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي من النشرة — راجعها</span></div>`;
+    }
     const seg=ad.src==='openFDA' ? null : String(ad.dose).match(/(ADULT[^;]*?(?:;|$))/i);
     return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div>
       ${!String(row.form||'').trim()? `<div class="ds-hint" style="color:#8a6d3b;">الشكل الصيدلي مش مسجل في الكتالوج — الجرعة دي من ملصق المادة الفعالة. راجع العلبة.</div>`:''}
