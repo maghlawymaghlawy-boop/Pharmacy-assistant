@@ -871,10 +871,14 @@ window.dsPrePublish=function(){
     let hc='', ha='';
     if(childCov){ DS.mode='child'; try{ hc=dsResultHtml(row,dsWhoFor(act)); }catch(e){ hc='ERR'; } }
     if(adultCov){ DS.mode='adult'; try{ ha=dsResultHtml(row,null); }catch(e){ ha='ERR'; } }
-    if(childCov && EMPTY.test(hc)) childMiss.push({i:i,en:row.en,active:act});
-    if(adultCov && EMPTY.test(ha)) adultMiss.push({i:i,en:row.en,active:act});
+    const nonOral=(()=>{ try{ return !!dsNonOralForm(row); }catch(e){ return false; } })();
+    const routeNote=/مفيش جرعة حقن\/وريد/.test(hc);
+    if(!nonOral){
+      if(childCov && EMPTY.test(hc) && !routeNote) childMiss.push({i:i,en:row.en,active:act});
+      if(adultCov && EMPTY.test(ha)) adultMiss.push({i:i,en:row.en,active:act});
+    }
     if((REVIEW.test(hc)||REVIEW.test(ha))) review.push({i:i,en:row.en,active:act});
-    if(dsIsInjectForm(row) && (EMPTY.test(hc)||EMPTY.test(ha)||REVIEW.test(hc)||REVIEW.test(ha))) formM.push({i:i,en:row.en,active:act});
+    if(dsIsInjectForm(row) && (EMPTY.test(hc)||EMPTY.test(ha)) && !routeNote) formM.push({i:i,en:row.en,active:act});
     if(dsIsInjectForm(row)){
       const aw=(()=>{ try{ return window.AWARE_RENDER&&window.AWARE_RENDER.for(act,row.form); }catch(e){ return null; } })();
       if(aw && !/iv|im/i.test(String(aw.form||'')) && !/مفيش جرعة حقن\/وريد/.test(hc)) ivOral.push({i:i,en:row.en,active:act});
