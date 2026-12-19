@@ -13,10 +13,16 @@ const DS_ELEM_F={
 const DS_SALT = new Set('sodium potassium calcium magnesium hydrochloride hcl dihydrate monohydrate sulfate sulphate succinate fumarate tartrate citrate maleate mesylate besylate phosphate nitrate acetate propionate dipropionate valerate benzoate carbonate bicarbonate gluconate lactate oxalate palmitate stearate chloride bromide iodide hydrate anhydrous'.split());
 const DS_CHILD_BLOCK = {
  levofloxacin:{
-  text:"ممنوع في الأطفال والمراهقين في سن النمو (SmPC 4.3) — مفيش جرعة أطفال للمستحضر ده.",
-  quote:"Paediatric population — Levofloxacin 5 mg/ml Solution for Infusion is contraindicated in children and growing adolescents (see section 4.3).",
-  src:"SmPC — Levofloxacin 500mg/100ml solution for infusion (emc, UK)",
-  url:"https://www.medicines.org.uk/emc/product/14270/smpc"
+  text:"ممنوع في الأطفال والمراهقين أقل من 18 سنة (SmPC 4.3) — مفيش جرعة أطفال للمستحضر ده.",
+  quote:"Levofloxacin is contraindicated in children and growing adolescents (less than 18 years of age) (see section 4.3).",
+  src:"SmPC — Levofloxacin 500mg tablets (emc, UK)",
+  url:"https://www.medicines.org.uk/emc/product/12153/smpc",
+  iv:{
+   text:"ممنوع في الأطفال والمراهقين في سن النمو (SmPC 4.3) — مفيش جرعة أطفال للمستحضر ده.",
+   quote:"Paediatric population — Levofloxacin 5 mg/ml Solution for Infusion is contraindicated in children and growing adolescents (see section 4.3).",
+   src:"SmPC — Levofloxacin 500mg/100ml solution for infusion (emc, UK)",
+   url:"https://www.medicines.org.uk/emc/product/14270/smpc"
+  }
  }
 };
 window.DS_CHILD_BLOCK=DS_CHILD_BLOCK;
@@ -1126,11 +1132,16 @@ function dsResultHtml(row, who){
   if(!who){
     try{
       const _cb=(()=>{ const B=window.DS_CHILD_BLOCK||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]) return B[k]; } return null; })();
-      if(_cb) return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.active||'')}</div>
-        <div class="empty-state">${esc(_cb.text)}</div>
-        <div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(_cb.src||'')}${_cb.url? ' · <a href="'+_cb.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a>':''}</div>
-        <div class="ds-quote">${esc(_cb.quote||'')}</div>
+      if(_cb){
+        const _f=[row.form,row.en,row.ar].filter(Boolean).join(' ');
+        const _iv=/وريد|حقن|فيال|أمبول|امبول|infusion|injection|vial|ampoule|i\.v/i.test(_f);
+        const _c=(_iv&&_cb.iv)? _cb.iv : _cb;
+        return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.active||'')}</div>
+        <div class="empty-state">${esc(_c.text)}</div>
+        <div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(_c.src||'')}${_c.url? ' · <a href="'+_c.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a>':''}</div>
+        <div class="ds-quote">${esc(_c.quote||'')}</div>
         <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
+      }
     }catch(e){}
     if(topical) return `<div class="empty-state">المستحضر ده موضعي/تجميلي (${esc(row.form||'')}) — مفيش جرعة فموية ليه.</div>
       <div class="ds-ref">مفيش أي رقم من برّه المرجع.</div>`;
