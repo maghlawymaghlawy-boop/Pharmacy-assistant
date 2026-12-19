@@ -71,7 +71,7 @@
     padding:18px 18px 14px;
     position:sticky;
     top:0;
-    z-index:20;
+    z-index:40;
     display:flex;
     justify-content:space-between;
     align-items:center;
@@ -102,7 +102,7 @@
     padding:10px 10px 0;
     background:var(--primary);
     position:sticky;
-    top:74px;
+    top:var(--hdr,74px);
     z-index:19;
     scrollbar-width:none;
   }
@@ -331,6 +331,11 @@
     height:calc(100dvh - 150px);min-height:440px;}
   .card{padding:12px;}
   .section-title button.refresh,.section-title button.export-btn,.section-title .btn.small{font-size:11px;padding:4px 7px;}
+  @media (max-width:600px){
+    header.top{flex-wrap:wrap;row-gap:6px;padding:12px 14px 10px;}
+    header.top h1{font-size:17px;line-height:1.25;}
+    header.top p{font-size:11.5px;line-height:1.35;}
+  }
   @media(min-width:900px){
     #app{max-width:980px;}
     .rail{width:170px;padding:12px 8px;gap:4px;}
@@ -451,7 +456,7 @@
   .ds-ref{font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.45;}
 </style>
 <style>
-.dg-seg{display:flex;gap:6px;margin:0 2px 10px;position:sticky;top:0;z-index:25;background:#f4f7f5;padding:6px 0;}
+.dg-seg{display:flex;gap:6px;margin:0 2px 10px;position:sticky;top:var(--hdr,0px);z-index:15;background:#f4f7f5;padding:6px 0;}
 .dg-seg button{flex:1 1 0;min-width:0;padding:10px 8px;border-radius:10px;border:1px solid #d8e2dd;background:#fff;color:#0b6b52;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;}
 .dg-seg button.on{background:#0b6b52;color:#fff;border-color:#0b6b52;}
 @media (max-width:420px){ .dg-seg button{font-size:12px;padding:9px 4px;} }
@@ -3082,6 +3087,22 @@ initApp();
 <script>window.DS_PREVIEW=false;window.DG_DOSE_VIEW=false;</script>
 <script src="extra-dose.js?v=3"></script>
 <script src="iv-dose.js?v=3"></script>
-<script src="dose-calc.js?v=63"></script>
+<script src="dose-calc.js?v=64"></script>
+<script>
+(function(){
+  function syncHdr(){
+    try{
+      var h=document.querySelector('header.top');
+      if(h) document.documentElement.style.setProperty('--hdr', h.offsetHeight+'px');
+    }catch(e){}
+  }
+  window.addEventListener('load', syncHdr);
+  window.addEventListener('resize', syncHdr);
+  window.addEventListener('orientationchange', function(){ setTimeout(syncHdr,120); });
+  document.addEventListener('DOMContentLoaded', syncHdr);
+  setTimeout(syncHdr, 400);
+  setTimeout(syncHdr, 1500);
+})();
+</script>
 </body>
 </html>

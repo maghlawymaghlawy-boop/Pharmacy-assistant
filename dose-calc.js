@@ -1105,9 +1105,43 @@ function dsIsInjectForm(row){
   const f=[row&&row.form,row&&row.en,row&&row.ar].filter(Boolean).join(' ');
   return /أمبول|امبول|فيال|حقن|وريد|عضل|vial|ampoule|infusion|injection|i\.v|\biv\b/i.test(f);
 }
+function dsLevoCetHtml(row){
+  const st=String(row.st||row.strength||'');
+  const mPerMl=(()=>{ const m=st.match(/([\d.]+)\s*mg\s*\/\s*([\d.]+)\s*ml/i); if(m) return parseFloat(m[1])/parseFloat(m[2]); const m2=st.match(/([\d.]+)\s*mg\s*\/\s*ml/i); if(m2) return parseFloat(m2[1]); return null; })();
+  const txt=[row.form,row.en,row.ar].filter(Boolean).join(' ');
+  const liquid=/شراب|معلق|نقط|syrup|susp|drops|solution/i.test(txt);
+  const ageM=(typeof dsAgeMonths==='function')?dsAgeMonths():null;
+  const head=`<div class="ds-dose-big" style="font-size:17px;">جرعة Levocetirizine — ${esc(st||'')}</div>`;
+  const src=`<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ملصق levocetirizine · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0216f644-767c-ae88-f48f-cd29ac1547ed" target="_blank" rel="noopener">افتح الملصق</a></div>`;
+  if(ageM===null) return head+`<div class="empty-state">اكتب السن عشان نختار الجرعة الصح.</div>`+src;
+  const ageY=ageM/12;
+  if(ageY<6){
+    return head+`<div class="ds-dose-big" style="font-size:16px;color:#B8443A;">ممنوع تحت 6 سنين</div>
+      <div class="empty-state">الملصق بيقول صريح: children under 6 years of age do not use.</div>
+      <div class="dg-kv"><span>السن</span><b>${Math.round(ageY*10)/10} سنة</b></div>`+src+
+      `<div class="ds-quote">children under 6 years of age do not use</div>`;
+  }
+  const mg=(ageY>=12)?5:2.5;
+  let body='';
+  if(liquid && mPerMl){ const ml=Math.round((mg/mPerMl)*10)/10;
+    body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">${ml}</span> مل · مرة يوميًا مساءً</div>
+      <div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;">${mg} مجم — التركيز ${Math.round(mPerMl*100)/100} مجم/مل</div>`;
+  } else if(liquid){
+    body=`<div class="ds-dose-big" style="font-size:16px;">${mg} مجم · مرة يوميًا مساءً</div><div class="ds-hint">التركيز مش مسجل للصنف ده — راجع العلبة.</div>`;
+  } else {
+    body=(mg===5)? `<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص 5 مجم · مرة يوميًا مساءً</div>`
+                  : `<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">½</span> قرص 5 مجم (= 2.5 مجم) · مرة يوميًا مساءً</div>`;
+  }
+  const quote=(ageY>=12)? "Directions adults and children 12-64 years of age take 1 tablet (5 mg) once daily in the evening do not take more than 1 tablet (5 mg) in 24 hours."
+                       : "children 6-11 years of age take 1/2 tablet (2.5 mg) once daily in the evening do not take more than 1/2 tablet (2.5 mg) in 24 hours.";
+  return head+`<div class="dg-kv"><span>السن</span><b>${Math.round(ageY*10)/10} سنة</b></div>${body}${src}
+    <div class="ds-quote">${esc(quote)}</div>
+    <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
+}
 function dsResultHtml(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _h=dsMontelukastLeaflet(row); if(_h) return _h; } }catch(e){}
+  try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('levocetirizine')>=0){ const _h=dsLevoCetHtml(row); if(_h) return _h; } }catch(e){}
   try{
     const _ivB=(()=>{ const B=window.IV_DOSE||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]) return B[k]; } return null; })();
     if(_ivB && dsIsInjectForm(row)){
