@@ -953,8 +953,42 @@ function dsUnitHtml(row, B){
     <div class="ds-quote">${esc(c.quote||'')}</div>
     <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">جرعة ثابتة (مش بالوزن) — راجع النشرة</span></div>`;
 }
+function dsAgeDoseHtml(row, B){
+  const c=B.ageDose||{};
+  const ageM=(typeof dsAgeMonths==='function')? dsAgeMonths() : null;
+  const ageY=(ageM!==null)? ageM/12 : null;
+  const link=c.setid? ('https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+encodeURIComponent(c.setid)) : (c.url||'');
+  const src=`<div class="ds-src" style="margin-top:8px;">الجرعة منقولة حرفيًا من ${esc(c.src||'')}${link? ' · <a href="'+link+'" target="_blank" rel="noopener">افتح الملصق</a>':''}</div>
+    <div class="ds-quote">${esc(c.quote||'')}</div><div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
+  if(ageY===null) return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(B.en||'')}</div>
+    <div class="empty-state">اكتب السن عشان نختار الجرعة الصح من جدول الملصق.</div>`+src;
+  if(ageY < (c.minAge||0)) return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(B.en||'')}</div>
+    <div class="empty-state">الملصق مش معتمد للسن ده (أقل من ${c.minAge} سنة).</div>`+src;
+  const band=(c.bands||[]).find(b=>ageY>=b.minY && ageY<=b.maxY);
+  if(!band) return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(B.en||'')}</div><div class="empty-state">السن خارج الفئات المسجلة في الملصق.</div>`+src;
+  const st=String(row.st||row.strength||'');
+  const m=st.match(/(\d+(?:\.\d+)?)\s*mg/i);
+  const have=m? parseFloat(m[1]) : null;
+  const mismatch=(have!==null && have>band.mg);
+  if(mismatch){
+    return `<div class="ds-dose-big" style="font-size:17px;">الشكل مش مناسب للسن</div>
+      <div class="dg-kv"><span>السن</span><b>${Math.round(ageY*10)/10} سنة</b></div>
+      <div class="dg-kv"><span>الجرعة في الملصق للسن ده</span><b dir="ltr" style="unicode-bidi:isolate;">${band.formEn} (${band.mg} mg)</b></div>
+      <div class="dg-kv"><span>التركيز المتاح في الصنف ده</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(st)}</b></div>
+      <div class="empty-state" style="margin-top:6px;">التركيز اللي في الصنف ده (${have} مجم) أعلى من جرعة السن ده — استخدم ${esc(band.formAr)}.</div>`+src;
+  }
+  return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(B.en||'')}</div>
+    <div class="dg-kv"><span>السن</span><b>${Math.round(ageY*10)/10} سنة</b></div>
+    <div class="dg-kv"><span>الجرعة في الملصق</span><b dir="ltr" style="unicode-bidi:isolate;">${band.formEn} (${band.mg} mg)</b></div>
+    <div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص · مرة يوميًا</div>
+    <div class="ds-hint">الجرعة يومية ثابتة حسب السن (مش بالوزن).</div>`+src;
+}
 function dsResultHtml(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
+  try{
+    const _ad=(()=>{ const B=window.BNF_DOSE||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].ageDose) return B[k]; } return null; })();
+    if(_ad && DS.mode!=='adult') return dsAgeDoseHtml(row,_ad);
+  }catch(e){}
   try{
     const _bu=(()=>{ const B=window.BNF_DOSE||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].unit) return B[k]; } return null; })();
     if(_bu){ const h=dsUnitHtml(row,_bu); if(h) return h; }

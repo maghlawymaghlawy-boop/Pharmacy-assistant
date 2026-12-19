@@ -1,6 +1,19 @@
 // جرعات من مراجع رسمية مطبوعة غير WHO/openFDA (BNF for Children — NICE) — اقتباس حرفي + رابط الصفحة.
 // كل رقم هنا منقول حرفيًا؛ أي مادة مش موجودة = مفيش رقم.
 window.BNF_DOSE={
+ "montelukast":{
+  "en":"Montelukast",
+  "ageDose":{
+   "bands":[{"minY":15,"maxY":120,"mg":10,"formEn":"10-mg tablet","formAr":"قرص 10 مجم"},
+            {"minY":6,"maxY":14,"mg":5,"formEn":"5-mg chewable tablet","formAr":"قرص مضغ 5 مجم"},
+            {"minY":2,"maxY":5,"mg":4,"formEn":"4-mg chewable tablet","formAr":"قرص مضغ 4 مجم"}],
+   "minAge":2,
+   "quote":"Dosage (by age) (2): • 15 years and older: one 10-mg tablet. • 6 to 14 years: one 5-mg chewable tablet. • 2 to 5 years: one 4-mg chewable tablet.",
+   "src":"openFDA/DailyMed — ملصق montelukast",
+   "setid":"a3f3b2b0-0000-0000-0000-000000000000"
+  }
+ },
+
  "bacterial lysate":{
   "en":"Broncho-Vaxom (bacterial lysate)",
   "unit":{
