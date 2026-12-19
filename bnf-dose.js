@@ -11,6 +11,7 @@ window.BNF_DOSE={
    "ind":"Sedation for painless procedures (by mouth)",
    "ageRange":"Child 1 month–11 years",
    "quote":"Child 1 month–11 years: 30–50 mg/kg (max. per dose 1 g), to be given 45–60 minutes before procedure, dose may be increased if necessary up to 100 mg/kg (max. per dose 2 g).",
+   "teen":{"fixed":[1000,2000],"quote":"Child 12–17 years: 1–2 g, to be given 45–60 minutes before procedure.","ageRange":"Child 12–17 years"},
    "note":"الزيادة لـ100 مجم/كجم (بحد أقصى 2 جم) بمراقبة تنفسية — مش الحساب الافتراضي.",
    "src":"BNF for Children (NICE)",
    "url":"https://bnfc.nice.org.uk/drugs/chloral-hydrate/"

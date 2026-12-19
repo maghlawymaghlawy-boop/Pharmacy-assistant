@@ -227,9 +227,12 @@
       } else if(p.mgKgDose && p.times){
         const perDose=p.mgKgDose[1]*kg;
         const capped=cap? Math.min(perDose, cap/p.times) : perDose;
+        const isUpper=(p.mgKgDose[0]!==p.mgKgDose[1]);
+        const tag=isUpper? ' <span style="font-size:12px;font-weight:700;color:var(--muted);">(أقصى الجرعة)</span>' : '';
         { const L=mlLine(capped, p.times, product);
-        if(L) out+=`<div class="ds-dose-big" style="margin-top:6px;">${L.ml} مل · ${timesTxt(p.times)}</div>${concLine(capped, L.ml)}`;
-        else out+=`<div class="ds-dose-big" style="margin-top:6px;">${Math.round(capped)} مجم للجرعة · ${timesTxt(p.times)}</div><div class="ds-hint">التركيز مش مسجل — اكتب تركيز الشراب من العلبة عشان يطلع بالمل.</div>`; }
+        if(L) out+=`<div class="ds-dose-big" style="margin-top:6px;">${L.ml} مل · ${timesTxt(p.times)}${tag}</div>${concLine(capped, L.ml)}`;
+        else out+=`<div class="ds-dose-big" style="margin-top:6px;">${Math.round(capped)} مجم للجرعة · ${timesTxt(p.times)}${tag}</div><div class="ds-hint">التركيز مش مسجل — اكتب تركيز الشراب من العلبة عشان يطلع بالمل.</div>`; }
+        if(isUpper) out+=`<div class="ds-hint">الجدول أعطى مدى ${p.mgKgDose[0]}–${p.mgKgDose[1]} مجم/كجم/جرعة — الرقم فوق محسوب على أعلى المدى.</div>`;
       } else {
         out+=`<div class="ds-hint">الجرعة في الجدول موزّعة على نطاقات وزن — شوف نطاق الوزن في الجدول.</div>`;
       }

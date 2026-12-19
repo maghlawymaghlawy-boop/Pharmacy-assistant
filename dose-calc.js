@@ -873,9 +873,41 @@ function dsBnfHtml(row, B){
     <div class="dg-kv"><span>الجرعة في المرجع</span><b dir="ltr" style="unicode-bidi:isolate;">${c.mgKgDose[0]}–${c.mgKgDose[1]} mg/kg</b></div>
     ${capMg? `<div class="dg-kv"><span>أقصى جرعة للجرعة الواحدة</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(c.maxPerDose)}</b></div>`:''}
     <div class="dg-kv"><span>التكرار</span><b>${esc(c.freq||'')}</b></div>`;
+  const ageM=(typeof dsAgeMonths==='function')? dsAgeMonths() : null;
+  const ageY=(ageM!==null)? ageM/12 : null;
+  // بوابة سن: أقل من 12 سنة = حساب بالوزن · 12–17 = جرعة ثابتة من نفس المرجع · فوق 17 = تحت المراجعة
+  if(ageY!==null && ageY>=17.5){
+    return `<div class="ds-dose-big" style="font-size:17px;">جرعة — ${esc(B.en||row.active||'')}</div>
+      <div style="display:flex;align-items:center;gap:8px;margin:6px 0 8px;">
+        <span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">تحت المراجعة</span>
+      </div>
+      <div class="empty-state">المرجع اللي عندنا (${esc(c.src||'')}) بيغطي الأطفال لحد 17 سنة بس — مفيش جرعة مسجلة فوق كده.</div>`+src;
+  }
+  const teen=(ageY!==null && ageY>=12 && c.teen);
+  if(teen){
+    const f=c.teen.fixed, mid=Math.round((f[0]+f[1])/2);
+    const rows=concs.map(x=>{
+      const ml1=Math.round((f[0]/x.mgPerMl)*10)/10, ml2=Math.round((f[1]/x.mgPerMl)*10)/10, mlm=Math.round((mid/x.mgPerMl)*10)/10;
+      return `<div style="border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin:8px 0;">
+        <div class="dg-kv" style="margin:0;"><span>تركيز ${esc(x.st)}</span><b dir="ltr" style="unicode-bidi:isolate;">${x.mgPerMl} مجم/مل</b></div>
+        <div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">${mlm}</span> مل · مرة واحدة</div>
+        <div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;">متوسط المدى (${f[0]/1000}–${f[1]/1000} جم) — المرجع أعطى جرعة ثابتة ${f[0]/1000}–${f[1]/1000} جم للفئة ${esc(c.teen.ageRange||'12–17 سنة')} · الجرعة ${mid} مجم</div>
+      </div>`;
+    }).join('');
+    return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(B.en||row.active||'')}</div>
+      <div class="dg-kv"><span>الفئة العمرية</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(c.teen.ageRange||'Child 12–17 years')}</b></div>
+      <div class="dg-kv"><span>الجرعة في المرجع</span><b dir="ltr" style="unicode-bidi:isolate;">${c.teen.fixed[0]/1000}–${c.teen.fixed[1]/1000} g</b></div>
+      <div class="dg-kv"><span>التكرار</span><b>${esc(c.freq||'')}</b></div>
+      <div class="ds-hint" style="margin-top:6px;">الجرعة في الفئة دي ثابتة (مش بالوزن) — نفس الجرعة بالمجم بتطلع مللي مختلف حسب التركيز:</div>
+      ${rows}
+      <div class="ds-src" style="margin-top:8px;">الجرعة منقولة حرفيًا من ${esc(c.src||'')} · <a href="${c.url||'#'}" target="_blank" rel="noopener">افتح الصفحة</a></div>
+      <div class="ds-quote">${esc(c.teen.quote||'')}</div>
+      <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">حساب آلي — راجع النشرة</span></div>`;
+  }
   if(!kg) return head+`<div class="empty-state">اكتب الوزن (أو السن) عشان نحسب الجرعة.</div>`+src;
   let lo=c.mgKgDose[0]*kg, hi=c.mgKgDose[1]*kg;
-  if(capMg){ lo=Math.min(lo,capMg); hi=Math.min(hi,capMg); }
+  let cappedByCap=false;
+  if(capMg){ if(hi>capMg) cappedByCap=true; lo=Math.min(lo,capMg); hi=Math.min(hi,capMg); }
   const rows=concs.map(x=>{
     const mlo=Math.round((lo/x.mgPerMl)*10)/10, mhi=Math.round((hi/x.mgPerMl)*10)/10;
     const midMg=Math.round((lo+hi)/2), midMl=Math.round((midMg/x.mgPerMl)*10)/10;
@@ -884,7 +916,7 @@ function dsBnfHtml(row, B){
     return `<div style="border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin:8px 0;">
       <div class="dg-kv" style="margin:0;"><span>تركيز ${esc(x.st)}</span><b dir="ltr" style="unicode-bidi:isolate;">${x.mgPerMl} مجم/مل</b></div>
       <div class="ds-ml" style="margin-top:4px;">${big} · مرة واحدة</div>
-      <div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;">${c.midpoint? `متوسط المدى (${Math.round(lo)}–${Math.round(hi)} مجم) — المرجع أعطى مدى ${c.mgKgDose[0]}–${c.mgKgDose[1]} مجم/كجم · الجرعة ${midMg} مجم` : esc((x.en||'')+' — '+Math.round(lo)+'–'+Math.round(hi)+' مجم')}</div>
+      <div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;">${c.midpoint? (cappedByCap? `السقف ${Math.round(capMg)} مجم — المدى المحسوب من الوزن اتقص عند السقف (المرجع ${c.mgKgDose[0]}–${c.mgKgDose[1]} مجم/كجم)` : `متوسط المدى (${Math.round(lo)}–${Math.round(hi)} مجم) — المرجع أعطى مدى ${c.mgKgDose[0]}–${c.mgKgDose[1]} مجم/كجم · الجرعة ${midMg} مجم`) : esc((x.en||'')+' — '+Math.round(lo)+'–'+Math.round(hi)+' مجم')}</div>
     </div>`;
   }).join('');
   return head+`<div class="ds-hint" style="margin-top:6px;">الوزن ${kg} كجم — نفس الجرعة بالمجم بتطلع مللي مختلف حسب التركيز:</div>`+rows+src;
