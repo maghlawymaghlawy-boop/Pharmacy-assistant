@@ -290,7 +290,7 @@ function dsRender(){
   const list=DS.q? dsSearch(DS.q) : [];
   root.innerHTML = `
     ${window.DS_PREVIEW? '<div style="position:sticky;top:0;z-index:40;background:#FBEAE8;color:#B8443A;font-size:12px;font-weight:800;text-align:center;padding:8px 10px;border-bottom:1px solid #f0cfcb;margin:-2px 0 8px;">نسخة معاينة للتجربة فقط — مش للاستخدام في شغل الصيدلية لحد ما المراجعة تخلص</div>' : (window.DG_DOSE_VIEW? '<div style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;"><div class="dg-screen-title" style="margin:0;">حاسبة الجرعات</div><button type="button" id="dsBack" class="dg-tr">رجوع لبحث الأصناف</button></div>' : '')}
-    <div class="dg-screen-title">حاسبة الجرعات</div>
+    ${window.DG_DOSE_VIEW? '':'<div class="dg-screen-title">حاسبة الجرعات</div>'}
     <div class="card" style="margin-bottom:12px;">
       <input id="dsSearch" type="search" placeholder="اكتب اسم الدواء أو المادة الفعالة..." value="${esc(DS.q)}" autocomplete="off">
       <div class="ds-list" id="dsList">

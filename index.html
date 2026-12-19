@@ -376,6 +376,32 @@
   #resList .item-card .res-chat{flex:1 1 auto;}
   #resList .item-card .res-thread{max-height:110px;}
 </style>
+<style>
+  .ds-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .ds-chip{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--primary-dark);}
+  .ds-chip span{font-weight:500;color:var(--muted);font-size:11.5px;}
+  .ds-chip.on{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .ds-chip.on span{color:#e8f2ee;}
+  .ds-seg{display:flex;gap:6px;margin:4px 0 10px;}
+  .ds-seg button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--card-bg);font-weight:800;font-size:13px;cursor:pointer;color:var(--primary-dark);}
+  .ds-seg button.on{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .ds-inputs{display:flex;gap:8px;flex-wrap:wrap;}
+  .ds-inputs label{flex:1;min-width:110px;font-size:11.5px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:4px;}
+  .ds-inputs input,.ds-inputs select{padding:9px 10px;border:1px solid var(--border);border-radius:9px;font-size:14px;}
+  .ds-hint{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5;}
+  .ds-dose-big{font-size:26px;font-weight:900;color:var(--primary);margin-bottom:8px;}
+  .ds-dose-big span{font-size:12px;font-weight:700;color:var(--muted);}
+  .ds-prod{margin-top:10px;padding-top:9px;border-top:1px dashed var(--border);}
+  .ds-prod-h{font-size:12px;font-weight:800;color:var(--primary-dark);margin-bottom:6px;}
+  .ds-prod select{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:9px;font-size:13px;}
+  .ds-ml{margin-top:8px;font-size:18px;font-weight:900;color:var(--primary);}
+  .ds-ml span{font-size:11.5px;font-weight:600;color:var(--muted);}
+  .ds-srcbtn{display:block;width:100%;text-align:right;background:none;border:0;border-top:1px dashed var(--border);margin-top:10px;padding:8px 0 2px;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer;}
+  .ds-srcblock .ds-src,.ds-srcblock .ds-quote{font-size:12.5px;line-height:1.55;}
+  .ds-srcblock .ds-quote{max-height:190px;overflow:auto;}
+  .ds-quote{unicode-bidi:plaintext;text-align:start;}
+  .ds-ref{font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.45;}
+</style>
 </head>
 <body>
 <div id="app">
@@ -2725,7 +2751,7 @@ initApp();
 <script src="child-qa.js?v=1"></script>
 <script src="supp-dose.js?v=1"></script>
 <script src="combo-label.js?v=1"></script>
-<script>window.DS_PREVIEW=false;</script>
+<script>window.DS_PREVIEW=false;window.DG_DOSE_VIEW=false;</script>
 <script src="dose-calc.js?v=2"></script>
 </body>
 </html>
