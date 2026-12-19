@@ -1149,6 +1149,22 @@ const DS_AH={
   src:"SmPC — Neoclarityn (desloratadine) 5 mg tablets / Oral Solution (emc, UK)",
   url:"https://www.medicines.org.uk/emc/product/6510/smpc"
  },
+ ebastine:{
+  liquid:null,
+  solid:{bands:[{minY:12,mg:10,label:'1 قرص 10 مجم · مرة يوميًا (20 مجم في الحالات الشديدة)'}],minY:12},
+  q:{adult:"Allergic rhinitis with or without allergic conjunctivitis — For adolescents aged 12 years and older and adults: 10 mg ebastine once daily. In cases of severe symptoms the dose may be increased to 20 mg ebastine once daily.",
+     no:"The safety and efficacy of ebastine in children aged 12 years and younger have not been established."},
+  src:"SmPC — Ebastine 10 mg orodispersible tablets (English SmPC, NL Geneesmiddeleninformatiebank)",
+  url:"https://www.geneesmiddeleninformatiebank.nl/smpc/h115463_smpc_en.pdf"
+ },
+ hydroxyzine:{
+  liquid:null,
+  solid:{bands:[{minY:12,mg:25,label:'25 مجم ليلًا · أقصى 100 مجم/يوم (للأوزان فوق 40 كجم)'}],minY:12},
+  q:{adult:"In adults and children over 40 kg in weight, the maximum daily dose is 100mg per day. Pruritis — Adults Starting dose of 25mg at night increasing as necessary to 25mg three or four times daily.",
+     no:"Hydroxyzine tablets are not recommended for children under 12 years or under 40 kg body weight without specialist advice."},
+  src:"SmPC — Hydroxyzine hydrochloride 25 mg film-coated tablets (emc, UK)",
+  url:"https://www.medicines.org.uk/emc/product/101785/smpc"
+ },
  bilastine:{
   liquid:null,
   solid:{bands:[{minY:12,mg:20,label:'1 قرص 20 مجم · مرة يوميًا (قبل الأكل بساعة أو بعده بساعتين)'}],minY:12},
