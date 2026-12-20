@@ -2982,6 +2982,72 @@ window.DS_PAIR_CACHE=window.DS_PAIR_CACHE||{};
 
   add('hydrochlorothiazide+valsartan|tab', CODIOVAN);
   add('hydrochlorothiazide+valsartan|caps', CODIOVAN);
+
+  // ===== دفعة 20 ديسمبر: 4 تركيبات كانت كروتها فاضية فعلًا =====
+  var YASMIN={
+    ratios:{'0.03/3':1},
+    strengthsText:'0.03/3',
+    title:'قرص واحد يوميًا · 21 يوم',
+    lines:[['الاستطباب','منع الحمل الهرموني المركّب'],
+           ['الجرعة','قرص واحد يوميًا لمدة 21 يوم متتالي، وبعدها 7 أيام بدون أقراص، وبعدها علبة جديدة']],
+    cap:'السقف: قرص واحد في اليوم — مفيش جرعة إضافية لو نسيت',
+    extra:'القرص في نفس الميعاد كل يوم · لو نسيت قرص ارجع للنشرة بتاعة العلبة · النزيف المتوقع بيبدأ بعد آخر قرص بيومين–تلاتة',
+    ref:'منتج مركّب — تركيبة ثابتة (دروسبيرينون + إيثينيل إستراديول). الجرعة واحدة لكل التركيزات اللي فوق.',
+    src:'Yasmin (emc 1607)',
+    url:'https://www.medicines.org.uk/emc/product/1607/smpc',
+    quote:'One tablet is to be taken daily for 21 consecutive days. Each subsequent pack is started after a 7-day tablet-free interval, during which time a withdrawal bleed usually occurs.'
+  };
+  add('drospirenone+ethinyl estradiol|tab', YASMIN);
+  add('drospirenone+ethinyl estradiol|liquid', YASMIN);
+
+  var COTRIM={
+    ratios:{'400/80':1,'80/400':1},
+    strengthsText:'400/80 · 80/400',
+    title:'قرصين كل 12 ساعة',
+    lines:[['الاستطباب','التهابات بكتيرية (مسالك بولية وغيرها)'],
+           ['الجرعة','قرصين 400/80 كل 12 ساعة — للكبار والأطفال فوق 12 سنة']],
+    cap:'السقف: 4 أقراص 400/80 في اليوم (1600 مجم سلفاميثوكسازول + 320 مجم تريميثوبريم)',
+    extra:'العلاج بيكمل لحد يومين بعد اختفاء الأعراض · أغلب الحالات محتاجة 5 أيام على الأقل · راجع تاني لو مفيش تحسن بعد 7 أيام',
+    ref:'منتج مركّب — تركيبة ثابتة (سلفاميثوكسازول + تريميثوبريم). "القرص" في النشرة معناه 400/80.',
+    src:'Co-Trimoxazole 80 mg/400 mg Tablets (emc 6999)',
+    url:'https://www.medicines.org.uk/emc/product/6999/smpc',
+    quote:'Adults and children over 12 years: STANDARD DOSAGE: 2 tablets every 12 hours',
+    quote2:'Where dosage is expressed as "tablets" this refers to the adult tablet, i.e., 80 mg Trimethoprim BP and 400 mg Sulfamethoxazole BP.'
+  };
+  add('sulfamethoxazole+trimethoprim|tab', COTRIM);
+
+  var PANEXTRA={
+    ratios:{'500/65':1,'65/500':1},
+    strengthsText:'500/65 · 65/500',
+    title:'قرصين لحد 4 مرات في اليوم',
+    lines:[['الاستطباب','ألم خفيف أو متوسط'],
+           ['الجرعة','قرصين لحد 4 مرات يوميًا — بفاصل 4 ساعات على الأقل']],
+    cap:'السقف: 8 أقراص في 24 ساعة (4000 مجم باراسيتامول + 520 مجم كافيين)',
+    extra:'ممنوع مع أي منتج تاني فيه باراسيتامول · بفاصل 4 ساعات على الأقل بين الجرعات',
+    kidTitle:'من 12 لـ15 سنة',
+    kidNote:'قرص واحد لحد 4 مرات يوميًا بفاصل 4 ساعات — الحد الأقصى 4 أقراص في 24 ساعة. ممنوع تحت 12 سنة.',
+    kidQuote:'Children aged 12-15 years: One tablet up to four times daily. The dose should not be repeated more frequently than every 4 hours. Do not exceed 4 tablets in 24 hours. Not recommended for children under 12 years.',
+    ref:'منتج مركّب — تركيبة ثابتة (باراسيتامول + كافيين).',
+    src:'Panadol Extra Advance 500mg/65mg Tablets (emc 4503)',
+    url:'https://www.medicines.org.uk/emc/product/4503/smpc',
+    quote:'Adults (including the elderly), and children aged 16 years and over: Two tablets up to four times daily. The dose should not be repeated more frequently than every 4 hours. Do not exceed 8 tablets in 24 hours.'
+  };
+  add('caffeine+paracetamol|tab', PANEXTRA);
+
+  var NUROMOL={
+    ratios:{'200/500':1,'500/200':1},
+    strengthsText:'200/500 · 500/200',
+    title:'قرص لحد 3 مرات في اليوم',
+    lines:[['الاستطباب','ألم حاد قصير المدى'],
+           ['الجرعة','قرص واحد لحد 3 مرات يوميًا — بفاصل 6 ساعات على الأقل']],
+    cap:'السقف: 6 أقراص في 24 ساعة (3000 مجم باراسيتامول + 1200 مجم إيبوبروفين)',
+    extra:'للاستخدام القصير · جرّب الإيبوبروفين أو الباراسيتامول لوحدهم اليوم الأول · راجع دكتور لو الألم كمل أكتر من 3 أيام · ياخده مع أكل',
+    ref:'منتج مركّب — تركيبة ثابتة (إيبوبروفين + باراسيتامول).',
+    src:'Nuromol Dual Action 200mg/500mg tablets (emc 4967)',
+    url:'https://www.medicines.org.uk/emc/product/4967/smpc',
+    quote:'Adults: One tablet to be taken up to three times per day with water. Leave at least six hours between doses. If the one tablet dose does not control symptoms, a maximum of two tablets may be taken up to three times a day. Do not take more than six tablets of Nuromol Dual Action Pain Relief (3000mg Paracetamol, 1200mg Ibuprofen) in any 24 hour period.'
+  };
+  add('ibuprofen+paracetamol|tab', NUROMOL);
 })();
 
 function dsPairKeyOf(key){
