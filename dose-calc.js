@@ -4890,8 +4890,9 @@ function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[
 // ===== باراسيتامول لبوس — كارت لكل تركيز بمصدره =====
 window.DS_PARA_SUPP={
  '125':{title:'باراسيتامول لبوس 125 مجم — خافض حرارة ومسكن (أطفال 1–5 سنين)',
-  big:'لبوسة واحدة كل 4–6 ساعات',
-  sub:'من 4 لـ5 سنين: لبوسة أو لبوسيتين كل 4–6 ساعات · أقصى 4 مرات في 24 ساعة · ممنوع تفكيك اللبوسة · مش أكتر من 3 أيام من غير استشارة · ماتجمعش مع أي حاجة تانية فيها باراسيتامول',
+  big:'لبوسة واحدة كل 4–6 ساعات — والعدد بيزيد مع السن',
+  sub:'الفئات تحت مختلفة في عدد اللبوسات، فخُد الرقم من صف السن الصح · أقصى 4 جرعات في 24 ساعة · ممنوع تفكيك اللبوسة · مش أكتر من 3 أيام من غير استشارة · ماتجمعش مع أي حاجة تانية فيها باراسيتامول',
+  rows:[['من 1 لـ3 سنين','لبوسة واحدة كل 4–6 ساعات'],['من 4 لـ5 سنين','لبوسة أو لبوسيتين كل 4–6 ساعات']],
   q:'Children aged 1 to 5 years: 1 to 3 years: 1 suppository every 4 to 6 hours. 4 to 5 years: 1-2 suppositories every 4 to 6 hours. These doses may be repeated up to a maximum of 4 times in 24 hours. The dose should not be repeated more frequently than every 4 hours.',
   q2:'Only whole suppositories should be administered – do not break the suppository before administration.',
   src:'SmPC — Paraserts 125 mg Suppositories — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/8079/smpc'},
@@ -4901,13 +4902,14 @@ window.DS_PARA_SUPP={
   q:'In children, it is imperative to respect the dosages defined according to the child\'s weight and therefore to choose an appropriate presentation. The recommended daily dose of paracetamol is approximately 60 mg/kg/day, divided into 4 doses, or approximately 15 mg/kg every 6 hours. Due to the risk of local toxicity, the administration of a suppository is not recommended more than 4 times per day.',
   q2:'| 15kg - 24kg (4 to years old) | 300 mg (1 suppository) | 6 hours |',
   src:'SmPC — Efferalgan 300 mg suppository — Rwanda FDA (مرجع دولي)',url:'https://rwandafda.gov.rw/wp-content/uploads/2024/10/Efferalgan_300_Suppository_Paracetamol_300_mg_SmPC.pdf'},
- '500':{title:'باراسيتامول لبوس 500 مجم — خافض حرارة ومسكن (كبار ومن 10 سنين)',
-  big:'لبوسة أو لبوسيتين كل 4–6 ساعات',
-  sub:'من 10 لـ12 سنة (30–40 كجم): لبوسة واحدة كل 4–6 ساعات وأقصى 4 لبوسات في 24 ساعة · من 12 سنة وأكثر والكبار: أقصى 8 لبوسات في 24 ساعة · ممنوع تفكيك اللبوسة · مش أكتر من 3 أيام من غير استشارة',
+ '500':{title:'باراسيتامول لبوس 500 مجم — خافض حرارة ومسكن',
+  big:'لبوسة واحدة كل 4–6 ساعات — والعدد بيزيد مع السن والوزن',
+  sub:'الفئات تحت مختلفة في عدد اللبوسات، فخُد الرقم من صف السن/الوزن الصح · ممنوع تفكيك اللبوسة · مش أكتر من 3 أيام من غير استشارة · ماتجمعش مع أي حاجة تانية فيها باراسيتامول',
+  rows:[['10–12 سنة (30–40 كجم)','لبوسة واحدة كل 4–6 ساعات — أقصى 4 لبوسات في 24 ساعة'],['12 سنة وأكثر والكبار','لبوسة أو لبوسيتين كل 4–6 ساعات — أقصى 8 لبوسات في 24 ساعة']],
+  minKg:30,
   q:'Children 10 years – 12 years (30 – 40 kg): 1 suppository every 4 to 6 hours up to a maximum of 4 suppositories in 24 hours. Adults + Children 12 years and over: 1 -2 suppositories every 4 to 6 hours up to a maximum of 8 suppositories in 24 hours.',
   q2:'Only whole suppositories should be administered – do not break the suppository before administration.',
-  src:'SmPC — Paracetamol 500 mg Suppositories — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/8076/smpc'}
-};
+  src:'SmPC — Paracetamol 500 mg Suppositories — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/8076/smpc'}};
 function dsParaSuppHtml(row){
  try{
   const a=String(row&&row.active||'').toLowerCase().trim();
@@ -4921,9 +4923,13 @@ function dsParaSuppHtml(row){
   const mg=m?String(parseFloat(m[1])):'' ;
   const D=(mg&&window.DS_PARA_SUPP[mg])?window.DS_PARA_SUPP[mg]:null;
   if(!D) return '';
+  const rows=(D.rows||[]).map(r=>`<div class="dg-kv"><span>${esc(r[0])}</span><b style="unicode-bidi:isolate;">${esc(r[1])}</b></div>`).join('');
+  let kgWarn='';
+  try{ const w=(typeof dsWeight==='function')?dsWeight():null; if(w && w.kg && D.minKg && w.kg < D.minKg){ kgWarn='<div class="ds-hint" style="color:#B8443A;font-weight:800;margin-top:6px;">الوزن المدخل '+esc(String(w.kg))+' كجم أقل من '+D.minKg+' كجم — لبوس '+mg+' مجم مش مناسب للوزن ده، استخدم تركيز أصغر (راجع النشرة).</div>'; } }catch(e){}
   return `<!--DSF--><div class="ds-dose-big" style="font-size:17px;">${esc(D.title)}</div>
   <div class="ds-dose-big">${esc(D.big)}</div>
   <div class="ds-dose-sub">${esc(D.sub)}</div>
+  ${rows}${kgWarn}
   <div class="ds-quote" style="margin-top:8px;">${esc(D.q)}</div>
   ${D.q2?`<div class="ds-quote">${esc(D.q2)}</div>`:''}
   <div class="ds-src">${esc(D.src)} · <a href="${esc(D.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
