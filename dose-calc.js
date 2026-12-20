@@ -2786,13 +2786,151 @@ function dsFamilyCardHtml(row){
   };
 })();
 
+
+// ===== كروت الزوج المركّب: جرعة واحدة لكل التركيزات — بمصدر صريح لكل زوج =====
+window.DS_COMBO_PAIRS=window.DS_COMBO_PAIRS||{};
+window.DS_PAIR_CACHE=window.DS_PAIR_CACHE||{};
+(function(){
+  function add(k,o){ window.DS_COMBO_PAIRS[k]=o; }
+  var INEGY={
+    ratios:{'10/10':1,'10/20':1,'10/40':1,'10/80':1,'20/10':1,'40/10':1},
+    display:{'10/10':'10/10','10/20':'10/20','10/40':'10/40','10/80':'10/80','20/10':'10/20','40/10':'10/40'},
+    title:'قرص واحد يوميًا في المساء',
+    lines:[['الاستطباب','ارتفاع الكوليسترول (بعد النظام الغذائي)'],
+           ['الجرعة','قرص واحد في المساء، مع أو من غير أكل']],
+    cap:'السقف: 10/80 مجم/يوم — والـ10/80 للحالات الشديدة اللي مش وصلت للهدف بس',
+    extra:'القرص ممنوع يتقسم · تعديل الجرعة كل 4 أسابيع على الأقل · الجرعة بتتظبط حسب الاستجابة والتحاليل',
+    ref:'منتج مركّب — تركيبة ثابتة (إيزيتيميب + سيمفاستاتين).',
+    kidTitle:'المراهقين 10–17 سنة',
+    kidNote:'البداية 10/10 مرة يوميًا في المساء، والمدى لحد 10/40 مجم/يوم.',
+    src:'INEGY (emc 3872)',
+    url:'https://www.medicines.org.uk/emc/product/3872/smpc',
+    quote:'The dosage range of INEGY is 10/10 mg/day through 10/80 mg/day in the evening.',
+    quote2:'The typical dose is 10/20 mg/day or 10/40 mg/day given as a single dose in the evening.',
+    quote3:'The tablet should not be split.',
+    kidQuote:'The recommended usual starting dose is 10/10 mg once a day in the evening. The recommended dosing range is 10/10 to a maximum of 10/40 mg/day'
+  };
+  add('ezetimibe+simvastatin|tab', INEGY);
+
+  var CODIOVAN={
+    ratios:{'80/12.5':1,'80/25':1,'160/12.5':1,'160/25':1,'320/12.5':1,'320/25':1},
+    title:'قرص واحد يوميًا',
+    lines:[['الاستطباب','ارتفاع ضغط الدم (لما المكوّنين لوحدهم مش كافيين)'],
+           ['الجرعة','قرص واحد مرة يوميًا']],
+    cap:'السقف: 320/25 مجم/يوم',
+    extra:'ممنوع كعلاج أولي · التزويد بفاصل 1–2 أسبوع · مفعول الضغط بيكتمل بعد 2–4 أسابيع',
+    ref:'منتج مركّب — تركيبة ثابتة (فالسارتان + هيدروكلوروثيازيد). الجملة التانية من Diovan HCT (DailyMed NDA020818).',
+    src:'Co-Diovan (emc 5537) + Diovan HCT (DailyMed NDA020818)',
+    url:'https://www.medicines.org.uk/emc/product/5537/smpc',
+    quote:'The recommended dose of Co-Diovan 80/12.5mg is one film-coated tablet once daily.',
+    quote2:'the dose may be increased by increasing either one of the components to a maximum dose of Co-Diovan 320 mg/25 mg.',
+    quote3:'Dose once daily. Titrate as needed to a maximum dose of 320/25mg.'
+  };
+  var SEVIKAR={
+    allRatios:true,
+    strengthsText:'20/5/12.5 · 40/5/12.5 · 40/5/25 · 40/10/12.5 · 40/10/25',
+    title:'قرص واحد يوميًا',
+    lines:[['الاستطباب','ارتفاع ضغط الدم (بعد ما المكوّنات لوحدها مش كفاية)'],
+           ['الجرعة','قرص واحد مرة يوميًا']],
+    cap:'السقف: 40/10/25 مجم/يوم',
+    extra:'مش علاج أولي · في القصور الكلوي المتوسط (كرياتينين 30–60) السقف 20/5/12.5 · في القصور الكبدي المتوسط السقف 20/5/12.5',
+    ref:'منتج مركّب — تركيبة ثابتة (أولميسارتان + أملوديبين + هيدروكلوروثيازيد).',
+    src:'Sevikar HCT (emc 4596)',
+    url:'https://www.medicines.org.uk/emc/product/4596/smpc',
+    quote:'The recommended dose of Sevikar HCT is 1 tablet per day.',
+    quote2:'The maximum recommended dose of Sevikar HCT is 40 mg/10 mg/25 mg per day.',
+    quote3:'The maximum dose in patients with mild to moderate renal impairment (creatinine clearance of 30 – 60 mL/min) is Sevikar HCT 20 mg/5 mg/12.5 mg'
+  };
+  add('amlodipine+hydrochlorothiazide+olmesartan|tab', SEVIKAR);
+
+  var COVERAM={
+    ratios:{'5/5':1,'5/10':1,'10/5':1,'10/10':1},
+    title:'قرص واحد يوميًا في الصبح',
+    lines:[['الاستطباب','ارتفاع ضغط الدم'],
+           ['الجرعة','قرص واحد مرة يوميًا، يفضّل قبل الأكل']],
+    cap:'السقف: 10/10 مجم/يوم (بيريندوبريل/أملوديبين)',
+    extra:'في العجوزات وكبار السن التزويد بحذر · لو محتاج تعديل، يتم بالتدريج على المكوّنات المنفردة',
+    ref:'منتج مركّب — تركيبة ثابتة (بيريندوبريل أرجينين + أملوديبين).',
+    src:'Coveram (Servier ME SmPC, 08.2022)',
+    url:'https://myservier-me.com/wp-content/uploads/2022/09/SmPC_Coveram_Version-08.2022-UAEQTOM.pdf',
+    quote:'One tablet per day as a single dose, preferably to be taken in the morning and before a meal.',
+    quote2:'If a change of posology is required, the dose of Coveram could be modified or individual titration with free monocomponents is recommended',
+    quote3:'In the elderly, dose increase should take place with care'
+  };
+  add('amlodipine+perindopril|tab', COVERAM);
+
+  var CADUET={
+    ratios:{'5/10':1,'5/20':1,'5/40':1,'5/80':1,'10/10':1,'10/20':1,'10/40':1,'10/80':1},
+    title:'قرص واحد يوميًا',
+    lines:[['الاستطباب','ضغط + كوليسترول (لما الاتنين محتاجين علاج)'],
+           ['الجرعة','قرص واحد مرة يوميًا، في أي وقت، مع أو من غير أكل']],
+    cap:'السقف: 10 مجم أملوديبين + 80 مجم أتورفاستاتين',
+    extra:'التركيز بيتحدد من جرعة كل مكوّن اللي المريض مستقر عليها',
+    ref:'منتج مركّب — تركيبة ثابتة (أملوديبين + أتورفاستاتين).',
+    src:'CADUET (DailyMed NDA021540)',
+    url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=164394b3-d7ba-4bbf-b64b-e2dd15735ea8',
+    quote:'Take CADUET orally once daily at any time of the day, with or without food',
+    quote2:'The usual initial antihypertensive oral dosage of amlodipine is 5 mg once daily, and the maximum dose is 10 mg once daily',
+    quote3:'The dosage range is 10 mg to 80 mg once daily'
+  };
+  add('amlodipine+atorvastatin|tab', CADUET);
+
+  add('hydrochlorothiazide+valsartan|tab', CODIOVAN);
+  add('hydrochlorothiazide+valsartan|caps', CODIOVAN);
+})();
+
+function dsPairKeyOf(key){
+  var parts=String(key||'').split('|');
+  if(parts.length<3) return '';
+  return parts[0]+'|'+parts[2];
+}
+function dsPairStrengths(pairKey){
+  if(window.DS_PAIR_CACHE[pairKey]) return window.DS_PAIR_CACHE[pairKey];
+  var p=window.DS_COMBO_PAIRS[pairKey], out={};
+  if(!p) return [];
+  for(var i=0;i<DG_ROWS.length;i++){
+    var r=(typeof dgRow==='function')? dgRow(i) : null;
+    if(!r) break;
+    if(dsPairKeyOf(dsComboKey(r))!==pairKey) continue;
+    var ratio=dsComboRatio(r);
+    if(!ratio||!p.ratios[ratio]) continue;
+    out[(p.display&&p.display[ratio])||ratio]=1;
+  }
+  var list=Object.keys(out).sort(function(a,b){
+    var x=parseFloat(a), y=parseFloat(b);
+    if(x!==y) return x-y;
+    return parseFloat(a.split('/')[1]||0)-parseFloat(b.split('/')[1]||0);
+  });
+  window.DS_PAIR_CACHE[pairKey]=list;
+  return list;
+}
+
+function dsPairCardObj(row){
+  var key=dsComboKey(row); if(!key) return null;
+  var pk=dsPairKeyOf(key);
+  var p=window.DS_COMBO_PAIRS[pk]; if(!p) return null;
+  var ratio=dsComboRatio(row);
+  if(!p.allRatios && (!ratio||!p.ratios||!p.ratios[ratio])) return null;
+  var d={}; for(var k in p) d[k]=p[k];
+  d.__strengths=(p.strengthsText? p.strengthsText.split(' · ') : dsPairStrengths(pk));
+  return d;
+}
+
 function dsComboGroupHtml(row){
   const key=dsComboKey(row);
   if(!key) return null;
-  const d=window.DS_COMBO_GROUPS[key];
+  let d=window.DS_COMBO_GROUPS[key];
+  if(!d && typeof dsPairCardObj==='function') d=dsPairCardObj(row);
   if(!d) return null;
   const isChild=(DS.mode!=='adult');
   const am=isChild?((typeof dsAgeMonths==='function')?dsAgeMonths():null):null;
+  if(isChild && d.kidNote){
+    return '<div class="ds-dose-big" style="font-size:17px;">'+esc(d.kidTitle||'جرعة الأطفال')+'</div>'+
+      '<div class="ds-hint">'+esc(d.kidNote)+'</div>'+
+      '<div class="ds-ref">'+esc(d.ref||'منتج مركّب — تركيبة ثابتة.')+'</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>';
+  }
   if(isChild){
     return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
       '<div class="empty-state">مش موصى بيه للأطفال أقل من 18 سنة</div>'+
@@ -2805,7 +2943,9 @@ function dsComboGroupHtml(row){
       '<div style="flex:0 0 40%;font-size:13px;color:#3d5a4c;font-weight:600;">'+esc(x[0])+'</div>'+
       '<div style="flex:1;font-size:14.5px;font-weight:700;color:#0d6b45;" dir="auto">'+esc(x[1])+'</div></div>';
   }).join('');
-  return '<div class="ds-dose-big" style="font-size:18px;margin-bottom:2px;">'+esc(d.title)+'</div>'+
+  const strLine=(d.__strengths && d.__strengths.length>1)?
+    '<div class="ds-hint" style="margin-top:4px;font-weight:800;color:#0d6b45;">بيغطي التركيزات دي: '+esc(d.__strengths.join(' · '))+' — الجرعة واحدة فيها كلها.</div>':'';
+  return '<div class="ds-dose-big" style="font-size:18px;margin-bottom:2px;">'+esc(d.title)+'</div>'+strLine+
     '<div style="margin-top:4px;">'+rows+'</div>'+
     '<div class="dg-kv" style="margin-top:8px;"><span>أقصى جرعة</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
     '<div class="ds-hint">'+esc(d.extra)+'</div>'+
