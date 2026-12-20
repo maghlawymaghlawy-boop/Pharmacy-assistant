@@ -3270,6 +3270,7 @@ function dsCiticolineHtml(row){
   try{
     const a=String(row&&row.active||'').toLowerCase();
     if(!/(^|[^a-z])(citicoline|citicholine)([^a-z]|$)/.test(a)) return '';
+    if(a.indexOf('+')>=0) return '';
     const fam=dsItemFamily(row);
     const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
     if(fam!=='liquid' && fam!=='drops') return '';
