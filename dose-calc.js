@@ -3610,7 +3610,58 @@ function dsDexlansoHtml(row){try{
   <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+
+// ===== tobramycin نقط عين — SmPC TOBREX 0.3% (EFDA / Novartis) =====
+window.DS_TOBRAMYCIN={warn:'الجرعة بتختلف حسب شدة العدوى — راجع الصف الصح.',
+ rows:[
+  {k:'عدوى خفيفة إلى متوسطة',q:'In mild to moderate disease, instil 1 or 2 drops into the affected eye(s) every 4 hours.'},
+  {k:'عدوى شديدة',q:'In severe infections, instil 2 drops into the eye(s) hourly until improvement, following which treatment should be reduced prior to discontinuation.'}
+ ],
+ age:'الأطفال أقل من سنة: الأمان والفاعلية مش متأسسين',
+ note:'مدة العلاج بتختلف حسب مصدر العدوى وممكن تكون من 5 لـ 12 يوم. لو بتستخدم أكتر من قطرة عين، سيب بينهم 5 دقايق على الأقل.',
+ quote3:'The length of the treatment is dependent on the origin of the infection and may vary between 5 to 12 days.',
+ src:'SmPC — TOBREX 0.3% sterile ophthalmic solution (tobramycin) — هيئة الدواء والغذاء الإثيوبية (EFDA)، مرجع دولي بالإنجليزي',url:'https://www.efda.gov.et/wp-content/uploads/2024/06/Tobramycin-3-mg_TOBREX%C2%AE-0.3-sterile-ophthalmic-solution_Novartis-Pharma-Schweiz-AG.pdf'};
+function dsTobramycinHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])tobramycin([^a-z]|$)/.test(a)) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+ const fam=dsItemFamily(row); if(fam!=='drops' && !/eye|ophthalm/i.test(nm)) return '';
+ if(!/eye|ophthalm|عين/i.test(nm)) return '';
+ const C=window.DS_TOBRAMYCIN;
+ const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+   <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
+   <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
+ return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
+  <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">الجرعة حسب شدة العدوى</div>${rows}
+  <div class="dg-kv" style="margin-top:8px;"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
+  <div class="ds-quote" style="margin-top:6px;">${esc(C.quote3)}</div>
+  <div class="ds-hint">${esc(C.note)}</div>
+  <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+// ===== clindamycin كبسولات — SmPC Dalacin C (emc, UK) =====
+window.DS_CLINDAMYCIN={warn:'الجرعة بتختلف حسب شدة العدوى — راجع الصف الصح.',
+ rows:[
+  {k:'عدوى متوسطة الشدة (الكبار)',q:'Moderately severe infection, 150 - 300 mg every six hours;'},
+  {k:'عدوى شديدة (الكبار)',q:'severe infection, 300 - 450 mg every six hours.'},
+  {k:'الأطفال (حسب الوزن)',q:'Doses of 12-25 mg/kg/day six hourly depending on the severity of the infection.'}
+ ],
+ note:'مفيش تعديل مطلوب في ضعف الكلى أو الكبد. الكبسولة بتتبلع كاملة بكوباية مية وقبل النوم بـ30 دقيقة على الأقل. في عدوى المكورات السبحية لازم العلاج يكمل 10 أيام على الأقل.',
+ src:'SmPC — Dalacin C 150 mg capsules (clindamycin) (emc, UK)',url:'https://www.medicines.org.uk/emc/product/1210/smpc'};
+function dsClindamycinHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])clindamycin([^a-z]|$)/.test(a)) return '';
+ if(dsItemFamily(row)!=='oral') return '';
+ const C=window.DS_CLINDAMYCIN;
+ const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+   <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
+   <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
+ return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
+  <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">الجرعة حسب شدة العدوى</div>${rows}
+  <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
+  <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
