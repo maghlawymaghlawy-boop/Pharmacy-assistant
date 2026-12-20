@@ -4382,8 +4382,11 @@ function dsVialCountLine(row, h){
     const u=vm[2].toLowerCase();
     const vialMg=(u==='g'||u==='gm')? v*1000 : (u==='mcg'? v/1000 : v);
     if(!vialMg || vialMg<=0) return '';
-    // اقرأ الجرعات من سطر العنوان الكبير
     const bigs=[...String(h).matchAll(/<div class="ds-dose-big"[^>]*>([\s\S]*?)<\/div>/g)].map(m=>m[1].replace(/<[^>]+>/g,' ')).join(' ');
+    // نص الكارت نفسه بدون الاقتباس والمصدر — لمعرفة هل الجرعة بالوزن
+    let body=String(h).replace(/<div class="ds-quote"[\s\S]*?<\/div>/g,' ').replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ');
+    body=body.replace(/<[^>]+>/g,' ');
+    const byWeight=/كجم|كغ|\bkg\b/i.test(bigs) || /مجم\s*\/\s*كجم|mg\s*\/\s*kg/i.test(body);
     const doses=[];
     const dre=/(\d+(?:[.,]\d+)?)\s*(?:–|-|لـ|to)?\s*(\d+(?:[.,]\d+)?)?\s*(مجم|جم|gm|mg|g)(?![a-z])/g; let d;
     while((d=dre.exec(bigs))){
@@ -4397,11 +4400,14 @@ function dsVialCountLine(row, h){
       if(doses.length>=4) break;
     }
     const uniq=[...new Set(doses)].sort((x,y)=>x-y).slice(0,3);
-    if(!uniq.length) return '';
     const fmt=mg=> mg>=1000? (Math.round(mg/100)/10)+' جم' : mg+' مجم';
     const vialTxt= vialMg>=1000? (Math.round(vialMg/100)/10)+' جم' : vialMg+' مجم';
+    if(!uniq.length){
+      if(byWeight) return `<div class="ds-ref" style="margin-top:8px;">عدد الوحدات — الفيال ${esc(vialTxt)}: الجرعة بالوزن (مجم/كجم)، فعدد الفيالات بيتحدد حسب وزن المريض.</div>`;
+      return '';
+    }
     const parts=uniq.map(mg=>{ const n=mg/vialMg; const ns=(Math.round(n*100)/100); return fmt(mg)+' = '+ns+' فيال'; });
-    return `<div class="ds-ref" style="margin-top:8px;">عدد الوحدات — الفيال ${esc(vialTxt)}: ${esc(parts.join(' · '))}.</div>`;
+    return `<div class="ds-ref" style="margin-top:8px;">عدد الوحدات — الفيال ${esc(vialTxt)} (محسوب من الجرعة ÷ تركيز الفيال): ${esc(parts.join(' · '))}.</div>`;
   }catch(e){ return ''; }
 }
 function dsResultHtml(row, who){
