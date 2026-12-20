@@ -2754,6 +2754,38 @@ function dsFamilyCardHtml(row){
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
 }
 
+// ===== أوميبرازول/بيكربونات — أكياس (معلق فموي) =====
+(function(){
+  function add(key, obj){ window.DS_COMBO_GROUPS[key]=obj; }
+  var OMS={
+    src:'ZEGERID (omeprazole and sodium bicarbonate) for oral suspension — FDA prescribing information, Dosage and Administration (DailyMed)',
+    url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4',
+    ref:'منتج مركّب — تركيبة ثابتة (أوميبرازول + بيكربونات صوديوم) في صورة معلق فموي.',
+    title:'كيس واحد يوميًا على معدة فاضية',
+    lines:[
+      ['قرحة الاثني عشر النشطة','20 مجم مرة يوميًا · 4 أسابيع (وممكن 4 أسابيع كمان)'],
+      ['قرحة المعدة الحميدة النشطة','40 مجم مرة يوميًا · 4–8 أسابيع'],
+      ['ارتجاع بأعراض (GERD)','20 مجم مرة يوميًا · لحد 4 أسابيع'],
+      ['التهاب المريء التآكلي بسبب الارتجاع','20 مجم مرة يوميًا · 4–8 أسابيع']
+    ],
+    cap:'السقف: 40 مجم/يوم في قرحة المعدة · 20 مجم/يوم في باقي الاستطبابات · المدة 4–8 أسابيع',
+    extra:'المعلق: يتخلط في 5–10 مل ماء ويُشرب فورًا · ممنوع أي سائل غير الماء · لو عن طريق أنبوب أنفي معدي: وقف التغذية ~3 ساعات قبل وساعة بعد · كل كيس فيه 1680 مجم بيكربونات صوديوم (460 مجم صوديوم) · ممنوع استبدال كيسين 20 بكيس 40',
+    quote:'Indication — Recommended Adult Dosage: Active Duodenal Ulcer 20 mg once daily for 4 weeks; some patients may require an additional 4 weeks. Active Benign Gastric Ulcer 40 mg once daily for 4 to 8 weeks. Treatment of Symptomatic GERD 20 mg once daily for up to 4 weeks. Treatment of EE due to Acid-Mediated GERD 20 mg once daily for 4 to 8 weeks.',
+    quote2:'ZEGERID for oral suspension: each 20 mg and 40 mg packet of contains 1,680 mg (20 mEq) of sodium bicarbonate. The total content of sodium in each packet is 460 mg. Do not substitute two packets of 20 mg ZEGERID for oral suspension with one packet of 40 mg ZEGERID for oral suspension.',
+    quote3:'Preparation and Administration — ZEGERID for Oral Suspension: ZEGERID for oral suspension is intended to be mixed with water and administered orally or via a nasogastric (NG) or orogastric (OG) tube. If administered orally, take on an empty stomach at least one hour before a meal. If administered via NG or OG tube, suspend enteral feeding approximately 3 hours before and 1 hour after administration. Empty the contents of a packet into a small cup containing 5 to 10 mL of water. Do not mix with liquids or foods other than water. Stir well and drink immediately. Refill cup with water and drink immediately.',
+    kidQuote:'Pediatric Use: Safety and effectiveness of ZEGERID have not been established in pediatric patients.'
+  };
+  add('omeprazole+sodium bicarbonate|20/1680|sachet', OMS);
+  add('omeprazole+sodium bicarbonate|40/1680|sachet', OMS);
+
+  // العائلة: الجرعة محسوبة على محتوى الأوميبرازول والتركيز بيتبع الاستطباب
+  window.DS_FAMILY_GROUPS['omeprazole+sodium bicarbonate|sachet']={
+    card:'omeprazole+sodium bicarbonate|20/1680|sachet',
+    doseIndependent:true,
+    why:'FDA label: "All recommended doses throughout the labeling are based upon omeprazole" — والتركيز 20 أو 40 بيتحدد بالاستطباب، وتعليمات التحضير واحدة للتركيزين.'
+  };
+})();
+
 function dsComboGroupHtml(row){
   const key=dsComboKey(row);
   if(!key) return null;
@@ -2850,6 +2882,10 @@ function dsDeviceGate(row, html){
     }
     const fam=dsItemFamily(row);
     if(fam==='other') return html;
+    // استثناء مضبوط: كيس بودرة «للتعليق الفموي» + نص المرجع عن المعلق الفموي = نفس الشكل مش شكل مختلف
+    const _n=String(row&&row.en||'').toLowerCase(), _f=String(row&&row.form||'');
+    const isPowderSachet=(/أكياس|كيس/.test(_f)||/sachet/.test(_n));
+    if(isPowderSachet && /oral suspension/i.test(txt) && !/injection|intravenous|i\.v\.|vial|nebulis/i.test(txt)) return html;
     // بودرة/بخاخ استنشاق والنص بيوصف محلول نيبولايزر أو فيال جرعة واحدة → شكل تاني خالص
     if((fam==='inhaler'||fam==='neb') && /nebulis|nebuliz|unit-dose vial|unit dose vial|inhalation solution/i.test(txt)){
       const famOk=(fam==='neb');
