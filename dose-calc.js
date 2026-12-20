@@ -4925,7 +4925,18 @@ function dsParaSuppHtml(row){
   if(!D) return '';
   const rows=(D.rows||[]).map(r=>`<div class="dg-kv"><span>${esc(r[0])}</span><b style="unicode-bidi:isolate;">${esc(r[1])}</b></div>`).join('');
   let kgWarn='';
-  try{ const w=(typeof dsWeight==='function')?dsWeight():null; if(w && w.kg && D.minKg && w.kg < D.minKg){ kgWarn='<div class="ds-hint" style="color:#B8443A;font-weight:800;margin-top:6px;">الوزن المدخل '+esc(String(w.kg))+' كجم أقل من '+D.minKg+' كجم — لبوس '+mg+' مجم مش مناسب للوزن ده، استخدم تركيز أصغر (راجع النشرة).</div>'; } }catch(e){}
+  let needW=false;
+  try{
+   const w=(typeof dsWeight==='function')?dsWeight():null;
+   if(!w || !w.kg || w.est) needW=true;
+   else if(D.minKg && w.kg < D.minKg){ kgWarn='<div class="ds-hint" style="color:#B8443A;font-weight:800;margin-top:6px;">الوزن المدخل '+esc(String(w.kg))+' كجم أقل من '+D.minKg+' كجم — لبوس '+mg+' مجم مش مناسب للوزن ده، استخدم تركيز أصغر (راجع النشرة).</div>'; }
+  }catch(e){ needW=true; }
+  if(needW){
+   return `<!--DSF--><div class="ds-dose-big" style="font-size:17px;">${esc(D.title)}</div>
+  <div class="ds-dose-big">اكتب الوزن — الجرعة بتتحدد بالوزن</div>
+  <div class="ds-dose-sub">لبوس ${esc(mg)} مجم بيتحدد بعدد اللبوسات حسب وزن الطفل، والسن لوحده مش كفاية. اكتب الوزن بالكيلوجرام في الخانة فوق وهتظهر الجرعة الصح.</div>
+  <div class="ds-src">${esc(D.src)} · <a href="${esc(D.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+  }
   return `<!--DSF--><div class="ds-dose-big" style="font-size:17px;">${esc(D.title)}</div>
   <div class="ds-dose-big">${esc(D.big)}</div>
   <div class="ds-dose-sub">${esc(D.sub)}</div>
