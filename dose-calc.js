@@ -3255,7 +3255,62 @@ function dsCefalexinHtml(row){
   }catch(e){ return ''; }
 }
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?dsCefalexinHtml(row):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
+
+// ===== الدفعة الأولى: citicoline (سوائل، كبار فقط) — SmPC AEMPS إسبانيا =====
+window.DS_CITICOLINE={
+  big:'500–2000 مجم/يوم',
+  age:'الكبار — والمسنين: مفيش تعديل جرعة',
+  note:'مرجع دولي (AEMPS إسبانيا) — بيانات الأطفال محدودة. الجرعة بتتحدد حسب شدة الحالة.',
+  quote:'La dosis recomendada es de 500 a 2.000 mg/día, dependiendo de la gravedad del cuadro a tratar.',
+  quote2:'La experiencia en niños es limitada, por lo que sólo debería administrarse en el caso de que el beneficio terapéutico esperado fuera mayor que cualquier posible riesgo.',
+  src:'Ficha Técnica — Citicolina Kern Pharma 100 mg/ml solución oral (AEMPS, إسبانيا)',
+  url:'https://cima.aemps.es/cima/dochtml/ft/77679/FT_77679.html'
+};
+function dsCiticolineHtml(row){
+  try{
+    const a=String(row&&row.active||'').toLowerCase();
+    if(!/(^|[^a-z])(citicoline|citicholine)([^a-z]|$)/.test(a)) return '';
+    const fam=dsItemFamily(row);
+    const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+    if(fam!=='liquid' && fam!=='drops') return '';
+    if(/eye|ear|ophthalm|otic|عين|أذن|اذن|كريم|مرهم|cream|ointment|gel/i.test(nm)) return '';
+    const C=window.DS_CITICOLINE;
+    return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div>
+      <div class="ds-dose-big">${esc(C.big)}</div>
+      <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
+      <div class="ds-hint">${esc(C.note)}</div>
+      <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
+      <div class="ds-quote">${esc(C.quote2)}</div>
+      <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+  }catch(e){ return ''; }
+}
+// ===== الدفعة الأولى: أملاح الحديد المفردة — WHO Model Formulary (حديد عنصري) =====
+window.DS_FERROUS={
+  big:'100–200 مجم حديد عنصري يوميًا مقسّمة',
+  age:'الكبار — وللوقاية 60 مجم حديد عنصري يوميًا',
+  note:'الجرعة بالحديد العنصري — مش وزن الملح. خدها على معدة فاضية أفضل، ولو وجع المعدة خدها بعد الأكل؛ ممكن تغيّر لون البراز.',
+  quote:'Iron-deficiency anaemia, by mouth, ADULT, elemental iron, 100–200 mg daily in divided doses.',
+  quote2:'Prevention of iron-deficiency anaemia (in those at particular risk), by mouth, ADULT (woman), elemental iron 60 mg daily',
+  src:'WHO Model Formulary 2008 — Ferrous salt، صفحة 249',
+  url:'https://iris.who.int/bitstream/handle/10665/44053/9789241547659_eng.pdf'
+};
+function dsFerrousHtml(row){
+  try{
+    const a=String(row&&row.active||'').toLowerCase();
+    if(a.indexOf('+')>=0) return '';
+    if(!/ferrous (sulfate|sulphate|fumarate|gluconate)/.test(a)) return '';
+    const C=window.DS_FERROUS;
+    return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div>
+      <div class="ds-dose-big">${esc(C.big)}</div>
+      <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
+      <div class="ds-hint">${esc(C.note)}</div>
+      <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
+      <div class="ds-quote">${esc(C.quote2)}</div>
+      <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المرجع</a></div>`;
+  }catch(e){ return ''; }
+}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
