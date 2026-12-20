@@ -715,12 +715,12 @@ function dsCompoundHtml(row){
     const amountsBlock=dsCompAmountsHtml(row, items);
     const lines=items.map(x=>{
       if(!x.s) return `<div class="dg-kv"><span dir="ltr">${esc(x.b)}</span><b style="color:#8a6d3b;">مش في المرجع</b></div>`;
-      const rec=dsAgePick(x.s.rec);
+      const rec=(x.s&&x.s.url)?dsAgePick(x.s.rec):null;
       return `<div class="dg-kv"><span dir="ltr">${esc(x.s.name||x.b)}</span><b dir="ltr" style="unicode-bidi:isolate;">${rec? esc(rec[1]) : 'حدد السن'}</b></div>`;
     }).join('');
     const links=items.filter(x=>x.s).map(x=>`<a href="${esc(x.s.url)}" target="_blank" rel="noopener">${esc(x.s.name||x.b)}</a>`).join(' · ');
     return head + `<div style="margin-top:8px;">${lines}</div>
-      <div class="ds-hint">الجرعات دي يومية موصى بها للشخص السليم حسب السن (RDA/AI) من NIH Office of Dietary Supplements — مش جرعة علاجية ومش جرعة المنتج.</div>
+      <div class="ds-hint">الاحتياجات اليومية الموصى بها (RDA) لكل مادة — دي مش جرعة المنتج ومش جرعة علاج، والمنتج نفسه مفيش له جرعة في المصادر. المصدر: NIH Office of Dietary Supplements.</div>
       <div style="margin-top:10px;border-top:1px dashed var(--border);padding-top:8px;">${(items.some(x=>!x.s)||saved) ? (saved? amountsBlock : `<div class="ds-ref">التركيب مش مسجل — أدخل تركيزات المواد الفعالة.</div>`+amountsBlock) : ''}</div>
       <button type="button" class="ds-srcbtn" id="dsSrcBtn">${DS.srcOpen?'▾':'▸'} المرجع والنص الأصلي</button>
       <div class="ds-srcblock" id="dsSrcBlock" style="${DS.srcOpen?'':'display:none'}">
@@ -3745,6 +3745,9 @@ function dsResultHtmlRaw(row, who){
     </div>`;
 }
 function dsSuppHtml(row, supp){
+  if(!supp || !supp.url){
+    return `<div class="ds-ref">مفيش مصدر مسجّل للاحتياجات اليومية للمادة دي — مش بنعرض أرقام من غير مصدر.</div>`;
+  }
   const ageM=dsAgeMonths();
   const _k=String(row.en||'').toLowerCase().replace(/\s+/g,' ').trim();
   const _sd=(window.SUPP_DOSE||{})[_k];
@@ -3762,10 +3765,10 @@ function dsSuppHtml(row, supp){
     return rows[Math.min(idx, rows.length-1)];
   };
   const rec=pick(supp.rec), ul=pick(supp.ul);
-  return `${doseFirst}<div class="ds-dose-big" style="font-size:19px;">جرعة يومية موصى بها <span>(مش جرعة علاجية)</span></div>
+  return `${doseFirst}<div class="ds-dose-big" style="font-size:19px;">الاحتياجات اليومية الموصى بها (RDA) <span>— مش جرعة المنتج ومش جرعة علاج</span></div>
     ${ageM!==null? `<div class="dg-kv"><span>حسب سنك</span><b>${esc(rec?rec[0]:'—')}: ${esc(rec?rec[1]:'—')}</b></div>`:''}
     ${ul? `<div class="dg-kv"><span>حد الأمان (UL)</span><b>${esc(ul[1])}</b></div>`:''}
-    <div class="ds-hint">الجرعة دي للشخص السليم حسب السن (RDA/AI) من NIH Office of Dietary Supplements — مش جرعة علاجية ومش مرتبطة بالوزن.</div>
+    <div class="ds-hint">الاحتياجات اليومية الموصى بها (RDA) من NIH Office of Dietary Supplements — دي مش جرعة المنتج ومش جرعة علاج، والمنتج نفسه مفيش له جرعة في المصادر.</div>
     <button type="button" class="ds-srcbtn" id="dsSrcBtn">${DS.srcOpen?'▾':'▸'} المرجع والنص الأصلي</button>
     <div class="ds-srcblock" id="dsSrcBlock" style="${DS.srcOpen?'':'display:none'}">
       <div class="ds-src">الجرعات من NIH Office of Dietary Supplements · <a href="${esc(supp.url)}" target="_blank" rel="noopener">افتح الصفحة</a></div>
