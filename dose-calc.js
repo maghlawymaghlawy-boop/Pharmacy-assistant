@@ -3361,7 +3361,7 @@ function dsRefIngHtml(row){
           '<div style="flex:1;font-size:14px;font-weight:700;color:#0d6b45;" dir="auto">'+esc(bad?'تحت المراجعة':x.d)+'</div></div>';
       }).join('');
       const srcs=d.items.filter(function(x){return x.q&&x.url;}).map(function(x){
-        return '<div class="ds-src" style="margin-top:6px;">'+esc(x.n)+': منقولة حرفيًا من '+esc(x.src)+' · <a href="'+x.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div><div class="ds-quote">'+esc(x.q)+'</div>';
+        return '<div class="ds-src" style="margin-top:6px;">'+esc(x.n)+': منقولة حرفيًا من '+esc(x.src)+' · <a href="'+x.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div><div class="ds-quote">'+esc(x.q)+'</div>'+(x.q2? '<div class="ds-quote">'+esc(x.q2)+'</div>':'')+(x.q3? '<div class="ds-quote">'+esc(x.q3)+'</div>':'');
       }).join('');
       return '<div class="ds-dose-big" style="font-size:17px;">جرعة كل مادة لوحدها</div>'+
         '<div class="ds-hint" style="margin:6px 0 8px;font-weight:800;color:#B8443A;">دي جرعة كل مادة لوحدها — مش جرعة العلبة. عدد الأقراص أو البخات بيتحدد من تركيز العلبة، راجع النشرة.</div>'+
