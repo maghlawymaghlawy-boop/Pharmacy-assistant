@@ -4021,6 +4021,7 @@ function dsSunHtml(row){try{
 
 // ===== paracetamol فموي — SmPC Paracetamol 500 mg Tablets (emc, UK) =====
 window.DS_PARA={big:'قرص أو قرصين (500–1000 مجم) كل 4–6 ساعات — بحد أقصى 4 جرعات و4000 مجم في 24 ساعة',
+ bigLiquid:'500–1000 مجم كل 4–6 ساعات — بحد أقصى 4 جرعات و4000 مجم في 24 ساعة (الكمية بالمل حسب تركيز الشراب)',
  warn:'التردد الحاكم: كل 4–6 ساعات وبحد أقصى 4 جرعات في 24 ساعة.',
  rows:[
   {k:'تعليمات الجرعة في النشرة',q:'Take every 4 to 6 hours, as required. Do not take more frequently than every 4 hours. Not more than 4 doses should be administered in any 24 hour period.'},
@@ -4046,7 +4047,7 @@ function dsParaHtml(row){try{
    <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
  return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
   <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">جرعة الباراسيتامول الفموي</div>
-  <div class="ds-dose-big" style="font-size:17px;">${esc(C.big)}</div>${rows}
+  <div class="ds-dose-big" style="font-size:17px;">${esc(solid?C.big:C.bigLiquid)}</div>${rows}
   <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
   <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
