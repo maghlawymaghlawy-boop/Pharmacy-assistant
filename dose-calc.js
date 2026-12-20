@@ -4033,9 +4033,9 @@ function dsParaHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])(paracetamol|acetaminophen)([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
  if(/suppos|لبوس|inject|ampoul|vial|i\.v|i\.m|أمبول|حقن/i.test(nm)) return '';
- if(/665|extended|prolong|retard|modified|x\.?r\.?\b|s\.?r\.?\b|slow/i.test(nm)) return '';
+ if(/665|extended|prolong|retard|modified|x\.?r\.?\b|s\.?r\.?\b|\ber\b|\bmr\b|slow|joint/i.test(nm)) return '';
  const fam=dsItemFamily(row); if(fam==='inj'||fam==='supp') return '';
  const C=window.DS_PARA;
  const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
