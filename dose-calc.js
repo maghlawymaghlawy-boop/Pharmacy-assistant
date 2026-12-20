@@ -2908,6 +2908,55 @@ window.DS_PAIR_CACHE=window.DS_PAIR_CACHE||{};
   };
   add('ethinyl estradiol+gestodene|tab', FEMODENE);
 
+  var COZAARCOMP={
+    ratios:{'50/12.5':1,'100/12.5':1,'100/25':1,'25/100':1},
+    display:{'25/100':'100/25'},
+    title:'قرص واحد يوميًا',
+    lines:[['الاستطباب','ارتفاع ضغط الدم (لما لوسارتان لوحده مش كفاية)'],
+           ['الجرعة','قرص واحد مرة يوميًا']],
+    cap:'السقف: 100/25 مجم/يوم',
+    extra:'مش علاج أولي في معظم الحالات · مفعول الضغط بيكتمل بعد 3–4 أسابيع',
+    ref:'منتج مركّب — تركيبة ثابتة (لوسارتان + هيدروكلوروثيازيد).',
+    src:'Cozaar Comp (emc 7783)',
+    url:'https://www.medicines.org.uk/emc/product/7783/smpc',
+    quote:'The usual maintenance dose of Cozaar Comp is one tablet of Cozaar Comp 50 mg/12.5 mg (losartan 50 mg/HCTZ 12.5 mg) once daily.',
+    quote2:'The maximum dose is one tablet of Cozaar Comp 100 mg/25 mg once daily.',
+    quote3:'In general, the antihypertensive effect is attained within three to four weeks after initiation of therapy.'
+  };
+  add('hydrochlorothiazide+losartan|tab', COZAARCOMP);
+
+  var COAPROVEL={
+    ratios:{'150/12.5':1,'300/12.5':1,'300/25':1},
+    title:'قرص واحد يوميًا',
+    lines:[['الاستطباب','ارتفاع ضغط الدم'],
+           ['الجرعة','قرص واحد مرة يوميًا، مع أو من غير أكل']],
+    cap:'السقف: 300/25 مجم/يوم',
+    extra:'الجرعات الأعلى من 300/25 مجم/يوم مش موصى بيها',
+    ref:'منتج مركّب — تركيبة ثابتة (إيربيسارتان + هيدروكلوروثيازيد).',
+    src:'CoAprovel (emc 4112)',
+    url:'https://www.medicines.org.uk/emc/product/4112/smpc',
+    quote:'CoAprovel can be taken once daily, with or without food.',
+    quote2:'Doses higher than 300 mg irbesartan/25 mg hydrochlorothiazide once daily are not recommended.',
+    quote3:'CoAprovel can be taken once daily, with or without food.'
+  };
+  add('hydrochlorothiazide+irbesartan|tab', COAPROVEL);
+
+  var OLMETECPLUS={
+    ratios:{'20/12.5':1,'40/12.5':1,'40/25':1,'20/25':1},
+    title:'قرص واحد يوميًا',
+    lines:[['الاستطباب','ارتفاع ضغط الدم (بعد ما أولميسارتان لوحده مش كفاية)'],
+           ['الجرعة','قرص واحد مرة يوميًا، مع أو من غير أكل']],
+    cap:'السقف: 40/25 مجم/يوم',
+    extra:'ممنوع كعلاج أولي · في القصور الكبدي المتوسط السقف 20 مجم أولميسارتان/يوم',
+    ref:'منتج مركّب — تركيبة ثابتة (أولميسارتان ميدوكسوميل + هيدروكلوروثيازيد).',
+    src:'Olmetec Plus (emc 196)',
+    url:'https://www.medicines.org.uk/emc/product/196/smpc',
+    quote:'Olmetec Plus is administered once daily, with or without food.',
+    quote2:'Olmetec Plus is not for use as initial therapy, but in patients whose blood pressure is not adequately controlled by 20 mg olmesartan medoxomil alone.',
+    quote3:'In patients with moderate hepatic impairment, an initial dose of 10 mg olmesartan medoxomil once daily is recommended and the maximum dose should not exceed 20 mg once daily.'
+  };
+  add('hydrochlorothiazide+olmesartan|tab', OLMETECPLUS);
+
   add('hydrochlorothiazide+valsartan|tab', CODIOVAN);
   add('hydrochlorothiazide+valsartan|caps', CODIOVAN);
 })();
