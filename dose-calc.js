@@ -57,7 +57,7 @@ const DS_CHILD_BLOCK = {
 };
 window.DS_CHILD_BLOCK=Object.assign(window.DS_CHILD_BLOCK||{},DS_CHILD_BLOCK);
 const DS_SYN = {acetaminophen:'paracetamol', albuterol:'salbutamol', acyclovir:'aciclovir', cephalexin:'cefalexin',
-  adrenaline:'epinephrine (adrenaline)', epinephrine:'epinephrine (adrenaline)', methylprednisolone:'prednisolone',
+  adrenaline:'epinephrine (adrenaline)', epinephrine:'epinephrine (adrenaline)', 
   phytonadione:'phytomenadione', 'vitamin k1':'phytomenadione', cotrimoxazole:'sulfamethoxazole + trimethoprim',
   'co-trimoxazole':'sulfamethoxazole + trimethoprim', zinc:'zinc sulfate', cholecalciferol:'colecalciferol',
   'vitamin d3':'colecalciferol', 'vitamin a':'retinol', 'vitamin c':'ascorbic acid', 'vitamin b6':'pyridoxine',
@@ -158,6 +158,11 @@ function dsAdultFor(active){
     if(A[b] && A[b].adult) return A[b].adult;
     if(L[k] && L[k].adult) return L[k].adult;
     if(L[b] && L[b].adult) return L[b].adult;
+    const RV=window.__DS_RV||(window.__DS_RV=(function(){const m={};Object.keys(DS_SYN).forEach(function(k){if(DS_SYN[k]&&!m[DS_SYN[k]])m[DS_SYN[k]]=k;});return m;})());
+    const rb=RV[b];
+    if(rb && L[rb] && L[rb].adult) return L[rb].adult;
+    if(rb && D[rb]) return D[rb];
+    if(rb && F[rb] && F[rb].adult) return F[rb].adult;
   }
   return null;
 }
@@ -3214,7 +3219,35 @@ function dsFormLeakGate(row, html){
     return dsUnderReviewCard(row,'نص المرجع بيتكلم عن شكل تاني غير شكل الصنف ده — مفيش جرعة بتتعرض.','');
   }catch(e){ return html; }
 }
-function dsResultHtml(row, who){ const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
+
+// ===== الدفعة الأولى: cefalexin — ملصق Cephalexin (DailyMed/openFDA) =====
+window.DS_CEFALEXIN={
+  age:'الكبار والمراهقين 15 سنة أو أكبر',
+  big:'250 مجم كل 6 ساعات — أو 500 مجم كل 12 ساعة',
+  cap:'مدة العلاج 7–14 يوم حسب نوع العدوى وشدة الحالة',
+  note:'الملصق مبيذكرش سقف يومي؛ في العدوى الشديدة الجرعة ممكن تتضاعف. القصور الكلوي الشديد (كرياتينين كلييرنس أقل من 30 مل/دقيقة) محتاج تعديل جرعة.',
+  quote:'Adults and patients at least 15 years of age The usual dose is 250 mg every 6 hours, but a dose of 500 mg every 12 hours may be administered ( 2.1 )',
+  src:'ملصق Cephalexin على DailyMed/openFDA',
+  url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02b5cd6f-3df8-43c1-879d-217fcf55231a'
+};
+function dsCefalexinHtml(row){
+  try{
+    const a=String(row&&row.active||'').toLowerCase();
+    if(!/(^|[^a-z])(cefalexin|cephalexin)([^a-z]|$)/.test(a)) return '';
+    const fam=dsItemFamily(row);
+    if(fam!=='oral' && fam!=='liquid' && fam!=='sachet') return '';
+    const C=window.DS_CEFALEXIN;
+    return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div>
+      <div class="ds-dose-big">${esc(C.big)}</div>
+      <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
+      <div class="dg-kv"><span>المدة</span><b>${esc(C.cap)}</b></div>
+      <div class="ds-hint">${esc(C.note)}</div>
+      <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
+      <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح الملصق</a></div>`;
+  }catch(e){ return ''; }
+}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?dsCefalexinHtml(row):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
