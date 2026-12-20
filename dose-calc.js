@@ -3514,7 +3514,35 @@ function dsOxymetaHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
+
+// ===== بوابة الجرعات بالمتر المربع / بالكيلوجرام =====
+const DS_M2_DRUGS=new Set(['cytarabine','cisplatin','carboplatin','oxaliplatin','irinotecan','doxorubicin','epirubicin','daunorubicin','idarubicin','mitoxantrone','paclitaxel','docetaxel','gemcitabine','pemetrexed','etoposide','vincristine','vinblastine','bleomycin','dacarbazine','procarbazine','ifosfamide','cyclophosphamide','melphalan','topotecan','fludarabine','cladribine','azacitidine','decitabine','eribulin','temozolomide','capecitabine','lomustine','carmustine','thioguanine','mercaptopurine','trabectedin','mitomycin','bortezomib','asparaginase','ixabepilone']);
+const DS_KG_DRUGS=new Set(['rituximab','trastuzumab','pertuzumab','nivolumab','pembrolizumab','atezolizumab','ipilimumab','panitumumab','cetuximab','obinutuzumab','ofatumumab','bevacizumab','azathioprine']);
+function dsUnitGate(row, html){
+  try{
+    if(!html) return html;
+    const a=String(row&&row.active||'').toLowerCase();
+    if(a.indexOf('+')>=0) return html;
+    const names=a.split(/[^a-z]+/).filter(Boolean);
+    let unit='';
+    for(const n of names){ if(DS_M2_DRUGS.has(n)){unit='m2';break;} if(DS_KG_DRUGS.has(n)){unit='kg';break;} }
+    if(!unit) return html;
+    const t=String(html);
+    const hasM2=/\d\s*(mg|مجم)\s*\/\s*(m2|m²)/i.test(t);
+    if(unit==='m2' && hasM2) return html;
+    const lm=t.match(/class="ds-src"[\s\S]{0,900}?href="([^"]+)"/);
+    const link=lm?lm[1]:'';
+    const title=unit==='m2' ? 'الجرعة بالمتر المربع — حسب البروتوكول' : 'الجرعة بالمجم/كجم — حسب البروتوكول';
+    const body=unit==='m2'
+      ? 'الدواء ده جرعته بتتحسب على مساحة الجسم (mg/m²) وبتتحدد بالبروتوكول المعتمد. الحاسبة مش بتحسبها من الوزن لوحده — لازم البروتوكول ومساحة الجسم.'
+      : 'الدواء ده جرعته بتتحسب على وزن الجسم (mg/kg) وبتتحدد بالبروتوكول المعتمد. الحاسبة مش بتعرض رقم ثابت ليه.';
+    return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(title)}</div>
+      <div class="empty-state" style="margin-top:6px;">${esc(body)}</div>
+      ${link? `<div class="ds-src">المرجع المستخدم في الصنف ده · <a href="${esc(link)}" target="_blank" rel="noopener">افتح المصدر</a></div>`:''}`;
+  }catch(e){ return html; }
+}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
