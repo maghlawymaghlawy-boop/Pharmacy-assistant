@@ -3408,7 +3408,8 @@ function dsLamotrigineHtml(row){
     return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
       <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">الجرعة حسب الحالة</div>
       ${rows}
-      <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
+      <div class="ds-quote" style="margin-top:8px;font-size:11px;opacity:.8;">${esc(C.alt)}</div>
+  <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
       <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
   }catch(e){ return ''; }
 }
@@ -4019,15 +4020,15 @@ function dsSunHtml(row){try{
 
 
 // ===== paracetamol فموي — SmPC Paracetamol 500 mg Tablets (emc, UK) =====
-window.DS_PARA={big:'500–1000 مجم كل 4–6 ساعات — بحد أقصى 4000 مجم في 24 ساعة',
- warn:'النشرة الأصلية فيها صياغتين للتردد — اتبع تعليمات العلبة والطبيب.',
+window.DS_PARA={big:'قرص أو قرصين (500–1000 مجم) كل 4–6 ساعات — بحد أقصى 4 جرعات و4000 مجم في 24 ساعة',
+ warn:'التردد الحاكم: كل 4–6 ساعات وبحد أقصى 4 جرعات في 24 ساعة.',
  rows:[
-  {k:'الكبار والمسنين و16 سنة وأكبر',q:'16 years and over  One \u2013 Two  Every 3 hours when necessary to a maximum of 8 doses in 24 hours'},
   {k:'تعليمات الجرعة في النشرة',q:'Take every 4 to 6 hours, as required. Do not take more frequently than every 4 hours. Not more than 4 doses should be administered in any 24 hour period.'},
   {k:'أطفال 10–12 سنة',q:'10-12 years  One  Every 4-6 hours when necessary to a maximum of 4 doses in 24 hours'},
   {k:'أطفال 12–15 سنة',q:'12-15 years  One \u2013 One & half  Every 4-6 hours when necessary to a maximum of 4 doses in 24 hours'}
  ],
- note:'ممنوع تاخد أكتر من الجرعة المحددة، وممنوع منتج تاني فيه باراسيتامول معاه. راجع طبيب لو الأعراض كملت أكتر من 3 أيام.',
+ alt:'النشرة الأصلية فيها صياغة تانية للتردد (كل 3 ساعات، 8 جرعات) — سقف 4000 مجم في 24 ساعة هو الحاكم.',
+ note:'ممنوع تاخد أكتر من الجرعة المحددة، وممنوع منتج تاني فيه باراسيتامول معاه. راجع طبيب لو الأعراض كملت أكتر من 3 أيام. ممتد المفعول (665 مجم) ليه جرعة تانية مش الكارت ده.',
  src:'SmPC — Paracetamol 500 mg Tablets (emc, UK)',url:'https://www.medicines.org.uk/emc/product/101491/smpc'};
 function dsParaHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
