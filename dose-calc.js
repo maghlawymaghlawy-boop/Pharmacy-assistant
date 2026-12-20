@@ -3663,7 +3663,53 @@ function dsClindamycinHtml(row){try{
   <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+
+// ===== fusidic acid كريم/مرهم للجلد — SmPC Fucidin 20 mg/g cream (emc, UK) =====
+window.DS_FUSIDIC={rows:[
+  {k:'جرح مكشوف (من غير تغطية)',q:'Uncovered lesions - apply gently three or four times daily.'},
+  {k:'جرح مغطى',q:'Covered lesions - less frequent applications may be adequate.'}
+ ],
+ note:'للاستخدام على الجلد بس. الاستخدام الطويل أو المتكرر ممكن يزود مقاومة البكتيريا وحساسية الجلد. ممنوع قريب من العين.',
+ src:'SmPC — Fucidin 20 mg/g Cream (fusidic acid) (emc, UK)',url:'https://www.medicines.org.uk/emc/product/5510/smpc'};
+function dsFusidicHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])fusidic([^a-z]|$)/.test(a)) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+ if(/eye|ophthalm|عين/i.test(nm)) return '';
+ if(!/cream|ointment|كريم|مرهم|gel|جل/i.test(nm)) return '';
+ const C=window.DS_FUSIDIC;
+ const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+   <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
+   <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
+ return `<div class="ds-dose-big" style="font-size:17px;">طريقة الاستخدام</div>${rows}
+  <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
+  <div class="ds-src">طريقة الاستخدام منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+// ===== atomoxetine كبسولات — SmPC Atomoxetine 10 mg (emc, UK) =====
+window.DS_ATOMOXETINE={warn:'الجرعة بتتحدد بالوزن وتتظبط تدريجيًا — مش رقم واحد.',
+ rows:[
+  {k:'البداية (أقل من 70 كجم)',q:'Atomoxetine should be initiated at a total daily dose of approximately 0.5 mg/kg.'},
+  {k:'جرعة الاستمرار (أقل من 70 كجم)',q:'The recommended maintenance dose is approximately 1.2 mg/kg/day'},
+  {k:'البداية (أكبر من 70 كجم والكبار)',q:'Atomoxetine should be initiated at a total daily dose of 40 mg.'},
+  {k:'جرعة الاستمرار (أكبر من 70 كجم)',q:'The recommended maintenance dose is 80 mg. No additional benefit has been demonstrated for doses higher than 80 mg. The maximum recommended total daily dose is 100 mg.'}
+ ],
+ note:'الجرعة الأولية تفضل 7 أيام على الأقل قبل الزيادة. ممكن تتاخد مرة واحدة الصبح أو مقسومة مرتين.',
+ src:'SmPC — Atomoxetine 10 mg hard capsules (emc, UK)',url:'https://www.medicines.org.uk/emc/product/100466/smpc'};
+function dsAtomoxetineHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])atomoxetine([^a-z]|$)/.test(a)) return '';
+ if(dsItemFamily(row)!=='oral') return '';
+ const C=window.DS_ATOMOXETINE;
+ const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+   <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
+   <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
+ return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
+  <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">الجرعة حسب الوزن والمرحلة</div>${rows}
+  <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
+  <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
