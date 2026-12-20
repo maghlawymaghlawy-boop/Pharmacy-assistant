@@ -4889,7 +4889,7 @@ function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[
 // ===== باراسيتامول سائل (شراب/معلق/نقط) — كارت محسوب على تركيز الصنف =====
 window.DS_PARA_LIQ={
  q:'| Child\u0027s Age | How Much | How often (in 24 hours) |\n| 3 – 6 months | One 2.5 mL spoonful (small end) | 4 times |\n| 6 – 24 months | One 5 mL spoonful (large end) | 4 times |\n| 2 – 4 years | One 5.0 mL spoonful (large end) and one 2.5 mL spoonful (small end) | 4 times |\n| 4 – 8 years | Two 5 mL spoonfuls (large end) | 4 times |\n| 8 – 10 years | Three 5 mL spoonfuls (large end) | 4 times |\n| 10 - 12 years | Four 5 mL spoonfuls (large end) | 4 times |\n• Do not give more than 4 doses in any 24 hour period • Leave at least 4 hours between doses • Do not give this medicine to your child for more than 3 days without speaking to your doctor or pharmacist',
- src:'SmPC — Paracetamol 120 mg/5 ml Oral Suspension — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/6693/smpc'};
+ rows:[["Child's Age","How Much","How often (in 24 hours)"],["3 – 6 months","One 2.5 mL spoonful (small end)","4 times"],["6 – 24 months","One 5 mL spoonful (large end)","4 times"],["2 – 4 years","One 5.0 mL spoonful (large end) and one 2.5 mL spoonful (small end)","4 times"],["4 – 8 years","Two 5 mL spoonfuls (large end)","4 times"],["8 – 10 years","Three 5 mL spoonfuls (large end)","4 times"],["10 - 12 years","Four 5 mL spoonfuls (large end)","4 times"]], bullets:["Do not give more than 4 doses in any 24 hour period","Leave at least 4 hours between doses","Do not give this medicine to your child for more than 3 days without speaking to your doctor or pharmacist"], src:'SmPC — Paracetamol 120 mg/5 ml Oral Suspension — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/6693/smpc'};
 function dsParaLiquidHtml(row){
  try{
   const a=String(row&&row.active||'').toLowerCase();
@@ -4913,11 +4913,17 @@ function dsParaLiquidHtml(row){
   const child=bands.map(b=>`<div class="dg-kv"><span>${esc(b[1])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(String(ml(b[0])))} مل (${esc(String(b[0]))} مجم)</b></div>`).join('');
   const isChild=(typeof DS!=='undefined' && DS.mode==='child');
   if(isChild){
-   return `<!--DSF--><div class="ds-dose-big" style="font-size:17px;">باراسيتامول شراب/نقط للأطفال — خافض حرارة ومسكن</div>
+   return `<!--DSF--><style>.ds-quote td,.ds-quote th{border:1px solid #cfd8d4;padding:3px 5px;text-align:left;}</style><div class="ds-dose-big" style="font-size:17px;">باراسيتامول شراب/نقط للأطفال — خافض حرارة ومسكن</div>
   <div class="ds-dose-big">من 3 شهور لـ12 سنة: جرعة واحدة كل 4–6 ساعات — وأقصى 4 جرعات في 24 ساعة</div>
   <div class="ds-dose-sub">المل محسوب على تركيز الصنف ده (${esc(String(conc))} مجم/مل) — مش منقول من نشرة تركيز تاني</div>
   ${child}
-  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+  <div class="ds-quote" style="margin-top:8px;">
+   <div style="margin-bottom:4px;">جدول المصدر — زي ما هو:</div>
+   <table dir="ltr" style="width:100%;border-collapse:collapse;font-size:11.5px;unicode-bidi:isolate;">
+    ${C.rows.map((r,ri)=>`<tr>${r.map(c=>`<t${ri?'d':'h'}>${esc(c)}</t${ri?'d':'h'}>`).join('')}</tr>`).join('')}
+   </table>
+   ${C.bullets.map(b=>`<div style="margin-top:3px;">• ${esc(b)}</div>`).join('')}
+  </div>
   <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
   ${(Math.abs(conc-24)>0.01)?`<div class="ds-hint" style="margin-top:4px;">${esc('مليترات جدول المصدر دي لمنتج 120 مجم/5 مل (24 مجم/مل) — العمود اللي فوق محسوب على تركيز الصنف ده ('+String(conc)+' مجم/مل).')}</div>`:''}
   <div class="ds-hint" style="margin-top:6px;">${esc('ممنوع لأقل من شهرين. من 2 لـ3 شهور: 2.5 مل (60 مجم) بشرط الوزن أكتر من 4 كجم والولادة بعد 37 أسبوع، وبحد أقصى جرعتين وبعدها لازم طبيب. سيب 4 ساعات على الأقل بين الجرعات، وماتديش أكتر من 3 أيام من غير استشارة، وماتجمعش مع أي حاجة تانية فيها باراسيتامول.')}</div>`;
