@@ -4890,8 +4890,8 @@ function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[
 window.DS_PREGAB={
  q:'Pregabalin treatment can be started at a dose of 150 mg per day given as two or three divided doses. Based on individual patient response and tolerability, the dose may be increased to 300 mg per day after an interval of 3 to 7 days, and if needed, to a maximum dose of 600 mg per day after an additional 7-day interval.',
  q2:'Pregabalin is eliminated from the systemic circulation primarily by renal excretion as unchanged drug. As pregabalin clearance is directly proportional to creatinine clearance (see section 5.2), dose reduction in patients with compromised renal function must be individualised according to creatinine clearance (CLcr)',
- src:'SmPC — Lyrica 75 mg hard capsules — emc, UK (مرجع دولي)',
- url:'https://www.medicines.org.uk/emc/product/10302/smpc'};
+ src:'نشرة Lyrica (بريجابالين) — Viatris Egypt (مصر)',
+ url:'https://www.viatrisconnect-eg.com/-/media/Project/Common/ViatrisConnectEG/Viatris-Medicine/PDF/LYRICA.crdownload?hash=5DCCADF98B09469D523CD4A25738AF38&rev=9d6c2da9e9bd47fcbbd262a9ac68f353'};
 function dsPregabalinHtml(row){
  try{
   const a=String(row&&row.active||'').toLowerCase().trim();
@@ -4911,6 +4911,7 @@ function dsPregabalinHtml(row){
   const head=`<!--DSF--><div class="ds-dose-big" style="font-size:17px;">بريجابالين — ألم الأعصاب (كبار) — ${esc(liquid?'محلول/شراب':(U==='قرص'?'أقراص':'كبسولات'))}</div>`;
   const tail=`  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
   <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-ref" style="font-size:11px;">مرجع دولي للمقارنة: SmPC Lyrica — <a href="https://www.medicines.org.uk/emc/product/10302/smpc" target="_blank" rel="noopener">emc, UK</a></div>
   <div class="ds-hint" style="margin-top:6px;">${esc('الجرعة لازم تتقلل لو وظائف الكلى ضعيفة — التعديل بيكون حسب تصفية الكرياتينين (نفس النشرة):')}</div>
   <div class="ds-quote">${esc(C.q2)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc('ممنوع الوقوف المفاجئ: التوقف تدريجي على أسبوع على الأقل لو الجرعة 150–300 مجم/يوم، و3 أسابيع لو 600 مجم/يوم. الكارت ده لجدول ألم الأعصاب؛ الصرع والقلق لهم جداول زيادة مختلفة — راجع النشرة.')}</div>`;
@@ -5521,11 +5522,20 @@ window.DS_CHILD_RDA={
  'biotin':{ar:'بيوتين',unit:'ميكروجرام',bands:[['من الولادة لـ6 شهور','5',0,6],['7–12 شهر','6',6,12],['1–3 سنين','8',12,36],['4–8 سنين','12',36,96],['9–13 سنة','20',96,156]],
   en:[['Birth to 6 months','5 mcg'],['Infants 7–12 months','6 mcg'],['Children 1–3 years','8 mcg'],['Children 4–8 years','12 mcg'],['Children 9–13 years','20 mcg']],
   src:'NIH Office of Dietary Supplements — Biotin (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Biotin-Consumer/'},
+ 'folic acid':{ar:'حمض الفوليك',unit:'ميكروجرام DFE',bands:[['من الولادة لـ6 شهور','65',0,6],['7–12 شهر','80',6,12],['1–3 سنين','150',12,36],['4–8 سنين','200',36,96],['9–13 سنة','300',96,156]],
+  en:[['Birth to 6 months','65 mcg DFE'],['Infants 7–12 months','80 mcg DFE'],['Children 1–3 years','150 mcg DFE'],['Children 4–8 years','200 mcg DFE'],['Children 9–13 years','300 mcg DFE']],
+  src:'NIH Office of Dietary Supplements — Folate (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Folate-Consumer/'},
+ 'vitamin b12':{ar:'فيتامين ب12',unit:'ميكروجرام',bands:[['من الولادة لـ6 شهور','0.4',0,6],['7–12 شهر','0.5',6,12],['1–3 سنين','0.9',12,36],['4–8 سنين','1.2',36,96],['9–13 سنة','1.8',96,156]],
+  en:[['Birth to 6 months','0.4 mcg'],['Infants 7–12 months','0.5 mcg'],['Children 1–3 years','0.9 mcg'],['Children 4–8 years','1.2 mcg'],['Children 9–13 years','1.8 mcg']],
+  src:'NIH Office of Dietary Supplements — Vitamin B12 (fact sheet)',url:'https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/'},
+ 'magnesium':{ar:'ماغنيسيوم',unit:'مجم',bands:[['من الولادة لـ6 شهور','30',0,6],['7–12 شهر','75',6,12],['1–3 سنين','80',12,36],['4–8 سنين','130',36,96],['9–13 سنة','240',96,156]],
+  en:[['Birth to 6 months','30 mg'],['Infants 7–12 months','75 mg'],['Children 1–3 years','80 mg'],['Children 4–8 years','130 mg'],['Children 9–13 years','240 mg']],
+  src:'NIH Office of Dietary Supplements — Magnesium (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Magnesium-Consumer/'},
  'vitamin a':{ar:'فيتامين أ',unit:'ميكروجرام RAE',bands:[['من الولادة لـ6 شهور','400',0,6],['7–12 شهر','500',6,12],['1–3 سنين','300',12,36],['4–8 سنين','400',36,96],['9–13 سنة','600',96,156]],
   en:[['Birth to 6 months','400 mcg RAE'],['Infants 7–12 months','500 mcg RAE'],['Children 1–3 years','300 mcg RAE'],['Children 4–8 years','400 mcg RAE'],['Children 9–13 years','600 mcg RAE']],
   src:'NIH Office of Dietary Supplements — Vitamin A (fact sheet)',url:'https://ods.od.nih.gov/factsheets/VitaminA-Consumer/'}
 };
-window.DS_RDA_ALIAS={'ascorbic acid':'vitamin c','ferrous sulfate':'iron','ferrous fumarate':'iron','ferrous gluconate':'iron','iron polysaccharide':'iron','cholecalciferol':'vitamin d3','vitamin d':'vitamin d3','retinol':'vitamin a','vitamin a palmitate':'vitamin a','zinc sulfate':'zinc','zinc gluconate':'zinc','calcium carbonate':'calcium','calcium citrate':'calcium','d-biotin':'biotin'};
+window.DS_RDA_ALIAS={'ascorbic acid':'vitamin c','folate':'folic acid','vitamin b9':'folic acid','folic acid bp':'folic acid','cyanocobalamin':'vitamin b12','mecobalamin':'vitamin b12','hydroxocobalamin':'vitamin b12','magnesium oxide':'magnesium','magnesium sulfate':'magnesium','magnesium hydroxide':'magnesium','magnesium citrate':'magnesium','ferrous sulfate':'iron','ferrous fumarate':'iron','ferrous gluconate':'iron','iron polysaccharide':'iron','cholecalciferol':'vitamin d3','vitamin d':'vitamin d3','retinol':'vitamin a','vitamin a palmitate':'vitamin a','zinc sulfate':'zinc','zinc gluconate':'zinc','calcium carbonate':'calcium','calcium citrate':'calcium','d-biotin':'biotin'};
 function dsChildRdaKey(row){
  try{
   const a=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
