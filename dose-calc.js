@@ -393,6 +393,11 @@ function dsRender(){
         <label>وحدة السن<select id="dsAgeUnit"><option value="year"${DS.ageUnit==='year'?' selected':''}>سنة</option><option value="month"${DS.ageUnit==='month'?' selected':''}>شهر</option></select></label>
       </div>
       <div class="ds-hint">الوزن المكتوب يدويًا هو الأساس. لو كتبت السن بس: الوزن = 2 × (السن + 4) — تقديري (APLS) للأعمار 1–10 سنة.</div>`:''}
+      ${(DS.mode!=='child' && dsAgeNeeded(row))? `
+      <div class="ds-inputs">
+        <label>السن (لتحديد الاحتياج اليومي)<input id="dsAge" type="number" inputmode="decimal" min="0" step="1" value="${esc(DS.age)}" placeholder="مثال 30"></label>
+        <label>وحدة السن<select id="dsAgeUnit"><option value="year"${DS.ageUnit==='year'?' selected':''}>سنة</option><option value="month"${DS.ageUnit==='month'?' selected':''}>شهر</option></select></label>
+      </div>`:''}
     </div>
     <div class="card" id="dsResult">${dsResultHtml(row, who)}</div>`:''}
     ${dgFoot()}
@@ -3210,6 +3215,15 @@ function dsFormLeakGate(row, html){
 }
 function dsResultHtml(row, who){ const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
+function dsAgeNeeded(row){
+  try{
+    const a=String(row&&row.active||'');
+    if(a.indexOf('+')>=0) return true;
+    const k=String(row&&row.en||'').toLowerCase().replace(/\s+/g,' ').trim();
+    if(window.SUPP_DOSE && window.SUPP_DOSE[k]) return true;
+    return false;
+  }catch(e){ return false; }
+}
 function dsItemFamily(row){
   const f=String(row&&row.form||''), n=String(row&&row.en||'').toLowerCase(), t=f+' '+n;
   if(/nebuli|nebulis|respirator solution|unit dose vial/i.test(t)) return 'neb';
