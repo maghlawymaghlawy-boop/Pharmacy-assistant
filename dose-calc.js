@@ -5575,6 +5575,8 @@ function dsChildRdaKey(row){
 function dsChildRdaHtml(row){
  try{
   const k=dsChildRdaKey(row); if(!k) return '';
+  const _nm=String(row&&row.form||'')+' '+String(row&&row.en||'');
+  if(/فيال|أمبول|امبول|حقن|\bvial\b|ampoule|\bamp\b|injection|\bi\.v\b|\bi\.m\b|infusion|eye drop|ear drop|نقط عين|نقط أنف|nasal|كريم|مرهم|\bجل\b|lotion|cream|ointment|\bgel\b|لبوس|تحاميل|suppositor|بخاخ|spray|غسول|محلول للاستخدام الخارجي/i.test(_nm)) return '';
   const D=window.DS_CHILD_RDA[k];
   let am=null; try{ am=(typeof dsAgeMonths==='function')?dsAgeMonths():null; }catch(e){}
   let hit=-1;
