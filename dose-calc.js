@@ -4123,7 +4123,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5695,6 +5695,27 @@ function dsVerapamilIrHtml(row){try{
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
  <div class="ds-hint" style="margin-top:6px;">${esc('الجرعة بتتظبط لكل مريض لوحده حسب شدة الحالة. ماتوقفش الدواء فجأة بعد استخدام طويل — لازم تقليل تدريجي.')}</div>`;
+}catch(e){ return ''; }}
+
+window.DS_LEVO={
+ q:'Patients under 50 years age: Initially 100 micrograms daily, preferably taken before breakfast or the first meal of the day. Adjust at three to four week intervals by 50 micrograms until normal metabolism is steadily maintained. The final daily dose may be up to 100 to 200 micrograms. … Patients over 50 years age: a. Without cardiac disease: Initially, it is not advisable to exceed 50 micrograms daily. … the daily dose may be increased by 50 micrograms at intervals of every 3-4 weeks … The final daily dose may be up to 50 to 200 micrograms. b. With cardiac disease: Where there is cardiac disease, 25 micrograms daily or 50 micrograms on alternate days is more suitable. … the daily dose may be increased by 25 micrograms at intervals of every 4 weeks … The final daily dose may be up to 50 to 200 micrograms.',
+ src:'SmPC — Eltroxin 50 microgram tablets (levothyroxine sodium) — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/434/smpc'};
+function dsLevothyroxineHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])levothyroxine([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ if(/amp|vial|أمبول|فيال|حقن|susp|syrup|شراب|محلول|قطرة|drops/.test(all)) return '';
+ if(!/tab|قرص|أقراص/.test(all)) return '';
+ const C=window.DS_LEVO;
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ليفوثيروكسين أقراص (كبار) — قصور الغدة الدرقية</div>
+ <div class="ds-dose-big">الجرعة حسب السن وحالة القلب — من 25 لـ100 ميكروجرام كبداية (شوف الصفوف تحت)</div>
+ <div class="ds-dose-sub">أقل من 50 سنة: 100 ميكروجرام مرة واحدة في اليوم — وتتظبط كل 3–4 أسابيع بزيادة 50 ميكروجرام · الجرعة النهائية 100–200<br>فوق 50 سنة بدون مرض قلب: ما تتعداش 50 ميكروجرام في البداية — تزيد 50 كل 3–4 أسابيع · النهائية 50–200<br>فوق 50 سنة مع مرض قلب: 25 ميكروجرام في اليوم أو 50 ميكروجرام يوم بعد يوم — تزيد 25 كل 4 أسابيع · النهائية 50–200<br>كبار السن: نفس قواعد فوق 50 سنة</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+ <div class="ds-hint" style="margin-top:6px;">${esc('قبل الفطار أو أول وجبة في اليوم، على معدة فاضية. لازم متابعة بـTSH وتظبيط الجرعة بالتدريج — الزيادة السريعة خطر لو فيه مرض قلب. جرعة الأطفال بتتحسب بالمتر المربع — راجع النشرة أو الطبيب.')}</div>`;
 }catch(e){ return ''; }}
 
 window.DS_PIRA={
