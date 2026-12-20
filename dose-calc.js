@@ -3858,7 +3858,7 @@ function dsNaClNasalHtml(row){try{
   <div class="ds-dose-big">${esc(C.big)}</div>
   <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-quote">${esc(C.quote2)}</div>
-  <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(noteTxt)}</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
@@ -4021,7 +4021,10 @@ function dsSunHtml(row){try{
 
 // ===== paracetamol فموي — SmPC Paracetamol 500 mg Tablets (emc, UK) =====
 window.DS_PARA={big:'قرص أو قرصين (500–1000 مجم) كل 4–6 ساعات — بحد أقصى 4 جرعات و4000 مجم في 24 ساعة',
- bigLiquid:'500–1000 مجم كل 4–6 ساعات — بحد أقصى 4 جرعات و4000 مجم في 24 ساعة (الكمية بالمل حسب تركيز المستحضر)',
+ bigLiquid:'500–1000 مجم كل 4–6 ساعات — بحد أقصى 4 جرعات و4000 مجم في 24 ساعة',
+ unitLiquid:'عدد الأكياس حسب تركيز الكيس',
+ unitSyrup:'الكمية بالمل حسب تركيز الشراب',
+ unitDrops:'عدد النقط حسب تركيز المستحضر',
  warn:'التردد الحاكم: كل 4–6 ساعات وبحد أقصى 4 جرعات في 24 ساعة.',
  rows:[
   {k:'تعليمات الجرعة في النشرة',q:'Take every 4 to 6 hours, as required. Do not take more frequently than every 4 hours. Not more than 4 doses should be administered in any 24 hour period.'},
@@ -4047,7 +4050,7 @@ function dsParaHtml(row){try{
    <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
  return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
   <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">جرعة الباراسيتامول الفموي</div>
-  <div class="ds-dose-big" style="font-size:17px;">${esc(solid?C.big:C.bigLiquid)}</div>${rows}
+  <div class="ds-dose-big" style="font-size:17px;">${esc(solid?C.big:(C.bigLiquid+' ('+(/sachet|أكياس|اكياس|كيس|gran/i.test(nm)?C.unitLiquid:(/drop|نقط|قطرة/i.test(nm)?C.unitDrops:C.unitSyrup))+')'))}</div>${rows}
   <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
   <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
@@ -4065,8 +4068,13 @@ function dsParaErHtml(row){try{
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
  if(!/665|650|joint|ext|prolong|retard|modified|\bmr\b|\ber\b|\bsr\b|s\.r|x\.r/i.test(nm)) return '';
  const C=window.DS_PARA_ER;
+ const sm=String(row&&row.strength||'').match(/(\d{3,4})(?:\s*(?:mg|مجم))?/i);
+ const st=sm?parseInt(sm[1],10):665;
+ const tot=6*st;
+ const bigTxt='قرصين 3 مرات يوميًا، بفاصل 6 ساعات على الأقل — أقصى 6 أقراص ('+tot+' مجم) في 24 ساعة';
+ const noteTxt=C.note+' إجمالي المجم محسوب من تركيز الصنف ده ('+st+' مجم × 6 أقراص)، مش منقول من نشرة تركيز تاني.';
  return `<div class="ds-dose-big" style="font-size:17px;">باراسيتامول ممتد المفعول</div>
-  <div class="ds-dose-big" style="font-size:17px;">${esc(C.big)}</div>
+  <div class="ds-dose-big" style="font-size:17px;">${esc(bigTxt)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
