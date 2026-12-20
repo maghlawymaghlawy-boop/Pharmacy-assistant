@@ -4886,6 +4886,59 @@ function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[
     else if(D.unify.has(key)) c.active=D.unify.get(key);
   }catch(e){}
   return c; }
+// ===== بريجابالين (كبسولات / محلول فموي) — كارت ألم الأعصاب للكبار =====
+window.DS_PREGAB={
+ q:'Pregabalin treatment can be started at a dose of 150 mg per day given as two or three divided doses. Based on individual patient response and tolerability, the dose may be increased to 300 mg per day after an interval of 3 to 7 days, and if needed, to a maximum dose of 600 mg per day after an additional 7-day interval.',
+ q2:'Pregabalin is eliminated from the systemic circulation primarily by renal excretion as unchanged drug. As pregabalin clearance is directly proportional to creatinine clearance (see section 5.2), dose reduction in patients with compromised renal function must be individualised according to creatinine clearance (CLcr)',
+ src:'SmPC — Lyrica 75 mg hard capsules — emc, UK (مرجع دولي)',
+ url:'https://www.medicines.org.uk/emc/product/10302/smpc'};
+function dsPregabalinHtml(row){
+ try{
+  const a=String(row&&row.active||'').toLowerCase().trim();
+  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+  if(!/(^|[^a-z])pregabalin([^a-z]|$)/.test(a)) return '';
+  if(a.length>26) return '';
+  const form=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+form+' '+String(row&&row.strength||'');
+  const solid=/كبسول|كپسول|capsul|\bcap\b|caps?\s*\d|\btab\b|tablet|أقراص|اقراص|\bقرص\b/i.test(nm);
+  const liquid=/شراب|معلق|محلول فموي|oral\s*sol|syrup|susp/i.test(nm);
+  if(!solid&&!liquid) return '';
+  const C=window.DS_PREGAB;
+  const st=String(row&&row.strength||'')+' '+String(row&&row.en||'');
+  const U=(solid && !/كبسول|كپسول|capsul|\bcap\b|caps?\s*\d/i.test(nm))?'قرص':'كبسولة';
+  const head=`<!--DSF--><div class="ds-dose-big" style="font-size:17px;">بريجابالين — ألم الأعصاب (كبار) — ${esc(liquid?'محلول/شراب':(U==='قرص'?'أقراص':'كبسولات'))}</div>`;
+  const tail=`  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('الجرعة لازم تتقلل لو وظائف الكلى ضعيفة — التعديل بيكون حسب تصفية الكرياتينين (نفس النشرة):')}</div>
+  <div class="ds-quote">${esc(C.q2)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('ممنوع الوقوف المفاجئ: التوقف تدريجي على أسبوع على الأقل لو الجرعة 150–300 مجم/يوم، و3 أسابيع لو 600 مجم/يوم. الكارت ده لجدول ألم الأعصاب؛ الصرع والقلق لهم جداول زيادة مختلفة — راجع النشرة.')}</div>`;
+  if(liquid){
+   let conc=0;
+   let m=st.match(/(\d{2,3})\s*(?:mg|مجم)\s*\/\s*(\d(?:\.\d)?)\s*(?:ml|مل)/i); if(m) conc=parseFloat(m[1])/parseFloat(m[2]);
+   if(!conc){ m=st.match(/(\d{2,3})\s*(?:mg|مجم)\s*\/\s*ml/i); if(m) conc=parseFloat(m[1]); }
+   if(!conc) return dsUnderReviewCard(row,'تركيز الشراب/المحلول مش مسجل بشكل واضح (مجم/مل) — محتاج التركيز من العلبة قبل حساب المل.','');
+   const ml=(x)=>Math.round((x/conc)*10)/10;
+   const lo=ml(150), hi=ml(600);
+   return `${head}
+  <div class="ds-dose-big">${esc(String(lo))} مل في اليوم (150 مجم)</div>
+  <div class="ds-dose-sub">${esc(String(ml(75)))} مل مرتين يوميًا · تزيد لـ${esc(String(ml(300)))} مل (300 مجم) بعد 3–7 أيام · أقصى ${esc(String(hi))} مل (600 مجم) في اليوم — المل محسوب على تركيز الصنف ده (${esc(String(conc))} مجم/مل) · محسوب</div>
+${tail}`;
+  }
+  const mgm=st.match(/(\d{2,3})\s*(?:mg|مجم)/i);
+  const mg=mgm?parseFloat(mgm[1]):0;
+  if(!mg) return dsUnderReviewCard(row,'تركيز الكبسولة مش مسجل بشكل واضح (مجم) — محتاج التركيز من العلبة.','');
+  const nS=150/mg, nM=600/mg;
+  const whole=(Math.abs(nS-Math.round(nS))<0.001)&&nS>=1;
+  const big=whole?`${Math.round(nS)} ${U} في اليوم (150 مجم/يوم)`:'150 مجم في اليوم';
+  const sub=whole
+    ?`مقسمة على جرعتين (كل 12 ساعة) أو 3 جرعات · تزيد لـ300 مجم/يوم بعد 3–7 أيام · أقصى 600 مجم/يوم = ${Math.round(nM)} ${U} — عدد الوحدات محسوب على تركيز ${U} (${esc(String(mg))} مجم)`
+    :`مقسمة على جرعتين أو 3 جرعات · تزيد لـ300 مجم/يوم بعد 3–7 أيام · أقصى 600 مجم/يوم — ${U} دي تركيزها أعلى من جرعة البداية، فمحتاج تركيز أصغر (زي 75 أو 50 مجم) للبداية؛ عشان كده العدد بالوحدات مش محسوب`;
+  return `${head}
+  <div class="ds-dose-big">${esc(big)}</div>
+  <div class="ds-dose-sub">${esc(sub)}</div>
+${tail}`;
+ }catch(e){ return ''; }
+}
+
 // ===== باراسيتامول سائل (شراب/معلق/نقط) — كارت محسوب على تركيز الصنف =====
 window.DS_PARA_LIQ={
  q:'| Child\u0027s Age | How Much | How often (in 24 hours) |\n| 3 – 6 months | One 2.5 mL spoonful (small end) | 4 times |\n| 6 – 24 months | One 5 mL spoonful (large end) | 4 times |\n| 2 – 4 years | One 5.0 mL spoonful (large end) and one 2.5 mL spoonful (small end) | 4 times |\n| 4 – 8 years | Two 5 mL spoonfuls (large end) | 4 times |\n| 8 – 10 years | Three 5 mL spoonfuls (large end) | 4 times |\n| 10 - 12 years | Four 5 mL spoonfuls (large end) | 4 times |\n• Do not give more than 4 doses in any 24 hour period • Leave at least 4 hours between doses • Do not give this medicine to your child for more than 3 days without speaking to your doctor or pharmacist',
@@ -4974,6 +5027,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
+  try{ const _pg=dsPregabalinHtml(r); if(_pg) return _pg; }catch(e){}
   try{ const _pl=dsParaLiquidHtml(r); if(_pl) return _pl; }catch(e){}
   const _core=_dsResultHtmlCore(r,who); let h=(String(_core).indexOf('<!--DSF-->')>=0)?_core:dsOralFormGate(r,_core); h=dsOddFormGate(r,h);
   try{ const H=String(h||'');
