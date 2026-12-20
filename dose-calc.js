@@ -4905,6 +4905,9 @@ function dsPregabalinHtml(row){
   const C=window.DS_PREGAB;
   const st=String(row&&row.strength||'')+' '+String(row&&row.en||'');
   const U=(solid && !/كبسول|كپسول|capsul|\bcap\b|caps?\s*\d/i.test(nm))?'قرص':'كبسولة';
+  const UD=(U==='قرص')?'القرص':'الكبسولة';
+  const PU=(U==='قرص')?'أقراص':'كبسولات';
+  const cnt=(n)=>(n>=3?PU:U);
   const head=`<!--DSF--><div class="ds-dose-big" style="font-size:17px;">بريجابالين — ألم الأعصاب (كبار) — ${esc(liquid?'محلول/شراب':(U==='قرص'?'أقراص':'كبسولات'))}</div>`;
   const tail=`  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
   <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
@@ -4928,10 +4931,10 @@ ${tail}`;
   if(!mg) return dsUnderReviewCard(row,'تركيز الكبسولة مش مسجل بشكل واضح (مجم) — محتاج التركيز من العلبة.','');
   const nS=150/mg, nM=600/mg;
   const whole=(Math.abs(nS-Math.round(nS))<0.001)&&nS>=1;
-  const big=whole?`${Math.round(nS)} ${U} في اليوم (150 مجم/يوم)`:'150 مجم في اليوم';
+  const big=whole?`${Math.round(nS)} ${cnt(Math.round(nS))} في اليوم (150 مجم/يوم)`:'150 مجم في اليوم';
   const sub=whole
-    ?`مقسمة على جرعتين (كل 12 ساعة) أو 3 جرعات · تزيد لـ300 مجم/يوم بعد 3–7 أيام · أقصى 600 مجم/يوم = ${Math.round(nM)} ${U} — عدد الوحدات محسوب على تركيز ${U} (${esc(String(mg))} مجم)`
-    :`مقسمة على جرعتين أو 3 جرعات · تزيد لـ300 مجم/يوم بعد 3–7 أيام · أقصى 600 مجم/يوم — ${U} دي تركيزها أعلى من جرعة البداية، فمحتاج تركيز أصغر (زي 75 أو 50 مجم) للبداية؛ عشان كده العدد بالوحدات مش محسوب`;
+    ?`مقسمة على جرعتين (كل 12 ساعة) أو 3 جرعات · تزيد لـ300 مجم/يوم بعد 3–7 أيام · أقصى 600 مجم/يوم = ${Math.round(nM)} ${cnt(Math.round(nM))} — عدد الوحدات محسوب على تركيز ${UD} (${esc(String(mg))} مجم)`
+    :`مقسمة على جرعتين أو 3 جرعات · تزيد لـ300 مجم/يوم بعد 3–7 أيام · أقصى 600 مجم/يوم — ${UD} دي تركيزها أعلى من جرعة البداية، فمحتاج تركيز أصغر (زي 75 أو 50 مجم) للبداية؛ عشان كده العدد بالوحدات مش محسوب`;
   return `${head}
   <div class="ds-dose-big">${esc(big)}</div>
   <div class="ds-dose-sub">${esc(sub)}</div>
