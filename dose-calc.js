@@ -59,13 +59,13 @@ window.DS_CHILD_BLOCK=Object.assign(window.DS_CHILD_BLOCK||{},DS_CHILD_BLOCK);
 const DS_SYN = {acetaminophen:'paracetamol', albuterol:'salbutamol', acyclovir:'aciclovir', cephalexin:'cefalexin',
   adrenaline:'epinephrine (adrenaline)', epinephrine:'epinephrine (adrenaline)', 
   phytonadione:'phytomenadione', 'vitamin k1':'phytomenadione', cotrimoxazole:'sulfamethoxazole + trimethoprim',
-  'co-trimoxazole':'sulfamethoxazole + trimethoprim', zinc:'zinc sulfate', cholecalciferol:'colecalciferol',
+  'co-trimoxazole':'sulfamethoxazole + trimethoprim',  cholecalciferol:'colecalciferol',
   'vitamin d3':'colecalciferol', 'vitamin a':'retinol', 'vitamin c':'ascorbic acid', 'vitamin b6':'pyridoxine',
-  'vitamin b1':'thiamin','b1':'thiamin','thiamine':'thiamin','thiamin':'thiamin', 'vitamin b2':'riboflavin','b2':'riboflavin','riboflavin':'riboflavin', 'vitamin b3':'niacin','b3':'niacin', 'vitamin b5':'pantothenic acid','b5':'pantothenic acid','pantothenic':'pantothenic acid', 'vitamin b7':'biotin','b7':'biotin', 'vitamin k':'vitamin k','vitamin k1':'vitamin k','vitamin k2':'vitamin k','phylloquinone':'vitamin k','phytonadione':'vitamin k', 'choline':'choline','manganese':'manganese','chromium':'chromium','molybdenum':'molybdenum', 'potassium':'potassium','phosphorus':'phosphorus','phosphate':'phosphorus','fluoride':'fluoride', chlorpheniramine:'chlorphenamine', chlorphenamine:'chlorphenamine', phenobarbitone:'phenobarbital', phenobarbitol:'phenobarbital', 'phenobarbitone sodium':'phenobarbital', frusemide:'furosemide', frusemide:'furosemide', lignocaine:'lidocaine', pethidine:'meperidine', rifampicin:'rifampicin', salbutamol:'salbutamol', beclomethasone:'beclometasone', oestradiol:'estradiol', amoxycillin:'amoxicillin', ampicilline:'ampicillin', erythromycine:'erythromycin',
+  'vitamin b1':'thiamin','b1':'thiamin','thiamine':'thiamin','thiamin':'thiamin', 'vitamin b2':'riboflavin','b2':'riboflavin','riboflavin':'riboflavin', 'b3':'niacin', 'vitamin b5':'pantothenic acid','b5':'pantothenic acid','pantothenic':'pantothenic acid', 'vitamin b7':'biotin','b7':'biotin', 'vitamin k':'vitamin k','phylloquinone':'vitamin k', 'choline':'choline','manganese':'manganese','chromium':'chromium','molybdenum':'molybdenum', 'potassium':'potassium','phosphorus':'phosphorus','fluoride':'fluoride', chlorpheniramine:'chlorphenamine', chlorphenamine:'chlorphenamine', phenobarbitone:'phenobarbital', phenobarbitol:'phenobarbital', 'phenobarbitone sodium':'phenobarbital', frusemide:'furosemide', frusemide:'furosemide', lignocaine:'lidocaine', pethidine:'meperidine', rifampicin:'rifampicin', salbutamol:'salbutamol', beclomethasone:'beclometasone', oestradiol:'estradiol', amoxycillin:'amoxicillin', ampicilline:'ampicillin', erythromycine:'erythromycin',
   'melatonin 1 mg':'melatonin','melatonin 1mg':'melatonin','melatonin 2 mg':'melatonin','melatonin 2mg':'melatonin','melatonin 3 mg':'melatonin','melatonin 3mg':'melatonin','melatonin 5 mg':'melatonin','melatonin 5mg':'melatonin', melatonine:'melatonin',
   'tolterodine l tartarate':'tolterodine','tolterodine tartrate':'tolterodine','tolterodine l-tartrate':'tolterodine',
   'hyoscine-n-butyl':'hyoscine butylbromide','hyoscine n-butylbromide':'hyoscine butylbromide','hyoscine-n-butylbromide':'hyoscine butylbromide','hyoscine butylbromide':'hyoscine butylbromide',
-  'olmesartan medoxomil':'olmesartan'};
+  'olmesartan medoxomil':'olmesartan medoxomil'};
 function dsBaseActives(a){
   const out=[];
   for(const part of String(a||'').toLowerCase().split(/[+\/]/)){
@@ -124,14 +124,14 @@ const DS_SUPP_ALIAS={'vitamin b12':'vitamin b12','b12':'vitamin b12','cyanocobal
  'vitamin a':'vitamin a','retinol':'vitamin a',
  'calcium':'calcium','magnesium':'magnesium','zinc':'zinc','biotin':'biotin','niacin':'niacin',
  'selenium':'selenium','copper':'copper',
- 'vitamin k':'vitamin k','vitamin k1':'vitamin k','vitamin k2':'vitamin k','phylloquinone':'vitamin k','phytonadione':'vitamin k','menaquinone':'vitamin k',
+ 'vitamin k':'vitamin k','phylloquinone':'vitamin k','menaquinone':'vitamin k',
  'vitamin b1':'thiamin','b1':'thiamin','thiamine':'thiamin','thiamin':'thiamin',
  'vitamin b2':'riboflavin','b2':'riboflavin','riboflavin':'riboflavin',
- 'vitamin b3':'niacin','b3':'niacin','nicotinamide':'niacin',
+ 'b3':'niacin','nicotinamide':'niacin',
  'vitamin b5':'pantothenic acid','b5':'pantothenic acid','pantothenic acid':'pantothenic acid','pantothenate':'pantothenic acid',
  'vitamin b7':'biotin','b7':'biotin',
  'choline':'choline','manganese':'manganese','chromium':'chromium','molybdenum':'molybdenum',
- 'potassium':'potassium','phosphorus':'phosphorus','phosphate':'phosphorus','fluoride':'fluoride'};
+ 'potassium':'potassium','phosphorus':'phosphorus','fluoride':'fluoride'};
 function dsIngredientList(active){
   const out=[];
   for(const part of String(active||'').toLowerCase().replace(/sulph/g,'sulf').split(/[+/]/)){
