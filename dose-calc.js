@@ -3399,9 +3399,9 @@ function dsLamotrigineHtml(row){
       const parts=r.q.split('|');
       return `<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
         <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
-        <div class="dg-kv"><span>الأسابيع 1+2</span><b>${esc(parts[0]||'')}</b></div>
-        <div class="dg-kv"><span>الأسابيع 3+4</span><b>${esc(parts[1]||'')}</b></div>
-        <div class="dg-kv"><span>الصيانة</span><b>${esc(parts[2]||'')}</b></div>
+        <div class="dg-kv"><span>الأسابيع 1+2</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(parts[0]||'')}</b></div>
+        <div class="dg-kv"><span>الأسابيع 3+4</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(parts[1]||'')}</b></div>
+        <div class="dg-kv"><span>الصيانة</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(parts[2]||'')}</b></div>
         <div class="ds-quote" style="margin-top:6px;">${esc(r.q)}</div>
       </div>`;
     }).join('');
