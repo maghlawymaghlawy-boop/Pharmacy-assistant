@@ -548,6 +548,11 @@ window.COMBO_CONC={"amoxicillin|clavulanic acid|457/5": {"label": "Augmentin Duo
 // كارت تركيز محدد: جدول بالمللي مرتبط بتركيبة واحدة بس (قرار سعيد 21 ديسمبر 01:13)
 function dsConcKey(row){
   const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/mg/g,'').replace(/ml/g,'').replace(/\s+/g,'');
+  if(st.indexOf('/')>=0) return st;
+  // خانة التركيز فيها الرقم بس — نقرا «457 مجم/5 مل» من اسم الصنف
+  const nm=String((row&&row.en)||'').toLowerCase();
+  const m=nm.match(/(\d+(?:\.\d+)?)\s*mg\s*\/\s*5\s*ml/);
+  if(m) return m[1]+'/5';
   return st;
 }
 function dsComboConcFor(row){
