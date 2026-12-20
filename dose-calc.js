@@ -3810,7 +3810,35 @@ function dsDicloEyeHtml(row){try{
   <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+
+// ===== vitamin C (ascorbic acid) — SmPC Ascorbic Acid 100 mg Tablets (emc, UK) =====
+window.DS_VITC={warn:'الجرعة دي لعلاج النقص — راجع الصف الصح.',
+ rows:[
+  {k:'علاج نقص فيتامين C / الإسقربوط (الكبار والأطفال فوق 4 سنين)',q:'Treatment: Not less than 250 mg daily in divided doses.'},
+  {k:'أقصى جرعة يومية (الكبار وفوق 12 سنة)',q:'Maximum daily doses: Adults and children over 12 years, 1000 mg.'},
+  {k:'أقصى جرعة يومية (أطفال 4–11 سنة)',q:'Children 4 \u2013 11 years, 500 mg.'}
+ ],
+ note:'المسنين زيهم زي الكبار — ونقص فيتامين C عندهم أكتر احتمالًا. ممنوع في فرط الأوكسالات في البول.',
+ src:'SmPC — Ascorbic Acid 100 mg Tablets (emc, UK)',url:'https://www.medicines.org.uk/emc/product/102185/smpc'};
+function dsVitCHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(a.length>40) return '';
+ if(!/(^|[^a-z])(ascorbic acid|vitamin c)([^a-z]|$)/.test(a)) return '';
+ if(/sodium|calcium|ascorbate|ester/i.test(a)) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+ if(/inject|ampoul|vial|i\.m|i\.v|أمبول|حقن/i.test(nm)) return '';
+ const fam=dsItemFamily(row); if(fam==='inj') return '';
+ const C=window.DS_VITC;
+ const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+   <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
+   <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
+ return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
+  <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">الجرعة حسب الحالة</div>${rows}
+  <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
+  <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
