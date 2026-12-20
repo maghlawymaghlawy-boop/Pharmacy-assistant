@@ -687,6 +687,16 @@ function dsComboHtml(row){
     <div class="ds-ref">جرعة بالسن من المرجع العام — راجع نشرة الصنف قبل الاستخدام.</div>
     ${srcBtn(combo.child)}`;
 }
+const DS_COMBO_LABEL_HOLD={'candesartan cilexetil+hydrochlorothiazide':1};
+const DS_COMBO_LABEL_NAME_OK={'empagliflozin+linagliptin':/glyxambi\s*\(?\s*(10|25)\s*(?:mg)?\s*\/\s*5\s*(?:mg)?/i};
+function dsComboLabelKeyOf(active){return String(active||'').toLowerCase().split('+').map(x=>x.trim()).sort().join('+');}
+function dsComboLabelOk(row,cl){
+  const k=dsComboLabelKeyOf(row.active);
+  if(DS_COMBO_LABEL_HOLD[k]) return false;
+  const re=DS_COMBO_LABEL_NAME_OK[k];
+  if(re){ const nm=(String(row.en||'')+' '+String(row.strength||row.st||'')).replace(/\s+/g,' '); return re.test(nm); }
+  return true;
+}
 function dsComboLabelFor(active){
   const L=window.COMBO_LABEL||{};
   const parts=String(active||'').toLowerCase().split('+').map(x=>x.trim()).sort();
@@ -715,7 +725,8 @@ function dsCompoundHtml(row){
   const SD=(window.SUPP_DOSE||{});
   const _key=String(row.en||'').toLowerCase().replace(/\s+/g,' ').trim();
   const sd=SD[_key]||null;
-  const cl=dsComboLabelFor(row.active);
+  let cl=dsComboLabelFor(row.active);
+  if(cl && !dsComboLabelOk(row,cl)) cl=null;
   const clBlock = cl? `<div class="ds-dose-big" style="font-size:17px;">الجرعة المعتادة (كبار)</div>
        <div class="ds-quote" style="margin-top:6px;">${esc(cl.dose)}</div>
        <div class="ds-src">النص منقول من ملصق الصنف على DailyMed/openFDA · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${encodeURIComponent(cl.setid||'')}" target="_blank" rel="noopener">افتح الملصق</a></div>
