@@ -5594,7 +5594,7 @@ function dsMetforminHtml(row){try{
  }
  const c=cnt(3000);
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميتفورمين أقراص (كبار) — السكري النوع التاني</div>
- <div class="ds-dose-big">500 أو 850 مجم مرتين أو 3 مرات في اليوم مع الأكل أو بعده — وبعد 10–15 يوم تتظبط الجرعة على قياس السكر</div>
+ <div class="ds-dose-big">500 أو 850 مجم مرتين أو 3 مرات في اليوم مع الأكل أو بعده — وبعد 10–15 يوم تتظبط الجرعة على قياس السكر${(mg!==500&&mg!==850)?' <b>(تركيزين تانيين — مش من العلبة دي)</b>':''}</div>
  <div class="ds-dose-sub">أقصى جرعة 3000 مجم في اليوم على 3 جرعات${c?` (= ${esc(String(c))} أقراص من تركيز ${esc(String(mg))} مجم — محسوب)`:''}</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.ir.q)}</div>
  <div class="ds-src">${esc(C.ir.src)} · <a href="${esc(C.ir.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
@@ -5639,6 +5639,7 @@ function dsSolifenacinHtml(row){try{
  const solid=/tab|قرص|أقراص/.test(all);
  if(!liq && !solid) return '';
  const C=window.DS_SOL;
+ const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
  const cap='أقصى 10 مجم في اليوم · وفي القصور الكلوي الشديد (كرياتينين كلييرنس ≤30 مل/دقيقة) أو الكبدي المتوسط أو مع مضاد قوي لـCYP3A4 (زي كيتوكونازول) أقصى 5 مجم بس';
  if(liq){
   return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">سوليفيناسين معلق فموي (كبار) — فرط نشاط المثانة (تبول متكرر وإلحاح)</div>
@@ -5649,7 +5650,7 @@ function dsSolifenacinHtml(row){try{
   <div class="ds-hint" style="margin-top:6px;">${esc('المرجع فوق لأقراص فيسيكير — جرعة المادة بالمجم هي هي، والتحويل لمل محسوب من تركيز المستحضر المكتوب على العلبة. بيسبب جفاف بق وإمساك وزغللة — ولو حصلت زغللة ماتسوقش. مش للأطفال.')}</div>`;
  }
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">سوليفيناسين أقراص (كبار) — فرط نشاط المثانة (تبول متكرر وإلحاح)</div>
- <div class="ds-dose-big">5 مجم مرة واحدة في اليوم — ولو محتاج تزيد لـ10 مجم مرة واحدة</div>
+ <div class="ds-dose-big">5 مجم مرة واحدة في اليوم — ولو محتاج تزيد لـ10 مجم مرة واحدة${(mg===10)?' <b>(5 مجم تركيز تاني — مش من العلبة دي)</b>':''}</div>
  <div class="ds-dose-sub">${esc(cap)}</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
@@ -5671,9 +5672,10 @@ function dsVerapamilSrHtml(row){try{
  if(/amp|vial|أمبول|فيال|حقن|i\.v|iv /.test(all)) return '';
  if(!/tab|cap|قرص|كبسولة|كبسول/.test(all)) return '';
  const C=window.DS_VER;
+ const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">فيراباميل ممتد المفعول (كبار) — الضغط العالي والذبحة الصدرية</div>
  <div class="ds-dose-big">الجرعة حسب الاستطباب — 240 مجم مرة واحدة أو مرتين في اليوم (شوف الصفوف تحت)</div>
- <div class="ds-dose-sub">الضغط العالي: 240 مجم مرة واحدة في اليوم — ولو مش متظبط بعد أسبوع على الأقل توصل 480 مجم على جرعتين<br>الذبحة الصدرية: 240 مجم مرتين في اليوم<br>بعد جلطة القلب (وقاية ثانوية، بعد أسبوع على الأقل): 360 مجم في اليوم مقسمة<br>المريض الجديد على فيراباميل: ممكن يبدأ بـ120 مجم في اليوم</div>
+ <div class="ds-dose-sub">الضغط العالي: 240 مجم مرة واحدة في اليوم — ولو مش متظبط بعد أسبوع على الأقل توصل 480 مجم على جرعتين${(mg&&mg!==240)?' <b>(تركيزات تانية — مش من العلبة دي)</b>':''}<br>الذبحة الصدرية: 240 مجم مرتين في اليوم${(mg&&mg!==240)?' <b>(تركيز تاني — مش من العلبة دي)</b>':''}<br>بعد جلطة القلب (وقاية ثانوية، بعد أسبوع على الأقل): 360 مجم في اليوم مقسمة${(mg&&mg!==360)?' <b>(تركيز تاني — مش من العلبة دي)</b>':''}<br>المريض الجديد على فيراباميل: ممكن يبدأ بـ120 مجم في اليوم${(mg&&mg!==120)?' <b>(تركيز تاني — مش من العلبة دي)</b>':''}</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
  <div class="ds-hint" style="margin-top:6px;">${esc('القرص بيتاخد بكوباية مياه كافية، مع الأكل أو بعده بشوية — وممنوع يمضغ أو يتشفط. القرص ممكن يتقسم نصين من غير ما يتأثر مفعوله الممتد.')}</div>`;
@@ -5851,7 +5853,7 @@ function dsAlendronateHtml(row){try{
       : 'الوقاية من هشاشة العظام بعد سن اليأس: 5 مجم مرة واحدة في اليوم<br>الهشاشة الناتجة عن الكورتيزون (غير الحالة اللي بتاخد 10 مجم): 5 مجم مرة واحدة في اليوم');
   return '<!--DSF-->'+note+`<div class="ds-dose-big" style="font-size:17px;">أليندرونات ${esc(String(mg))} مجم — جرعة يومية (كبار)</div>
   <div class="ds-dose-big">قرص واحد مرة واحدة في اليوم — الصبح على معدة فاضية</div>
-  <div class="ds-dose-sub">${rows}<br>30 دقيقة قبل أول أكل أو شرب أو دواء، وبمياه سادة بس، وتفضل واقف أو قاعد منتصب<br>مش منصوح بيه لو كرياتينين كلييرنس أقل من 35 مل/دقيقة، ولا للأطفال تحت 18 سنة</div>
+  <div class="ds-dose-sub">${rows}${(Math.abs(mg-10)<1e-9||Math.abs(mg-5)<1e-9)?' <b>(الصف التاني تركيز تاني — مش من العلبة دي)</b>':''}<br>30 دقيقة قبل أول أكل أو شرب أو دواء، وبمياه سادة بس، وتفضل واقف أو قاعد منتصب<br>مش منصوح بيه لو كرياتينين كلييرنس أقل من 35 مل/دقيقة، ولا للأطفال تحت 18 سنة</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(D.q)}</div>
   <div class="ds-src">${esc(D.src)} · <a href="${esc(D.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
  }
@@ -5880,6 +5882,7 @@ function dsMeloxicamHtml(row){try{
  if(!isSupp && !/tab|cap|قرص|أقراص|كبسول/.test(all)) return '';
  if(/amp|أمبول|فيال|vial|حقن|inj/.test(all)) return '';
  const C=window.DS_MEL;
+ const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
  if(/supp|لبوس|rectal|تحاميل/.test(all)){
   const mgS=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
   if(!(Math.abs(mgS-15)<1e-9||Math.abs(mgS-7.5)<1e-9)) return dsUnderReviewCard(row,'النشرة المتاحة للبوس 7.5 و15 مجم — التركيز ده محتاج مصدره.','');
@@ -5893,7 +5896,7 @@ function dsMeloxicamHtml(row){try{
  }
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميلوكسيكام أقراص/كبسولات (كبار) — ألم والتهاب المفاصل</div>
  <div class="ds-dose-big">قرص واحد مرة واحدة في اليوم — الجرعة 7.5 أو 15 مجم حسب الاستطباب (شوف الصفوف تحت)</div>
- <div class="ds-dose-sub">خشونة المفاصل (نوبات): 7.5 مجم في اليوم، وتزيد لـ15 مجم لو مفيش تحسن<br>الروماتويد والتهاب الفقار اللاصق: 15 مجم في اليوم، وتقل لـ7.5 حسب الاستجابة<br>كبار السن على المدى الطويل (روماتويد أو فقار): 7.5 مجم في اليوم<br>أقصى جرعة 15 مجم في اليوم — ممنوع الزيادة</div>
+ <div class="ds-dose-sub">خشونة المفاصل (نوبات): 7.5 مجم في اليوم، وتزيد لـ15 مجم لو مفيش تحسن${(mg&&Math.abs(mg-7.5)>1e-9)?' <b>(تركيزات تانية — مش من العلبة دي)</b>':''}<br>الروماتويد والتهاب الفقار اللاصق: 15 مجم في اليوم، وتقل لـ7.5 حسب الاستجابة${(mg&&Math.abs(mg-15)>1e-9)?' <b>(تركيزات تانية — مش من العلبة دي)</b>':''}<br>كبار السن على المدى الطويل (روماتويد أو فقار): 7.5 مجم في اليوم${(mg&&Math.abs(mg-7.5)>1e-9)?' <b>(تركيز تاني — مش من العلبة دي)</b>':''}<br>أقصى جرعة 15 مجم في اليوم — ممنوع الزيادة</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
  <div class="ds-hint" style="margin-top:6px;">${esc('الجرعة كلها مرة واحدة، وأقل جرعة فعالة لأقصر مدة. ممنوع مع NSAID تاني (زي الإيبوبروفين أو الأسبرين)، وبيتقفل في قصور القلب والقرحة النشطة والقصور الكلوي الشديد.')}</div>`;
