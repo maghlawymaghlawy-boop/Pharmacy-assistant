@@ -4123,7 +4123,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5188,6 +5188,55 @@ function dsGentamicinHtml(row){try{
   <div class="ds-hint" style="margin-top:6px;">${esc('للالتهابات الجلدية البكتيرية السطحية (impetigo، التهاب الجريبات، الإكزيما الملتهبة). في الـimpetigo بتشيل القشور قبل الدهان. لو حصل تهيج أو التهاب زيادة (superinfection) أوقف العلاج.')}</div>`;
  }
  return '';
+}catch(e){ return ''; }}
+
+// ===== لورنوكسيكام — كارت مربوط بالشكل والتركيز (SmPC: Xefo 4 مجم 28639 · 8 مجم 28640 · رابيد 28642 · حقن 28641) =====
+window.DS_LORN={
+ t4:{q:'Pain: 8-16 mg lornoxicam daily divided into 2 or 3 doses. Maximum recommended daily dose is 16 mg. Osteoarthritis and Rheumatoid arthritis: Initial recommended dose is 12 mg lornoxicam daily divided in 2 or 3 doses. Maintenance dose should not exceed 16 mg lornoxicam daily.',
+  src:'SmPC — Xefo 4 mg film-coated tablets (lornoxicam) — HPRA, Ireland (مرجع دولي)',url:'https://assets.hpra.ie/products/Human/28639/LicenseSPC_PA1547-005-001_11032015142124.pdf'},
+ t8:{q:'Pain: 8-16 mg lornoxicam daily divided into 2 or 3 doses. Maximum recommended daily dose is 16 mg. Osteoarthritis and Rheumatoid arthritis: Initial recommended dose is 12 mg lornoxicam daily divided into 2 or 3 doses. Maintenance dose should not exceed 16 mg lornoxicam daily.',
+  src:'SmPC — Xefo 8 mg film-coated tablets (lornoxicam) — HPRA, Ireland (مرجع دولي)',url:'https://assets.hpra.ie/products/Human/28640/LicenseSPC_PA1547-005-002_21042015115057.pdf'},
+ rap:{q:'Acute pain: 8-16 mg lornoxicam given in doses of 8 mg. An initial dose of 16 mg followed by 8 mg 12 hours later can be given on the first treatment day. After the first treatment day the maximum recommended daily dose is 16 mg.',
+  src:'SmPC — Xefo Rapid 8 mg film-coated tablets (lornoxicam) — HPRA, Ireland (مرجع دولي)',url:'https://assets.hpra.ie/products/Human/28642/LicenseSPC_PA1547-005-004_11012017183040.pdf'},
+ inj:{q:'Pain: Recommended dose: 8 mg intravenous or intramuscular. Daily dose should not exceed 16 mg. Some patients may need a further 8 mg given during the first 24 hours. … Generally the treatment should comprise one single injection for therapy initiation only.',
+  src:'SmPC — Xefo 8 mg powder and solvent for solution for injection (lornoxicam) — HPRA, Ireland (مرجع دولي)',url:'https://assets.hpra.ie/products/Human/28641/LicenseSPC_PA1547-005-003_11032015142107.pdf'}};
+function dsLornoxicamHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])lornoxicam([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), ar=String(row&&row.ar||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const nm=en+' '+ar, all=nm+' '+form+' '+st;
+ const C=window.DS_LORN;
+ const inj=/(^|[^a-z])vial|فيال|amp|أمبول|inject|حقن|(^|[^a-z])i\.m|(^|[^a-z])i\.v/.test(all);
+ if(inj){
+  return `<div class="ds-dose-big" style="font-size:17px;">لورنوكسيكام بالحقن (كبار) — الألم الحاد (بداية العلاج)</div>
+  <div class="ds-dose-big">8 مجم وريد أو عضل — وأقصى 16 مجم في اليوم (ممكن 8 مجم تانية خلال أول 24 ساعة)</div>
+  <div class="ds-dose-sub">الفيال 8 مجم/2 مل — جرعة واحدة كبداية للعلاج، مش أكتر من 16 مجم في اليوم</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.inj.q)}</div>
+  <div class="ds-src">${esc(C.inj.src)} · <a href="${esc(C.inj.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('الحقن للبداية بس لما محتاجين مفعول سريع أو مفيش بلع. الحقن الوريدي على 15 ثانية على الأقل، والعضلي على 5 ثواني على الأقل. في القصور الكلوي أو الكبدي المتوسط لازم تقليل الجرعة. مش مخصص لأقل من 18 سنة. ممنوع مع NSAID تاني (زي الإيبوبروفين أو الأسبرين) — بيزود خطر نزيف الجهاز الهضمي.')}</div>`;
+ }
+ const rapid=/rapid|disintegrating|ديسينتيجراتينج|رابيد/.test(nm);
+ const stv=(st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||nm.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1];
+ const n=stv?parseInt(stv,10):0;
+ const tabs=n?Math.round(16/n):0;
+ const tabW=(tabs===2)?'قرصين محسوبين':(tabs>=3&&tabs<=10?(tabs+' أقراص محسوبة'):(tabs+' قرص محسوب'));
+ const tabTxt=n?(' (= '+tabW+' من تركيز '+n+' مجم) '):'';
+ if(rapid){
+  return `<div class="ds-dose-big" style="font-size:17px;">لورنوكسيكام رابيد — الألم الحاد</div>
+  <div class="ds-dose-big">8–16 مجم في اليوم بجرعات 8 مجم${esc(tabTxt)}— أول يوم ممكن 16 مجم مرة واحدة ثم 8 مجم بعد 12 ساعة، وبعد كده أقصى 16 مجم في اليوم</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.rap.q)}</div>
+  <div class="ds-src">${esc(C.rap.src)} · <a href="${esc(C.rap.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('في القصور الكلوي أو الكبدي بيتقلل عدد المرات لمرة واحدة في اليوم. مش مخصص لأقل من 18 سنة. أقل جرعة فعالة لأقصر مدة. ممنوع مع NSAID تاني (زي الإيبوبروفين أو الأسبرين) — بيزود خطر نزيف الجهاز الهضمي.')}</div>`;
+ }
+ const S=(n===4)?C.t4:C.t8;
+ return `<div class="ds-dose-big" style="font-size:17px;">لورنوكسيكام — الألم الحاد</div>
+  <div class="ds-dose-big">8–16 مجم في اليوم مقسّمة على جرعتين أو 3 جرعات — وأقصى 16 مجم في اليوم${esc(tabTxt)}</div>
+  <div class="ds-dose-sub">${esc('التهاب المفاصل (خشونة أو روماتويد): ابدأ 12 مجم في اليوم مقسّمة على جرعتين أو 3 — والصيانة ماتعديش 16 مجم في اليوم')}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(S.q)}</div>
+  <div class="ds-src">${esc(S.src)} · <a href="${esc(S.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('في القصور الكلوي أو الكبدي المتوسط: أقصى 12 مجم في اليوم. مش مخصص لأقل من 18 سنة. أقل جرعة فعالة لأقصر مدة، وتتاخد بكوباية مياه. ممنوع مع NSAID تاني (زي الإيبوبروفين أو الأسبرين) — بيزود خطر نزيف الجهاز الهضمي.')}</div>`;
 }catch(e){ return ''; }}
 
 window.DS_PIRA={
