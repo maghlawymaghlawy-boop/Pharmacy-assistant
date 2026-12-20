@@ -2435,16 +2435,45 @@ function dsComboRatio(row){
   const m=t.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
   return m? (m[1]+'/'+m[2]) : '';
 }
+// أسماء مترادفة لنفس المكوّن (الملح مش مكوّن مختلف لنفس المادة)
+// ملاحظة أمان: ممنوع نجمّع ديكلوفيناك صوديوم مع بوتاسيوم — دول ملحين مختلفين فعلًا ومسجّلين بالاسم.
+const DS_ING_ALIAS={
+  'metformin hydrochloride':'metformin',
+  'metformin hcl':'metformin',
+  'metformin-hydrochloride':'metformin'
+};
+function dsComboIngName(s){
+  const k=String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+  return DS_ING_ALIAS[k]||k;
+}
 function dsComboKey(row){
   let ing=[]; try{ ing=dsIngredientList(row&&row.active)||[]; }catch(e){ ing=[]; }
   if(ing.length<2) return '';
-  const ings=ing.map(function(s){ return String(s).toLowerCase().replace(/\s+/g,' ').trim(); }).sort().join('+');
+  const ings=ing.map(dsComboIngName).sort().join('+');
   const fam=(typeof dsFormFam==='function')? dsFormFam(row) : String(row&&row.form||'');
   return ings+'|'+dsComboRatio(row)+'|'+fam;
 }
 window.DS_COMBO_GROUPS={
   // ميتفورمين + فيلداجليبتين 50/1000 — Eucreas 50 mg/1000 mg (emc 11521)
-  'metformin hydrochloride+vildagliptin|50/1000|tab':{
+  'metformin+vildagliptin|50/1000|tab':{
+    src:'Eucreas 50 mg/1000 mg film-coated tablets (metformin + vildagliptin) — SmPC 4.2 (emc)',
+    url:'https://www.medicines.org.uk/emc/product/11521/smpc',
+    title:'قرص صبح وقرص مساءً',
+    lines:[
+      ['مش متحكم على الميتفورمين لوحده','فيلداجليبتين 50 مجم مرتين يوميًا + نفس جرعة الميتفورمين اللي بياخدها'],
+      ['جاي من فيلداجليبتين + ميتفورمين منفصلين','نفس الجرعة اللي كان عليها — قرص صبح وقرص مساء'],
+      ['مع سلفونيل يوريا','فيلداجليبتين 50 مجم مرتين + ميتفورمين زي ما هو · وممكن نقلل السلفونيل يوريا'],
+      ['مع إنسولين','فيلداجليبتين 50 مجم مرتين + ميتفورمين زي ما هو'],
+      ['كلى ضعيفة (GFR مل/دقيقة)','60–89: ميتفورمين لحد 3000 مجم/يوم · 45–59: 2000 والبداية نصها + فيلداجليبتين بحد أقصى 50 مجم/يوم · 30–44: 1000 · أقل من 30: ميتفورمين ممنوع']
+    ],
+    cap:'السقف: 100 مجم فيلداجليبتين/يوم · الميتفورمين حسب جرعة المريض وبحد أقصى 3000 مجم/يوم لو الكلى كويسة',
+    extra:'الجرعة بتتظبط على نظام المريض الحالي والاستجابة والتحمل · وظايفة الكلى تتقاس قبل البدء وبعدها مرة كل سنة على الأقل',
+    quote:'The dose of antihyperglycaemic therapy with Eucreas should be individualised on the basis of the patient\'s current regimen, effectiveness and tolerability while not exceeding the maximum recommended daily dose of 100 mg vildagliptin. Eucreas may be initiated at either the 50 mg/850 mg or 50 mg/1000 mg tablet strength twice daily, one tablet in the morning and the other in the evening.',
+    quote2:'For patients inadequately controlled at their maximal tolerated dose of metformin monotherapy: The starting dose of Eucreas should provide vildagliptin as 50 mg twice daily (100 mg total daily dose) plus the dose of metformin already being taken. For patients switching from co-administration of vildagliptin and metformin as separate tablets: Eucreas should be initiated at the dose of vildagliptin and metformin already being taken.',
+    quote3:'Renal impairment — GFR 60-89: Metformin maximum daily dose is 3000 mg; Vildagliptin no dose adjustment. GFR 45-59: Metformin maximum daily dose is 2000 mg, the starting dose is at most half of the maximum dose; Vildagliptin maximal daily dose is 50 mg. GFR 30-44: Metformin maximum daily dose is 1000 mg, the starting dose is at most half of the maximum dose. GFR <30: Metformin is contraindicated.',
+    kidQuote:'Paediatric population: Eucreas is not recommended for use in children and adolescents (< 18 years). The safety and efficacy of Eucreas in children and adolescents (< 18 years) have not been established. No data are available.'
+  },
+  'metformin+vildagliptin|50/850|tab':{
     src:'Eucreas 50 mg/1000 mg film-coated tablets (metformin + vildagliptin) — SmPC 4.2 (emc)',
     url:'https://www.medicines.org.uk/emc/product/11521/smpc',
     title:'قرص صبح وقرص مساءً',
