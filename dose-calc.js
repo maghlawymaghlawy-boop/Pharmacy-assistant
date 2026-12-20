@@ -4100,7 +4100,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -4795,3 +4795,52 @@ function dsOralFormGate(row, html){
 }
 const _dsResultHtmlCore=dsResultHtml;
 dsResultHtml=function(row,who){ return dsOralFormGate(row,_dsResultHtmlCore(row,who)); };
+
+// ===== سالبوتامول — كارت مربوط بالشكل (SmPC: Evohaler 850 · Respirator 852 · Syrup 854 · Tablets BP) =====
+window.DS_SALB={
+ inh:{big:'بخة واحدة (100 ميكروجرام) عند اللزوم — ممكن تزيد لبختين. للعلاج المنتظم: بختين حتى 4 مرات يوميًا. أقصى 8 بخات في 24 ساعة',
+  quote:'For the relief of acute asthma symptoms including bronchospasm, one inhalation (100 micrograms) may be administered as a single minimum starting dose. This may be increased to two inhalations if necessary. … For chronic therapy, two inhalations up to four times a day. … On-demand use of Ventolin Evohaler should not exceed 8 inhalations in any 24 hours.',
+  hint:'قبل المجهود أو التعرض للمسبب: بختين قبلها بـ10–15 دقيقة. الأطفال أقل من 12 سنة: بخة واحدة (وتزيد لبختين لو محتاج).',
+  src:'SmPC — Ventolin Evohaler 100 micrograms (salbutamol) — emc, UK',url:'https://www.medicines.org.uk/emc/product/850/smpc'},
+ neb:{big:'2.5 مجم = 0.5 مل من محلول 5 مجم/مل، تتخفف لـ2 مل بمحلول ملح — وتزيد لـ5 مجم (1 مل). حتى 4 مرات يوميًا',
+  quote:'Adults: Ventolin Respirator solution 0.5 ml (2.5 mg of salbutamol) should be diluted to a final volume of 2 ml with sterile normal saline. This may be increased to 1 ml (5 mg of salbutamol) diluted to a final volume of 2.5 ml. … Some adult patients may require higher doses of salbutamol up to 10 mg … Intermittent treatment may be repeated up to four times daily.',
+  hint:'أمبولات 2.5 مجم/2.5 مل تُستخدم زي ما هي من غير تخفيف. الجرعة دي بتتحدد مع الطبيب المعالج، والاستخدام المنزلي لحالات الربو الحادة للأطفال لازم بإشراف متخصص.',
+  src:'SmPC — Ventolin Respirator Solution 5 mg/ml (salbutamol) — emc, UK',url:'https://www.medicines.org.uk/emc/product/852/smpc'},
+ tab:{big:'4 مجم 3–4 مرات يوميًا — وأقصى 8 مجم للجرعة الواحدة',
+  quote:'The usual effective dose is 4mg three or four times per day. If adequate bronchodilation is not obtained each single dose may be gradually increased to as much as 8mg. However, it has been established that some patients obtain adequate relief with 2mg three or four times daily.',
+  hint:'الأطفال 2–6 سنين: 1–2 مجم، و6–12 سنة: 2 مجم، فوق 12 سنة: 2–4 مجم — 3–4 مرات يوميًا. مش مخصص لأقل من سنتين.',
+  src:'SmPC — Salbutamol Tablets BP 2 mg — SmPC 4.2 (UK)',url:'https://patient-info.co.uk/salbutamol-tablets-bp-2-mg-86346/summary-of-medicine-characteristics'},
+ syr:{ml:'5 مل (2 مجم) 3 مرات يوميًا كبداية — والجرعة المعتادة 10 مل (4 مجم) 3–4 مرات يوميًا — وأقصى 20 مل (8 مجم) 3–4 مرات يوميًا',
+  mg:'2 مجم في 5 مل · 4 مجم في 10 مل · 8 مجم في 20 مل',
+  quote:'The minimum starting dose is 2mg three times a day given as 5ml syrup. The usual effective dose is 4mg (10ml syrup) three or four times a day, which may be increased to a maximum of 8mg (20ml syrup) three or four times a day if adequate bronchodilation is not obtained.',
+  hint:'الأطفال 2–6 سنين: 2.5 مل 3 مرات يوميًا كبداية؛ 6–12 سنة: 5 مل 3 مرات يوميًا.',
+  src:'SmPC — Ventolin Syrup 2 mg/5 ml (salbutamol) — emc, UK',url:'https://www.medicines.org.uk/emc/product/854/smpc'}
+};
+function dsSalbutamolHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])salbutamol([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
+ if(/nebuli|respirator|inh\.? soln|inhalation solution|محلول استنشاق/i.test(nm) || (/أمبولات/.test(String(row&&row.form||''))&&/2\.5\s*ml/i.test(nm)))
+   return dsSalbRow(window.DS_SALB.neb,'سالبوتامول بالنيبوليزر');
+ if(/inhaler|inhal\.|actuation|diskus|accuhaler|rotacaps|aerosol|بخاخ|spray/i.test(nm))
+   return dsSalbRow(window.DS_SALB.inh,'سالبوتامول بالاستنشاق');
+ if(/\bs\.?r\.?\b|\bc\.?r\.?\b|sustained|controlled|كبسول/i.test(nm))
+   return dsUnderReviewCard(row,'الكبسولات ممتدة المفعول محتاجة مصدر بالتركيز والعدد الصح — مش هينفع كارت الأقراص العادية.','');
+ if(/inj|ampoul|أمبول|حقن|s\.c|i\.m/i.test(nm))
+   return dsUnderReviewCard(row,'جرعة الحقن بتتحدد في المستشفى — محتاجة مصدر مخصوص.','');
+ if(/syrup|شراب|oral solution/i.test(nm)) return dsSalbRow(window.DS_SALB.syr,'سالبوتامول شراب');
+ if(/tab|أقراص|tabl/i.test(nm)) return dsSalbRow(window.DS_SALB.tab,'سالبوتامول أقراص');
+ return '';
+}catch(e){ return ''; }}
+function dsSalbRow(C,title){
+ const big=C.ml
+  ? `<div class="ds-dose-big">${esc(C.ml)}</div><div class="ds-dose-sub">${esc(C.mg)}</div>`
+  : `<div class="ds-dose-big">${esc(C.big)}</div>`;
+ return `<div class="ds-dose-big" style="font-size:17px;">${esc(title)}</div>
+  ${big}
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}
