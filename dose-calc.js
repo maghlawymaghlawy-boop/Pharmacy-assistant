@@ -4123,7 +4123,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5673,6 +5673,28 @@ function dsVerapamilSrHtml(row){try{
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
  <div class="ds-hint" style="margin-top:6px;">${esc('القرص بيتاخد بكوباية مياه كافية، مع الأكل أو بعده بشوية — وممنوع يمضغ أو يتشفط. القرص ممكن يتقسم نصين من غير ما يتأثر مفعوله الممتد.')}</div>`;
+}catch(e){ return ''; }}
+
+window.DS_VERIR={
+ q:'The dose of verapamil hydrochloride should be adjusted individually in accordance with the severity of disease. Long-standing clinical experience shows that the average daily dose in all indications is between 240 mg and 360 mg. The daily dose should not exceed 480 mg on a long-term basis … For the treatment of angina, including Prinzmetal’s angina, the usual dose is 120 mg 3 to 4 times daily. Although 80 mg 3 times daily may be adequate in many patients with angina of effort, doses below 120 mg 3 times daily are unlikely to be effective in angina of rest and Prinzmetal’s angina. … In cases of supraventricular tachycardia the usual dose is 40 mg to 120 mg 3 to 4 times daily according to the severity of the patient’s condition. … For the treatment of essential hypertension the usual dose is 40 mg to 120 mg 3 to 4 times daily. In long-term treatment, a total daily dose of 480 mg should not be exceeded.',
+ src:'SmPC — Isoptin 40 mg film-coated tablets (verapamil hydrochloride) — HPRA, Ireland (مرجع دولي)',url:'https://medicines.ie/medicines/isoptin-80-mg-film-coated-tablets~A0000824/document/spc/025629/file'};
+function dsVerapamilIrHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])verapamil([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ if(/(^|[^a-z])(sr|s\.r|retard|mr|m\.r|prolonged|ext|extended|modified)([^a-z]|$)/.test(all)) return '';
+ if(/amp|vial|أمبول|فيال|حقن|i\.v|iv |susp|syrup|شراب|محلول|قطرة/.test(all)) return '';
+ if(!/tab|قرص|أقراص/.test(all)) return '';
+ const C=window.DS_VERIR;
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">فيراباميل أقراص عادية (كبار) — الضغط العالي والذبحة واضطراب ضربات القلب</div>
+ <div class="ds-dose-big">الجرعة 3–4 مرات في اليوم — من 40 لـ120 مجم للمرة حسب الاستطباب (شوف الصفوف تحت)</div>
+ <div class="ds-dose-sub">الذبحة الصدرية (بما فيها برينزميتال): 120 مجم 3–4 مرات في اليوم — و80 مجم 3 مرات ممكن تكفي في ذبحة المجهود<br>تسرع القلب فوق البطيني: 40–120 مجم 3–4 مرات في اليوم حسب شدة الحالة<br>الضغط العالي الأساسي: 40–120 مجم 3–4 مرات في اليوم<br>متوسط الجرعة اليومية في كل الاستطبابات 240–360 مجم، وأقصى 480 مجم في اليوم على المدى الطويل<br>أقراص 40 مجم للمرضى المتوقع استجابتهم لجرعات قليلة (كبار السن أو قصور كبدي)</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+ <div class="ds-hint" style="margin-top:6px;">${esc('الجرعة بتتظبط لكل مريض لوحده حسب شدة الحالة. ماتوقفش الدواء فجأة بعد استخدام طويل — لازم تقليل تدريجي.')}</div>`;
 }catch(e){ return ''; }}
 
 window.DS_PIRA={
