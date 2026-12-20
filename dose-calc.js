@@ -4127,7 +4127,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -6566,6 +6566,31 @@ function dsEsomeprazoleIvHtml(row){try{
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">إيزوميبرازول وريد 40 مجم — مثبط مضخة البروتون (لما الطريق الفموي مش ممكن)</div>
  <div class="ds-dose-big">20–40 مجم في الوريد مرة واحدة في اليوم — أو 80 مجم ثم 8 مجم/ساعة في نزيف القرحة</div>
  <div class="ds-dose-sub">التهاب مريء ارتجاعي: 40 مجم مرة يوميًا · أعراض ارتجاع: 20 مجم · قرحة أو وقاية مرتبطة بالمسكنات: 20 مجم<br>منع إعادة النزيف بعد المنظار: 80 مجم حقن وريدي خلال 30 دقيقة، وبعدها 8 مجم/ساعة لمدة 72 ساعة (3 أيام)<br>حوّل لأقراص بأسرع ما يمكن — الوريدي عادة فترة قصيرة<br>يُذاب حسب النشرة ويُعطى وريد ببطء أو حقن</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){ return ''; }}
+
+window.DS_MAN={
+ q:'The choice of the specific mannitol concentration, dosage and rate of administration depends on the age, weight, clinical and biological condition of the patient and concomitant therapy. … Acute renal failure: The general dose range is 50 to 200 g mannitol (500 ml to 2000 ml/day) in a 24 hour period, with a dosage limit of 50 g (500ml mannitol) on any one occasion. … The rate of administration is usually adjusted to maintain a urine flow of at least 30-50 ml/hour. … Patients with marked oliguria or suspected inadequate renal function should first receive a test dose of approximately 200 mg mannitol/kg bw (2ml/kg bw) over a period of 3 to 5 minutes. … Reduction of intracranial pressure, cerebral volume and intraocular pressure: The usual dose is 1.5 to 2g/kg bw (15 to 20 ml/kg bw), infused over 30 to 60 minutes.',
+ src:'SmPC — Mannitol 10% Solution for Infusion BP — emc، UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/1839/smpc'};
+function dsMannitolIvHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])mannitol([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ if(!/infus|i\.v|vial|فيال|soln|solution|ml/.test(all)) return '';
+ if(/\b(oral|tablet|tab|capsule|cap|syrup|susp|drops)\b|قرص|كبسول|شراب|نقط/.test(all)) return '';
+ const is10=/(^|[^0-9])10\s*%/.test(all), is20=/(^|[^0-9])20\s*%/.test(all);
+ if(!is10&&!is20) return '';
+ const pct=is10?'10%':'20%';
+ const mlkg=is10?'15–20 مل/كجم':'7.5–10 مل/كجم';
+ const test=is10?'70 كجم ≈ 140 مل من تركيز 10% (محسوب)':'70 كجم ≈ 70 مل من تركيز 20% (محسوب)';
+ const C=window.DS_MAN;
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">مانيتول وريد ${pct} — خفض ضغط المخ/العين وسوائل الكلى</div>
+ <div class="ds-dose-big">الجرعة بالوزن: 1.5–2 جم/كجم = ${mlkg} من تركيز ${pct} — تُنقل في 30–60 دقيقة</div>
+ <div class="ds-dose-sub">خفض ضغط المخ أو العين: 1.5–2 جم/كجم (${mlkg} من تركيز ${pct}) في 30–60 دقيقة · قبل الجراحة بـ1–1.5 ساعة<br>قصور كلوي حاد: 50–200 جم في 24 ساعة (500–2000 مل من 10%) وبحد أقصى 50 جم (500 مل) في المرة<br>قلة البول: جرعة اختبار 200 مجم/كجم (2 مل/كجم) في 3–5 دقائق — ${test}<br>اضبط السرعة على بول 30–50 مل/ساعة · راقب الصوديوم ووظايف الكلى والضغط</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
