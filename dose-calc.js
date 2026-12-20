@@ -3739,7 +3739,72 @@ function dsVitDHtml(row){try{
   <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+
+// ===== diclofenac أقراص — SmPC Almiral 50 mg (EFDA) =====
+window.DS_DICLO_ORAL={warn:'الجرعة بتتحدد بالحالة — راجع الصف الصح.',
+ rows:[
+  {k:'البداية (الكبار)',q:'The usual stating dose is 75-150mg daily in two or three divided doses.'},
+  {k:'أقصى جرعة يومية',q:'The recommended maximum daily dose of diclofenac is 150mg.'},
+  {k:'الاستمرار المزمن',q:'Chronic maintenance administration is 50 to 100 mg daily in divided doses and its duration is determined by the treating physician depending on the patient\u2019s response.'}
+ ],
+ note:'أقل جرعة فعالة لأقصر مدة. يفضل أقل جرعة في كبار السن والنحاف ومتابعة نزيف المعدة.',
+ src:'SmPC — Diclofenac sodium 50 mg gastro-resistant tablets (Almiral) — هيئة الدواء والغذاء الإثيوبية (EFDA)، مرجع دولي بالإنجليزي',url:'https://www.efda.gov.et/wp-content/uploads/2023/08/Diclofenac-sodium-50-mg-gastro-resistant-tablets_Almiral-50-mg-gastro-resistant-tablets_MEDOCHEMIE-LTD.pdf'};
+function dsDicloOralHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])diclofenac([^a-z]|$)/.test(a)) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+ if(/eye|ophthalm|gel|جل|cream|كريم|suppos|لبوس|ampoul|inject|i\.m|i\.v/i.test(nm)) return '';
+ if(dsItemFamily(row)!=='oral') return '';
+ const C=window.DS_DICLO_ORAL;
+ const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+   <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
+   <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
+ return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
+  <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">الجرعة حسب الحالة</div>${rows}
+  <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
+  <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+// ===== diclofenac جيل — SmPC Diclofenac 1% Gel (emc, UK) =====
+window.DS_DICLO_GEL={q:'Apply thin layers of Diclofenac 1% Gel in the affected area, 3-4 times daily according to the need of the situation (about 2-4 g, quantity as big as a cherry or a walnut) and rub gently.',
+ note:'للاستخدام على الجلد السليم بس. يفضل تقييم العلاج بعد 7 أيام. ممنوع في ضعف الكلى.',
+ src:'SmPC — Diclofenac 1% Gel (emc, UK)',url:'https://www.medicines.org.uk/emc/product/10950/smpc'};
+function dsDicloGelHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])diclofenac([^a-z]|$)/.test(a)) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+ if(/eye|ophthalm|عين/i.test(nm)) return '';
+ if(!/gel|جل|cream|كريم|emulgel|لوشن|lotion/i.test(nm)) return '';
+ const C=window.DS_DICLO_GEL;
+ return `<div class="ds-dose-big" style="font-size:17px;">طريقة الاستخدام</div>
+  <div class="ds-dose-big">3–4 مرات يوميًا (2–4 جم كل مرة)</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
+  <div class="ds-src">طريقة الاستخدام منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+// ===== diclofenac نقط عين — SmPC Voltarol Ophtha (emc, UK) =====
+window.DS_DICLO_EYE={warn:'الجرعة بتختلف حسب الاستطباب — راجع الصف الصح.',
+ rows:[
+  {k:'التهاب بعد العملية',q:'Control of post-operative inflammation Apply 1 drop 4 times daily for up to 28 days.'},
+  {k:'ألم القرنية بعد جرح سطحي',q:'Control of ocular pain associated with corneal epithelial defects after accidental non-penetrating trauma. Apply 1 drop 4 times daily for up to 2 days.'},
+  {k:'حساسية العين الموسمية',q:'The relief of the ocular signs and symptoms of Seasonal Allergic Conjuctivitis. Apply one drop 4 times daily for as long as required.'},
+  {k:'قبل العملية (منع ضيق الحدقة)',q:'Prophylaxis of preoperative miosis Apply 1 drop four times during the 2 hours before surgery.'}
+ ],
+ src:'SmPC — Voltarol Ophtha multidose 0.1% eye drops (diclofenac sodium) (emc, UK)',url:'https://www.medicines.org.uk/emc/product/4309/smpc'};
+function dsDicloEyeHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])diclofenac([^a-z]|$)/.test(a)) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+ if(!/eye|ophthalm|عين/i.test(nm)) return '';
+ const C=window.DS_DICLO_EYE;
+ const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+   <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
+   <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
+ return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
+  <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">الجرعة حسب الاستطباب</div>${rows}
+  <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
