@@ -2875,6 +2875,23 @@ window.DS_PAIR_CACHE=window.DS_PAIR_CACHE||{};
   };
   add('amlodipine+atorvastatin|tab', CADUET);
 
+  var EXFORGEHCT={
+    allRatios:true,
+    strengthsText:'5/160/12.5 · 5/160/25 · 10/160/12.5 · 10/160/25 · 10/320/25',
+    title:'قرص واحد يوميًا',
+    lines:[['الاستطباب','ارتفاع ضغط الدم (بعد ما المكوّنات لوحدها مش كفاية)'],
+           ['الجرعة','قرص واحد مرة يوميًا، يفضّل في الصبح']],
+    cap:'السقف: 10/320/25 مجم/يوم',
+    extra:'مش علاج أولي · في القصور الكبدي الخفيف/المتوسط (بدون ركود صفراوي) فالسارتان أقصاه 80 مجم — يعني المستحضر ده مش مناسب للمجموعة دي',
+    ref:'منتج مركّب — تركيبة ثابتة (أملوديبين + فالسارتان + هيدروكلوروثيازيد).',
+    src:'Exforge HCT (medicines.ie SmPC, HPRA)',
+    url:'https://medicines.ie/medicines/exforge-hct-10-mg-160-mg-25-mg-film-coated-tablets~A0001212/document/spc/025935/file',
+    quote:'The recommended dose of Exforge HCT is one tablet per day, to be taken preferably in the morning.',
+    quote2:'The maximum recommended dose of Exforge HCT is 10 mg/320 mg/25 mg.',
+    quote3:'In patients with mild to moderate hepatic impairment without cholestasis, the maximum recommended dose is 80 mg valsartan, and therefore, Exforge HCT is not suitable in this group of patients'
+  };
+  add('amlodipine+hydrochlorothiazide+valsartan|tab', EXFORGEHCT);
+
   add('hydrochlorothiazide+valsartan|tab', CODIOVAN);
   add('hydrochlorothiazide+valsartan|caps', CODIOVAN);
 })();
