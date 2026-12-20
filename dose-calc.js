@@ -4963,7 +4963,7 @@ function dsTramadolHtml(row){try{
   <div class="ds-dose-big">${esc(K.big)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(K.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(K.hint)}</div>
-  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(K.src)} · <a href="${esc(K.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(K.src)} · <a href="${esc(K.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>${(st&&parseInt(st,10)>=24)?'':PONVT}`;
 }catch(e){ return ''; }}
 
 // ===== زنك (زنك عنصري) — SmPC Zinc Sulfate 20 mg (EFDA) · Solvazinc 45 mg (emc) · سقف ODS =====
@@ -4992,12 +4992,12 @@ function dsZincHtml(row){try{
  const isEff=/efferv|فوار/i.test(nm);
  const isSolid=/tab|tabl|cap|قرص|كبسول|أقراص/i.test(nm);
  const elemental=/elemental|عنصري/i.test(nm);
- if(isEff && (st===0||st===45)) return `<div class="ds-dose-big" style="font-size:17px;">زنك فوار</div>
+ if(isEff && (st===0||st===45)) return `<div class="ds-dose-big" style="font-size:17px;">زنك فوار — نقص الزنك (مكمل)</div>
   <div class="ds-dose-big">${esc(C.eff.big)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.eff.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.eff.hint)}</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.eff.src)} · <a href="${esc(C.eff.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>${capNote}`;
- if(isSolid && elemental && st>0 && st<=20) return `<div class="ds-dose-big" style="font-size:17px;">زنك ${esc(String(st))} مجم (زنك عنصري)</div>
+ if(isSolid && elemental && st>0 && st<=20) return `<div class="ds-dose-big" style="font-size:17px;">زنك ${esc(String(st))} مجم — الإسهال الحاد عند الأطفال</div>
   <div class="ds-dose-big">${esc(C.ped.big)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.ped.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.ped.hint)}</div>
@@ -5008,6 +5008,16 @@ function dsZincHtml(row){try{
 
 // ===== أوندانسيترون — أقراص/أقراص تتفتت بالفم + شراب (SmPC emc 5222 / 8945) =====
 window.DS_OND={
+ tabTitle:'أوندانسيترون أقراص — الغثيان والترجيع بعد العلاج الكيميائي أو الإشعاعي',
+ syrTitle:'أوندانسيترون شراب — الغثيان والترجيع بعد العلاج الكيميائي أو الإشعاعي',
+ ponvTab:{title:'أوندانسيترون أقراص — الوقاية من الغثيان والترجيع بعد العمليات (PONV)',big:'16 مجم جرعة واحدة قبل التخدير بساعة',
+  quote:'The recommended oral dose is 16 mg taken one hour prior to anaesthesia.',
+  hint:'ده استطباب تاني خالص بجرعة مختلفة — للوقاية قبل العمليات، ومش بديل عن جرعة الكيماوي.',
+  src:'SmPC — Ondansetron 4 mg film-coated tablets — emc, UK',url:'https://www.medicines.org.uk/emc/product/5222/smpc'},
+ ponvSyr:{title:'أوندانسيترون شراب — الوقاية من الغثيان والترجيع بعد العمليات (PONV)',ml:'20 مل (16 مجم) جرعة واحدة قبل التخدير بساعة',mg:'16 مجم في 20 مل (4 مجم في 5 مل)',
+  quote:'For prevention of post-operative nausea and vomiting the recommended oral dose is 16 mg (20 ml, i.e., four 5 ml spoonfuls) given one hour prior to anaesthesia.',
+  hint:'استطباب مختلف بجرعة مختلفة — مش بديل عن جرعة الكيماوي.',
+  src:'SmPC — Ondansetron 4mg/5ml Syrup — emc, UK',url:'https://www.medicines.org.uk/emc/product/8945/smpc'},
  tab:{big:'8 مجم قبل العلاج الكيماوي أو الإشعاعي بـ1–2 ساعة، وبعدها 8 مجم كل 12 ساعة — وأقصى 5 أيام',
   quote:'The recommended oral dose is 8mg taken 1 to 2 hours before chemotherapy or radiation treatment, followed by 8 mg every 12 hours for a maximum of 5 days to protect against delayed or prolonged emesis. … The recommended dose for oral administration is 8 mg to be taken twice daily.',
   hint:'جرعة الأطفال بتتحسب بالمتر المربع أو الوزن — مش رقم مجم ثابت، ومابتتعرضش هنا كرقم.',
@@ -5030,14 +5040,26 @@ function dsOndansetronHtml(row){try{
  if(/ampoul|vial|inject|أمبول|فيال|حقن|i\.v|i\.m|infusion/i.test(nm))
    return dsUnderReviewCard(row,'جرعة الحقن بتتحدد في المستشفى — محتاجة مصدر مخصوص للوريدي/العضلي.','');
  const C=window.DS_OND;
- if(/syrup|شراب/i.test(nm)) return `<div class="ds-dose-big" style="font-size:17px;">أوندانسيترون شراب</div>
+ const PONV=`<div style="margin-top:12px;border-top:1px dashed var(--border);padding-top:10px;">
+   <div class="ds-dose-big" style="font-size:16px;">${esc(C.ponvSyr.title)}</div>
+   <div class="ds-dose-big">${esc(C.ponvSyr.ml)}</div><div class="ds-dose-sub">${esc(C.ponvSyr.mg)}</div>
+   <div class="ds-quote" style="margin-top:6px;">${esc(C.ponvSyr.quote)}</div>
+   <div class="ds-hint" style="margin-top:4px;">${esc(C.ponvSyr.hint)}</div>
+   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.ponvSyr.src)} · <a href="${esc(C.ponvSyr.url)}" target="_blank" rel="noopener">افتح المصدر</a></div></div>`;
+ const PONVT=`<div style="margin-top:12px;border-top:1px dashed var(--border);padding-top:10px;">
+   <div class="ds-dose-big" style="font-size:16px;">${esc(C.ponvTab.title)}</div>
+   <div class="ds-dose-big">${esc(C.ponvTab.big)}</div>
+   <div class="ds-quote" style="margin-top:6px;">${esc(C.ponvTab.quote)}</div>
+   <div class="ds-hint" style="margin-top:4px;">${esc(C.ponvTab.hint)}</div>
+   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.ponvTab.src)} · <a href="${esc(C.ponvTab.url)}" target="_blank" rel="noopener">افتح المصدر</a></div></div>`;
+ if(/syrup|شراب/i.test(nm)) return `<div class="ds-dose-big" style="font-size:17px;">${esc(C.syrTitle)}</div>
   <div class="ds-dose-big">${esc(C.syr.ml)}</div><div class="ds-dose-sub">${esc(C.syr.mg)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.syr.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.syr.hint)}</div>
-  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.syr.src)} · <a href="${esc(C.syr.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.syr.src)} · <a href="${esc(C.syr.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>${PONV}`;
  const st=(nm.match(/(\d{1,2})\s*(?:mg|مجم)/i)||[])[1];
  const K=(st&&parseInt(st,10)>=24)?C.hi:C.tab;
- return `<div class="ds-dose-big" style="font-size:17px;">أوندانسيترون أقراص</div>
+ return `<div class="ds-dose-big" style="font-size:17px;">${esc((st&&parseInt(st,10)>=24)?'أوندانسيترون أقراص — العلاج الكيميائي شديد التقيؤ':C.tabTitle)}</div>
   <div class="ds-dose-big">${esc(K.big)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(K.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(K.hint)}</div>
