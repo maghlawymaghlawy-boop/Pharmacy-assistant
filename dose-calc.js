@@ -4127,7 +4127,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -6352,6 +6352,33 @@ function dsMetoclopramideSuppHtml(row){try{
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميتوكلوبراميد لبوس شرجي 10 مجم — غثيان وقيء</div>
  <div class="ds-dose-big">لبوسة واحدة 10 مجم في الشرج — من مرة لـ3 مرات في اليوم</div>
  <div class="ds-dose-sub">الحد الأقصى اليومي 30 مجم (أو 0.5 مجم/كجم) · ممنوع أكتر من 5 أيام<br>بين كل جرعتين 6 ساعات على الأقل — حتى لو رجّع أو طلّع اللبوسة<br>كبار السن والكلى والكبد: جرعة أقل (الكلى المتوسطة/الشديدة نص الجرعة)<br>ممكن يعمل حركات لا إرادية في الوش والرقبة (dystonia) — لو حصل وقف فورًا وراجع الطبيب</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){ return ''; }}
+
+window.DS_PARIV={
+ q:'The 100 ml bottle is restricted to adults, adolescents and children weighing more than 33 kg. … The dose to be administered and the bottle size to be used depend exclusively on the patient`s weight. … > 33 kg to ≤ 50 kg: 15 mg/kg — 1.5 ml/kg — maximum daily dose 60 mg/kg not exceeding 3 g. … > 50 kg with additional risk factors for hepatotoxicity: 1 g — 100 ml — maximum daily dose 3 g. … > 50 kg and no additional risk factors for hepatotoxicity: 1 g — 100 ml — maximum daily dose 4 g. … The minimum interval between each administration must be at least 4 hours. … The minimum interval between each administration in patients with severe renal insufficiency must be at least 6 hours.',
+ src:'SmPC — Paracetamol 10 mg/ml solution for infusion — emc، UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/15148/smpc'};
+function dsParacetamolIvHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])(paracetamol|acetaminophen)([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ if(!/فيال|أمبول|امبول|vial|amp|infus|i\.v|حقن|injection/.test(all)) return '';
+ if(/قرص|كبسول|tablet|capsul|شراب|syrup|susp|معلق|نقط|drops|لبوس|supp|قطرة|eye|ear/.test(all)) return '';
+ // نفس التركيز بس: 10 مجم/مل = 1 جم/100 مل = 500 مجم/50 مل = 1%
+ const is10=/(^|[^0-9])10\s*(?:mg|مجم)\s*\/\s*ml/i.test(st)||/10\s*mg\s*\/\s*ml/i.test(en);
+ const isG100=/1\s*(?:g|gm|جم)\s*\/\s*100\s*ml/i.test(st)||/1\s*(?:g|gm|جم)\s*\/\s*100\s*ml/i.test(en);
+ const isM50=/500\s*(?:mg|مجم)\s*\/\s*50\s*ml/i.test(st)||/500\s*mg\s*\/\s*50\s*ml/i.test(en);
+ const isPct=/(^|[^0-9])1\s*%/.test(st);
+ const isG1=/(^|[^0-9])1\s*(?:g|gm|جم)(?![a-z])/i.test(st)&&/100\s*ml/i.test(en);
+ if(!(is10||isG100||isM50||isPct||isG1)) return '';
+ const C=window.DS_PARIV;
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">باراسيتامول وريد 10 مجم/مل (1 جم/100 مل) — خافض حرارة ومسكن (كبار)</div>
+ <div class="ds-dose-big">1 جم (100 مل) كل 4–6 ساعات — الحد الأقصى 4 جم في اليوم</div>
+ <div class="ds-dose-sub">الجرعة بتتحدد بالوزن: أكبر من 50 كجم من غير عوامل خطر للكبد = 1 جم للجرعة، وحد أقصى 4 جم/يوم<br>أكبر من 50 كجم وعنده عوامل خطر (كبد/كحول/سوء تغذية) = حد أقصى 3 جم/يوم<br>وزن 33–50 كجم = 15 مجم/كجم للجرعة (1.5 مل/كجم) — الحد الأقصى 3 جم/يوم (محسوب)<br>وزن 10–33 كجم = 15 مجم/كجم والحد الأقصى 2 جم/يوم · أقل من 10 كجم = 7.5 مجم/كجم (محسوب)<br>بين كل جرعتين 4 ساعات على الأقل — و6 ساعات في القصور الكلوي الشديد (كرياتينين ≤30)<br>الحقن الوريدي بديل مؤقت لما المريض مش قادر ياخد أقراص — الزيادة عن الحد اليومي بتضر الكبد</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
