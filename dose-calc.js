@@ -2492,6 +2492,30 @@ window.DS_COMBO_GROUPS={
     kidQuote:'Paediatric population: Eucreas is not recommended for use in children and adolescents (< 18 years). The safety and efficacy of Eucreas in children and adolescents (< 18 years) have not been established. No data are available.'
   }
 };
+// ===== مجموعات إضافية =====
+(function(){
+  function add(key, obj){ window.DS_COMBO_GROUPS[key]=obj; }
+  var OME={
+    src:'ZEGERID (omeprazole and sodium bicarbonate) capsules — FDA prescribing information, Dosage and Administration (DailyMed)',
+    url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd6868b9-5824-442b-8d65-4db29ecb70a4',
+    title:'كبسولة واحدة يوميًا على معدة فاضية',
+    lines:[
+      ['قرحة الاثني عشر النشطة','20 مجم مرة يوميًا · 4 أسابيع (وممكن 4 أسابيع كمان)'],
+      ['قرحة المعدة الحميدة النشطة','40 مجم مرة يوميًا · 4–8 أسابيع'],
+      ['ارتجاع بأعراض (GERD)','20 مجم مرة يوميًا · لحد 4 أسابيع'],
+      ['التهاب المريء التآكلي بسبب الارتجاع','20 مجم مرة يوميًا · 4–8 أسابيع']
+    ],
+    cap:'السقف: 40 مجم/يوم في قرحة المعدة · 20 مجم/يوم في باقي الاستطبابات · المدة 4–8 أسابيع',
+    extra:'الكبسولة تُبلع كاملة مع ماء على معدة فاضية قبل الأكل بساعة · كل كبسولة فيها 1100 مجم بيكربونات صوديوم (304 مجم صوديوم) — خد بالك في حمية قليلة الملح أو هبوط القلب · ممنوع تستبدل كبسولتين 20 بكبسولة 40',
+    quote:'Indication — Recommended Adult Dosage: Active Duodenal Ulcer 20 mg once daily for 4 weeks; some patients may require an additional 4 weeks. Active Benign Gastric Ulcer 40 mg once daily for 4 to 8 weeks. Treatment of Symptomatic GERD 20 mg once daily for up to 4 weeks. Treatment of EE due to Acid-Mediated GERD 20 mg once daily for 4 to 8 weeks.',
+    quote2:'ZEGERID capsule: each 20 mg and 40 mg capsule contains 1,100 mg (13 mEq) of sodium bicarbonate. The total content of sodium in each capsule is 304 mg. Do not substitute two 20 mg ZEGERID capsules with one 40 mg ZEGERID capsule.',
+    quote3:'ZEGERID Capsules: Swallow capsules intact with water. Do not open the capsule and do not administer with liquids other than water. Take on an empty stomach at least one hour before a meal.',
+    kidQuote:'Pediatric Use: Safety and effectiveness of ZEGERID have not been established in pediatric patients.'
+  };
+  add('omeprazole+sodium bicarbonate|40/1100|caps', OME);
+  add('omeprazole+sodium bicarbonate|20/1100|caps', OME);
+})();
+
 function dsComboGroupHtml(row){
   const key=dsComboKey(row);
   if(!key) return null;
