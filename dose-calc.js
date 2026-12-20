@@ -1152,6 +1152,15 @@ function dsNonDrugHtml(row){
     <div class="empty-state">الصنف ده مستلزم/مستحضر تجميلي (${esc(row.form||'شكل غير محدد')}) — مفيش جرعة دوائية ليه.</div>
     <div class="ds-ref">الشكل المسجل: ${esc(row.form||'غير محدد')} · المادة الفعالة غير محددة في الكتالوج.</div>`;
 }
+function dsNoActiveHtml(row){
+  const _f=String(row&&row.form||'').trim();
+  return `<div class="ds-dose-big" style="font-size:17px;">مفيش مادة فعالة مسجّلة</div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0 8px;">
+      <span style="background:#EEF3F1;color:#1f6b57;font-size:11.5px;font-weight:800;border-radius:12px;padding:3px 10px;">مكمّل غذائي/مستحضر أو دواء مش مسجّل المادة</span>
+    </div>
+    <div class="empty-state">الكتالوج مش مسجّل مادة فعالة للصنف ده${_f? ' ('+esc(_f)+')' : ''}، فمفيش جرعة مرجعية نقدر نحسبها — القرار للصيدلي. لو الصنف دواء فعلًا، المادة الفعالة محتاجة تتسجّل الأول.</div>
+    <div class="ds-ref">راجع النشرة أو العلبة — الكارت ده مش جرعة.</div>`;
+}
 function dsUnitHtml(row, B){
   const c=(DS.mode==='adult')? B.unit.adult : B.unit.child;
   if(!c) return null;
@@ -3141,6 +3150,8 @@ function dsDeviceGate(row, html){
 }
 function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
+  // صنف الكتالوج مش مسجّل له مادة فعالة — مفيش جرعة تتحسب (مكمّل/مستحضر أو دواء ناقص التسجيل)
+  try{ if(!dsIngredientList(row&&row.active).length) return dsNoActiveHtml(row); }catch(e){}
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
   // المركّبات — مجموعة واحدة لكل تركيبة بالظبط
