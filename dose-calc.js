@@ -394,7 +394,7 @@ function dsRender(){
     </div>
     ${row? `
     <div class="card" style="margin-bottom:12px;">
-      <p class="section-title" style="margin-bottom:6px;">${esc(row.en)} <span class="dg-sub">${esc(row.active||'المادة الفعالة غير محددة')}</span></p>
+      <p class="section-title" style="margin-bottom:6px;">${esc(row.en)} <span class="dg-sub">${esc(row.activeRaw||row.active||'المادة الفعالة غير محددة')}</span></p>
       <div class="ds-seg">
         <button type="button" data-mode="child" class="${DS.mode==='child'?'on':''}">طفل</button>
         <button type="button" data-mode="adult" class="${DS.mode==='adult'?'on':''}">كبير</button>
@@ -4081,6 +4081,10 @@ function dsParaErHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 // ===== ibuprofen ريتارد 800 — SmPC Brufen Retard (emc, UK) =====
+
+window.DS_IBU_PR={quote:'Adults: One or two capsules taken twice daily. … The capsules should be taken together with water and swallowed whole. Do not chew or suck the capsules. Do not take more than 4 capsules in 24 hours. There should be at least 8 hours between doses.',
+ hint:'أقل جرعة تكفي لأقصر مدة. في الكبار لو الأعراض استمرت أكتر من 10 أيام (وفي الأطفال 3 أيام) راجع الطبيب. الكبسولة بتتبلع كاملة من غير مضغ.',
+ src:'SmPC — Nurofen Long Lasting Pain Relief 300 mg Prolonged Release Capsules (ibuprofen) — emc, UK',url:'https://www.medicines.org.uk/emc/product/5629/smpc'};
 window.DS_IBU_RET={big:'قرصين مرة واحدة يوميًا (مساءً) — وفي الحالات الشديدة 3 أقراص على جرعتين، أقصى 2400 مجم في 24 ساعة',
  note:'الأقراص بتتبلع كاملة مع مية كتير، ممنوع مضغها أو تكسيرها. مش موصى بها لأقل من 12 سنة. أقل جرعة فعالة لأقصر مدة.',
  quote:'Adults and children over 12 years of age: Two tablets taken as a single daily dose, preferably in the early evening well before retiring to bed.',
@@ -4090,7 +4094,18 @@ function dsIbuRetardHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
  if(!/(^|[^a-z])ibuprofen([^a-z]|$)/.test(a)) return '';
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
- if(!/retard|prolong|modified|\bsr\b|\ber\b|s\.r|x\.r|ext/i.test(nm)) return '';
+ if(!/retard|prolong|modified|sustained|\bsr\b|\ber\b|s\.r|x\.r|ext/i.test(nm)) return '';
+ const stm=nm.match(/(\d{3,4})\s*(?:mg|مجم)/i); const stv=stm?parseInt(stm[1],10):0;
+ if(stv && stv<=400){
+   const C2=window.DS_IBU_PR; const tot=4*stv;
+   const big2='كبسولة أو كبسولتين مرتين يوميًا، بفاصل 8 ساعات على الأقل بين الجرعتين — وأقصى 4 كبسولات ('+tot+' مجم) في 24 ساعة';
+   return `<div class="ds-dose-big" style="font-size:17px;">إيبوبروفين ممتد المفعول ${stv} مجم</div>
+  <div class="ds-dose-big" style="font-size:17px;">${esc(big2)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C2.quote)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C2.hint)}</div>
+  <div class="ds-hint" style="margin-top:4px;">إجمالي المجم محسوب من تركيز الصنف ده (${esc(String(stv))} مجم × 4 كبسولات).</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C2.src)} · <a href="${esc(C2.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+ }
  if(!/800/.test(nm)) return '';
  const C=window.DS_IBU_RET;
  return `<div class="ds-dose-big" style="font-size:17px;">إيبوبروفين ممتد المفعول 800 مجم</div>
@@ -4389,12 +4404,12 @@ function dsResultHtmlRaw(row, who){
       const _m=(DS.mode==='adult')?'adult':'child';
       const _e=_ivB[_m];
       if(!_e){
-        return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.active||'')}</div>
+        return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.activeRaw||row.active||'')}</div>
           <div class="empty-state">مفيش جرعة أطفال للحقن في المصدر — راجع النشرة.</div>
           <div class="ds-ref">ممنوع نعرض جرعة الكبار على الأطفال.</div>`;
       }
       const _u=_e.url||'';
-      return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${_m==='adult'?'الكبار':'الأطفال'} — ${esc(row.active||'')}</div>
+      return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${_m==='adult'?'الكبار':'الأطفال'} — ${esc(row.activeRaw||row.active||'')}</div>
         <div class="ds-quote" style="margin-top:6px;font-weight:700;">${esc(_e.text)}</div>
         ${_e.max? `<div class="dg-kv"><span>أقصى جرعة</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(_e.max)}</b></div>`:''}
         <div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(_e.src||'')}${_u? ' · <a href="'+_u+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a>':''}</div>
@@ -4409,7 +4424,7 @@ function dsResultHtmlRaw(row, who){
         const _f=[row.form,row.en,row.ar].filter(Boolean).join(' ');
         const _iv=/وريد|حقن|فيال|أمبول|امبول|infusion|injection|vial|ampoule|i\.v/i.test(_f);
         const _c=(_iv&&_cbE.iv)? _cbE.iv : _cbE;
-        return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.active||'')}</div>
+        return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.activeRaw||row.active||'')}</div>
         <div class="empty-state">${esc(_c.text)}</div>
         <div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(_c.src||'')}${_c.url? ' · <a href="'+_c.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a>':''}</div>
         <div class="ds-quote">${esc(_c.quote||'')}</div>
@@ -4425,7 +4440,7 @@ function dsResultHtmlRaw(row, who){
     const _bu=(()=>{ const B=window.BNF_DOSE||{}; const raw=String(row.active||'').toLowerCase().trim(); if(B[raw]&&B[raw].unit) return B[raw]; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].unit) return B[k]; } return null; })();
     if(_bu && dsIngredientList(row.active).length<=1){
       if(dsIsInjectForm(row)){
-        return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${DS.mode==='adult'?'الكبار':'الأطفال'} — ${esc(row.active||'')}</div>
+        return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${DS.mode==='adult'?'الكبار':'الأطفال'} — ${esc(row.activeRaw||row.active||'')}</div>
           <div class="empty-state">مفيش جرعة حقن/وريد للمادة دي في المرجع — الجرعة اللي عندنا فموية.</div>
           <div class="ds-hint">الشكل اللي في إيدك ${esc(String(row.form||''))} — ممنوع نحوّل جرعة فموية لحقن. راجع النشرة.</div>`;
       }
@@ -4439,7 +4454,7 @@ function dsResultHtmlRaw(row, who){
       if(_uc && _uc.minAgeYears!=null && DS.mode!=='adult'){
         const _am=dsAgeMonths();
         if(_am!=null && _am < _uc.minAgeYears*12){
-          return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.active||'')}</div>
+          return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.activeRaw||row.active||'')}</div>
             <div class="empty-state">المرجع بيحدد الجرعة دي من سن ${esc(String(_uc.minAgeYears))} سنة وفوق — مفيش جرعة مسجلة تحت السن ده.</div>
             <div class="ds-ref">${esc(_uc.minAgeNote||'راجع النشرة قبل أي استخدام.')}</div>
             <div class="ds-src" style="margin-top:8px;">منقولة من ${esc(_uc.src||'')}${_uc.url? ' · <a href="'+_uc.url+'" target="_blank" rel="noopener">افتح الصفحة</a>':''}</div>`;
@@ -4479,7 +4494,7 @@ function dsResultHtmlRaw(row, who){
         const _awIv=/iv|im/i.test(String(_aw.form||''));
         if(dsIsInjectForm(row) && !_awIv){
           const _u=_aw.src_url||'https://iris.who.int/bitstream/handle/10665/365237/9789240062382-eng.pdf';
-          return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.active||'')}</div>
+          return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.activeRaw||row.active||'')}</div>
             <div class="empty-state">مفيش جرعة حقن/وريد للمادة دي في المرجع — الجرعة اللي في جدول AWaRe فموية.</div>
             <div class="ds-hint">الشكل اللي في إيدك ${esc(String(row.form||''))} — ممنوع نحوّل جرعة فموية لحقن. راجع النشرة.</div>
             <div class="ds-src" style="margin-top:8px;">WHO AWaRe 2022 — Table 50.1 · <a href="${_u}" target="_blank" rel="noopener">افتح المرجع</a></div>
@@ -4496,7 +4511,7 @@ function dsResultHtmlRaw(row, who){
   try{ const _ri=dsRefIngHtml(row); if(_ri) return _ri; }catch(e){}
   if(DS.mode==='adult'){
     const ad=dsAdultFor(row.active);
-    if(!ad){ dsLogMiss(row,'adult'); return `<div class="empty-state">مفيش جرعة للكبار في المصادر للمادة: ${esc(row.active||'')}</div>
+    if(!ad){ dsLogMiss(row,'adult'); return `<div class="empty-state">مفيش جرعة للكبار في المصادر للمادة: ${esc(row.activeRaw||row.active||'')}</div>
       <div class="ds-ref">ممنوع نعرض جرعة الأطفال على الكبار.</div>`; }
     if(!dsVerifiedAdult(row)) return dsTextOnly(ad, 'جرعة الكبار');
     const _il=(()=>{ const L=window.IND_LINES||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(L[k]) return L[k]; } return null; })();
@@ -4553,7 +4568,7 @@ function dsResultHtmlRaw(row, who){
         const _f=[row.form,row.en,row.ar].filter(Boolean).join(' ');
         const _iv=/وريد|حقن|فيال|أمبول|امبول|infusion|injection|vial|ampoule|i\.v/i.test(_f);
         const _c=(_iv&&_cb.iv)? _cb.iv : _cb;
-        return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.active||'')}</div>
+        return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.activeRaw||row.active||'')}</div>
         <div class="empty-state">${esc(_c.text)}</div>
         <div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(_c.src||'')}${_c.url? ' · <a href="'+_c.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a>':''}</div>
         <div class="ds-quote">${esc(_c.quote||'')}</div>
@@ -4564,11 +4579,11 @@ function dsResultHtmlRaw(row, who){
       <div class="ds-ref">مفيش أي رقم من برّه المرجع.</div>`;
     dsLogMiss(row,'child');
     const _adEx=(()=>{ try{ return dsAdultFor(row.active); }catch(e){ return null; } })();
-    if(_adEx) return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.active||'')}</div>
+    if(_adEx) return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.activeRaw||row.active||'')}</div>
       <div class="empty-state">مفيش جرعة أطفال في المصادر للمادة دي — فيه جرعة كبار.</div>
       <button type="button" class="ds-srcbtn" onclick="try{DS.mode='adult';dsRender();}catch(e){}">اعرض جرعة الكبار ›</button>
       <div class="ds-ref">ممنوع نعرض جرعة الكبار على الأطفال.</div>`;
-    return `<div class="empty-state">الجرعة مش متوفرة في المرجع (WHO Model Formulary for Children 2010) للمادة الفعالة: ${esc(row.active||'غير محددة')}</div>
+    return `<div class="empty-state">الجرعة مش متوفرة في المرجع (WHO Model Formulary for Children 2010) للمادة الفعالة: ${esc(row.activeRaw||row.active||'غير محددة')}</div>
       <div class="ds-ref">مفيش أي رقم من برّه المرجع.</div>`;
   }
   const ageM = DS.mode==='child' ? dsAgeMonths() : null;
@@ -4794,7 +4809,14 @@ function dsOralFormGate(row, html){
   }catch(e){ return html; }
 }
 const _dsResultHtmlCore=dsResultHtml;
-dsResultHtml=function(row,who){ return dsOralFormGate(row,_dsResultHtmlCore(row,who)); };
+function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[k]=row[k];
+  c.activeRaw=String(row.active==null?'':row.active);
+  c.active=String(row.active==null?'':row.active).toLowerCase().replace(/\s+/g,' ').trim();
+  c.en=String(row.en==null?'':row.en).replace(/\s+/g,' ').trim();
+  c.form=String(row.form==null?'':row.form).replace(/\s+/g,' ').trim();
+  c.strength=String(row.strength==null?'':row.strength).replace(/\s+/g,' ').trim();
+  return c; }
+dsResultHtml=function(row,who){ const r=dsNormRow(row); return dsOralFormGate(r,_dsResultHtmlCore(r,who)); };
 
 // ===== سالبوتامول — كارت مربوط بالشكل (SmPC: Evohaler 850 · Respirator 852 · Syrup 854 · Tablets BP) =====
 window.DS_SALB={
