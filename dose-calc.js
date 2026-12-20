@@ -679,6 +679,7 @@ function dsComboLabelFor(active){
   return null;
 }
 function dsCompoundHtml(row){
+  try{ const _ri=dsRefIngHtml(row); if(_ri) return _ri; }catch(e){}
   const D=window.ODS_DOSE||{};
   const raw=String(row.active||'').split('+').map(x=>x.trim()).filter(Boolean);
   const items=raw.map(name=>{
@@ -3258,6 +3259,63 @@ function dsDeviceGate(row, html){
     return html;
   }catch(e){ return html; }
 }
+// ===== كارت «جرعة كل مادة لوحدها» — للأصناف المركّبة اللي تركيزها مش معروف =====
+window.DS_REF_ING = window.DS_REF_ING || {
+  'fluticasone+salmeterol':{
+    items:[
+      {n:'سالمتيرول', d:'50 ميكروجرام مرتين يوميًا (استنشاق)',
+       q:'One inhalation of 50 micrograms salmeterol and 100 micrograms fluticasone propionate twice daily.',
+       src:'Seretide 250 Accuhaler SmPC 4.2 (emc 7597)', url:'https://www.medicines.org.uk/emc/product/7597/smpc'},
+      {n:'فلوتيكازون بروبيونات', d:'استنشاقة واحدة مرتين يوميًا — التركيز المتاح 100 أو 250 أو 500 ميكروجرام',
+       q:'One inhalation of 50 micrograms salmeterol and 100 micrograms fluticasone propionate twice daily. or - One inhalation of 50 micrograms salmeterol and 250 micrograms fluticasone propionate twice daily. or - One inhalation of 50 micrograms salmeterol and500 micrograms fluticasone propionate twice daily.',
+       src:'Seretide 250 Accuhaler SmPC 4.2 (emc 7597)', url:'https://www.medicines.org.uk/emc/product/7597/smpc'}
+    ]},
+  'hydrochlorothiazide+ramipril':{
+    items:[
+      {n:'راميبريل', d:'البداية 2.5 مجم مرة يوميًا، والسقف 10 مجم/يوم',
+       q:'TRITACE should be started gradually with an initial recommended dose of 2.5 mg daily.',
+       q2:'the maximum permitted dose of TRITACE is 10 mg daily',
+       src:'Tritace 5mg Tablets SmPC 4.2 (emc 2758)', url:'https://www.medicines.org.uk/emc/product/2758/smpc'},
+      {n:'هيدروكلوروثيازيد', d:'المدى العلاجي 12.5 – 50 مجم/يوم',
+       q:'The clinically useful dosage range is 12.5-50 mg/day.',
+       src:'Hydrochlorothiazide 25 mg Tablets SmPC 4.2 (EFDA)', url:'https://www.efda.gov.et/wp-content/uploads/2024/03/Hydrochlorothiazide-25mg-Tablets_SALUTAS-PHARMA-GMBH.pdf'}
+    ]},
+  'amoxicillin+flucloxacillin':{
+    items:[
+      {n:'أموكسيسيلين', d:'250 – 500 مجم كل 8 ساعات (أو 750 مجم – 1 جم كل 12 ساعة)',
+       q:'250 mg to 500 mg every 8 hours or 750 mg to 1 g every 12 hours',
+       src:'Amoxicillin 500mg Capsules SmPC 4.2 (emc 526)', url:'https://www.medicines.org.uk/emc/product/526/smpc'},
+      {n:'فلوكلوكساسيلين', d:'250 مجم 4 مرات يوميًا — وفي العدوى الشديدة الجرعة تتضاعف',
+       q:'Adults (including elderly patients) Oral - 250 mg four times a day. In serious infections, the dosage may be doubled.',
+       src:'Flucloxacillin 500 mg capsules SmPC 4.2 (emc 12636)', url:'https://www.medicines.org.uk/emc/product/12636/smpc'}
+    ]}
+};
+function dsRefIngHtml(row){
+  try{
+    let ing=[]; try{ ing=dsIngredientList(row&&row.active)||[]; }catch(e){ ing=[]; }
+    if(ing.length<2) return null;
+    const key=ing.map(function(x){return String(x).toLowerCase().trim();}).sort().join('+');
+    const d=window.DS_REF_ING[key]; if(!d) return null;
+    if(DS.mode==='adult'){
+      const rows=d.items.map(function(x){
+        const bad=!x.q||!x.url;
+        return '<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #dfe6e2;">'+
+          '<div style="flex:0 0 38%;font-size:13px;color:#3d5a4c;font-weight:700;">'+esc(x.n)+'</div>'+
+          '<div style="flex:1;font-size:14px;font-weight:700;color:#0d6b45;" dir="auto">'+esc(bad?'تحت المراجعة':x.d)+'</div></div>';
+      }).join('');
+      const srcs=d.items.filter(function(x){return x.q&&x.url;}).map(function(x){
+        return '<div class="ds-src" style="margin-top:6px;">'+esc(x.n)+': منقولة حرفيًا من '+esc(x.src)+' · <a href="'+x.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div><div class="ds-quote">'+esc(x.q)+'</div>';
+      }).join('');
+      return '<div class="ds-dose-big" style="font-size:17px;">جرعة كل مادة لوحدها</div>'+
+        '<div class="ds-hint" style="margin:6px 0 8px;font-weight:800;color:#B8443A;">دي جرعة كل مادة لوحدها — مش جرعة العلبة. عدد الأقراص أو البخات بيتحدد من تركيز العلبة، راجع النشرة.</div>'+
+        rows+
+        '<div class="ds-ref" style="margin-top:6px;">التركيز مش مسجّل في الكتالوج، فالكارت ده بيدي الجرعة المرجعية لكل مادة بالمجم — مفيش أي حساب لعدد الأقراص أو المل.</div>'+srcs;
+    }
+    return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
+      '<div class="empty-state">مفيش جرعة أطفال — الجرعة بتتوقف على تركيز العلبة. راجع النشرة أو الطبيب.</div>'+
+      '<div class="ds-ref">التركيز مش مسجّل في الكتالوج.</div>';
+  }catch(e){ return null; }
+}
 function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // صنف الكتالوج مش مسجّل له مادة فعالة — مفيش جرعة تتحسب (مكمّل/مستحضر أو دواء ناقص التسجيل)
@@ -3422,6 +3480,7 @@ function dsResultHtmlRaw(row, who){
     try{ const c=dsComboHtml(row); if(c) return c; }catch(e){}
     return dsCompoundHtml(row);
   }
+  try{ const _ri=dsRefIngHtml(row); if(_ri) return _ri; }catch(e){}
   if(DS.mode==='adult'){
     const ad=dsAdultFor(row.active);
     if(!ad){ dsLogMiss(row,'adult'); return `<div class="empty-state">مفيش جرعة للكبار في المصادر للمادة: ${esc(row.active||'')}</div>
