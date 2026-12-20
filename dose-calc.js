@@ -399,7 +399,7 @@ function dsRender(){
         <button type="button" data-mode="child" class="${DS.mode==='child'?'on':''}">طفل</button>
         <button type="button" data-mode="adult" class="${DS.mode==='adult'?'on':''}">كبير</button>
       </div>
-      ${DS.mode==='child'? `
+      ${(DS.mode==='child' && (typeof dsChildHasDose!=='function' || dsChildHasDose(row)))? `
       <div class="ds-inputs">
         <label>الوزن (كجم)<input id="dsWeight" type="number" inputmode="decimal" min="0" step="0.1" value="${esc(DS.weight)}" placeholder="مثال 14"></label>
         <label>أو السن<input id="dsAge" type="number" inputmode="decimal" min="0" step="0.1" value="${esc(DS.age)}" placeholder="مثال 4"></label>
@@ -5500,3 +5500,48 @@ function dsPiracetamHtml(row){try{
   <div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(src)} · <a href="${esc(url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
+
+// ===== بوابة تاب الأطفال: ممنوع كارت كبار يظهر في تاب الطفل =====
+(function(){
+ const ADULT=/\(\s*كبار\s*\)|جرعة الكبار|Adults?\s*:|\(adult\)/i;
+ const EXC=/مش موصى|مفيش جرعة|ممنوع|مش متوفرة|نص جرعة الكبار|حسب جدول|حسب السن|الفئة|راجع النشرة/;
+ const RDA=/^الاحتياجات اليومية الموصى بها/;
+ const stripT=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+ window.dsChildGateInfo=function(row,h){
+  try{
+   const t=stripT(h); if(!t) return {skip:true};
+   if(/مش مستحضر دوائي|مفيش مادة فعالة مسجّلة|تحت المراجعة|مفيش جرعة/.test(t)) return {skip:true};
+   const head=t.slice(0,90);
+   if(RDA.test(t.slice(0,80))) return {rda:true};
+   if(ADULT.test(head) && !EXC.test(head)) return {adult:true};
+   return {};
+  }catch(e){ return {skip:true}; }
+ };
+ const ONE=`<div class="ds-hint" style="color:#8a6d3b;font-weight:800;">مفيش جرعة أطفال موثقة للمادة دي في المصادر — راجع النشرة.</div>
+  <div class="ds-ref">الكارت اللي فيه رقم للكبار مش بيتعرض في تاب الأطفال. حوّل على تاب «كبير» لو محتاج جرعة الكبار.</div>`;
+ const RDAW=`<div class="ds-hint" style="color:#b45309;font-weight:800;">الأرقام اللي تحت دي احتياجات يومية للكبار (RDA) — مش جرعة أطفال.</div>`;
+ const _prev=dsResultHtml;
+ dsResultHtml=function(row,who){
+  let h=_prev(row,who);
+  try{
+   if(DS.mode==='child' && h){
+    const g=window.dsChildGateInfo(row,h);
+    if(g.adult) return '<!--DSF--><div data-nochild="1">'+ONE+'</div>';
+    if(g.rda) return '<!--DSF--><div data-rda="1">'+RDAW+'</div>'+h;
+   }
+  }catch(e){}
+  return h;
+ };
+ window.dsChildHasDose=function(row){
+  try{
+   if(!row) return true;
+   if(DS.__cgRow===row.i) return DS.__cgVal;
+   const prevMode=DS.mode; DS.mode='child';
+   const h=_prev(row,(typeof dsWhoFor==='function')?dsWhoFor(row.active):null);
+   DS.mode=prevMode;
+   const g=window.dsChildGateInfo(row,h);
+   DS.__cgRow=row.i; DS.__cgVal=!g.adult;
+   return DS.__cgVal;
+  }catch(e){ return true; }
+ };
+})();
