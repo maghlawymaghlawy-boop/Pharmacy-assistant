@@ -4902,6 +4902,7 @@ function dsFormFromName(r){ try{
   [/(^|[^a-z])sachet|sachets|أكياس|اكياس|ساشيه|(^|[^a-z])saq/,'أكياس'],
   [/(^|[^a-z])(amp|ampoule|ampoules|ampoul|nebule|nebules)(^|[^a-z])|(^|[\s\-])(أمبول|امبول)/,'أمبولات'],
   [/(^|[^a-z])vial|(^|[\s\-])فيال([\s\-]|$)/,'فيال'],
+  [/(^|[^a-z])(pen|pens|kwikpen|solostar|flextouch|juniorstar|novopen|cartridge|cartridges|syringe|syringes|prefilled syringe|prefilled pen|autoinjector|auto-?injector)([^a-z]|$)|(^|[\s\-])(قلم|سرنجة|سرنجه|خرطوشة|خرطوشه)/,'قلم/سرنجة معبأة'],
   [/(^|[^a-z])(tab|tabs|tablet|tablets|caplet|caplets)(^|[^a-z])|f\.c\.|(^|[\s\-])(قرص|أقراص|اقراص)([\s\-]|$)/,'أقراص'],
   [/(^|[^a-z])(cap|caps|capsule|capsules)(^|[^a-z])|(^|[\s\-])كبسول(ات)?([\s\-]|$)/,'كبسولات'],
   [/(^|[^a-z])(inhaler|evohaler|rotacap|turbuhaler|diskus)(^|[^a-z])|بخة استنشاق/,'بخاخ استنشاق'],
@@ -4924,10 +4925,14 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
   const _core=_dsResultHtmlCore(r,who); let h=(String(_core).indexOf('<!--DSF-->')>=0)?_core:dsOralFormGate(r,_core); h=dsOddFormGate(r,h);
   try{ const H=String(h||'');
-   if(h && formBlank && !r.__formName && /ds-dose-big|ds-quote/.test(H)){
+   if(h && formBlank && !r.__formName && (/ds-dose-big|ds-quote/.test(H)||/\d+(?:\.\d+)?\s*(?:مجم|ميكروجرام|جم|مل|mg|mcg|ml|iu)/i.test(H.replace(/<[^>]+>/g,' ')))){
     const plainTxt=H.replace(/<[^>]+>/g,' ');
     if(plainTxt.indexOf('تحت المراجعة')<0 && plainTxt.indexOf('مش مستحضر دوائي')<0 && plainTxt.indexOf('مفيش مادة فعالة')<0){
-     h='<div class="ds-hint" style="color:#8a6d3b;font-weight:700;">الشكل الصيدلي مش مسجل في الكتالوج — مفيش رقم جرعة معروض، راجع العلبة أو سجّل الشكل.</div>';
+     if(/ds-dose-big|ds-quote/.test(H)){
+      h='<div class="ds-hint" style="color:#8a6d3b;font-weight:700;">الشكل الصيدلي مش مسجل في الكتالوج — مفيش رقم جرعة معروض، راجع العلبة أو سجّل الشكل.</div>';
+     } else {
+      h='<div class="ds-hint" style="color:#8a6d3b;font-weight:700;">الشكل الصيدلي مش مسجل في الكتالوج — راجع العلبة قبل ما تعتمد الجرعة.</div>'+h;
+     }
     }
    }
   }catch(e){}
