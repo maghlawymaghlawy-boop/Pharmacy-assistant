@@ -5963,7 +5963,7 @@ function dsMethotrexateHtml(row){try{
  const cnt=n=>{const k=Math.round(n/mg);return (Math.abs(n/mg-k)<1e-9)?k:0;};
  const c75=cnt(7.5), c20=cnt(20);
  const C=window.DS_MTX;
- const warn='<div style="background:#fdecea;border:1px solid #f2b8b5;color:#a01a12;font-weight:800;padding:10px 12px;border-radius:10px;margin-bottom:10px;font-size:16px;">⚠ ميثوتريكسات جرعة أسبوعية — الجرعة اليومية خطأ قاتل</div>';
+ const warn='<div style="background:#fdecea;border:1px solid #f2b8b5;color:#a01a12;font-weight:800;padding:10px 12px;border-radius:10px;margin-bottom:10px;font-size:16px;">⚠ ميثوتريكسات: جرعة أسبوعية مرة واحدة. الجرعة اليومية خطأ قاتل (تحذير MHRA لكل دواعي الاستخدام، ومنها الأمراض المناعية).</div>';
  return '<!--DSF-->'+warn+`<div class="ds-dose-big" style="font-size:17px;">ميثوتريكسات أقراص — جرعة أسبوعية (روماتويد أو صدفية)</div>
  <div class="ds-dose-big">مرة واحدة أسبوعيًا في نفس اليوم كل أسبوع — أبدًا مش كل يوم</div>
  <div class="ds-dose-sub">الروماتويد: 7.5 مجم مرة واحدة أسبوعيًا كبداية${c75?` (${c75} أقراص من تركيز ${mg} مجم — محسوب)`:''} — وتتظبط بالتدريج بحد أقصى 20 مجم في الأسبوع${c20?` (${c20} أقراص — محسوب)`:''}<br>الصدفية: 10–25 مجم مرة واحدة أسبوعيًا حسب الاستجابة<br>جرعة اختبار 5–10 مجم قبل بدء العلاج بأسبوع<br>الطبيب لازم يحدد يوم الأخذ في الروشتة — والالتزام بالنظام الأسبوعي شرط للعلاج</div>
@@ -6598,7 +6598,7 @@ function dsMethotrexateInjHtml(row){try{
  if(!/vial|فيال|amp|أمبول|امبول|inj|حقن|syringe|سرنجة|concentrate/.test(all)) return '';
  if(/tab|قرص|أقراص/.test(all)) return '';
  const C=window.DS_MTXINJ;
- const warn='<div style="background:#fdecea;border:1px solid #f2b8b5;color:#a01a12;font-weight:800;padding:10px 12px;border-radius:10px;margin-bottom:10px;font-size:16px;">⚠ ميثوتريكسات — في الصدفية والروماتيزم الجرعة أسبوعية مرة واحدة بس. الجرعة اليومية خطأ قاتل</div>';
+ const warn='<div style="background:#fdecea;border:1px solid #f2b8b5;color:#a01a12;font-weight:800;padding:10px 12px;border-radius:10px;margin-bottom:10px;font-size:16px;">⚠ ميثوتريكسات: جرعة أسبوعية مرة واحدة. الجرعة اليومية خطأ قاتل (تحذير MHRA لكل دواعي الاستخدام، ومنها الأمراض المناعية).</div>';
  return '<!--DSF-->'+warn+`<div class="ds-dose-big" style="font-size:17px;">ميثوتريكسات حقن/فيال — روماتيزم وصدفية (أسبوعي) أو أورام (بروتوكول)</div>
  <div class="ds-dose-big">مرة واحدة أسبوعيًا في الصدفية والروماتيزم — مش كل يوم</div>
  <div class="ds-dose-sub">الصدفية: 10–25 مجم في الأسبوع (أقصى 25 مجم أسبوعيًا) + جرعة اختبار 5–10 مجم قبل البدء بأسبوع<br>الروماتيزم: الجرعة أسبوعية مرة واحدة — الرقم بيتحدد من نشرة الصنف وبروتوكول الطبيب، ومش معروض هنا لأن مصدرنا الحالي مش بيغطي الروماتيزم<br>الأورام: الجرعة بتتحسب بالوزن أو مساحة سطح الجسم حسب البروتوكول المعتمد — ومعاها folinic acid rescue<br>الطبيب لازم يكتب يوم الأخذ في الروشتة — الاستخدام اليومي بالغلط أدى لوفيات<br>ممنوع في الحمل · متابعة دم وكبد وكلى بانتظام · الحقن الشرجي/العضلي/الوريدي/داخل السائل النخاعي حسب الحالة</div>
