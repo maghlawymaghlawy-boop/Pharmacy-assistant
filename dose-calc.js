@@ -4138,6 +4138,48 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
+const DS_TOP_SINGLE={
+ 'mometasone furoate':{st:/0\.1/, form:/كريم|مرهم/i, big:'طبقة رقيقة مرة واحدة يوميًا على المنطقة المصابة',
+   quote:'A thin film of Elocon Cream should be applied to the affected areas of skin once daily.',
+   note:'الوجه والأطفال: أقل كمية متوافقة مع الفعالية ومدة لا تزيد عن 5 أيام.', age:'كبار وأطفال',
+   src:'SmPC — Elocon 0.1% w/w Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/78/smpc'},
+ 'betamethasone':{st:/0\.1/, form:/كريم|مرهم/i, big:'طبقة رقيقة مع فرك لطيف — مرة أو مرتين يوميًا حتى التحسن',
+   quote:'Apply thinly and gently rub in using only enough to cover the entire affected area once or twice daily for up to 4 weeks until improvement occurs, then reduce the frequency of application or change the treatment to a less potent preparation.',
+   note:'بعد التحسن قلّل التكرار أو بدّل لنوع أضعف.', age:'كبار وأطفال',
+   src:'SmPC — Betamethasone Valerate 0.1% w/w Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/929/smpc'},
+ 'clobetasol propionate':{st:/0\.05/, form:/كريم|مرهم/i, big:'طبقة رقيقة مع فرك لطيف — مرة أو مرتين يوميًا حتى التحسن',
+   quote:'Apply thinly and gently rub in using only enough to cover the entire affected area once or twice a day until improvement occurs (in the more responsive conditions this may be within a few days), then reduce the frequency of application or change the treatment to a less potent preparation.',
+   note:'أقوى مجموعة كورتيزون موضعي — الاستخدام المطوّل خطر؛ بعد التحسن بدّل لنوع أضعف.', age:'كبار وأطفال فوق سنة',
+   src:'SmPC — Clobetasol Propionate 0.05% w/w Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/939/smpc'},
+ 'ketoprofen':{st:/2\.5/, form:/جل|كريم/i, big:'دهان موضعي مع مساج لطيف — مرتين لثلاث مرات يوميًا',
+   quote:'Powergel should be applied topically to the affected area two or three times daily. Maximum duration of use should not exceed 10 days.',
+   note:'ممنوع تحت 12 سنة. أقصى مدة 10 أيام.', age:'كبار وأطفال 12 سنة وفوق',
+   src:'SmPC — Powergel 2.5% w/w Gel (emc, UK)', url:'https://www.medicines.org.uk/emc/product/1614/smpc'},
+ 'mupirocin':{st:/2\s*%|^$/, form:/مرهم|كريم/i, big:'دهان على المنطقة المصابة — حتى 3 مرات يوميًا',
+   quote:'Mupirocin Ointment should be applied to the affected area up to three times a day for up to 10 days.',
+   note:'أقصى مدة 10 أيام. ممنوع الخلط مع مستحضرات تانية.', age:'كبار وأطفال',
+   src:'SmPC — Mupirocin 2% w/w Ointment (emc, UK)', url:'https://www.medicines.org.uk/emc/product/3365/smpc'}
+};
+function dsTopSingleHtml(row){
+  try{
+    const act=String(row&&row.active||'').toLowerCase().trim();
+    if(!act || act.indexOf('+')>=0) return null;
+    let base=act; try{ const b=dsBaseActives(row.active); if(b&&b.length===1) base=String(b[0]).toLowerCase().trim(); }catch(e){}
+    const key=Object.keys(DS_TOP_SINGLE).find(k=>base.indexOf(k)===0||act.indexOf(k)===0);
+    if(!key) return null;
+    const C=DS_TOP_SINGLE[key];
+    const f=String(row.form||'')+' '+String(row.en||'');
+    if(!C.form.test(f)) return null;
+    const st=String(row.strength||row.st||'').toLowerCase().replace(/\s+/g,'');
+    if(C.st && !C.st.test(st)) return null;
+    return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${esc(key)} موضعي — ${esc(row.form||'')}</div>
+      <div class="ds-dose-big">${esc(C.big)}</div>
+      <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
+      <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
+      <div class="ds-src" style="margin-top:6px;">منقولة حرفيًا من ${esc(C.src)} · <a href="${C.url}" target="_blank" rel="noopener">افتح النشرة</a></div>
+      ${C.note? `<div class="ds-ref">${esc(C.note)}</div>`:''}`;
+  }catch(e){ return null; }
+}
 function dsQuoteTextClash(row, txt){
   try{
     let fam=dsItemFamily(row);
@@ -4218,7 +4260,7 @@ function dsResultHtml(row, who){
   }
   return _h;
 }
-function dsResultHtmlInner(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtmlInner(row, who){ { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
