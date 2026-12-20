@@ -4886,6 +4886,50 @@ function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[
     else if(D.unify.has(key)) c.active=D.unify.get(key);
   }catch(e){}
   return c; }
+// ===== باراسيتامول سائل (شراب/معلق/نقط) — كارت محسوب على تركيز الصنف =====
+window.DS_PARA_LIQ={
+ q:'| Child\u0027s Age | How Much | How often (in 24 hours) |\n| 3 – 6 months | One 2.5 mL spoonful (small end) | 4 times |\n| 6 – 24 months | One 5 mL spoonful (large end) | 4 times |\n| 2 – 4 years | One 5.0 mL spoonful (large end) and one 2.5 mL spoonful (small end) | 4 times |\n| 4 – 8 years | Two 5 mL spoonfuls (large end) | 4 times |\n| 8 – 10 years | Three 5 mL spoonfuls (large end) | 4 times |\n| 10 - 12 years | Four 5 mL spoonfuls (large end) | 4 times |\n• Do not give more than 4 doses in any 24 hour period • Leave at least 4 hours between doses • Do not give this medicine to your child for more than 3 days without speaking to your doctor or pharmacist',
+ src:'SmPC — Paracetamol 120 mg/5 ml Oral Suspension — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/6693/smpc'};
+function dsParaLiquidHtml(row){
+ try{
+  const a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+  if(!/(^|[^a-z])(paracetamol|acetaminophen)([^a-z]|$)/.test(a)) return '';
+  if(a.length>30) return '';
+  const form=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+form+' '+String(row&&row.strength||'');
+  const liquid=/شراب|معلق|نقط|syrup|susp|drops|oral sol/i.test(nm);
+  if(!liquid) return '';
+  const st=String(row&&row.strength||'')+' '+String(row&&row.en||'');
+  let conc=0;
+  let m=st.match(/(\d{2,3})\s*(?:mg|مجم)\s*\/\s*(\d(?:\.\d)?)\s*(?:ml|مل)/i);
+  if(m){ conc=parseFloat(m[1])/parseFloat(m[2]); }
+  if(!conc){ m=st.match(/(\d{2,3})\s*(?:mg|مجم)\s*\/\s*ml/i); if(m) conc=parseFloat(m[1]); }
+  if(!conc){ m=st.match(/(\d+(?:\.\d+)?)\s*g\s*\/\s*100\s*ml/i); if(m) conc=parseFloat(m[1])*10; }
+  if(!conc){ m=st.match(/(\d{2,3})\s*(?:mg|مجم)/i); if(m && /drops|نقط/i.test(nm)) conc=parseFloat(m[1]); }
+  if(!conc) return dsUnderReviewCard(row,'تركيز الشراب مش مسجل بشكل واضح (مجم/مل) — محتاج التركيز من العلبة قبل حساب المل.','');
+  const ml=(mg)=>Math.round((mg/conc)*10)/10;
+  const C=window.DS_PARA_LIQ;
+  const bands=[[60,'3–6 شهور'],[120,'6–24 شهر'],[180,'2–4 سنين'],[240,'4–8 سنين'],[360,'8–10 سنين'],[480,'10–12 سنة']];
+  const child=bands.map(b=>`<div class="dg-kv"><span>${esc(b[1])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(String(ml(b[0])))} مل (${esc(String(b[0]))} مجم)</b></div>`).join('');
+  const isChild=(typeof DS!=='undefined' && DS.mode==='child');
+  if(isChild){
+   return `<!--DSF--><div class="ds-dose-big" style="font-size:17px;">باراسيتامول شراب/نقط للأطفال — خافض حرارة ومسكن</div>
+  <div class="ds-dose-big">من 3 شهور لـ12 سنة: جرعة واحدة كل 4–6 ساعات — وأقصى 4 جرعات في 24 ساعة</div>
+  <div class="ds-dose-sub">المل محسوب على تركيز الصنف ده (${esc(String(conc))} مجم/مل) — مش منقول من نشرة تركيز تاني</div>
+  ${child}
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('ممنوع لأقل من شهرين. من 2 لـ3 شهور: 2.5 مل (60 مجم) بشرط الوزن أكتر من 4 كجم والولادة بعد 37 أسبوع، وبحد أقصى جرعتين وبعدها لازم طبيب. سيب 4 ساعات على الأقل بين الجرعات، وماتديش أكتر من 3 أيام من غير استشارة، وماتجمعش مع أي حاجة تانية فيها باراسيتامول.')}</div>`;
+  }
+  const lo=ml(500), hi=ml(1000), cap=ml(4000);
+  return `<!--DSF--><div class="ds-dose-big" style="font-size:17px;">باراسيتامول شراب/نقط (كبار) — خافض حرارة ومسكن</div>
+  <div class="ds-dose-big">${esc(String(lo))}–${esc(String(hi))} مل (500–1000 مجم) كل 4–6 ساعات — وأقصى ${esc(String(cap))} مل (4000 مجم) في 24 ساعة</div>
+  <div class="ds-dose-sub">المل محسوب على تركيز الصنف ده (${esc(String(conc))} مجم/مل) — محسوب</div>
+  <div class="ds-quote" style="margin-top:8px;">Adults: 500-1000 mg every 4-6 hours, maximum 4 g daily.</div>
+  <div class="ds-src">SmPC — Paracetamol 500 mg Tablets (emc, UK) · <a href="https://www.medicines.org.uk/emc/product/101491/smpc" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('الجرعة بالمجم من نشرة أقراص 500 مجم؛ المل محسوب على تركيز الشراب ده. أقل جرعة فعالة لأقصر مدة، وماتجمعش مع أي منتج تاني فيه باراسيتامول.')}</div>`;
+ }catch(e){ return ''; }
+}
 function dsFormFromName(r){ try{
  const s=(String(r&&r.en||'')+' '+String(r&&r.ar||'')).toLowerCase();
  if(!s.trim()) return '';
@@ -4923,6 +4967,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
+  try{ const _pl=dsParaLiquidHtml(r); if(_pl) return _pl; }catch(e){}
   const _core=_dsResultHtmlCore(r,who); let h=(String(_core).indexOf('<!--DSF-->')>=0)?_core:dsOralFormGate(r,_core); h=dsOddFormGate(r,h);
   try{ const H=String(h||'');
    if(h && formBlank && !r.__formName && (/ds-dose-big|ds-quote/.test(H)||/\d+(?:\.\d+)?\s*(?:مجم|ميكروجرام|جم|مل|mg|mcg|ml|iu)/i.test(H.replace(/<[^>]+>/g,' ')))){
