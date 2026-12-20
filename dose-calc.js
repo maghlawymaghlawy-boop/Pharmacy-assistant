@@ -4127,7 +4127,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5882,6 +5882,40 @@ function dsMeloxicamHtml(row){try{
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
  <div class="ds-hint" style="margin-top:6px;">${esc('الجرعة كلها مرة واحدة، وأقل جرعة فعالة لأقصر مدة. ممنوع مع NSAID تاني (زي الإيبوبروفين أو الأسبرين)، وبيتقفل في قصور القلب والقرحة النشطة والقصور الكلوي الشديد.')}</div>`;
+}catch(e){ return ''; }}
+
+window.DS_TERB={
+ tab:{q:'Adults: 250 mg once daily however, the duration of treatment will vary according to the indication and the severity of the infection. … Tinea pedis (interdigital, plantar/moccasin type): 2 to 6 weeks … Tinea corporis: 2 to 4 weeks … Tinea cruris: 2 to 4 weeks … Onychomycosis The duration of treatment is usually between 6 weeks and 3 months. Treatment of 6 weeks for onychomycosis of the finger nails is generally sufficient. Regarding onychomycosis of the toe nails, a 12 week treatment is usually sufficient',
+  src:'SmPC — Terbinafine 250 mg Tablets (emc, UK) — مرجع دولي',url:'https://www.medicines.org.uk/emc/product/7133/smpc'},
+ cr:{q:'Adults and adolescents (>12 years of age) … Terbinafine can be applied once or twice daily. … Tinea pedis: 1 week. … Tinea cruris and Tinea corporis: 1 to 2 weeks. … Cutaneous candida: 2 weeks. … Pityriasis versicolor: 2 weeks. … If no improvement is obtained after 2 weeks, the diagnosis should be re-evaluated.',
+  src:'SmPC — Terbinafine 1 % Cream (emc, UK) — مرجع دولي',url:'https://www.medicines.org.uk/emc/product/12831/smpc'}};
+function dsTerbinafineHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])terbinafine([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ const T=window.DS_TERB;
+ if(/tab|قرص|أقراص/.test(all)&&!/cream|كريم|spray|بخاخ|gel|جل/.test(all)){
+  const mgT=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
+  if(mgT && Math.abs(mgT-250)>1e-9) return dsUnderReviewCard(row,'النشرة المتاحة لتيربينافين 250 مجم بس — التركيز ده محتاج نشرة التركيز نفسه قبل أي رقم.','');
+  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">تيربينافين أقراص 250 مجم (كبار) — فطريات الجلد والأظافر</div>
+  <div class="ds-dose-big">قرص واحد 250 مجم مرة واحدة في اليوم — والمدة حسب المكان (شوف الصفوف تحت)</div>
+  <div class="ds-dose-sub">قدم الرياضي (بين الصوابع أو باطن القدم): 2–6 أسابيع<br>فطريات الجسم أو الأربية: 2–4 أسابيع<br>أظافر الصوابع: 6 أسابيع · أظافر الرجلين: 12 أسبوع عادةً (وممكن أطول لو النمو بطيء)<br>التحسّن الكامل ممكن يتأخر أسابيع بعد القضاء على الفطر</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(T.tab.q)}</div>
+  <div class="ds-src">${esc(T.tab.src)} · <a href="${esc(T.tab.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('بيتاخد مع الأكل أو من غيره. لازم تحاليل كبد قبل العلاج لو فيه تاريخ كبدي. مش منصوح بيه للأطفال تحت 18 سنة.')}</div>`;
+ }
+ if(/cream|كريم/.test(all)&&/1\s*%|١\s*%/.test(all)){
+  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">تيربينافين كريم 1% (كبار وأكبر من 12 سنة) — فطريات الجلد</div>
+  <div class="ds-dose-big">مرة أو مرتين في اليوم على المكان المصاب — والمدة حسب النوع (شوف تحت)</div>
+  <div class="ds-dose-sub">قدم الرياضي: أسبوع واحد<br>فطريات الجسم أو الأربية: 1–2 أسبوع<br>كانديدا الجلد: أسبوعين<br>النخالية المبرقشة: أسبوعين<br>لو مفيش تحسّن بعد أسبوعين، التشخيص يتُراجع</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(T.cr.q)}</div>
+  <div class="ds-src">${esc(T.cr.src)} · <a href="${esc(T.cr.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('بيتحط على الجلد الناشف بعد الغسيل والتجفيف، ويغطي المنطقة المصابة واللي حواليها بشوية. مش منصوح بيه للأطفال تحت 12 سنة.')}</div>`;
+ }
+ return '';
 }catch(e){ return ''; }}
 
 window.DS_PIRA={
