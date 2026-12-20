@@ -5594,7 +5594,7 @@ function dsMetforminHtml(row){try{
  }
  const c=cnt(3000);
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميتفورمين أقراص (كبار) — السكري النوع التاني</div>
- <div class="ds-dose-big">500 أو 850 مجم مرتين أو 3 مرات في اليوم مع الأكل أو بعده — وبعد 10–15 يوم تتظبط الجرعة على قياس السكر${(mg!==500&&mg!==850)?' <b>(تركيزين تانيين — مش من العلبة دي)</b>':''}</div>
+ <div class="ds-dose-big">${(mg===500||mg===850)?`500 أو 850 مجم مرتين أو 3 مرات في اليوم مع الأكل أو بعده`:`قرص من تركيز ${mg} مجم مرتين أو 3 مرات في اليوم مع الأكل — والبداية بـ500 أو 850 مجم من تركيز تاني`} — وبعد 10–15 يوم تتظبط الجرعة على قياس السكر</div>
  <div class="ds-dose-sub">أقصى جرعة 3000 مجم في اليوم على 3 جرعات${c?` (= ${esc(String(c))} أقراص من تركيز ${esc(String(mg))} مجم — محسوب)`:''}</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.ir.q)}</div>
  <div class="ds-src">${esc(C.ir.src)} · <a href="${esc(C.ir.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
@@ -5618,7 +5618,7 @@ function dsRabeprazoleHtml(row){try{
  const C=window.DS_RAB;
  const tab20=(Math.abs(mg-20)>1e-9 && Math.abs(20/mg-Math.round(20/mg))<1e-9)?` (${Math.round(20/mg)} أقراص من تركيز ${mg} مجم — محسوب)`:'';
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">رابيبرازول أقراص (كبار) — قرحة المعدة والارتجاع</div>
- <div class="ds-dose-big">10 أو 20 مجم مرة واحدة في اليوم قبل الأكل — الجرعة والمدة حسب الاستطباب (شوف الصفوف تحت)</div>
+ <div class="ds-dose-big">${(mg===10)?`قرص واحد 10 مجم مرة واحدة في اليوم قبل الأكل — وفي استطبابات محتاجة 20 مجم (تركيز تاني)`:`قرص واحد 20 مجم مرة واحدة في اليوم قبل الأكل — وفي استطبابات محتاجة 10 مجم (تركيز تاني)`}</div>
  <div class="ds-dose-sub">قرحة الاثني عشر أو المعدة النشطة: 20 مجم مرة واحدة صباحًا${tab20}<br>ارتجاع المرئ (التهاب أو قرحة): 20 مجم مرة واحدة 4–8 أسابيع<br>صيانة الارتجاع: 10 أو 20 مجم مرة واحدة حسب الاستجابة<br>ارتجاع بدون التهاب: 10 مجم مرة واحدة، ولو الأعراض رجعت 10 مجم عند الحاجة<br>جرثومة المعدة: 20 مجم مرتين في اليوم مع مضادين حيويين لمدة 7 أيام (بوصفة طبية)</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
@@ -5650,7 +5650,7 @@ function dsSolifenacinHtml(row){try{
   <div class="ds-hint" style="margin-top:6px;">${esc('المرجع فوق لأقراص فيسيكير — جرعة المادة بالمجم هي هي، والتحويل لمل محسوب من تركيز المستحضر المكتوب على العلبة. بيسبب جفاف بق وإمساك وزغللة — ولو حصلت زغللة ماتسوقش. مش للأطفال.')}</div>`;
  }
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">سوليفيناسين أقراص (كبار) — فرط نشاط المثانة (تبول متكرر وإلحاح)</div>
- <div class="ds-dose-big">5 مجم مرة واحدة في اليوم — ولو محتاج تزيد لـ10 مجم مرة واحدة${(mg===10)?' <b>(5 مجم تركيز تاني — مش من العلبة دي)</b>':''}</div>
+ <div class="ds-dose-big">${(mg===10)?`قرص واحد 10 مجم مرة واحدة في اليوم — والبداية تكون بـ5 مجم من تركيز تاني`:`قرص واحد 5 مجم مرة واحدة في اليوم — ولو محتاج تزيد لـ10 مجم (تركيز تاني)`}</div>
  <div class="ds-dose-sub">${esc(cap)}</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
@@ -5674,7 +5674,7 @@ function dsVerapamilSrHtml(row){try{
  const C=window.DS_VER;
  const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">فيراباميل ممتد المفعول (كبار) — الضغط العالي والذبحة الصدرية</div>
- <div class="ds-dose-big">الجرعة حسب الاستطباب — 240 مجم مرة واحدة أو مرتين في اليوم (شوف الصفوف تحت)</div>
+ <div class="ds-dose-big">${(mg===240)?`الجرعة حسب الاستطباب — 240 مجم مرة واحدة أو مرتين في اليوم (شوف الصفوف تحت)`:`من تركيز ${mg} مجم — الجرعة والمدة حسب الاستطباب (شوف الصفوف تحت)`}</div>
  <div class="ds-dose-sub">الضغط العالي: 240 مجم مرة واحدة في اليوم — ولو مش متظبط بعد أسبوع على الأقل توصل 480 مجم على جرعتين${(mg&&mg!==240)?' <b>(تركيزات تانية — مش من العلبة دي)</b>':''}<br>الذبحة الصدرية: 240 مجم مرتين في اليوم${(mg&&mg!==240)?' <b>(تركيز تاني — مش من العلبة دي)</b>':''}<br>بعد جلطة القلب (وقاية ثانوية، بعد أسبوع على الأقل): 360 مجم في اليوم مقسمة${(mg&&mg!==360)?' <b>(تركيز تاني — مش من العلبة دي)</b>':''}<br>المريض الجديد على فيراباميل: ممكن يبدأ بـ120 مجم في اليوم${(mg&&mg!==120)?' <b>(تركيز تاني — مش من العلبة دي)</b>':''}</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
@@ -5895,7 +5895,7 @@ function dsMeloxicamHtml(row){try{
   <div class="ds-hint" style="margin-top:6px;">${esc('للاستخدام المستقيمي بس. أقل جرعة فعالة لأقصر مدة، وممنوع مع NSAID تاني.')}</div>`;
  }
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميلوكسيكام أقراص/كبسولات (كبار) — ألم والتهاب المفاصل</div>
- <div class="ds-dose-big">قرص واحد مرة واحدة في اليوم — الجرعة 7.5 أو 15 مجم حسب الاستطباب (شوف الصفوف تحت)</div>
+ <div class="ds-dose-big">قرص واحد من تركيز ${mg||''} مجم مرة واحدة في اليوم — والجرعة الكلية حسب الاستطباب (شوف الصفوف تحت)</div>
  <div class="ds-dose-sub">خشونة المفاصل (نوبات): 7.5 مجم في اليوم، وتزيد لـ15 مجم لو مفيش تحسن${(mg&&Math.abs(mg-7.5)>1e-9)?' <b>(تركيزات تانية — مش من العلبة دي)</b>':''}<br>الروماتويد والتهاب الفقار اللاصق: 15 مجم في اليوم، وتقل لـ7.5 حسب الاستجابة${(mg&&Math.abs(mg-15)>1e-9)?' <b>(تركيزات تانية — مش من العلبة دي)</b>':''}<br>كبار السن على المدى الطويل (روماتويد أو فقار): 7.5 مجم في اليوم${(mg&&Math.abs(mg-7.5)>1e-9)?' <b>(تركيز تاني — مش من العلبة دي)</b>':''}<br>أقصى جرعة 15 مجم في اليوم — ممنوع الزيادة</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
@@ -5952,7 +5952,7 @@ function dsPiroxicamHtml(row){try{
  const cnt=(mg&&Math.abs(20/mg-Math.round(20/mg))<1e-9&&Math.abs(20/mg-1)>1e-9)?` (= ${Math.round(20/mg)} من تركيز ${mg} مجم — محسوب)`:'';
  const C=window.DS_PIR;
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">بيروكسيكام (كبار) — ألم والتهاب المفاصل</div>
- <div class="ds-dose-big">20 مجم مرة واحدة في اليوم كبداية — وأغلب المرضى بيفضلوا على 20 مجم${cnt}</div>
+ <div class="ds-dose-big">${(Math.abs(mg-20)<1e-9)?`كبسولة/قرص واحد 20 مجم مرة واحدة في اليوم كبداية`:`${(mg&&Math.abs(20/mg-Math.round(20/mg))<1e-9)?Math.round(20/mg):1} من تركيز ${mg} مجم في اليوم كبداية (الجرعة 20 مجم)`}</div>
  <div class="ds-dose-sub">مجموعة صغيرة بتفضل على 10 مجم في اليوم${(mg&&Math.abs(mg-10)>1e-9)?' <b>(تركيز تاني — مش من العلبة دي)</b>':''}<br>السقف الموصى بيه 20 مجم في اليوم · جرعات 30 مجم أو أكتر على المدى الطويل بتزود خطر مشاكل الجهاز الهضمي<br>الفايدة والتحمّل يتُراجعوا خلال 14 يوم</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
