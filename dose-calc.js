@@ -1204,6 +1204,14 @@ function dsNoActiveHtml(row){
     <div class="ds-ref">راجع النشرة أو العلبة — الكارت ده مش جرعة.</div>`;
 }
 function dsUnitHtml(row, B){
+  // حارس العلامة: مرجع بيخص براند معيّن مينفعش يظهر على مستحضر تاني من نفس المادة (Luivac على مرجع Broncho-Vaxom)
+  try{
+    if(B && /bacterial lysate/i.test(String(B.en||'')) && !/broncho/i.test(String(row.en||'')+' '+String(row.ar||''))){
+      return `<div class="ds-dose-big" style="font-size:17px;">الجرعة — ${esc(row.activeRaw||row.active||'')}</div>
+        <div class="empty-state">المرجع المتاح عندنا بيخص Broncho-Vaxom — مش الصنف ده (المستحضر/التركيز مختلف).</div>
+        <div class="ds-ref">مفيش جرعة معروضة للصنف ده — راجع النشرة.</div>`;
+    }
+  }catch(e){}
   const c=(DS.mode==='adult')? B.unit.adult : B.unit.child;
   if(!c) return null;
   const other=(DS.mode==='adult')? B.unit.child : B.unit.adult;
@@ -4600,6 +4608,7 @@ function dsResultHtmlRaw(row, who){
   try{
     const _bu=(()=>{ const B=window.BNF_DOSE||{}; const raw=String(row.active||'').toLowerCase().trim(); if(B[raw]&&B[raw].unit) return B[raw]; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].unit) return B[k]; } return null; })();
     if(_bu && dsIngredientList(row.active).length<=1){
+
       if(dsIsInjectForm(row)){
         return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${DS.mode==='adult'?'الكبار':'الأطفال'} — ${esc(row.activeRaw||row.active||'')}</div>
           <div class="empty-state">مفيش جرعة حقن/وريد للمادة دي في المرجع — الجرعة اللي عندنا فموية.</div>
