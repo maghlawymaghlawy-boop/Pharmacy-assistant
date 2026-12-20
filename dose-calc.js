@@ -2224,7 +2224,8 @@ window.DS_ACY={
 };
 function dsIsAcyOral(row){
   const a=String(row&&row.active||'').toLowerCase();
-  if(!/acyclovir|aciclovir/.test(a)) return false;
+  if(/valacyclovir|valaciclovir/.test(a)) return false;
+  if(!/(^|[^a-z])(acyclovir|aciclovir)([^a-z]|$)/.test(a)) return false;
   try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
   // فالاسيكلوفير مش أسيكلوفير — جرعته مختلفة تمامًا
   const nm=String(row&&row.en||'').toLowerCase();
