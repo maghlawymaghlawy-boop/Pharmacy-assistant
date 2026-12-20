@@ -4500,12 +4500,15 @@ function dsUnitEquivNote(row, h){
     if(!mm) return '';
     const mcgVal=parseFloat(String(mm[1]).replace(',','.'));
     const others=/(calcium|elemental|iron|magnesium|potassium|sodium|zinc|phosph|folic|vitamin [a-z]|الكالسيوم|الحديد|الماغنسيوم|الزنك)/i;
-    const re=/(\d+(?:[.,]\d+)?)\s*mg\b[^.]{0,24}(once|twice|three times|daily|every|per day|a day|q\s?\d|يومي|كل\s|جرعة)/gi;
+    const re=/(\d+(?:[.,]\d+)?)\s*(?:mg\b|مجم|ملجم)/gi;
+    const freq=/(once|twice|three times|daily|every|per day|a day|q\s?\d|يوم|أسبوع|شهر|كل|جرعة)/i;
     let m2, ok=false;
     while((m2=re.exec(qs))){
       const mgVal=parseFloat(String(m2[1]).replace(',','.'));
       const before=qs.slice(Math.max(0,m2.index-30), m2.index);
       if(others.test(before)) continue;                       // جرعة مادة تانية في نفس الجملة
+      const after=qs.slice(m2.index+m2[0].length, m2.index+m2[0].length+30);
+      if(!freq.test(after)) continue;                          // الرقم مش جرعة
       const ratio=mcgVal/mgVal;
       if(Math.abs(ratio-1000)<1e-6 || Math.abs(ratio-1)<1e-6){ ok=true; break; }
     }
