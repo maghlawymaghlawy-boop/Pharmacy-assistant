@@ -4338,8 +4338,18 @@ function dsSrcFormClash(row, h){
       }catch(e){}
       const nums=(src.match(/(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg|g|ml|iu|%)/g)||[]).map(x=>x.replace(/\s+/g,''));
       if(nums.length){
-        const stNums=(st.match(/\d+(?:[.,]\d+)?/g)||[]);
-        if(stNums.length && !nums.some(n=>stNums.some(sn=>n.indexOf(sn)===0))) return true;
+        // التركيز = مجم/مل أو مجم/قرص أو نسبة — حجم العلبة (30 جم · 30 مل · 100 مل) مش تركيز
+        const isInj=/فيال|أمبول|امبول|vial|amp|inj|حقن/i.test(String(row.form||'')+' '+String(row.en||''));
+        const stPairs=[];
+        const re2=/(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg|gm|g|ml|iu|%)?/g; let m2;
+        while((m2=re2.exec(st))){
+          const v=parseFloat(String(m2[1]).replace(',','.')); const u=(m2[2]||'').toLowerCase();
+          if(u==='ml') continue;                                   // حجم مش تركيز
+          if((u==='g'||u==='gm') && v>=5 && !isInj) continue;      // حجم علبة (30 جم كريم)
+          if(!u) continue;                                         // رقم من غير وحدة ⇒ مش مثبت إنه تركيز
+          stPairs.push(String(m2[1]).replace(/[.,]/,'.'));
+        }
+        if(stPairs.length && !nums.some(n=>stPairs.some(sn=>n.indexOf(sn)===0))) return true;
       }
     }
     return false;
@@ -4361,9 +4371,43 @@ function dsQuoteFamClash(row, h){
     return dsQuoteTextClash(row, parts.map(x=>x.replace(/<[^>]+>/g,' ')).join(' '));
   }catch(e){ return false; }
 }
+function dsVialCountLine(row, h){
+  try{
+    const form=String(row.form||'')+' '+String(row.en||'');
+    if(!/فيال|أمبول|امبول|vial|amp|inj|حقن/i.test(form)) return '';
+    const st=String((row&&(row.strength||row.st))||'');
+    const vm=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|mcg|gm|g)\b/i);
+    if(!vm) return '';
+    const v=parseFloat(String(vm[1]).replace(',','.'));
+    const u=vm[2].toLowerCase();
+    const vialMg=(u==='g'||u==='gm')? v*1000 : (u==='mcg'? v/1000 : v);
+    if(!vialMg || vialMg<=0) return '';
+    // اقرأ الجرعات من سطر العنوان الكبير
+    const bigs=[...String(h).matchAll(/<div class="ds-dose-big"[^>]*>([\s\S]*?)<\/div>/g)].map(m=>m[1].replace(/<[^>]+>/g,' ')).join(' ');
+    const doses=[];
+    const dre=/(\d+(?:[.,]\d+)?)\s*(?:–|-|لـ|to)?\s*(\d+(?:[.,]\d+)?)?\s*(مجم|جم|gm|mg|g)(?![a-z])/g; let d;
+    while((d=dre.exec(bigs))){
+      const conv=(x,uu)=>{ uu=uu.toLowerCase(); return (uu==='جم'||uu==='gm'||uu==='g')? x*1000 : x; };
+      const a=parseFloat(String(d[1]).replace(',','.'));
+      const b=d[2]?parseFloat(String(d[2]).replace(',','.')):null;
+      const uu=d[3];
+      const aMg=conv(a,uu), bMg=b?conv(b,uu):null;
+      if(aMg>=vialMg/2) doses.push(aMg);
+      if(bMg && bMg>=vialMg/2) doses.push(bMg);
+      if(doses.length>=4) break;
+    }
+    const uniq=[...new Set(doses)].sort((x,y)=>x-y).slice(0,3);
+    if(!uniq.length) return '';
+    const fmt=mg=> mg>=1000? (Math.round(mg/100)/10)+' جم' : mg+' مجم';
+    const vialTxt= vialMg>=1000? (Math.round(vialMg/100)/10)+' جم' : vialMg+' مجم';
+    const parts=uniq.map(mg=>{ const n=mg/vialMg; const ns=(Math.round(n*100)/100); return fmt(mg)+' = '+ns+' فيال'; });
+    return `<div class="ds-ref" style="margin-top:8px;">عدد الوحدات — الفيال ${esc(vialTxt)}: ${esc(parts.join(' · '))}.</div>`;
+  }catch(e){ return ''; }
+}
 function dsResultHtml(row, who){
   let _h=dsResultHtmlInner(row, who);
   if(_h && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
+  try{ if(_h && !/تحت المراجعة/.test(_h)){ const vc=dsVialCountLine(row,_h); if(vc) _h+=vc; } }catch(e){}
   if(_h && _h.indexOf('<!--DSTOP-->')<0 && dsQuoteNoRoute(row,_h)){
     const oldy=/WHO Model Formulary 2008/i.test(String(_h));
     _h += '<div class="ds-ref">جرعة من المصدر — راجع النشرة للتأكد من الشكل.'+(oldy?' مصدر قديم (2008).':'')+'</div>';
@@ -5122,12 +5166,17 @@ function dsActiveDisplay(row){
   }catch(e){}
   return String(row.activeRaw||row.active||'');
 }
+window.DS_ST_FIX={
+  // تصحيح بيانات: حجم علبة متسجل في خانة التركيز (بلاغ QA 21 ديسمبر)
+  'omnitaxime 500ml/1vial 5ml س ق':'500mg'
+};
 function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[k]=row[k];
   c.activeRaw=String(row.active==null?'':row.active);
   c.active=String(row.active==null?'':row.active).toLowerCase().replace(/\s+/g,' ').trim();
   c.en=String(row.en==null?'':row.en).replace(/\s+/g,' ').trim();
   c.form=String(row.form==null?'':row.form).replace(/\s+/g,' ').trim();
   c.strength=String(row.strength==null?'':row.strength).replace(/\s+/g,' ').trim();
+  try{ const _fx=(window.DS_ST_FIX||{})[String(c.en||'').toLowerCase().trim()]; if(_fx) c.strength=_fx; }catch(e){}
   try{ const D=dsDupMap(); const key=dsDupKeyOf(c.en,c.form,c.strength);
     if(D.conflict.has(key)) c.__dupConflict=true;
     else if(D.unify.has(key)) c.active=D.unify.get(key);
