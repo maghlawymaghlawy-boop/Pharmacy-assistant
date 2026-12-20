@@ -3298,6 +3298,18 @@ window.DS_REF_ING = window.DS_REF_ING || {
        q:'The clinically useful dosage range is 12.5-50 mg/day.',
        src:'Hydrochlorothiazide 25 mg Tablets SmPC 4.2 (EFDA)', url:'https://www.efda.gov.et/wp-content/uploads/2024/03/Hydrochlorothiazide-25mg-Tablets_SALUTAS-PHARMA-GMBH.pdf'}
     ]},
+  'enalapril+hydrochlorothiazide':{
+    route:'oral',
+    ranges:[[5,40],[12.5,50]],
+    items:[
+      {n:'إنالابريل', d:'جرعة الصيانة المعتادة 20 مجم يوميًا — والحد الأقصى 40 مجم يوميًا',
+       q:'The usual maintenance dose is 20 mg daily.',
+       q2:'The maximum maintenance dose is 40 mg daily.',
+       src:'Enalapril Maleate 10 mg Tablets SmPC 4.2 (emc 2672)', url:'https://www.medicines.org.uk/emc/product/2672/smpc'},
+      {n:'هيدروكلوروثيازيد', d:'المدى العلاجي 12.5 – 50 مجم/يوم',
+       q:'The clinically useful dosage range is 12.5-50 mg/day.',
+       src:'Hydrochlorothiazide 25 mg Tablets SmPC 4.2 (EFDA)', url:'https://www.efda.gov.et/wp-content/uploads/2024/03/Hydrochlorothiazide-25mg-Tablets_SALUTAS-PHARMA-GMBH.pdf'}
+    ]},
   'furosemide+spironolactone':{
     route:'oral',
     ranges:[[20,80],[25,200]],
