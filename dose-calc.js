@@ -4627,12 +4627,12 @@ function dsResultHtmlRaw(row, who){
         return `<div style="border-top:1px solid var(--border);padding:8px 0;">
           <div style="font-size:13.5px;font-weight:800;color:var(--primary-dark);">${esc(_nm)}</div>
           ${_en? `<div dir="ltr" style="font-size:11px;color:var(--muted);font-weight:600;text-align:left;unicode-bidi:isolate;margin-top:1px;">${esc(_en)}</div>`:''}
-          <div class="ds-quote" style="margin:4px 0 0;font-weight:700;">${esc(_parts)}${x.dur? ` — لمدة ${esc(x.dur)}`:''}</div>
+          <div class="ds-hint" style="margin:4px 0 0;font-weight:700;">ملخص عربي: ${esc(_parts)}${x.dur? ` — لمدة ${esc(x.dur)}`:''}</div>
         </div>`;}).join('');
       return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار — حسب السبب</div>
         ${_body}
         <div class="ds-src" style="margin-top:8px;">${dsDoseSrcHtml(ad)}</div>
-        <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي من النشرة — راجعها</span></div>`;
+        <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">ملخص عربي من النشرة — راجعها</span></div>`;
     }
     const seg=ad.src==='openFDA' ? null : String(ad.dose).match(/(ADULT[^;]*?(?:;|$))/i);
     return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div>
