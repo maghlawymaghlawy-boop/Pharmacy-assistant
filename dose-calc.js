@@ -5821,6 +5821,9 @@ function dsMethotrexateHtml(row){try{
  <div class="ds-hint" style="margin-top:6px;">${esc('بياخد معاه حمض فوليك حسب تعليمات الطبيب، ومتابعة تحاليل دم وكبد بانتظام. ممنوع في الحمل. الأطفال: الجرعة مش معتمدة إلا في علاج الأورام — راجع الطبيب.')}</div>`;
 }catch(e){ return ''; }}
 
+window.DS_ALND={
+ q:'• Treatment of Osteoporosis in Postmenopausal Women and in Men The recommended dosage is one 70 mg tablet once weekly or one 10 mg tablet once daily. • Prevention of Osteoporosis in Postmenopausal Women The recommended dosage is 5 mg once a day. • Treatment and Prevention of Glucocorticoid-Induced Osteoporosis in Men and Women The recommended dosage is 5 mg once a day, except for postmenopausal women not receiving estrogen, for whom the recommended dosage is 10 mg once a day. • Paget\'s Disease of Bone in Men and Women The recommended treatment regimen is 40 mg once a day for six months.',
+ src:'Product monograph — Alendronate Sodium Tablets 5 / 10 / 40 / 70 mg (Health Canada) — مرجع دولي',url:'https://pdf.hres.ca/dpd_pm/00075334.PDF'};
 window.DS_ALN={
  q:'The recommended dosage is one 70 mg tablet once weekly. … Patients should be instructed that if they miss a dose of Alendronic Acid Once Weekly, they should take one tablet on the morning after they remember. They should not take two tablets on the same day but should return to taking one tablet once a week, as originally scheduled on their chosen day. … Alendronate is not recommended for patients with renal impairment where creatinine clearance is less than 35 ml/min.',
  src:'SmPC — Alendronic Acid 70 mg tablets (emc, UK) — مرجع دولي',url:'https://www.medicines.org.uk/emc/product/5206/smpc'};
@@ -5836,7 +5839,22 @@ function dsAlendronateHtml(row){try{
  if(!mg) return dsUnderReviewCard(row,'التركيز مش واضح في اسم الصنف — محتاج النشرة قبل أي رقم.','');
  const C=window.DS_ALN;
  const weekly=(Math.abs(mg-70)<1e-9)||(Math.abs(mg-35)<1e-9);
- if(!weekly) return dsUnderReviewCard(row,'التركيز ده جرعة يومية مش أسبوعية (10 أو 40 أو 5 مجم) — محتاج نشرة التركيز نفسه قبل أي رقم.','');
+ if(!weekly){
+  if(!(Math.abs(mg-10)<1e-9||Math.abs(mg-5)<1e-9||Math.abs(mg-40)<1e-9)) return dsUnderReviewCard(row,'تركيز أليندرونات غير معتاد — محتاج النشرة قبل أي رقم.','');
+  const D=window.DS_ALND;
+  const note='<div style="background:#fff4e5;border:1px solid #ffd8a8;color:#8a4b00;font-weight:700;padding:8px 12px;border-radius:10px;margin-bottom:10px;font-size:15px;">تنبيه: ده التركيز اليومي — مختلف عن 70 مجم اللي بيتاخد مرة واحدة في الأسبوع</div>';
+  const row40='قرص واحد مرة واحدة في اليوم لمدة 6 شهور — لمرض باجيت في العظام (بعد تأكيد التشخيص)';
+  const rows=(Math.abs(mg-40)<1e-9)
+    ? row40
+    : (Math.abs(mg-10)<1e-9
+      ? 'علاج هشاشة العظام بعد سن اليأس أو عند الرجال: قرص واحد 10 مجم مرة واحدة في اليوم<br>الهشاشة الناتجة عن الكورتيزون (ستات بعد سن اليأس مش على إستروجين): 10 مجم مرة واحدة في اليوم'
+      : 'الوقاية من هشاشة العظام بعد سن اليأس: 5 مجم مرة واحدة في اليوم<br>الهشاشة الناتجة عن الكورتيزون (غير الحالة اللي بتاخد 10 مجم): 5 مجم مرة واحدة في اليوم');
+  return '<!--DSF-->'+note+`<div class="ds-dose-big" style="font-size:17px;">أليندرونات ${esc(String(mg))} مجم — جرعة يومية (كبار)</div>
+  <div class="ds-dose-big">قرص واحد مرة واحدة في اليوم — الصبح على معدة فاضية</div>
+  <div class="ds-dose-sub">${rows}<br>30 دقيقة قبل أول أكل أو شرب أو دواء، وبمياه سادة بس، وتفضل واقف أو قاعد منتصب<br>مش منصوح بيه لو كرياتينين كلييرنس أقل من 35 مل/دقيقة، ولا للأطفال تحت 18 سنة</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(D.q)}</div>
+  <div class="ds-src">${esc(D.src)} · <a href="${esc(D.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+ }
  const warn='<div style="background:#fdecea;border:1px solid #f2b8b5;color:#a01a12;font-weight:800;padding:10px 12px;border-radius:10px;margin-bottom:10px;font-size:16px;">⚠ أليندرونات '+esc(String(mg))+' مجم جرعة أسبوعية — الجرعة اليومية خطر</div>';
  return '<!--DSF-->'+warn+`<div class="ds-dose-big" style="font-size:17px;">أليندرونات ${esc(String(mg))} مجم — هشاشة العظام (كبار)</div>
  <div class="ds-dose-big">قرص واحد مرة واحدة أسبوعيًا — في نفس اليوم كل أسبوع، الصبح على معدة فاضية</div>
