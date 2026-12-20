@@ -4123,7 +4123,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -4896,7 +4896,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
-  let h=dsOralFormGate(r,_dsResultHtmlCore(r,who));
+  const _core=_dsResultHtmlCore(r,who); let h=(String(_core).indexOf('<!--DSF-->')>=0)?_core:dsOralFormGate(r,_core);
   try{ const H=String(h||'');
    if(h && formBlank && !r.__formName && /ds-dose-big|ds-quote/.test(H)){
     const plainTxt=H.replace(/<[^>]+>/g,' ');
@@ -5275,6 +5275,58 @@ function dsLornoxicamHtml(row){try{
   <div class="ds-quote" style="margin-top:8px;">${esc(S.q)}</div>
   <div class="ds-src">${esc(S.src)} · <a href="${esc(S.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
   <div class="ds-hint" style="margin-top:6px;">${esc('في القصور الكلوي أو الكبدي المتوسط: أقصى 12 مجم في اليوم. مش مخصص لأقل من 18 سنة. أقل جرعة فعالة لأقصر مدة، وتتاخد بكوباية مياه. ممنوع مع NSAID تاني (زي الإيبوبروفين أو الأسبرين) — بيزود خطر نزيف الجهاز الهضمي.')}</div>`;
+}catch(e){ return ''; }}
+
+// ===== ديكلوفيناك — لبوس وحقن (SmPC: Voltarol Ampoules emc 1043 · Voltarol Suppositories emc 1044) =====
+window.DS_DICLO={
+ amp:{q:'One ampoule once (or in severe cases twice) daily intramuscularly by deep intragluteal injection into the upper outer quadrant. … Alternatively, one ampoule of 75mg can be combined with other dosage forms of Voltarol (tablets or suppositories) up to the maximum daily dosage of 150mg. … Voltarol ampoules (given im or iv) should not be given for more than two days.',
+  src:'SmPC — Voltarol Ampoules 75 mg/3 ml (diclofenac sodium) — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/1043/smpc'},
+ supp:{q:'Adults: 75-150mg daily, in divided doses (25mg, 50mg and 100mg suppositories only). The recommended maximum daily dose of Voltarol is 150mg. … 100mg suppositories may also be given as a once daily treatment, usually at night. Where necessary, therapy may be combined with 25mg or 50mg tablets or suppositories up to the maximum dose of 150mg per day.',
+  src:'SmPC — Voltarol Suppositories (diclofenac sodium) — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/1044/smpc'},
+ kid:{q:'Children (aged 1-12 years) with juvenile chronic arthritis: 1-3mg/kg per day divided into 2 or 3 doses (12.5mg and 25mg suppositories only). Children (aged 6-12 years) with acute post-operative pain: 1-2mg/kg per day in divided doses. Treatment of acute post-operative pain should be limited to 4 days treatment (12.5mg and 25mg suppositories only).',
+  src:'SmPC — Voltarol 12.5 mg Suppositories (diclofenac sodium) — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/1044/smpc'}};
+function dsDiclofenacHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])diclofenac([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), ar=String(row&&row.ar||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const nm=en+' '+ar, all=nm+' '+form+' '+st;
+ const C=window.DS_DICLO;
+ const inj=/أمبولات|فيال|amp|vial|inject|(^|[^a-z])i\.m|(^|[^a-z])i\.v|حقن/.test(all);
+ const supp=/لبوس|supp|rectal|تحاميل/.test(all);
+ const mg=(st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||nm.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1];
+ const v=mg?parseFloat(mg):0;
+ if(inj && !supp){
+  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ديكلوفيناك بالحقن (كبار) — ألم حاد شديد</div>
+  <div class="ds-dose-big">75 مجم عضل مرة واحدة في اليوم (وفي الحالات الشديدة مرتين) — وأقصى 150 مجم في اليوم — ومش أكتر من يومين</div>
+  <div class="ds-dose-sub">الأمبول 75 مجم/3 مل · لو محتاج علاج أطول يتحول لأقراص أو لبوس</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.amp.q)}</div>
+  <div class="ds-src">${esc(C.amp.src)} · <a href="${esc(C.amp.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('حقن عضلي عميق في الربع العلوي الخارجي من الأليَة؛ ولو مرتين في اليوم الحقنة التانية في الجهة التانية. في المغص الكلوي: 75 مجم عضل وممكن أمبول تاني بعد 30 دقيقة. الوريد بالتنقيط بس (يخفف في 100–500 مل محلول ملح أو جلوكوز + بيكربونات) وممنوع حقن وريدي مباشر. ممنوع مع NSAID تاني، وبيتقفل في قصور القلب وهبوط الشريان التاجي.')}</div>`;
+ }
+ if(supp){
+  const kidish=/child|infant|baby|pediatric|أطفال|اطفال|رضع/.test(nm);
+  if(kidish || v===12.5){
+   return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ديكلوفيناك لبوس 12.5–25 مجم — للأطفال (التهاب المفاصل المزمن وألم بعد العمليات)</div>
+  <div class="ds-dose-big">1–3 مجم/كجم في اليوم على جرعتين أو 3 جرعات — التركيز ده مخصص للأطفال من سنة لـ12 سنة، ومش للكبار</div>
+  <div class="ds-dose-sub">ألم بعد العمليات (6–12 سنة): 1–2 مجم/كجم في اليوم — ومدة العلاج ماتعديش 4 أيام</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.kid.q)}</div>
+  <div class="ds-src">${esc(C.kid.src)} · <a href="${esc(C.kid.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('بيتحط جوه المستقيم، والأفضل بعد التبرز. لبوس 50 و100 مجم مش مخصصين للأطفال. جرعة الطفل بتتحسب على الوزن — راجع النشرة أو الطبيب.')}</div>`;
+  }
+  if(v===75){
+   return dsUnderReviewCard(row,'نشرة المرجع فيها لبوس 12.5 و25 و50 و100 مجم بس — محتاج نشرة تركيز 75 مجم قبل أي رقم.','');
+  }
+  const cnt=(v===25)?'3–6 لبوسات':(v===50)?'لبوسة أو لبوسين':(v===100)?'لبوسة واحدة':'لبوسة أو أكتر';
+  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ديكلوفيناك لبوس (كبار) — ألم والتهاب</div>
+  <div class="ds-dose-big">75–150 مجم في اليوم مقسّمة على جرعات (= ${esc(cnt)} من تركيز ${esc(String(v||''))} مجم) — وأقصى 150 مجم في اليوم</div>
+  <div class="ds-dose-sub">${esc('لبوس 100 مجم: ممكن لبوسة واحدة يوميًا بالليل، وتزوّد 25 أو 50 مجم من شكل تاني لحد 150 مجم')}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.supp.q)}</div>
+  <div class="ds-src">${esc(C.supp.src)} · <a href="${esc(C.supp.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('بيتحط جوه المستقيم، والأفضل بعد التبرز. أقل جرعة فعالة لأقصر مدة. ممنوع مع NSAID تاني (زي الإيبوبروفين أو الأسبرين)، وبيتقفل في قصور القلب وهبوط الشريان التاجي.')}</div>`;
+ }
+ return '';
 }catch(e){ return ''; }}
 
 window.DS_PIRA={
