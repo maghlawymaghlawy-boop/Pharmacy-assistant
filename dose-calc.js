@@ -3298,6 +3298,18 @@ window.DS_REF_ING = window.DS_REF_ING || {
        q:'The clinically useful dosage range is 12.5-50 mg/day.',
        src:'Hydrochlorothiazide 25 mg Tablets SmPC 4.2 (EFDA)', url:'https://www.efda.gov.et/wp-content/uploads/2024/03/Hydrochlorothiazide-25mg-Tablets_SALUTAS-PHARMA-GMBH.pdf'}
     ]},
+  'amlodipine+valsartan':{
+    route:'oral',
+    ranges:[[5,10],[80,320]],
+    items:[
+      {n:'أملوديبين', d:'البداية 5 مجم مرة يوميًا — والحد الأقصى 10 مجم يوميًا',
+       q:'For both hypertension and angina, the usual initial dose is 5 mg amlodipine once daily which may be increased to a maximum dose of 10 mg depending on the individual patient\'s response.',
+       src:'Amlodipine 5mg Tablets SmPC 4.2 (emc 4579)', url:'https://www.medicines.org.uk/emc/product/4579/smpc'},
+      {n:'فالسارتان', d:'البداية 80 مجم مرة يوميًا — وتزيد لـ160 مجم وبحد أقصى 320 مجم يوميًا',
+       q:'The recommended starting dose of Valsartan is 80 mg once daily.',
+       q2:'In some patients whose blood pressure is not adequately controlled, the dose can be increased to 160 mg and to a maximum of 320 mg.',
+       src:'Valsartan 80 mg Capsules SmPC 4.2 (emc 8179)', url:'https://www.medicines.org.uk/emc/product/8179/smpc'}
+    ]},
   'ledipasvir+sofosbuvir':{
     route:'oral',
     ranges:[[90,90],[400,400]],
