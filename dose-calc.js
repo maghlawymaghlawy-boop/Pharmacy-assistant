@@ -2611,6 +2611,51 @@ window.DS_COMBO_GROUPS={
   add('bisoprolol fumarate+hydrochlorothiazide|5/12.5|tab', BHZ);
 })();
 
+// ===== مجموعات إضافية 5 =====
+(function(){
+  function add(key, obj){ window.DS_COMBO_GROUPS[key]=obj; }
+
+  var GLX={
+    src:'Glyxambi 10 mg/5 mg and 25 mg/5 mg Film-coated Tablets (empagliflozin + linagliptin) — SmPC 4.2 (emc)',
+    url:'https://www.medicines.org.uk/emc/product/10316/smpc',
+    ref:'منتج مركّب — تركيبة ثابتة (إمباجليفلوزين + ليناجليبتين).',
+    title:'قرص واحد يوميًا',
+    lines:[
+      ['البداية','قرص 10 مجم/5 مجم مرة واحدة يوميًا'],
+      ['لو محتاج تحكم أكتر في السكر','قرص 25 مجم/5 مجم مرة واحدة يوميًا'],
+      ['مع الميتفورمين','كمّل الميتفورمين بنفس جرعته'],
+      ['مع سلفونيل يوريا أو إنسولين','ممكن نقلل جرعة السلفونيل يوريا أو الإنسولين لتقليل خطر الهبوط'],
+      ['جرعة فايتة','لو فاضل 12 ساعة أو أكتر للجرعة اللي جاية: خدها أول ما تفتكر · لو أقل من 12 ساعة: سيبها وخد اللي جاية في ميعادها']
+    ],
+    cap:'السقف: قرص واحد يوميًا — 25 مجم/5 مجم أقصى تركيز · وممنوع تاخد جرعة مضاعفة عشان الجرعة الفايتة',
+    extra:'كلى ضعيفة: فاعلية إمباجليفلوزين بتقل مع وظايفة كلى أقل — والتركيز بيتظبط على eGFR · مع إنسولين أو سلفونيل يوريا راقب الهبوط',
+    quote:'The recommended starting dose is one film-coated tablet of Glyxambi 10 mg/5 mg (10 mg empagliflozin plus 5 mg linagliptin) once daily. In patients who tolerate this starting dose and require additional glycaemic control, the dose can be increased to one film-coated tablet of Glyxambi 25 mg/5 mg (25 mg empagliflozin plus 5 mg linagliptin) once daily.',
+    quote2:'When Glyxambi is used in combination with metformin, the metformin dose should be continued. When Glyxambi is used in combination with a sulphonylurea or with insulin, a lower dose of the sulphonylurea or insulin may be considered to reduce the risk of hypoglycaemia. Patients switching from empagliflozin (either 10 mg or 25 mg daily dose) and linagliptin (5 mg daily dose) to Glyxambi should receive the same daily dose of empagliflozin and linagliptin in the fixed dose combination as in separate tablets.',
+    quote3:'Missed doses: If a dose is missed, and it is 12 hours or more until the next dose, the dose should be taken as soon as the patient remembers. The next dose should be taken at the usual time. If a dose is missed, and it is less than 12 hours until the next dose, the dose should be skipped and the next dose should be taken at the usual time. A double dose should not be taken to compensate for a forgotten dose.',
+    kidQuote:'Paediatric population: The safety and efficacy of Glyxambi in children and adolescents have not been established.'
+  };
+  add('empagliflozin+linagliptin|10/5|tab', GLX);
+  add('empagliflozin+linagliptin|25/5|tab', GLX);
+
+  var CDH={
+    src:'Candesartan Cilexetil/Hydrochlorothiazide 16 mg/12.5 mg Tablets — SmPC 4.2 (HPRA)',
+    url:'https://assets.hpra.ie/products/Human/26611/Licence_PA1347-011-002_17122025122500.pdf',
+    ref:'منتج مركّب — تركيبة ثابتة (كانديسارتان + هيدروكلوروثيازيد).',
+    title:'قرص واحد يوميًا',
+    lines:[
+      ['ارتفاع ضغط الدم','قرص واحد مرة يوميًا'],
+      ['مين ينفعله','ضغط مش متحكم كويس على كانديسارتان أو هيدروكلوروثيازيد لوحدهما أو على تركيز أقل من التركيبة']
+    ],
+    cap:'السقف: قرص واحد يوميًا — والتركيز بيتحدد بالتدرج على كل مكوّن',
+    extra:'أغلب مفعول الضغط بيظهر خلال 4 أسابيع من بداية العلاج · التدرج على المكونين منفصلين مُفضّل قبل التحويل للتركيبة',
+    quote:'Posology in hypertension: The recommended dose of Candesartan Hydrochlorothiazide is one tablet once daily. Dose titration with the individual components (candesartan cilexetil and hydrochlorothiazide) is recommended. When clinically appropriate a direct change from monotherapy to Candesartan Hydrochlorothiazide may be considered.',
+    quote2:'Candesartan Hydrochlorothiazide may be administered in patients whose blood pressure is not optimally controlled with candesartan cilexetil or hydrochlorothiazide monotherapy or Candesartan Hydrochlorothiazide at lower doses. Most of the antihypertensive effect is usually attained within 4 weeks of initiation of treatment.',
+    quote3:'Dose titration of candesartan cilexetil is recommended when switching from hydrochlorothiazide monotherapy.',
+    kidQuote:'Paediatric population: The safety and efficacy of candesartan cilexetil/hydrochlorothiazide in children have not been established.'
+  };
+  add('candesartan cilexetil+hydrochlorothiazide|16/12.5|tab', CDH);
+})();
+
 function dsComboGroupHtml(row){
   const key=dsComboKey(row);
   if(!key) return null;
