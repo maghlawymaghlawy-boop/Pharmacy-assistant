@@ -4326,6 +4326,16 @@ function dsSrcFormClash(row, h){
       const _ok=(window.DS_CONC_OK||{});
       for(const _k of Object.keys(_ok)){ if(new RegExp('(^|[^a-z])'+_k+'([^a-z]|$)').test(_a)) return false; }
     }catch(e){}
+    // جرعة بالكتلة (مجم / مجم/كجم) في نص الاقتباس نفسه ⇒ تركيز الفيال مش بيغيّر الجرعة
+    try{
+      if(fam==='inj'){
+        const qm=String(h).match(/class="ds-quote"[^>]*>([\s\S]*?)<\/div>/);
+        const qt=(qm?qm[1]:'').replace(/<[^>]+>/g,' ').toLowerCase();
+        const hasMass=/(\d+(?:[.,]\d+)?)\s*(mg|mcg|\u00b5g|مجم|ميكروجرام)/.test(qt);
+        const hasVol=/\d+(?:[.,]\d+)?\s*ml\b/.test(qt);
+        if(hasMass && !hasVol) return false;
+      }
+    }catch(e){}
     const concFam=/^(liquid|drops|inj|topical|inhaler|neb)$/.test(fam) || String((row&&row.active)||'').indexOf('+')>=0;
     const st=concFam ? String((row&&row.strength)||(row&&row.st)||'').toLowerCase().replace(/\s+/g,'') : '';
     if(st){
