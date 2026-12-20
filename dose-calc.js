@@ -3933,7 +3933,64 @@ function dsHAEyeHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+
+// ===== alpha amylase أقراص 3000 U.CEIP — RCP MEGAMYLASE 3000 (frilab / ANSM) =====
+window.DS_AMYLASE_TAB={big:'قرص واحد 3 مرات يوميًا مع الأكل',
+ age:'للكبار — الأطفال ليهم شكل الشراب',
+ note:'علاج مساعد لاحتقان الحلق والبلعوم. لو مفيش تحسن بعد 5 أيام لازم مراجعة طبيب، وممنوع الاستخدام أطول من 5 أيام من غير استشارة. القرص بيتاخد كامل من غير مضغ بكوباية مية.',
+ quote:'Dosage 1 tablet 3 times daily with meals.',
+ quote2:'En l\u2019absence d\u2019am\u00e9lioration au bout de 5 jours de traitement, il est n\u00e9cessaire de prendre un avis m\u00e9dical.',
+ src:'RCP — MEGAMYLASE 3000 U.CEIP comprimé enrobé (alfa-amylase) — ANSM فرنسا، مرجع دولي بلغته الأصلية',url:'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0385259.htm'};
+function dsAmylaseTabHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])alpha amylase([^a-z]|$)/.test(a)) return '';
+ if(dsItemFamily(row)!=='oral') return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
+ if(!/tab|tablet|قرص|أقراص/i.test(nm)) return '';
+ const u=nm.match(/(\d[\d,\.]*)\s*(?:u\.?\s*ceip|ceip\s*unit|u\.ceip|ceip)/i);
+ if(!u) return '';
+ const n=parseInt(u[1].replace(/[,\\.]/g,''),10);
+ if(n!==3000) return '';
+ const C=window.DS_AMYLASE_TAB;
+ return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div>
+  <div class="ds-dose-big">${esc(C.big)}</div>
+  <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-quote">${esc(C.quote2)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+
+// ===== iron فموي — WHO Guideline: Daily Iron Supplementation (prevention scheme) =====
+window.DS_IRON={warn:'الجرعة دي للوقاية في مجموعة معينة — مش جرعة علاج الأنيميا.',
+ big:'30–60 مجم حديد عنصري يوميًا',
+ rows:[
+  {k:'الفئة',q:'Menstruating adult women and adolescent girls (non-pregnant females in the reproductive age of group)'},
+  {k:'المدة',q:'Three consecutive months in a year'},
+  {k:'الشرط',q:'Where the prevalence of anaemia in menstruating adult women and adolescent girls is 40% or higher'}
+ ],
+ note:'30–60 مجم حديد عنصري = 150–300 مجم كبريتات حديدوز هيبتاهيدرات · أو 90–180 مجم فيومارات حديدوز · أو 250–500 مجم جلوكونات حديدوز. علاج الأنيميا بيحتاج جرعة أكبر بقرار الطبيب.',
+ src:'WHO Guideline: Daily Iron Supplementation in Adult Women and Adolescent Girls — جدول النظام المقترح (NCBI Bookshelf)',url:'https://www.ncbi.nlm.nih.gov/books/NBK361884/'};
+function dsIronHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(a.length>30) return '';
+ if(!/(^|[^a-z])(iron|ferrous|ferric)([^a-z]|$)/.test(a)) return '';
+ if(/sucrose|hydroxide|dextran|carboxymaltose|isomaltoside|gluconate complex/i.test(a)) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+ if(/inject|ampoul|vial|i\.m|i\.v|infus|أمبول|حقن/i.test(nm)) return '';
+ const fam=dsItemFamily(row); if(fam==='inj') return '';
+ const C=window.DS_IRON;
+ const rows=C.rows.map(r=>`<div class="ds-kv" style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+   <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
+   <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
+ return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
+  <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">الوقاية من الأنيميا ونقص الحديد</div>
+  <div class="ds-dose-big">${esc(C.big)}</div>${rows}
+  <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
