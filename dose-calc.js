@@ -3542,7 +3542,75 @@ function dsUnitGate(row, html){
   }catch(e){ return html; }
 }
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+
+// ===== epinastine نقط عين — SmPC Relestat (emc, UK) =====
+window.DS_EPINASTINE={big:'قطرة واحدة في كل عين مصابة مرتين يوميًا',
+ age:'الكبار — والأطفال 12 سنة وأكبر بنفس الجرعة',
+ note:'مفيش خبرة من الدراسات أكتر من 8 أسابيع. المسنين: مفيش تعديل مطلوب.',
+ quote:'The recommended dose for adults is one drop instilled in each affected eye twice daily, during the symptomatic period.',
+ quote2:'There is no experience in clinical studies with the use of Relestat for more than 8 weeks.',
+ src:'SmPC — Relestat 0.5 mg/ml eye drops (epinastine) (emc, UK)',url:'https://www.medicines.org.uk/emc/product/29/smpc'};
+function dsEpinastineHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])epinastine([^a-z]|$)/.test(a)) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+ const fam=dsItemFamily(row); if(fam!=='drops' && !/eye|ophthalm/i.test(nm)) return '';
+ if(!/eye|ophthalm|عين/i.test(nm)) return '';
+ const C=window.DS_EPINASTINE;
+ return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div><div class="ds-dose-big">${esc(C.big)}</div>
+  <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div><div class="ds-hint">${esc(C.note)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-quote">${esc(C.quote2)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+// ===== secnidazole أقراص — جدول حسب الاستطباب (NAFDAC/FDA Ghana SmPC) =====
+window.DS_SECNIDAZOLE={warn:'الجرعة بتختلف حسب الاستطباب — راجع الصف الصح.',
+ rows:[
+  {k:'الأميبيا المعوية',q:'Adult : Intestinal amoebiasis – 2 g single dose'},
+  {k:'خراج الكبد الأميبي',q:'Amoebic liver abscess - 1.5 g per day for 5 days'},
+  {k:'التريكوموناس والالتهاب البكتيري المهبلي (للمريض والشريك)',q:'Trichomoniasis and bacterial vaginosis for patient and partner – 2 g single dose'},
+  {k:'الجيارديا',q:'Giardiasis – 2 g single dose'},
+  {k:'الأطفال (الأميبيا والجيارديا)',q:'Children : Intestinal amoebiasis and giardiasis - 30 mg / kg body weight as single or divided doses.'}
+ ],
+ note:'الشريك لازم يتعالج في التريكوموناس والالتهاب البكتيري المهبلي. ممنوع في أول 3 شهور حمل وفي الرضاعة.',
+ src:'SmPC — Secnilym 1 g tablets (secnidazole) — NAFDAC/FDA Ghana',url:'https://fdaghana.gov.gh/wp-content/uploads/2025/11/SECNILYM-1g-TABLETS-Secnidazole-SmPC.pdf'};
+function dsSecnidazoleHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])secnidazole([^a-z]|$)/.test(a)) return '';
+ if(dsItemFamily(row)!=='oral') return '';
+ const C=window.DS_SECNIDAZOLE;
+ const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+   <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
+   <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
+ return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
+  <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">الجرعة حسب الاستطباب</div>${rows}
+  <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
+  <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+// ===== dexlansoprazole كبسولات — جدول حسب الاستطباب (DailyMed/openFDA) =====
+window.DS_DEXLANSO={warn:'الجرعة بتختلف حسب الاستطباب — راجع الصف الصح.',
+ rows:[
+  {k:'علاج التهاب المريء التآكلي (Healing of EE)',q:'Healing of EE: One 60 mg capsule once daily. Up to 8 weeks.'},
+  {k:'الاستمرار بعد الشفاء وتسكين الحرقان',q:'Maintenance of Healed EE and Relief of Heartburn: One 30 mg capsule once daily.'},
+  {k:'الارتجاع غير التآكلي (Symptomatic Non-Erosive GERD)',q:'Symptomatic Non-Erosive GERD: One 30 mg capsule once daily. 4 weeks.'},
+  {k:'ضعف كبدي متوسط (Child-Pugh B)',q:'For patients with moderate hepatic impairment (Child-Pugh Class B), the recommended dosage is 30 mg DEXILANT once daily for up to eight weeks.'}
+ ],
+ note:'ممنوع في ضعف الكبد الشديد (Child-Pugh C). الكبسولة بتتبلع كاملة من غير مضغ، وبدون علاقة بالأكل.',
+ src:'Prescribing Information — DEXILANT (dexlansoprazole) capsules، الجدول 1 (DailyMed/openFDA)',url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9819f033-3bbe-442e-8e92-45fec77b237d'};
+function dsDexlansoHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])dexlansoprazole([^a-z]|$)/.test(a)) return '';
+ if(dsItemFamily(row)!=='oral') return '';
+ const C=window.DS_DEXLANSO;
+ const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+   <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
+   <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
+ return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
+  <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">الجرعة حسب الاستطباب</div>${rows}
+  <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
+  <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
