@@ -4500,6 +4500,32 @@ function dsQuoteFamClash(row, h){
   }catch(e){ return false; }
 }
 // سطر تحويل الوحدات: لما تركيز الصنف بوحدة والمصدر بوحدة تانية (ميكروجرام/مجم)
+// فرق القوة: جرعة المرجع أعلى بكتير من قوة الصنف (مثال فوليك 400 ميكروجرام والمصدر 5 مجم)
+function dsStrengthGapNote(row, h){
+  try{
+    const st=String((row&&(row.strength||row.st))||'').toLowerCase();
+    const m=st.match(/(\d+(?:[.,]\d+)?)\s*(mcg|\u00b5g|ميكروجرام|mg|مجم)/);
+    if(!m) return '';
+    let unitMg=1; let v=parseFloat(String(m[1]).replace(',','.'));
+    const u=m[2];
+    if(u==='mcg'||u==='\u00b5g'||u==='ميكروجرام'){ unitMg=0.001; }
+    const itemMg=v*unitMg;
+    if(!itemMg) return '';
+    const txt=String(h).replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+    const re=/(\d+(?:[.,]\d+)?)\s*(mg|مجم)\b/gi; let d, best=0;
+    while((d=re.exec(txt))){
+      const after=txt.slice(d.index+d[0].length, d.index+d[0].length+30);
+      if(!/(once|twice|daily|every|per day|a day|q\s?\d|يوم|كل|جرعة)/i.test(after)) continue;
+      const val=parseFloat(String(d[1]).replace(',','.'));
+      if(val>best) best=val;
+    }
+    if(!best) return '';
+    const ratio=best/itemMg;
+    if(ratio<5) return '';
+    const itemTxt=(itemMg>=1? (Math.round(itemMg*100)/100)+' مجم' : (Math.round(itemMg*100000)/100)+' ميكروجرام');
+    return '<div class="ds-ref" style="margin-top:8px;">جرعة المرجع '+best+' مجم — أعلى من قوة الصنف ('+esc(itemTxt)+'). راجع النشرة قبل الصرف.</div>';
+  }catch(e){ return ''; }
+}
 function dsUnitEquivNote(row, h){
   try{
     const st=String((row&&(row.strength||row.st))||'').toLowerCase();
@@ -4536,7 +4562,7 @@ function dsRouteGate(row, h){
     // المقتطف الظاهر بس (قبل «عرض النص الكامل») — مش كل نص الكارت
     let t=String(h).split('عرض النص الكامل')[0];
     t=t.replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-    const inj=/(intramuscular|intravenous|subcutaneous)/i.test(t);
+    const inj=/(intramuscular|intravenous|subcutaneous|for injection|injectable|infusion|\bvial\b|ampoule)/i.test(t);
     if(!inj) return '';
     const oral=/(by mouth|orally|\boral\b|عن طريق الفم|فموي)/i.test(t);
     if(oral) return '';                       // المسار الفموي موجود ⇒ الكارت يتفتح
@@ -4606,6 +4632,7 @@ function dsResultHtml(row, who){
       const vc=dsVialCountLine(row,_h); if(vc) _h+=vc;
       const mn=dsInjMassNote(row,_h); if(mn) _h+=mn;
       const ue=dsUnitEquivNote(row,_h); if(ue) _h+=ue;
+      const sg=dsStrengthGapNote(row,_h); if(sg) _h+=sg;
       if(_ccHtml) _h+=_ccHtml;
     }
   }catch(e){}
