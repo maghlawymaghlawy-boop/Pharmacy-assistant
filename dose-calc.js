@@ -4813,7 +4813,7 @@ function dsOddFormGate(row, html){ try{
   const qtxt=qs.trim()?qs:plain;
   const CATS=[
     [/sublingual|buccal|تحت اللسان|شدق/i, /sublingual|buccal|under the tongue|تحت اللسان|شدق/i,'تحت اللسان/الشدق'],
-    [/vaginal|vag\.|pessar|مهبلي|مهبلية/i, /intravagin|insert[^.]{0,60}vagin|vaginally|pessar|مهبل(ي|ية)|داخل المهبل/i,'مهبلي'],
+    [/vaginal|vag\.|pessar|مهبلي|مهبلية/i, /intravagin|insert[^.]{0,60}vagin|vaginally|pessar|مهبل(ي|ية)|داخل المهبل|dans le vagin|voie vaginale|v[ií]a vaginal/i,'مهبلي'],
     [/(^|[^a-z])(patch|plaster)(es)?([^a-z]|$)|لاصق/i, /patch|transdermal|لاصق/i,'لاصق جلدى'],
     [/(^|[^a-z])(odf|oro-?dispersible films?|orodispersible films?|orodissolvable films?|oral (thin )?films?|thin films?)([^a-z]|$)|فيلم/i, /(^|[^a-z])(odf|film)([^a-z]|$)|فيلم/i,'فيلم فموي'],
     [/mouth ?wash|mouthwash|gargle|مضمضة|غرغرة|غسول فم/i, /mouth ?wash|gargle|مضمضة|غرغرة|غسول فم|rinse/i,'غسول فم'],
