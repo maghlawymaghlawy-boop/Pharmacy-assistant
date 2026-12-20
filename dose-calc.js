@@ -4459,8 +4459,7 @@ function dsRouteGate(row, h){
     const fam=dsFamOf(row);
     if(!/^(oral|liquid|sachet|topical|supp)$/.test(fam)) return '';
     let t=String(h).replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-    if(!/(administered|given|injected|injection)[^.]{0,60}(intramuscular|intravenous|subcutaneous)/i.test(t)
-       && !/(intramuscular|intravenous|subcutaneous)\s+(injection|infusion)/i.test(t)) return '';
+    if(!/(intramuscular|intravenous|subcutaneous)/i.test(t)) return '';
     return dsUnderReviewCard(row,'نص المرجع بيتكلم عن جرعة بالحقن (عضل/وريد) والشكل المسجل للصنف '+(DS_FAM_AR[fam]||fam)+' — مش هنعرض جرعة حقن على شكل فموي/موضعي. راجع نشرة الشكل ده.',null);
   }catch(e){ return ''; }
 }
@@ -4475,10 +4474,9 @@ function dsVialCountLine(row, h){
     const u=vm[2].toLowerCase();
     const vialMg=(u==='g'||u==='gm')? v*1000 : (u==='mcg'? v/1000 : v);
     if(!vialMg || vialMg<=0) return '';
-    const bigs=[...String(h).matchAll(/<div class="ds-dose-big"[^>]*>([\s\S]*?)<\/div>/g)].map(m=>m[1].replace(/<[^>]+>/g,' ')).join(' ');
-    // نص الكارت نفسه بدون الاقتباس والمصدر — لمعرفة هل الجرعة بالوزن
     let body=String(h).replace(/<div class="ds-quote"[\s\S]*?<\/div>/g,' ').replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ');
-    body=body.replace(/<[^>]+>/g,' ');
+    body=body.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+    const bigs=body;
     const byWeight=/كجم|كغ|\bkg\b/i.test(bigs) || /مجم\s*\/\s*كجم|mg\s*\/\s*kg/i.test(body);
     const doses=[];
     const dre=/(\d+(?:[.,]\d+)?)\s*(?:–|-|لـ|to)?\s*(\d+(?:[.,]\d+)?)?\s*(مجم|جم|gm|mg|g)(?![a-z])/g; let d;
@@ -4499,7 +4497,9 @@ function dsVialCountLine(row, h){
       if(byWeight) return `<div class="ds-ref" style="margin-top:8px;">عدد الوحدات — الفيال ${esc(vialTxt)}: الجرعة بالوزن (مجم/كجم)، فعدد الفيالات بيتحدد حسب وزن المريض.</div>`;
       return '';
     }
-    const parts=uniq.map(mg=>{ const n=mg/vialMg; const ns=(Math.round(n*100)/100); return fmt(mg)+' = '+ns+' فيال'; });
+    const parts=uniq.map(mg=>{ const n=mg/vialMg; const ns=(Math.round(n*100)/100);
+      const txt= ns===0.5? 'نص فيال' : (ns===0.25? 'ربع فيال' : (ns===0.75? 'تلات تربع فيال' : ns+' فيال'));
+      return fmt(mg)+' = '+txt; });
     return `<div class="ds-ref" style="margin-top:8px;">عدد الوحدات — الفيال ${esc(vialTxt)} (محسوب من الجرعة ÷ تركيز الفيال): ${esc(parts.join(' · '))}.</div>`;
   }catch(e){ return ''; }
 }
