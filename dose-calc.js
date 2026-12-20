@@ -5362,8 +5362,8 @@ function dsOralFormGate(row, html){
     if(!unit.test(body)){
       return dsUnderReviewCard(row,'المرجع المتاح بيوصف الجرعة بعدد الأقراص/الكبسولات بس من غير رقم بالوحدة الدوائية — محتاج مصدر فيه جرعة بالمجم تناسب الشكل السائل.','');
     }
-    const notice='<div style="background:#FFF4E5;border:1px solid #F0C98B;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;color:#8A5A12;margin-bottom:8px;">المصدر ده لأقراص/كبسولات — الجرعة بالمجم صحيحة للمادة نفسها، لكن عدد الأقراص مش بينطبق على الشكل السائل؛ حوّل بتركيز المستحضر.</div>';
-    return notice+html;
+    // قرار سعيد 01:57: شكل الصنف مختلف عن شكل المصدر ⇒ تحت المراجعة، مش سطر توضيحي
+    return dsUnderReviewCard(row,'المرجع المتاح بيوصف الجرعة لأقراص/كبسولات، والصنف ده شكل سائل — مفيش جرعة موثقة تناسب شكله. راجع النشرة.',null);
   }catch(e){ return html; }
 }
 const _dsResultHtmlCore=dsResultHtml;
