@@ -2105,7 +2105,8 @@ function dsFormFix(html, row){
                     (/suppositor|لبوس/i.test(qt) ? 'لبوس' :
                     (/tablet|tab\b|قرص/i.test(qt) ? 'قرص' : ''))));
     const myNoun=dsFormNoun(fam);
-    if(srcForm && myNoun && srcForm!==myNoun){
+    const formsFound=[/effervesc|فوار/i.test(qt),/sachet|granul|كيس/i.test(qt),/capsul|كبسول/i.test(qt),/suppositor|لبوس/i.test(qt),/tablet|tab\b|قرص/i.test(qt)].filter(Boolean).length;
+    if(srcForm && myNoun && srcForm!==myNoun && formsFound===1){
       s += '<div class="ds-hint" style="margin-top:6px;">الاقتباس اللي فوق من نشرة '+srcForm+' — الجرعة هي هي، وطريقة الاستخدام المكتوبة فوق متظبطة على شكل الصنف ('+myNoun+').</div>';
     }
   }
