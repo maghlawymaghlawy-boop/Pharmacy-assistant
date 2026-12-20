@@ -2519,6 +2519,50 @@ window.DS_COMBO_GROUPS={
   add('omeprazole+sodium bicarbonate|20/1100|caps', OME);
 })();
 
+// ===== مجموعات إضافية 2 =====
+(function(){
+  function add(key, obj){ window.DS_COMBO_GROUPS[key]=obj; }
+
+  var EZE={
+    src:'Ezetimibe/Rosuvastatin 10 mg/10 mg film-coated tablets — SmPC 4.2 (HPRA / medicines.ie)',
+    url:'https://medicines.ie/medicines/suvezen-10-mg-10-mg-film-coated-tablets~A0003038/document/spc/027239/file',
+    ref:'منتج مركّب — تركيبة ثابتة (إزيتيميب + روزوفاستاتين).',
+    title:'قرص واحد يوميًا',
+    lines:[
+      ['الاستخدام','قرص واحد يوميًا — بنفس تركيز العلاج اللي المريض كان عليه'],
+      ['مين ينفعله','مريض متحكم على روزوفاستاتين + إزيتيميب منفصلين بنفس الجرعة'],
+      ['مع أدوية ربط الأحماض الصفراوية','خد الدواء قبلها بساعتين على الأقل أو بعدها بـ4 ساعات']
+    ],
+    cap:'السقف: قرص واحد يوميًا — التركيز بيتحدد بالعلاج اللي المريض كان متحكم عليه',
+    extra:'مش للبداية كعلاج أول · فوق 70 سنة: بداية روزوفاستاتين 5 مجم · كلى ضعيفة شديدة: ممنوع · كبد نشط: ممنوع',
+    quote:'Patient should use the strength corresponding to their previous treatment. The recommended dose is one Suvezen tablet daily.',
+    quote2:'Suvezen is not suitable for initial therapy. When Suvezen is indicated for patients who are adequately controlled with rosuvastatin and ezetimibe given concurrently at the same dose level as in the fixed combination, but as separate product, treatment initiation or dose adjustment if necessary should only be done with the monocomponents and after setting the appropriate doses the switch to the fixed dose combination of the appropriate strength is possible.',
+    quote3:'Co-administration with bile acid sequestrants: Dosing of Suvezen should occur either ≥2 hours before or ≥4 hours after administration of a bile acid sequestrant. Elderly: A start dose of 5 mg rosuvastatin is recommended in patients >70 years.',
+    kidQuote:'Paediatric population: The safety and efficacy of Suvezen in children below the age of 18 years have not yet been established.'
+  };
+  add('ezetimibe+rosuvastatin|10/10|tab', EZE);
+  add('ezetimibe+rosuvastatin|10/20|tab', EZE);
+
+  var EXF={
+    src:'Exforge 5 mg/160 mg and 10 mg/160 mg film-coated tablets (amlodipine + valsartan) — SmPC 4.2 (emc)',
+    url:'https://www.medicines.org.uk/emc/product/7771/smpc',
+    ref:'منتج مركّب — تركيبة ثابتة (أملوديبين + فالسارتان).',
+    title:'قرص واحد يوميًا',
+    lines:[
+      ['ضغط مش متحكم على أملوديبين 5 أو فالسارتان 160 لوحده','قرص 5/160 مرة واحدة يوميًا'],
+      ['ضغط مش متحكم على أملوديبين 10 أو فالسارتان 160 أو على 5/160','قرص 10/160 مرة واحدة يوميًا']
+    ],
+    cap:'السقف: قرص واحد يوميًا — والتركيز بيتحدد باللي المريض كان متحكم عليه',
+    extra:'ينفع مع الأكل أو من غيره · قبل التحويل للتركيبة الثابتة يُفضّل ضبط جرعة كل مكوّن لوحده · كلى ضعيفة متوسطة: راقب البوتاسيوم والكرياتينين',
+    quote:'The recommended dose of Exforge is one tablet per day. Exforge 5 mg/160 mg may be administered in patients whose blood pressure is not adequately controlled with amlodipine 5 mg or valsartan 160 mg alone. Exforge 10 mg/160 mg may be administered in patients whose blood pressure is not adequately controlled with amlodipine 10 mg or valsartan 160 mg alone or with Exforge 5 mg/160 mg.',
+    quote2:'Exforge can be used with or without food. Individual dose titration with the components (i.e. amlodipine and valsartan) is recommended before changing to the fixed dose combination. When clinically appropriate, direct change from monotherapy to the fixed-dose combination may be considered. For convenience, patients receiving valsartan and amlodipine from separate tablets/capsules may be switched to Exforge containing the same component doses.',
+    quote3:'Renal impairment: There are no available clinical data in severely renally impaired patients. No dosage adjustment is required for patients with mild to moderate renal impairment. Monitoring of potassium levels and creatinine is advised in moderate renal impairment.',
+    kidQuote:'Paediatric population: The safety and efficacy of Exforge in children aged below 18 years have not been established.'
+  };
+  add('amlodipine+valsartan|5/160|tab', EXF);
+  add('amlodipine+valsartan|10/160|tab', EXF);
+})();
+
 function dsComboGroupHtml(row){
   const key=dsComboKey(row);
   if(!key) return null;
