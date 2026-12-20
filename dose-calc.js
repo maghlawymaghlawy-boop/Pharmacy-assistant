@@ -4919,6 +4919,7 @@ function dsParaLiquidHtml(row){
   ${child}
   <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
   <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  ${(Math.abs(conc-24)>0.01)?`<div class="ds-hint" style="margin-top:4px;">${esc('مليترات جدول المصدر دي لمنتج 120 مجم/5 مل (24 مجم/مل) — العمود اللي فوق محسوب على تركيز الصنف ده ('+String(conc)+' مجم/مل).')}</div>`:''}
   <div class="ds-hint" style="margin-top:6px;">${esc('ممنوع لأقل من شهرين. من 2 لـ3 شهور: 2.5 مل (60 مجم) بشرط الوزن أكتر من 4 كجم والولادة بعد 37 أسبوع، وبحد أقصى جرعتين وبعدها لازم طبيب. سيب 4 ساعات على الأقل بين الجرعات، وماتديش أكتر من 3 أيام من غير استشارة، وماتجمعش مع أي حاجة تانية فيها باراسيتامول.')}</div>`;
   }
   const lo=ml(500), hi=ml(1000), cap=ml(4000);
