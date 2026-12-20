@@ -6389,6 +6389,14 @@ window.DS_GLU={
  '10':{q:'The dosage and rate of administration of Glucose 10% w/v Solution for Infusion are determined by several factors including the indication for use and the patient\'s age, weight and clinical condition. … Supply of Carbohydrate alone or, as required, during parenteral nutrition: From 500 ml to 3000 ml/day (from 7 to 40 ml/kg/day). The recommended maximum administration rate should not exceed the patient\'s glucose oxidation, as this may cause hyperglycaemia: 5 mg/kg/min (3 ml/kg/h). … Prevention and treatment of hypoglycaemia … Dilution of compatible medicinal products: From 50 to 250 ml per dose.',
  src:'SmPC — Glucose 10% w/v Solution for Infusion — emc، UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/1823/smpc'}
 };
+window.DS_GLUH={
+ '20':{q:'Adults and the elderly — For the treatment of hypoglycaemia. Administer 100 ml of Glucose 20% (at 400 ml/hour over 15 minutes).',
+  src:'SmPC — Glucose 20% w/v Solution for Infusion — emc، UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/3189/smpc'},
+ '40':{q:'Therapy of hypoglycaemia: For the treatment of hypoglycaemia, the dose and the administration rate have to be adjusted according to the actual blood glucose concentration and the general condition of the patient. … Glucose for caloric support / component of parenteral nutrition — Maximum infusion rate: The maximum rate of 0.25 g of glucose per kg bodyweight per hour (4 mg glucose/kg/min) should not be exceeded in order to avoid exceeding the glucose oxidation capacity of the patient.',
+  src:'SmPC — Glucose 40% w/v Intravenous Infusion BP — emc، UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/15298/smpc'},
+ '50':{q:'For the treatment of hypoglycaemia resulting from insulin excess or other causes in adults (including the elderly) and children, the usual dose is as follows: 20 – 50 ml of Glucose 50% administered slowly intravenously. This represents 3mls per minute. Repeated doses and supportive therapy may be required in some cases. … Except in the emergency treatment of severe hypoglycaemia, Glucose 50% should be administered via a central vein after appropriate dilution. When used for the emergency treatment of hypoglycaemia, Glucose 50% may be administered slowly into a peripheral vein at a rate not greater than 3mls per minute.',
+  src:'SmPC — Glucose Intravenous Infusion BP 50% w/v — emc، UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/6266/smpc'}
+};
 function dsGlucoseIvHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase().trim();
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
@@ -6400,6 +6408,21 @@ function dsGlucoseIvHtml(row){try{
  if(/\b(oral|tablet|tab|cap|capsul|syrup|susp|drops|supp|cream|gel)\b|قرص|كبسول|شراب|معلّق|معلق|نقط|لبوس|كريم|جل\b/.test(all)) return '';
  const is5=/(^|[^0-9])5\s*%/.test(st)||/(^|[^0-9])5\s*%/.test(en);
  const is10=/(^|[^0-9])10\s*%/.test(st)||/(^|[^0-9])10\s*%/.test(en);
+ const is20=/(^|[^0-9])20\s*%/.test(st)||/(^|[^0-9])20\s*%/.test(en);
+ const is25=/(^|[^0-9])25\s*%/.test(st)||/(^|[^0-9])25\s*%/.test(en);
+ const is40=/(^|[^0-9])40\s*%/.test(st)||/(^|[^0-9])40\s*%/.test(en);
+ const is50=/(^|[^0-9])50\s*%/.test(st)||/(^|[^0-9])50\s*%/.test(en);
+ if(is20||is40||is50){
+  const k=is20?'20':(is40?'40':'50'); const C2=window.DS_GLUH[k];
+  const big2=is20?'100 مل من جلوكوز 20% (بمعدل 400 مل/ساعة لمدة 15 دقيقة) — لنقص السكر':(is40?'الجرعة بتتظبط على قياس السكر — أقصى معدل 0.25 جم/كجم/ساعة':'20–50 مل وريد ببطء (3 مل/دقيقة) — لنقص السكر الشديد');
+  const sub2=is40?'محلول مرتفع الأسمولية: للحقن في وريد مركزي إلا في الطوارئ<br>أقصى معدل للكربوهيدرات 4 مجم/كجم/دقيقة (0.25 جم/كجم/ساعة)<br>راقب السكر والصوديوم والإلكتروليتات'
+   :'محلول مرتفع الأسمولية — وريد مركزي إلا في طوارئ نقص السكر، وفي الطوارئ peripheral بمعدل ما يزيدش عن 3 مل/دقيقة<br>ممكن تتكرر الجرعة حسب القياس · راقب السكر';
+  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">جلوكوز ${k}% وريد مركّز — نقص السكر الشديد / تغذية</div>
+  <div class="ds-dose-big">${esc(big2)}</div>
+  <div class="ds-dose-sub">${sub2}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C2.q)}</div>
+  <div class="ds-src">${esc(C2.src)} · <a href="${esc(C2.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+ }
  const C=is5?window.DS_GLU['5']:(is10?window.DS_GLU['10']:null);
  if(!C) return '';
  const pct=is5?'5%':'10%';
