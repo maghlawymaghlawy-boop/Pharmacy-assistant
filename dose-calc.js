@@ -3311,7 +3311,67 @@ function dsFerrousHtml(row){
   }catch(e){ return ''; }
 }
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
+
+// ===== الدفعة 2: vardenafil أقراص — SmPC (emc, UK) =====
+window.DS_VARDENAFIL={
+  big:'10 مجم قبل النشاط بـ25–60 دقيقة — والسقف 20 مجم',
+  age:'الرجال البالغين (18 سنة وأكبر)',
+  cap:'مرة واحدة في اليوم كحد أقصى',
+  note:'ممكن تزيد لـ20 مجم أو تقل لـ5 مجم حسب الفعالية والتحمّل. المسنين 65+: مفيش تعديل، بس الزيادة لـ20 تتدرس بحرص. القصور الكبدي المتوسط: السقف 10 مجم.',
+  quote:'The recommended dose is 10 mg taken as needed approximately 25 to 60 minutes before sexual activity. Based on efficacy and tolerability the dose may be increased to 20 mg or decreased to 5 mg.',
+  quote2:'The maximum recommended dose is 20 mg. The maximum recommended dosing frequency is once per day.',
+  src:'SmPC — Vardenafil Mylan 10 mg film-coated tablets (emc, UK)',
+  url:'https://www.medicines.org.uk/emc/product/11395/smpc'
+};
+function dsVardenafilHtml(row){
+  try{
+    const a=String(row&&row.active||'').toLowerCase();
+    if(a.indexOf('+')>=0) return '';
+    if(!/(^|[^a-z])vardenafil([^a-z]|$)/.test(a)) return '';
+    const fam=dsItemFamily(row);
+    if(fam!=='oral') return '';
+    const C=window.DS_VARDENAFIL;
+    return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div>
+      <div class="ds-dose-big">${esc(C.big)}</div>
+      <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
+      <div class="dg-kv"><span>السقف</span><b>${esc(C.cap)}</b></div>
+      <div class="ds-hint">${esc(C.note)}</div>
+      <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
+      <div class="ds-quote">${esc(C.quote2)}</div>
+      <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+  }catch(e){ return ''; }
+}
+
+
+// ===== الدفعة 2: budesonide نبولايزر — SmPC Pulmicort Respules (emc, UK) =====
+window.DS_BUDESONIDE_NEB={
+  big:'1–2 مجم مرتين يوميًا (بداية) — والصيانة 0.5–1 مجم مرتين يوميًا',
+  age:'الكبار والمسنين — والأطفال 12 سنة وأكبر: زي الكبار',
+  note:'الجرعة بتتظبط على احتياج كل حالة، وبتتقلل لأقل جرعة تحافظ على السيطرة. الحالات الشديدة جدًا ممكن تزيد.',
+  quote:'Adults (including the elderly): Usually 1 – 2 mg twice daily. In very severe cases the dosage may be further increased.',
+  quote2:'Adults (including the elderly and children 12 years and older): 0.5 - 1 mg twice daily.',
+  src:'SmPC — Pulmicort Respules 1 mg/2 ml nebuliser suspension (emc, UK)',
+  url:'https://www.medicines.org.uk/emc/product/881/smpc'
+};
+function dsBudesonideNebHtml(row){
+  try{
+    const a=String(row&&row.active||'').toLowerCase();
+    if(a.indexOf('+')>=0) return '';
+    if(!/(^|[^a-z])budesonide([^a-z]|$)/.test(a)) return '';
+    const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+    if(!/nebul|nebule|respule|respul/i.test(nm)) return '';
+    const C=window.DS_BUDESONIDE_NEB;
+    return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div>
+      <div class="ds-dose-big">${esc(C.big)}</div>
+      <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
+      <div class="ds-hint">${esc(C.note)}</div>
+      <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
+      <div class="ds-quote">${esc(C.quote2)}</div>
+      <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+  }catch(e){ return ''; }
+}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
