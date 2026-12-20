@@ -4922,7 +4922,7 @@ function dsParaLiquidHtml(row){
    <table dir="ltr" style="width:100%;border-collapse:collapse;font-size:11.5px;unicode-bidi:isolate;">
     ${C.rows.map((r,ri)=>`<tr>${r.map(c=>`<t${ri?'d':'h'}>${esc(c)}</t${ri?'d':'h'}>`).join('')}</tr>`).join('')}
    </table>
-   ${C.bullets.map(b=>`<div style="margin-top:3px;">• ${esc(b)}</div>`).join('')}
+   ${C.bullets.map(b=>`<div dir="ltr" style="margin-top:3px;text-align:left;unicode-bidi:isolate;">• ${esc(b)}</div>`).join('')}
   </div>
   <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
   ${(Math.abs(conc-24)>0.01)?`<div class="ds-hint" style="margin-top:4px;">${esc('مليترات جدول المصدر دي لمنتج 120 مجم/5 مل (24 مجم/مل) — العمود اللي فوق محسوب على تركيز الصنف ده ('+String(conc)+' مجم/مل).')}</div>`:''}
