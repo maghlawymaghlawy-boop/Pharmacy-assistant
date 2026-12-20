@@ -2982,6 +2982,22 @@ window.DS_PAIR_CACHE=window.DS_PAIR_CACHE||{};
 
   add('hydrochlorothiazide+valsartan|tab', CODIOVAN);
   add('hydrochlorothiazide+valsartan|caps', CODIOVAN);
+
+  var SYNJARDY={
+    ratios:{'5/500':1,'5/850':1,'5/1000':1,'12.5/500':1,'12.5/850':1,'12.5/1000':1,'25/500':1,'25/850':1,'25/1000':1,'10/1000':1},
+    strengthsText:'5/500 · 5/850 · 5/1000 · 12.5/500 · 12.5/850 · 12.5/1000 · 25/500 · 25/850 · 25/1000',
+    title:'قرص مرتين يوميًا',
+    lines:[['الاستطباب','سكري نوع 2 — لما الميتفورمين لوحده مش كافي'],
+           ['الجرعة','قرص مرتين يوميًا مع الأكل — الإمباجليفلوزين 5 مجم في القرص = 10 مجم/يوم، والميتفورمين بنفس الجرعة اللي المريض بياخدها']],
+    cap:'السقف: إمباجليفلوزين 25 مجم/يوم · والميتفورمين ميزيدش عن أقصى جرعة موصى بها',
+    extra:'الجرعة بتتظبط على حسب نظام المريض الحالي والاستجابة والتحمل · مع سلفونيل يوريا أو إنسولين ممكن تحتاج تقلل جرعتهم · لو فاتته جرعة ياخدها أول ما يفتكر ومياخدش جرعتين',
+    ref:'منتج مركّب — تركيبة ثابتة (إمباجليفلوزين + ميتفورمين). الجرعة مش بتتحدد بالنسبة بين المكوّنين، لكن بنظام المريض الحالي.',
+    src:'Synjardy (emc 7045)',
+    url:'https://www.medicines.org.uk/emc/product/7045/smpc',
+    quote:"The recommended dose is one tablet twice daily. The dosage should be individualised on the basis of the patient's current regimen, effectiveness, and tolerability using the recommended daily dose of 10 mg or 25 mg of empagliflozin, while not exceeding the maximum recommended daily dose of metformin.",
+    quote2:'the recommended starting dose of Synjardy should provide empagliflozin 5 mg twice daily (10 mg daily dose) and the dose of metformin similar to the dose already being taken.'
+  };
+  add('empagliflozin+metformin|tab', SYNJARDY);
 })();
 
 function dsPairKeyOf(key){
