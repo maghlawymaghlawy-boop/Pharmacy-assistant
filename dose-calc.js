@@ -5885,8 +5885,8 @@ function dsMeloxicamHtml(row){try{
   if(!(Math.abs(mgS-15)<1e-9||Math.abs(mgS-7.5)<1e-9)) return dsUnderReviewCard(row,'النشرة المتاحة للبوس 7.5 و15 مجم — التركيز ده محتاج مصدره.','');
   const S=window.DS_MELS;
   return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميلوكسيكام لبوس ${esc(String(mgS))} مجم (كبار) — ألم والتهاب المفاصل</div>
-  <div class="ds-dose-big">لبوسة واحدة ${esc(String(mgS))} مجم في اليوم — وممكن تنزل لـ7.5 مجم حسب الاستجابة</div>
-  <div class="ds-dose-sub">الروماتويد والتهاب الفقار اللاصق: 15 مجم في اليوم (لبوسة 15 مجم)<br>حسب الاستجابة ممكن الجرعة تقل لـ7.5 مجم في اليوم (لبوسة 7.5 مجم)<br>ممنوع تزيد عن 15 مجم في اليوم</div>
+  <div class="ds-dose-big">لبوسة واحدة ${esc(String(mgS))} مجم في اليوم${Math.abs(mgS-15)<1e-9?' — وممكن تنزل لـ7.5 مجم حسب الاستجابة (تركيز تاني)':''}</div>
+  <div class="ds-dose-sub">الروماتويد والتهاب الفقار اللاصق: 15 مجم في اليوم (لبوسة 15 مجم)${Math.abs(mgS-15)>1e-9?' <b>(تركيز تاني — مش من العلبة دي)</b>':''}<br>حسب الاستجابة ممكن الجرعة تقل لـ7.5 مجم في اليوم (لبوسة 7.5 مجم)${Math.abs(mgS-7.5)>1e-9?' <b>(تركيز تاني — مش من العلبة دي)</b>':''}<br>ممنوع تزيد عن 15 مجم في اليوم</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(S.q)}</div>
   <div class="ds-src">${esc(S.src)} · <a href="${esc(S.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
   <div class="ds-hint" style="margin-top:6px;">${esc('للاستخدام المستقيمي بس. أقل جرعة فعالة لأقصر مدة، وممنوع مع NSAID تاني.')}</div>`;
@@ -5950,7 +5950,7 @@ function dsPiroxicamHtml(row){try{
  const C=window.DS_PIR;
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">بيروكسيكام (كبار) — ألم والتهاب المفاصل</div>
  <div class="ds-dose-big">20 مجم مرة واحدة في اليوم كبداية — وأغلب المرضى بيفضلوا على 20 مجم${cnt}</div>
- <div class="ds-dose-sub">مجموعة صغيرة بتفضل على 10 مجم في اليوم<br>السقف الموصى بيه 20 مجم في اليوم · جرعات 30 مجم أو أكتر على المدى الطويل بتزود خطر مشاكل الجهاز الهضمي<br>الفايدة والتحمّل يتُراجعوا خلال 14 يوم</div>
+ <div class="ds-dose-sub">مجموعة صغيرة بتفضل على 10 مجم في اليوم${(mg&&Math.abs(mg-10)>1e-9)?' <b>(تركيز تاني — مش من العلبة دي)</b>':''}<br>السقف الموصى بيه 20 مجم في اليوم · جرعات 30 مجم أو أكتر على المدى الطويل بتزود خطر مشاكل الجهاز الهضمي<br>الفايدة والتحمّل يتُراجعوا خلال 14 يوم</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
  <div class="ds-hint" style="margin-top:6px;">${esc('يتاخد مع الأكل أو بعده. أقل جرعة فعالة لأقصر مدة، وممكن يحتاج دواء واقي للمعدة خصوصًا لكبار السن. ممنوع مع NSAID تاني.')}</div>`;
@@ -5972,7 +5972,7 @@ function dsBisacodylHtml(row){try{
  const C=window.DS_BISA;
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">بيساكوديل لبوس 10 مجم (كبار وأكبر من 10 سنين) — إمساك</div>
  <div class="ds-dose-big">لبوسة واحدة 10 مجم في اليوم — ومفعولها بيبدأ خلال دقايق</div>
- <div class="ds-dose-sub">أطفال من 4 لـ10 سنين: لبوسة 5 مجم في اليوم<br>ابدأ بأقل جرعة وزوّد لحد أقصى جرعة مسموحة عشان تظبط الإخراج<br>للاستخدام قصير المدى في الإمساك — والسقف اليومي ما يتعداش</div>
+ <div class="ds-dose-sub">أطفال من 4 لـ10 سنين: لبوسة 5 مجم في اليوم (تركيز تاني — مش من العلبة دي)<br>ابدأ بأقل جرعة وزوّد لحد أقصى جرعة مسموحة عشان تظبط الإخراج<br>للاستخدام قصير المدى في الإمساك — والسقف اليومي ما يتعداش</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
  <div class="ds-hint" style="margin-top:6px;">${esc('بيتحط جوه المستقيم. الاستخدام الطويل بيضعف حركة الأمعاء — استخدمه لفترة قصيرة بس.')}</div>`;
