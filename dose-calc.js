@@ -4115,7 +4115,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5064,4 +5064,37 @@ function dsOndansetronHtml(row){try{
   <div class="ds-quote" style="margin-top:8px;">${esc(K.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(K.hint)}</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(K.src)} · <a href="${esc(K.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>${(st&&parseInt(st,10)>=24)?'':PONVT}`;
+}catch(e){ return ''; }}
+
+// ===== كالسيوم (كربونات) — SmPC Calcium Carbonate 500 mg Chewable Tablets (emc 101270) =====
+window.DS_CALC={
+ quote:'Each chewable tablet contains 500 mg calcium carbonate equivalent to 200 mg calcium. … Adults and children over 12 years: Two tablets to be sucked or chewed as a single dose, preferably to be taken one hour after meals and before going to bed but also in between in case of heartburn or gastric pain. A maximum daily dose of 8 g calcium carbonate, corresponding to 16 tablets, a day must not be exceeded. … Not recommended for children under 12 years.',
+ hint:'ده استخدام مضاد للحموضة (حرقان المعدة). لو الأعراض مستمرة أكتر من 14 يوم لازم تشخيص. الحامل واللي عنده حصاوي كلى أو فرط كالسيوم يراجع الطبيب قبل الاستخدام.',
+ src:'SmPC — Calcium Carbonate 500 mg Chewable Tablets — emc, UK',url:'https://www.medicines.org.uk/emc/product/101270/smpc'};
+function dsCalciumHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])calcium([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ if(/heparin|folinate|leucovorin|polystyrene|gluconate|chloride|phosphate|acetate|dobesilate/i.test(a)) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
+ if(/ampoul|vial|inject|أمبول|فيال|حقن|i\.v|i\.m|infusion/i.test(nm))
+   return dsUnderReviewCard(row,'جرعة الكالسيوم بالحقن بتتحدد في المستشفى — محتاجة مصدر مخصوص.','');
+ if(!/carbonate/i.test(a) && !/carbonate/i.test(nm)) return '';
+ const am=String(row&&row.active||'').match(/(\d{3,4})\s*(?:mg|مجم)/i);
+ const sm=nm.match(/(\d{3,4})\s*(?:mg|مجم)/i)||am; const st=sm?parseInt(sm[1],10):0;
+ if(!st) return dsUnderReviewCard(row,'مفيش تركيز مسجّل للصنف — محتاج النشرة.','');
+ if(!/tab|tabl|cap|قرص|كبسول|أقراص|chew|sachet|أكياس/i.test(nm))
+   return dsUnderReviewCard(row,'الشكل ده مش أقراص مضغ/كبسولات — محتاج مصدر مطابق للشكل.','');
+ const C=window.DS_CALC;
+ const maxTabs=Math.floor(8000/st);
+ const elem=Math.round(st*0.4);
+ const big='قرصين للجرعة الواحدة (تُمضغ أو تُمص) — بعد الأكل بساعة وقبل النوم، وبين الوجبات عند الحرقان. أقصى '+maxTabs+' قرص في 24 ساعة (8 جم كربونات كالسيوم)';
+ return `<div class="ds-dose-big" style="font-size:17px;">كالسيوم (كربونات) — حموضة وحرقان المعدة</div>
+  <div class="ds-dose-big">${esc(big)}</div>
+  <div class="ds-dose-sub">القرص ${esc(String(st))} مجم كربونات = ${esc(String(elem))} مجم كالسيوم عنصري · الجرعة الواحدة ${esc(String(elem*2))} مجم كالسيوم عنصري</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div>
+  <div class="ds-hint" style="margin-top:4px;">عدد الأقراص الأقصى ومحتوى الكالسيوم محسوبين من تركيز الصنف ده (${esc(String(st))} مجم كربونات × ${esc(String(maxTabs))}).</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
