@@ -4140,7 +4140,11 @@ function dsIbuRetardHtml(row){try{
 
 function dsQuoteTextClash(row, txt){
   try{
-    const fam=dsItemFamily(row);
+    let fam=dsItemFamily(row);
+    if(fam==='other'){
+      const nm0=(String(row&&row.form||'')+' '+String(row&&row.en||'')).toLowerCase();
+      if(/شامبو|صابون|shampoo|soap|غسول|wash/.test(nm0)) fam='topical';
+    }
     if(fam==='other') return false;
     const t=String(txt||'').toLowerCase().replace(/\s+/g,' ');
     if(!t.trim()) return false;
