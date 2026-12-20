@@ -4947,6 +4947,18 @@ ${tail}`;
 window.DS_PARA_LIQ={
  q:'| Child\u0027s Age | How Much | How often (in 24 hours) |\n| 3 – 6 months | One 2.5 mL spoonful (small end) | 4 times |\n| 6 – 24 months | One 5 mL spoonful (large end) | 4 times |\n| 2 – 4 years | One 5.0 mL spoonful (large end) and one 2.5 mL spoonful (small end) | 4 times |\n| 4 – 8 years | Two 5 mL spoonfuls (large end) | 4 times |\n| 8 – 10 years | Three 5 mL spoonfuls (large end) | 4 times |\n| 10 - 12 years | Four 5 mL spoonfuls (large end) | 4 times |\n• Do not give more than 4 doses in any 24 hour period • Leave at least 4 hours between doses • Do not give this medicine to your child for more than 3 days without speaking to your doctor or pharmacist',
  rows:[["Child's Age","How Much","How often (in 24 hours)"],["3 – 6 months","One 2.5 mL spoonful (small end)","4 times"],["6 – 24 months","One 5 mL spoonful (large end)","4 times"],["2 – 4 years","One 5.0 mL spoonful (large end) and one 2.5 mL spoonful (small end)","4 times"],["4 – 8 years","Two 5 mL spoonfuls (large end)","4 times"],["8 – 10 years","Three 5 mL spoonfuls (large end)","4 times"],["10 - 12 years","Four 5 mL spoonfuls (large end)","4 times"]], bullets:["Do not give more than 4 doses in any 24 hour period","Leave at least 4 hours between doses","Do not give this medicine to your child for more than 3 days without speaking to your doctor or pharmacist"], src:'SmPC — Paracetamol 120 mg/5 ml Oral Suspension — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/6693/smpc'};
+// تراكيز مسجّلة في نسختنا من الكتالوج من مصدر الشركة المصنعة (اسم الصنف → مجم/مل)
+window.DS_CONC_FIX={
+ 'panadol baby infant suspension':{conc:24,src:'موقع Panadol الرسمي (GSK — الشرق الأوسط): 24 mg/mL Paracetamol',url:'https://www.panadol.com/en-me/childrens-products/panadol-baby-infant-2-months/'}
+};
+function dsConcFix(row){
+ try{
+  const k=String(row&&row.en||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(window.DS_CONC_FIX[k]) return window.DS_CONC_FIX[k];
+  for(const key in window.DS_CONC_FIX){ if(k.indexOf(key)>=0) return window.DS_CONC_FIX[key]; }
+  return null;
+ }catch(e){ return null; }
+}
 function dsParaLiquidHtml(row){
  try{
   const a=String(row&&row.active||'').toLowerCase();
@@ -4963,6 +4975,8 @@ function dsParaLiquidHtml(row){
   if(!conc){ m=st.match(/(\d{2,3})\s*(?:mg|مجم)\s*\/\s*ml/i); if(m) conc=parseFloat(m[1]); }
   if(!conc){ m=st.match(/(\d+(?:\.\d+)?)\s*g\s*\/\s*100\s*ml/i); if(m) conc=parseFloat(m[1])*10; }
   if(!conc){ m=st.match(/(\d{2,3})\s*(?:mg|مجم)/i); if(m && /drops|نقط/i.test(nm)) conc=parseFloat(m[1]); }
+  let _cf=null; try{ _cf=(typeof dsConcFix==='function')?dsConcFix(row):null; }catch(e){}
+  if(_cf && _cf.conc>0) conc=_cf.conc;
   if(!conc) return dsUnderReviewCard(row,'تركيز الشراب مش مسجل بشكل واضح (مجم/مل) — محتاج التركيز من العلبة قبل حساب المل.','');
   const ml=(mg)=>Math.round((mg/conc)*10)/10;
   const C=window.DS_PARA_LIQ;
@@ -4973,6 +4987,7 @@ function dsParaLiquidHtml(row){
    return `<!--DSF--><style>.ds-quote td,.ds-quote th{border:1px solid #cfd8d4;padding:3px 5px;text-align:left;}</style><div class="ds-dose-big" style="font-size:17px;">باراسيتامول شراب/نقط للأطفال — خافض حرارة ومسكن</div>
   <div class="ds-dose-big">من 3 شهور لـ12 سنة: جرعة واحدة كل 4–6 ساعات — وأقصى 4 جرعات في 24 ساعة</div>
   <div class="ds-dose-sub">المل محسوب على تركيز الصنف ده (${esc(String(conc))} مجم/مل) — مش منقول من نشرة تركيز تاني</div>
+  ${(typeof dsConcFix==='function'&&dsConcFix(row))?`<div class="ds-ref" style="font-size:11px;">التركيز مسجّل في الكتالوج من: ${esc(dsConcFix(row).src)} · <a href="${esc(dsConcFix(row).url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`:''}
   ${child}
   <div class="ds-quote" style="margin-top:8px;">
    <div style="margin-bottom:4px;">جدول المصدر — زي ما هو:</div>
