@@ -2906,6 +2906,9 @@ window.DS_PAIR_CACHE=window.DS_PAIR_CACHE||{};
     quote2:'Subsequent cycles: Tablet taking from the next pack of Femodene is continued after a 7-day interval, beginning on the same day of the week as the first pack.',
     quote3:'A single delayed tablet should be taken as soon as possible, and if this can be done within 12 hours of the correct time, contraceptive protection is maintained.'
   };
+  FEMODENE.kidTitle='منع الحمل — مش جرعة أطفال';
+  FEMODENE.kidNote='الدواء ده مخصص لمنع الحمل عند الستات؛ مفيش جرعة أطفال في المرجع.';
+  FEMODENE.kidQuote='Oral contraception and the recognised gynaecological indications for such oestrogen-progestogen combinations.';
   add('ethinyl estradiol+gestodene|tab', FEMODENE);
 
   var COZAARCOMP={
@@ -3012,6 +3015,13 @@ function dsComboGroupHtml(row){
       '<div class="ds-ref">'+esc(d.ref||'منتج مركّب — تركيبة ثابتة.')+'</div>'+
       '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
       '<div class="ds-quote">'+esc(d.kidQuote)+'</div>';
+  }
+  if(isChild && d.__strengths){
+    return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
+      '<div class="empty-state">مفيش جرعة أطفال مسجّلة للتركيبة دي في المرجع — القرار للطبيب.</div>'+
+      '<div class="ds-ref">'+esc(d.ref||'منتج مركّب — تركيبة ثابتة.')+'</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.quote)+'</div>';
   }
   if(isChild){
     return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
