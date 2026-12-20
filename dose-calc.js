@@ -3298,6 +3298,13 @@ window.DS_REF_ING = window.DS_REF_ING || {
        q:'The clinically useful dosage range is 12.5-50 mg/day.',
        src:'Hydrochlorothiazide 25 mg Tablets SmPC 4.2 (EFDA)', url:'https://www.efda.gov.et/wp-content/uploads/2024/03/Hydrochlorothiazide-25mg-Tablets_SALUTAS-PHARMA-GMBH.pdf'}
     ]},
+  'ledipasvir+sofosbuvir':{
+    route:'oral',
+    ranges:[[90,90],[400,400]],
+    items:[
+      {n:'ليدىباسفير', d:'90 مجم مرة يوميًا', q:'The recommended dose of Ledipasvir/Sofosbuvir Gilead in adults is 90 mg/400 mg once daily with or without food (see section 5.2).', src:'Ledipasvir/Sofosbuvir 90 mg/400 mg SmPC 4.2 (emc 3461)', url:'https://www.medicines.org.uk/emc/product/3461/smpc'},
+      {n:'سوفوسبوفير', d:'400 مجم مرة يوميًا', q:'The recommended dose of Ledipasvir/Sofosbuvir Gilead in adults is 90 mg/400 mg once daily with or without food (see section 5.2).', src:'Ledipasvir/Sofosbuvir 90 mg/400 mg SmPC 4.2 (emc 3461)', url:'https://www.medicines.org.uk/emc/product/3461/smpc'}
+    ]},
   'enalapril+hydrochlorothiazide':{
     route:'oral',
     ranges:[[5,40],[12.5,50]],
