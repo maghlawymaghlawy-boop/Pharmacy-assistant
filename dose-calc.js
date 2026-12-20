@@ -5002,6 +5002,6 @@ function dsZincHtml(row){try{
   <div class="ds-quote" style="margin-top:8px;">${esc(C.ped.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.ped.hint)}</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.ped.src)} · <a href="${esc(C.ped.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>${capNote}`;
- if(st>=40) return dsUnderReviewCard(row,'الكتالوج بيسجّل التركيز كرقم زنك من غير ما يوضح إن كان زنك عنصري ولا سلفات/جلوكونات — والفرق كبير (سلفات زنك 50 مجم ≈ 11 مجم زنك عنصري بس). محتاج النشرة توضح الملح والزنك العنصري قبل أي رقم. سقف الزنك اليومي للكبار 40 مجم زنك عنصري.',C.cap);
+ if(st>=40||st===0) return dsUnderReviewCard(row,'الكتالوج بيسجّل التركيز كرقم زنك من غير ما يوضح إن كان زنك عنصري ولا سلفات/جلوكونات — والفرق كبير (سلفات زنك 50 مجم ≈ 11 مجم زنك عنصري بس). محتاج النشرة توضح الملح والزنك العنصري قبل أي رقم. سقف الزنك اليومي للكبار 40 مجم زنك عنصري.',C.cap);
  return dsUnderReviewCard(row,'مفيش مصدر مطابق للتركيز والشكل ده لحد الآن — محتاج نشرة بالتركيز نفسه.','');
 }catch(e){ return ''; }}
