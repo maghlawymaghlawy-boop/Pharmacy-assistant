@@ -4189,7 +4189,7 @@ const DS_TOP_SINGLE={
    src:'SmPC — Flamazine Cream 1.0% w/w (MHRA, UK)', url:'https://mhraproducts4853.blob.core.windows.net/docs/e152ce787d0abae7f2401c511d5fbb4ad8edc9e3'},
  'econazole':{st:/(^|[^0-9.])1\s*%/, form:/كريم/i, notName:/vag|vaginal|مهبل/i, big:'دهان على المنطقة المصابة وفرك لطيف بالصابع — مرتين يوميًا',
    quote:'Apply twice daily to the affected part and rub into the skin gently with the finger. … The usual treatment duration is 2 to 4 weeks. … If no improvement in symptoms are experienced after 4 weeks, the treatment should be reassessed.',
-   note:'المدة المعتادة 2–4 أسابيع · لو مفيش تحسن بعد 4 أسابيع راجع الطبيب. الجرعة واحدة لكل المرضى. كريم المهبل له استخدام تاني — مش الكارت ده.', age:'كل الأعمار',
+   note:'المدة المعتادة 2–4 أسابيع · لو مفيش تحسن بعد 4 أسابيع راجع الطبيب. المرجع المتاح بيخص الكريم الجلدي، مش كريم المهبل.', age:'مش محددة في النشرة',
    src:'SmPC — Pevaryl 1% Topical Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/1526'},
  'urea':{st:/(^|[^0-9.])10\s*%/, form:/كريم/i, big:'دهان بخفة على الجلد — مرتين يوميًا بعد غسل المنطقة وتجفيفها',
    quote:'Urea 10% w/w Cream is applied topically. Wash affected areas well, rinse off all traces of soap, dry, and apply sparingly twice daily. Occlusive dressings may be used but are usually unnecessary because of the self-occlusive nature of the cream.',
@@ -4217,7 +4217,7 @@ function dsTopSingleHtml(row){
     if(C.notName && C.notName.test(String(row.en||'')+' '+String(row.ar||''))) return null;
     const st=String(row.strength||row.st||'').toLowerCase().replace(/\s+/g,'');
     if(C.st && !C.st.test(st)) return null;
-    return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${esc(key)} موضعي — ${esc(row.form||'')}</div>
+    return `<!--DSTOP--><div class="ds-dose-big" style="font-size:17px;">جرعة ${esc(key)} موضعي — ${esc(row.form||'')}</div>
       <div class="ds-dose-big">${esc(C.big)}</div>
       <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
       <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
@@ -4299,7 +4299,7 @@ function dsQuoteFamClash(row, h){
 function dsResultHtml(row, who){
   let _h=dsResultHtmlInner(row, who);
   if(_h && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
-  if(_h && dsQuoteNoRoute(row,_h)){
+  if(_h && _h.indexOf('<!--DSTOP-->')<0 && dsQuoteNoRoute(row,_h)){
     const oldy=/WHO Model Formulary 2008/i.test(String(_h));
     _h += '<div class="ds-ref">جرعة من المصدر — راجع النشرة للتأكد من الشكل.'+(oldy?' مصدر قديم (2008).':'')+'</div>';
   }
