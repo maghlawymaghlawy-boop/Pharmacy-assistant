@@ -4017,7 +4017,38 @@ function dsSunHtml(row){try{
   <div class="ds-src">التعليمات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+
+// ===== paracetamol فموي — SmPC Paracetamol 500 mg Tablets (emc, UK) =====
+window.DS_PARA={big:'500–1000 مجم كل 4–6 ساعات — بحد أقصى 4000 مجم في 24 ساعة',
+ warn:'النشرة الأصلية فيها صياغتين للتردد — اتبع تعليمات العلبة والطبيب.',
+ rows:[
+  {k:'الكبار والمسنين و16 سنة وأكبر',q:'16 years and over  One \u2013 Two  Every 3 hours when necessary to a maximum of 8 doses in 24 hours'},
+  {k:'تعليمات الجرعة في النشرة',q:'Take every 4 to 6 hours, as required. Do not take more frequently than every 4 hours. Not more than 4 doses should be administered in any 24 hour period.'},
+  {k:'أطفال 10–12 سنة',q:'10-12 years  One  Every 4-6 hours when necessary to a maximum of 4 doses in 24 hours'},
+  {k:'أطفال 12–15 سنة',q:'12-15 years  One \u2013 One & half  Every 4-6 hours when necessary to a maximum of 4 doses in 24 hours'}
+ ],
+ note:'ممنوع تاخد أكتر من الجرعة المحددة، وممنوع منتج تاني فيه باراسيتامول معاه. راجع طبيب لو الأعراض كملت أكتر من 3 أيام.',
+ src:'SmPC — Paracetamol 500 mg Tablets (emc, UK)',url:'https://www.medicines.org.uk/emc/product/101491/smpc'};
+function dsParaHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])(paracetamol|acetaminophen)([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+ if(/suppos|لبوس|inject|ampoul|vial|i\.v|i\.m|أمبول|حقن/i.test(nm)) return '';
+ if(/665|extended|prolong|retard|modified|x\.?r\.?\b|s\.?r\.?\b|slow/i.test(nm)) return '';
+ const fam=dsItemFamily(row); if(fam==='inj'||fam==='supp') return '';
+ const C=window.DS_PARA;
+ const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+   <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
+   <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
+ return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
+  <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">جرعة الباراسيتامول الفموي</div>
+  <div class="ds-dose-big" style="font-size:17px;">${esc(C.big)}</div>${rows}
+  <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
+  <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
