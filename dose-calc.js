@@ -4100,7 +4100,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -4867,4 +4867,41 @@ function dsPanthenolHtml(row){try{
   <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){ return ''; }}
+
+// ===== ترامادول — كبسولات 50 (فوري) وأقراص ممتدة المفعول (SmPC Zydol 81 / Zydol SR 84) =====
+window.DS_TRAM={
+ ir:{big:'100 مجم كبداية في الألم الحاد، وبعدها 50–100 مجم كل 4–6 ساعات — وأقصى 400 مجم في 24 ساعة',
+  quote:'Acute Pain: An initial dose of 100mg is usually necessary. This can be followed by doses of 50 or 100mg at 4 - 6 hourly intervals, and duration of treatment should be matched to clinical need … The total daily dose of 400 mg active substance should not be exceeded, except in special circumstances.',
+  hint:'للألم المزمن: ابدأ 50 مجم وبعدين ظبط الجرعة على شدة الألم. مش للأطفال أقل من 12 سنة. في القصور الكلوي أو الكبدي الفاصل بين الجرعات بيطول.',
+  src:'SmPC — Zydol 50 mg Capsules (tramadol hydrochloride) — emc, UK',url:'https://www.medicines.org.uk/emc/product/81/smpc'},
+ sr:{big:'50–100 مجم مرتين يوميًا (صباحًا ومساءً) — ولو الألم مش مستجيب تزيد لـ150 أو 200 مجم مرتين يوميًا — وأقصى 400 مجم في 24 ساعة',
+  quote:'The usual initial dose is 50-100 mg tramadol hydrochloride twice daily, morning and evening. If pain relief is insufficient, the dose may be titrated upwards to 150 mg or 200 mg tramadol hydrochloride twice daily … The total daily dose of 400 mg active substance should not be exceeded, except in special circumstances.',
+  hint:'القرص بيتاخد كامل من غير تقسيم أو مضغ. مش للأطفال أقل من 12 سنة، ومش منصوح بيه في القصور الكلوي أو الكبدي الشديد.',
+  src:'SmPC — Zydol SR 100 mg prolonged-release tablets (tramadol hydrochloride) — emc, UK',url:'https://www.medicines.org.uk/emc/product/84/smpc'}};
+window.DS_TRAM_WARN='مسكن أفيوني: أقصر مدة وأقل جرعة تكفي، وفوق 400 مجم في اليوم ممنوع إلا في ظروف خاصة وبقرار طبيب.';
+function dsTramadolHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])tramadol([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
+ const sm=nm.match(/(\d{2,3})\s*(?:mg|مجم)/i); const st=sm?parseInt(sm[1],10):0;
+ if(/ampoul|vial|inject|أمبول|فيال|حقن|i\.v|i\.m/i.test(nm))
+   return dsUnderReviewCard(row,'الجرعة دي بالحقن وبتتحدد في المستشفى — محتاجة مصدر مخصوص للوريدي/العضلي.','');
+ if(/supp|suppos|لبوس|rectal|تحاميل/i.test(nm))
+   return dsUnderReviewCard(row,'اللبوس جرعته مختلفة عن الكبسولات — محتاج مصدر مخصوص للاستخدام الشرجي.','');
+ if(/drop|نقط|oral solution/i.test(nm))
+   return dsUnderReviewCard(row,'النقط بتتحسب بعدد النقط لكل تركيز — محتاجة مصدر مخصوص بالنقط.','');
+ const sr=/\bs\.?r\.?\b|\bc\.?r\.?\b|prolong|extended|modified|retard/i.test(nm);
+ if(!sr && st>100)
+   return dsUnderReviewCard(row,'التركيز ده أكبر من 100 مجم والصنف مش مكتوب عليه ممتد المفعول — نشرة الأقراص العادية بتتكلم عن 50–100 مجم للجرعة بس.','');
+ const C=window.DS_TRAM; const K=sr?C.sr:C.ir;
+ const title=sr?'ترامادول ممتد المفعول':'ترامادول كبسولات';
+ return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(window.DS_TRAM_WARN)}</div>
+  <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">${esc(title)}</div>
+  <div class="ds-dose-big">${esc(K.big)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(K.quote)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(K.hint)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(K.src)} · <a href="${esc(K.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
