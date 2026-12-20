@@ -5685,6 +5685,8 @@ function dsChildRdaHtml(row){
  window.dsChildInputs=function(row){
   try{
    if(DS.mode!=='child') return 'none';
+   const _a=String(row&&row.active||'').toLowerCase(), _n=String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+String(row&&row.strength||'');
+   if(/(^|[^a-z])(paracetamol|acetaminophen)([^a-z]|$)/.test(_a) && /لبوس|تحاميل|suppositor/i.test(_n) && /125\s*(mg|مجم)/i.test(_n)) return 'none';
    if(typeof dsChildRdaKey==='function' && dsChildRdaKey(row)) return 'age';
    if(!window.dsChildHasDose(row)) return 'none';
    return 'both';
