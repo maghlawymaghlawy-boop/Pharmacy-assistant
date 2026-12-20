@@ -399,13 +399,13 @@ function dsRender(){
         <button type="button" data-mode="child" class="${DS.mode==='child'?'on':''}">طفل</button>
         <button type="button" data-mode="adult" class="${DS.mode==='adult'?'on':''}">كبير</button>
       </div>
-      ${(DS.mode==='child' && (typeof dsChildHasDose!=='function' || dsChildHasDose(row)))? `
+      ${(DS.mode==='child' && dsChildInputs(row)!=='none')? `
       <div class="ds-inputs">
-        <label>الوزن (كجم)<input id="dsWeight" type="number" inputmode="decimal" min="0" step="0.1" value="${esc(DS.weight)}" placeholder="مثال 14"></label>
-        <label>أو السن<input id="dsAge" type="number" inputmode="decimal" min="0" step="0.1" value="${esc(DS.age)}" placeholder="مثال 4"></label>
+        ${dsChildInputs(row)==='both'?`<label>الوزن (كجم)<input id="dsWeight" type="number" inputmode="decimal" min="0" step="0.1" value="${esc(DS.weight)}" placeholder="مثال 14"></label>`:''}
+        <label>${dsChildInputs(row)==='age'?'السن (لاختيار الفئة من الجدول)':'أو السن'}<input id="dsAge" type="number" inputmode="decimal" min="0" step="0.1" value="${esc(DS.age)}" placeholder="مثال 4"></label>
         <label>وحدة السن<select id="dsAgeUnit"><option value="year"${DS.ageUnit==='year'?' selected':''}>سنة</option><option value="month"${DS.ageUnit==='month'?' selected':''}>شهر</option></select></label>
       </div>
-      <div class="ds-hint">الوزن المكتوب يدويًا هو الأساس. لو كتبت السن بس: الوزن = 2 × (السن + 4) — تقديري (APLS) للأعمار 1–10 سنة.</div>`:''}
+      <div class="ds-hint">${dsChildInputs(row)==='age'?'الفئة العمرية بتتحدد بالسن بس — الوزن مش مستخدم في الكارت ده.':'الوزن المكتوب يدويًا هو الأساس. لو كتبت السن بس: الوزن = 2 × (السن + 4) — تقديري (APLS) للأعمار 1–10 سنة.'}</div>`:''}
       ${(DS.mode!=='child' && dsAgeNeeded(row))? `
       <div class="ds-inputs">
         <label>السن (لتحديد الاحتياج اليومي)<input id="dsAge" type="number" inputmode="decimal" min="0" step="1" value="${esc(DS.age)}" placeholder="مثال 30"></label>
@@ -5503,25 +5503,25 @@ function dsPiracetamHtml(row){try{
 
 // ===== تاب الأطفال: احتياجات يومية موثقة للأطفال (RDA) من NIH ODS =====
 window.DS_CHILD_RDA={
- 'vitamin c':{ar:'فيتامين سي',unit:'مجم',bands:[['من الولادة لـ6 شهور','40'],['7–12 شهر','50'],['1–3 سنين','15'],['4–8 سنين','25'],['9–13 سنة','45']],
+ 'vitamin c':{ar:'فيتامين سي',unit:'مجم',bands:[['من الولادة لـ6 شهور','40',0,6],['7–12 شهر','50',6,12],['1–3 سنين','15',12,36],['4–8 سنين','25',36,96],['9–13 سنة','45',96,156]],
   en:[['Birth to 6 months','40 mg'],['Infants 7–12 months','50 mg'],['Children 1–3 years','15 mg'],['Children 4–8 years','25 mg'],['Children 9–13 years','45 mg']],
   src:'NIH Office of Dietary Supplements — Vitamin C (fact sheet)',url:'https://ods.od.nih.gov/factsheets/VitaminC-Consumer/'},
- 'iron':{ar:'حديد',unit:'مجم',bands:[['من الولادة لـ6 شهور','0.27'],['7–12 شهر','11'],['1–3 سنين','7'],['4–8 سنين','10'],['9–13 سنة','8']],
+ 'iron':{ar:'حديد',unit:'مجم',bands:[['من الولادة لـ6 شهور','0.27',0,6],['7–12 شهر','11',6,12],['1–3 سنين','7',12,36],['4–8 سنين','10',36,96],['9–13 سنة','8',96,156]],
   en:[['Birth to 6 months','0.27 mg'],['Infants 7–12 months','11 mg'],['Children 1–3 years','7 mg'],['Children 4–8 years','10 mg'],['Children 9–13 years','8 mg']],
   src:'NIH Office of Dietary Supplements — Iron (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Iron-Consumer/'},
- 'zinc':{ar:'زنك',unit:'مجم',bands:[['من الولادة لـ6 شهور','2'],['7–12 شهر','3'],['1–3 سنين','3'],['4–8 سنين','5'],['9–13 سنة','8']],
+ 'zinc':{ar:'زنك',unit:'مجم',bands:[['من الولادة لـ6 شهور','2',0,6],['7–12 شهر','3',6,12],['1–3 سنين','3',12,36],['4–8 سنين','5',36,96],['9–13 سنة','8',96,156]],
   en:[['Birth to 6 months','2 mg'],['Infants 7–12 months','3 mg'],['Children 1–3 years','3 mg'],['Children 4–8 years','5 mg'],['Children 9–13 years','8 mg']],
   src:'NIH Office of Dietary Supplements — Zinc (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Zinc-Consumer/'},
- 'vitamin d3':{ar:'فيتامين د3',unit:'ميكروجرام',bands:[['من الولادة لـ12 شهر','10 ميكروجرام (400 وحدة)'],['1–13 سنة','15 ميكروجرام (600 وحدة)']],
+ 'vitamin d3':{ar:'فيتامين د3',unit:'ميكروجرام',bands:[['من الولادة لـ12 شهر','10 ميكروجرام (400 وحدة)',0,12],['1–13 سنة','15 ميكروجرام (600 وحدة)',12,156]],
   en:[['Birth to 12 months','10 mcg (400 IU)'],['Children 1–13 years','15 mcg (600 IU)']],
   src:'NIH Office of Dietary Supplements — Vitamin D (fact sheet)',url:'https://ods.od.nih.gov/factsheets/VitaminD-Consumer/'},
- 'calcium':{ar:'كالسيوم',unit:'مجم',bands:[['من الولادة لـ6 شهور','200'],['7–12 شهر','260'],['1–3 سنين','700'],['4–8 سنين','1000'],['9–13 سنة','1300']],
+ 'calcium':{ar:'كالسيوم',unit:'مجم',bands:[['من الولادة لـ6 شهور','200',0,6],['7–12 شهر','260',6,12],['1–3 سنين','700',12,36],['4–8 سنين','1000',36,96],['9–13 سنة','1300',96,156]],
   en:[['Birth to 6 months','200 mg'],['Infants 7–12 months','260 mg'],['Children 1–3 years','700 mg'],['Children 4–8 years','1,000 mg'],['Children 9–13 years','1,300 mg']],
   src:'NIH Office of Dietary Supplements — Calcium (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Calcium-Consumer/'},
- 'biotin':{ar:'بيوتين',unit:'ميكروجرام',bands:[['من الولادة لـ6 شهور','5'],['7–12 شهر','6'],['1–3 سنين','8'],['4–8 سنين','12'],['9–13 سنة','20']],
+ 'biotin':{ar:'بيوتين',unit:'ميكروجرام',bands:[['من الولادة لـ6 شهور','5',0,6],['7–12 شهر','6',6,12],['1–3 سنين','8',12,36],['4–8 سنين','12',36,96],['9–13 سنة','20',96,156]],
   en:[['Birth to 6 months','5 mcg'],['Infants 7–12 months','6 mcg'],['Children 1–3 years','8 mcg'],['Children 4–8 years','12 mcg'],['Children 9–13 years','20 mcg']],
   src:'NIH Office of Dietary Supplements — Biotin (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Biotin-Consumer/'},
- 'vitamin a':{ar:'فيتامين أ',unit:'ميكروجرام RAE',bands:[['من الولادة لـ6 شهور','400'],['7–12 شهر','500'],['1–3 سنين','300'],['4–8 سنين','400'],['9–13 سنة','600']],
+ 'vitamin a':{ar:'فيتامين أ',unit:'ميكروجرام RAE',bands:[['من الولادة لـ6 شهور','400',0,6],['7–12 شهر','500',6,12],['1–3 سنين','300',12,36],['4–8 سنين','400',36,96],['9–13 سنة','600',96,156]],
   en:[['Birth to 6 months','400 mcg RAE'],['Infants 7–12 months','500 mcg RAE'],['Children 1–3 years','300 mcg RAE'],['Children 4–8 years','400 mcg RAE'],['Children 9–13 years','600 mcg RAE']],
   src:'NIH Office of Dietary Supplements — Vitamin A (fact sheet)',url:'https://ods.od.nih.gov/factsheets/VitaminA-Consumer/'}
 };
@@ -5539,16 +5539,23 @@ function dsChildRdaHtml(row){
  try{
   const k=dsChildRdaKey(row); if(!k) return '';
   const D=window.DS_CHILD_RDA[k];
-  const rows=D.bands.map(b=>`<div class="dg-kv"><span>${esc(b[0])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(b[1])} ${esc(D.unit)}</b></div>`).join('');
+  let am=null; try{ am=(typeof dsAgeMonths==='function')?dsAgeMonths():null; }catch(e){}
+  let hit=-1;
+  if(am!==null){ for(let i=0;i<D.bands.length;i++){ const b=D.bands[i]; if(am>=b[2] && am<b[3]){ hit=i; break; } } }
+  const rows=D.bands.map((b,i)=>{
+   const on=(i===hit);
+   const st=on?'background:#E8F3EF;font-weight:800;border-radius:6px;padding:2px 4px;':'';
+   return `<div class="dg-kv" style="${st}"><span>${esc(b[0])}${on?' ← الفئة المختارة':''}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(b[1])} ${esc(D.unit)}</b></div>`;
+  }).join('');
   const quote=D.en.map(r=>r[0]+' '+r[1]).join(' · ');
-  const st=String(row&&row.strength||'').trim();
+  const stg=String(row&&row.strength||'').trim();
   return `<!--DSF--><div data-rda="1">
   <div class="ds-dose-big" style="font-size:17px;">${esc(D.ar)} — الاحتياج اليومي للأطفال (RDA)</div>
-  <div class="ds-dose-sub">ده احتياج يومي موثّق للأطفال — مش جرعة علاج${st?` · تركيز المنتج ده: ${esc(st)}`:''}</div>
+  <div class="ds-dose-sub">ده احتياج يومي موثّق للأطفال — مش جرعة علاج${stg?` · تركيز المنتج ده: ${esc(stg)}`:''}</div>
   ${rows}
   <div class="ds-quote" style="margin-top:8px;">${esc(quote)}</div>
   <div class="ds-src">${esc(D.src)} · <a href="${esc(D.url)}" target="_blank" rel="noopener">افتح المصدر</a> · مرجع دولي</div>
-  <div class="ds-hint" style="margin-top:6px;">${esc('الأرقام دي احتياج يومي للأطفال الأصحاء حسب العمر، ومش جرعة علاج لنقص أو مرض — الحالات دي ليها جرعات تانية من النشرة.')}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('الأرقام دي احتياج يومي للأطفال الأصحاء حسب العمر، ومش جرعة علاج لنقص أو مرض — الحالات دي ليها جرعات تانية من النشرة. الكارت بيختار الفئة بالسن بس؛ الوزن مش مستخدم هنا.')}</div>
   </div>`;
  }catch(e){ return ''; }
 }
@@ -5583,6 +5590,14 @@ function dsChildRdaHtml(row){
    }
   }catch(e){}
   return h;
+ };
+ window.dsChildInputs=function(row){
+  try{
+   if(DS.mode!=='child') return 'none';
+   if(typeof dsChildRdaKey==='function' && dsChildRdaKey(row)) return 'age';
+   if(!window.dsChildHasDose(row)) return 'none';
+   return 'both';
+  }catch(e){ return 'both'; }
  };
  window.dsChildHasDose=function(row){
   try{
