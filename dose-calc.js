@@ -711,6 +711,7 @@ function dsCompoundHtml(row){
        <div class="empty-state">الجرعة: راجع النشرة — مفيش جرعة معتادة مسجلة للصنف ده من مصدر رسمي.</div>`;
   const head=`${clBlock}${doseBlock}<div class="ds-dose-big" style="font-size:15px;margin-top:10px;">منتج مركّب — الجرعات دي لكل مكوّن على حدة، مش جرعة المنتج.</div>`;
   if(suppN>=2){
+    const _am=dsAgeMonths();
     const saved=dsAmtGet(row);
     const amountsBlock=dsCompAmountsHtml(row, items);
     const lines=items.map(x=>{
@@ -720,7 +721,7 @@ function dsCompoundHtml(row){
     }).join('');
     const links=items.filter(x=>x.s).map(x=>`<a href="${esc(x.s.url)}" target="_blank" rel="noopener">${esc(x.s.name||x.b)}</a>`).join(' · ');
     return head + `<div style="margin-top:8px;">${lines}</div>
-      <div class="ds-hint">الاحتياجات اليومية الموصى بها (RDA) لكل مادة — دي مش جرعة المنتج ومش جرعة علاج، والمنتج نفسه مفيش له جرعة في المصادر. المصدر: NIH Office of Dietary Supplements.</div>
+      <div class="ds-hint">${_am===null? '<b>اختار السن عشان تشوف الاحتياجات اليومية من المصدر.</b> ':''}الاحتياجات اليومية الموصى بها (RDA) لكل مادة — دي مش جرعة المنتج ومش جرعة علاج، والمنتج نفسه مفيش له جرعة في المصادر. المصدر: NIH Office of Dietary Supplements.</div>
       <div style="margin-top:10px;border-top:1px dashed var(--border);padding-top:8px;">${(items.some(x=>!x.s)||saved) ? (saved? amountsBlock : `<div class="ds-ref">التركيب مش مسجل — أدخل تركيزات المواد الفعالة.</div>`+amountsBlock) : ''}</div>
       <button type="button" class="ds-srcbtn" id="dsSrcBtn">${DS.srcOpen?'▾':'▸'} المرجع والنص الأصلي</button>
       <div class="ds-srcblock" id="dsSrcBlock" style="${DS.srcOpen?'':'display:none'}">
@@ -3212,6 +3213,7 @@ function dsResultHtml(row, who){ const _h=dsFormLeakGate(row, dsImpossibleUnitNo
 function dsItemFamily(row){
   const f=String(row&&row.form||''), n=String(row&&row.en||'').toLowerCase(), t=f+' '+n;
   if(/nebuli|nebulis|respirator solution|unit dose vial/i.test(t)) return 'neb';
+  if(/فيال|أمبول|امبول|حقن|\bvial\b|ampoule|\bamp\b|injection|\bi\.v\b|\bi\.m\b|infusion/i.test(t)) return 'inj';
   if(/diskus|accuhaler|turbuhaler|handihaler|rotacaps|ellipta/i.test(t)) return 'inhaler';
   if(/بخاخ أنف|nasal spray/i.test(t)) return 'nasalspray';
   if(/نقط أنف|nasal drop/i.test(t)) return 'nasaldrops';
