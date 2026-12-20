@@ -2984,6 +2984,22 @@ window.DS_PAIR_CACHE=window.DS_PAIR_CACHE||{};
   add('hydrochlorothiazide+valsartan|tab', CODIOVAN);
   add('hydrochlorothiazide+valsartan|caps', CODIOVAN);
 
+  var DAFLON={
+    ratios:{'450/50':1},
+    strengthsText:'450/50',
+    title:'قرصين يوميًا',
+    lines:[['الاستطباب','قصور وريدى / بواسير (علاج للأعراض)'],
+           ['الجرعة','قرصين يوميًا مقسومين — واحد الظهر وواحد بالليل مع الأكل']],
+    cap:'السقف: 2 قرص/يوم في الحالة العادية · في نوبة البواسير الحادة 6 أقراص/يوم أول 4 أيام وبعدها 4 أقراص/يوم 3 أيام',
+    extra:'ياخده مع الأكل · في النوبة الحادة لازم مراجعة دكتور لو الأعراض ماستجابتش بسرعة',
+    ref:'منتج مركّب — تركيبة ثابتة (ديوسمين + هسبيريدين). التركيز المسجّل في المرجع 450/50.',
+    src:'Daflon 500 mg SmPC 4.2 (Servier ME)',
+    url:'https://myservier-me.com/wp-content/uploads/2023/05/Daflon-500mg-SmPC-Version-01.2019-LEBANON-IRAQ-JORDAN-SYRIA.pdf',
+    quote:'Usual dosage : 2 tablets daily in two divided doses, midday and evening at meal times.',
+    quote2:'Acute hemorrhoidal attack : 6 tablets per day for the first 4 days, then 4 tablets per day for 3 days.'
+  };
+  add('diosmin+hesperidin|tab', DAFLON);
+
   var NEBILETPLUS={
     ratios:{'5/12.5':1,'5/25':1},
     strengthsText:'5/12.5 · 5/25',
@@ -3282,6 +3298,18 @@ window.DS_REF_ING = window.DS_REF_ING || {
        q:'The clinically useful dosage range is 12.5-50 mg/day.',
        src:'Hydrochlorothiazide 25 mg Tablets SmPC 4.2 (EFDA)', url:'https://www.efda.gov.et/wp-content/uploads/2024/03/Hydrochlorothiazide-25mg-Tablets_SALUTAS-PHARMA-GMBH.pdf'}
     ]},
+  'furosemide+spironolactone':{
+    route:'oral',
+    ranges:[[20,80],[25,200]],
+    items:[
+      {n:'فوروسيميد', d:'البداية 40 مجم يوميًا في الصبح — والصيانة 20 مجم يوميًا أو 40 مجم يوم بعد يوم، وتزيد لـ80 مجم يوميًا في الوذمة المقاومة',
+       q:'Oedema: Initially 40mg daily in the morning; ordinarily a prompt diuresis ensues and the starting dose can then be maintained or even reduced.',
+       q2:'Maintenance dose is 20mg daily or 40mg on alternate days, increased in resistant oedema to 80mg daily.',
+       src:'Furosemide 40 mg tablets SmPC 4.2 (emc 12129)', url:'https://www.medicines.org.uk/emc/product/12129/smpc'},
+      {n:'سبيرونولاكتون', d:'البداية 100 مجم يوميًا (مرة أو مقسّمة) — والمدى 25 لـ200 مجم يوميًا',
+       q:'For management of oedema an initial daily dose of 100 mg of spironolactone administered in either single or divided doses is recommended, but may range from 25 mg to 200 mg daily.',
+       src:'Aldactone 100 mg SmPC 4.2 (emc 2898)', url:'https://www.medicines.org.uk/emc/product/2898/smpc'}
+    ]},
   'amoxicillin+flucloxacillin':{
     ranges:[[125,1000],[125,1000]],
     items:[
@@ -3305,12 +3333,12 @@ function dsRefIngHtml(row){
       const m=t.match(/(\d+(?:\.\d+)?)\s*(?:mg|mcg|µg|m\.?g)?\s*\/\s*(\d+(?:\.\d+)?)/i);
       if(m){ nums=[parseFloat(m[1]),parseFloat(m[2])]; }
     }catch(e){ nums=[]; }
-    let ok=false;
+    let ok=true;
     if(nums.length===2 && d.ranges && d.ranges.length){
       const hit=(v)=>d.ranges.some(function(r){return v>=r[0]&&v<=r[1];});
       const cover=(r)=>nums.some(function(v){return v>=r[0]&&v<=r[1];});
       ok = nums.every(hit) && d.ranges.every(cover);
-    }
+    } else if(nums.length===2 && (!d.ranges||!d.ranges.length)){ ok=false; }
     if(!ok){
       return '<div class="ds-dose-big" style="font-size:17px;">التركيز مش في المرجع</div>'+
         '<div style="display:flex;align-items:center;gap:8px;margin:6px 0 8px;"><span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">تحت المراجعة</span></div>'+
