@@ -3874,6 +3874,8 @@ function dsPvpTopHtml(row){try{
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
  if(/gargle|mouth|غرغرة|vaginal|مهبل|douche|scrub|eye|ophthalm/i.test(nm)) return '';
  if(!/sol|solution|cream|ointment|gel|محلول|كريم|مرهم|جل|spray/i.test(nm)) return '';
+ const pct=nm.match(/(\d+(?:\.\d+)?)\s*%/);
+ if(pct && Math.abs(parseFloat(pct[1])-10)>0.01) return '';
  const C=window.DS_PVP_TOP;
  return `<div class="ds-dose-big" style="font-size:17px;">طريقة الاستخدام</div>
   <div class="ds-dose-big">${esc(C.big)}</div>
@@ -3892,6 +3894,7 @@ function dsPvpGargleHtml(row){try{
  if(!/(^|[^a-z])povidone([^a-z]|$)/.test(a)) return '';
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
  if(!/gargle|mouth|غرغرة|مضمضة|mouthwash/i.test(nm)) return '';
+ if(!/2\s*%/.test(nm)) return '';
  const C=window.DS_PVP_GARGLE;
  return `<div class="ds-dose-big" style="font-size:17px;">طريقة الاستخدام</div>
   <div class="ds-dose-big">${esc(C.big)}</div>
