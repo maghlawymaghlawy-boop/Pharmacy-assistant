@@ -4187,6 +4187,14 @@ const DS_TOP_SINGLE={
    quote:'The burn wound should be cleaned and FLAMAZINE Cream applied over all the affected areas to a depth of 3-5mm. … In burns, FLAMAZINE Cream should be re-applied at least every 24 hours, or more frequently if the volume of exudate is large.',
    note:'ممنوع تحت 3 شهور. للحرق والقروح وجروح الجلد — راجع النشرة للمدة وطريقة التغطية.', age:'كبار وأطفال فوق 3 شهور',
    src:'SmPC — Flamazine Cream 1.0% w/w (MHRA, UK)', url:'https://mhraproducts4853.blob.core.windows.net/docs/e152ce787d0abae7f2401c511d5fbb4ad8edc9e3'},
+ 'econazole':{st:/(^|[^0-9.])1\s*%/, form:/كريم/i, notName:/vag|vaginal|مهبل/i, big:'دهان على المنطقة المصابة وفرك لطيف بالصابع — مرتين يوميًا',
+   quote:'Apply twice daily to the affected part and rub into the skin gently with the finger. … The usual treatment duration is 2 to 4 weeks. … If no improvement in symptoms are experienced after 4 weeks, the treatment should be reassessed.',
+   note:'المدة المعتادة 2–4 أسابيع · لو مفيش تحسن بعد 4 أسابيع راجع الطبيب. الجرعة واحدة لكل المرضى. كريم المهبل له استخدام تاني — مش الكارت ده.', age:'كل الأعمار',
+   src:'SmPC — Pevaryl 1% Topical Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/1526'},
+ 'urea':{st:/(^|[^0-9.])10\s*%/, form:/كريم/i, big:'دهان بخفة على الجلد — مرتين يوميًا بعد غسل المنطقة وتجفيفها',
+   quote:'Urea 10% w/w Cream is applied topically. Wash affected areas well, rinse off all traces of soap, dry, and apply sparingly twice daily. Occlusive dressings may be used but are usually unnecessary because of the self-occlusive nature of the cream.',
+   note:'لجفاف الجلد المزمن والتقرّن. ممنوع على الجلد المبلول أو المجروح. تركيز 20% له استخدام تاني — مش الكارت ده.', age:'كبار وأطفال',
+   src:'SmPC — Urea 10% w/w Cream (HPRA, Ireland)', url:'https://assets.hpra.ie/products/Human/30893/Final_PA2325-008-001_25022019164430.pdf'},
  'terbinafine':{st:/(^|[^0-9.])1\s*%/, form:/كريم/i, big:'دهان طبقة رقيقة على الجلد المصاب واللي حواليه — مرة أو مرتين يوميًا',
    quote:'LAMISIL can be applied once or twice daily. … The likely duration of each treatment is as follows: Tinea corporis, cruris: 1 to 2 weeks; Tinea pedis: 1 week; Cutaneous candidiasis: 2 weeks; Pityriasis versicolor: 2 weeks. … Relief of clinical symptoms usually occurs within a few days. Irregular use or premature discontinuation of treatment carries the risk of recurrence. If there are no signs of improvement after two weeks, the diagnosis should be verified.',
    note:'المدة: تينيا الجسم/الأربية 1–2 أسبوع · تينيا القدم أسبوع · كانديدا الجلد أسبوعين · التينيا الملوّنة أسبوعين. لو مفيش تحسن بعد أسبوعين راجع الطبيب. الأطفال: الخبرة محدودة ومش موصى بيه تحت 12 سنة.', age:'كبار',
@@ -4206,6 +4214,7 @@ function dsTopSingleHtml(row){
     const C=DS_TOP_SINGLE[key];
     const f=String(row.form||'')+' '+String(row.en||'');
     if(!C.form.test(f)) return null;
+    if(C.notName && C.notName.test(String(row.en||'')+' '+String(row.ar||''))) return null;
     const st=String(row.strength||row.st||'').toLowerCase().replace(/\s+/g,'');
     if(C.st && !C.st.test(st)) return null;
     return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${esc(key)} موضعي — ${esc(row.form||'')}</div>
