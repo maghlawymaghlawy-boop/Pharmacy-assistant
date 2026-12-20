@@ -4212,6 +4212,45 @@ const DS_TOP_SINGLE={
    note:'أقصى مدة 10 أيام. ممنوع الخلط مع مستحضرات تانية.', age:'كبار وأطفال',
    src:'SmPC — Mupirocin 2% w/w Ointment (emc, UK)', url:'https://www.medicines.org.uk/emc/product/3365/smpc'}
 };
+// ── كروت المركّبات بالتركيب الحرفي (قرار سعيد 21 ديسمبر): مصدر بنفس التركيب بالحرف فقط ──
+window.DS_COMBO_EXACT={
+ sacubitril_valsartan:{
+  needs:['sacubitril','valsartan'],
+  byStrength:[
+    {rx:/(^|\D)50\s*mg/, big:'قرص واحد 24/26 مجم مرتين يوميًا — جرعة البداية'},
+    {rx:/(^|\D)100\s*mg/, big:'قرص واحد 49/51 مجم مرتين يوميًا — ويتضاعف بعد 2–4 أسابيع لقرص 97/103 مجم مرتين يوميًا'},
+    {rx:/(^|\D)200\s*mg/, big:'قرص واحد 97/103 مجم مرتين يوميًا — الجرعة الهدف'}
+  ],
+  quote:'The recommended starting dose of Entresto is one tablet of 49 mg/51 mg twice daily, except in the situations described below. The dose should be doubled at 2‑4 weeks to the target dose of one tablet of 97 mg/103 mg twice daily, as tolerated by the patient.',
+  note:'الجرعة الهدف 97/103 مجم مرتين يوميًا حسب التحمل. ممنوع مع مثبط ACE أو ARB — ولو كان على مثبط ACE لازم يوقف 36 ساعة قبل البدء. جرعة البداية 24/26 مجم مرتين يوميًا لو مش على ACE/ARB أو كان على جرعة صغيرة، مع رفع أبطأ (كل 3–4 أسابيع).',
+  age:'كبار',
+  src:'SmPC — Entresto 97 mg/103 mg film-coated tablets (emc, UK)', url:'https://www.medicines.org.uk/emc/product/5074/smpc'}
+};
+function dsComboExactHtml(row){
+  try{
+    const act=String(row&&row.active||'').toLowerCase().trim();
+    if(!act) return null;
+    let parts=[]; try{ parts=dsIngredientList(row.active); }catch(e){ parts=act.split('+').map(x=>x.trim()).filter(Boolean); }
+    if(parts.length<2) return null;
+    const norm=parts.map(x=>String(x).toLowerCase().replace(/\s+/g,' ').trim());
+    for(const k of Object.keys(window.DS_COMBO_EXACT)){
+      const C=window.DS_COMBO_EXACT[k];
+      if(C.needs.length!==norm.length) continue;
+      const allThere=C.needs.every(n=>norm.some(p=>p.indexOf(n)>=0));
+      if(!allThere) continue;
+      const st=String(row.strength||row.st||'');
+      let big=C.big;
+      if(C.byStrength){ const hit=C.byStrength.find(x=>x.rx.test(st)); if(!hit) return null; big=hit.big; }
+      return `<!--DSCOMBO--><div class="ds-dose-big" style="font-size:17px;">جرعة ${esc(parts.join(' + '))} — ${esc(row.form||'')} ${esc(st)}</div>
+        <div class="ds-dose-big">${esc(big)}</div>
+        <div class="ds-hint" style="margin-top:8px;font-weight:700;">ملخص عربي: ${esc(C.note)}</div>
+        <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
+        <div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح النشرة</a></div>
+        <div class="ds-quote">${esc(C.quote)}</div>`;
+    }
+  }catch(e){ return null; }
+  return null;
+}
 function dsTopSingleHtml(row){
   try{
     const act=String(row&&row.active||'').toLowerCase().trim();
@@ -4549,6 +4588,7 @@ function dsResultHtmlRaw(row, who){
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
   // المركّبات — مجموعة واحدة لكل تركيبة بالظبط
+  try{ const _ce=dsComboExactHtml(row); if(_ce) return _ce; }catch(e){}
   try{ const _fc=dsFamilyCardHtml(row); if(_fc) return _fc; }catch(e){}
   try{ const _cg=dsComboGroupHtml(row); if(_cg) return _cg; }catch(e){}
   // جنتاميسين حقن — SmPC 4.2 (emc)
