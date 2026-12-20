@@ -4963,7 +4963,7 @@ function dsTramadolHtml(row){try{
   <div class="ds-dose-big">${esc(K.big)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(K.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(K.hint)}</div>
-  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(K.src)} · <a href="${esc(K.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>${(st&&parseInt(st,10)>=24)?'':PONVT}`;
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(K.src)} · <a href="${esc(K.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
 
 // ===== زنك (زنك عنصري) — SmPC Zinc Sulfate 20 mg (EFDA) · Solvazinc 45 mg (emc) · سقف ODS =====
@@ -5063,5 +5063,5 @@ function dsOndansetronHtml(row){try{
   <div class="ds-dose-big">${esc(K.big)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(K.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(K.hint)}</div>
-  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(K.src)} · <a href="${esc(K.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(K.src)} · <a href="${esc(K.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>${(st&&parseInt(st,10)>=24)?'':PONVT}`;
 }catch(e){ return ''; }}
