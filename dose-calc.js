@@ -4453,6 +4453,17 @@ function dsUnitEquivNote(row, h){
     return '<div class="ds-ref" style="margin-top:8px;">تحويل الوحدات: 1000 ميكروجرام = 1 مجم — الجرعة في المصدر مكتوبة بالمجم والصنف ده بالميكروجرام.</div>';
   }catch(e){ return ''; }
 }
+// بوابة المسار: صنف فموي/موضعي ونص الاقتباس بيقول إن الجرعة بالحقن ⇒ تحت المراجعة
+function dsRouteGate(row, h){
+  try{
+    const fam=dsFamOf(row);
+    if(!/^(oral|liquid|sachet|topical|supp)$/.test(fam)) return '';
+    let t=String(h).replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+    if(!/(administered|given|injected|injection)[^.]{0,60}(intramuscular|intravenous|subcutaneous)/i.test(t)
+       && !/(intramuscular|intravenous|subcutaneous)\s+(injection|infusion)/i.test(t)) return '';
+    return dsUnderReviewCard(row,'نص المرجع بيتكلم عن جرعة بالحقن (عضل/وريد) والشكل المسجل للصنف '+(DS_FAM_AR[fam]||fam)+' — مش هنعرض جرعة حقن على شكل فموي/موضعي. راجع نشرة الشكل ده.',null);
+  }catch(e){ return ''; }
+}
 function dsVialCountLine(row, h){
   try{
     const form=String(row.form||'')+' '+String(row.en||'');
@@ -4494,6 +4505,7 @@ function dsVialCountLine(row, h){
 }
 function dsResultHtml(row, who){
   let _h=dsResultHtmlInner(row, who);
+  try{ if(_h && !/تحت المراجعة/.test(_h)){ const rg=dsRouteGate(row,_h); if(rg) return rg; } }catch(e){}
   if(_h && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
   try{ if(_h && !/تحت المراجعة/.test(_h)){ const vc=dsVialCountLine(row,_h); if(vc) _h+=vc; const mn=dsInjMassNote(row,_h); if(mn) _h+=mn; const ue=dsUnitEquivNote(row,_h); if(ue) _h+=ue; } }catch(e){}
   if(_h && _h.indexOf('<!--DSTOP-->')<0 && dsQuoteNoRoute(row,_h)){
