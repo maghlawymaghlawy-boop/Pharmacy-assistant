@@ -5527,8 +5527,8 @@ function dsDiclofenacHtml(row){try{
   const kidish=/child|infant|baby|pediatric|أطفال|اطفال|رضع/.test(nm);
   if(kidish || v===12.5){
    return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ديكلوفيناك لبوس 12.5–25 مجم — للأطفال (التهاب المفاصل المزمن وألم بعد العمليات)</div>
-  <div class="ds-dose-big">1–3 مجم/كجم في اليوم على جرعتين أو 3 جرعات — التركيز ده مخصص للأطفال من سنة لـ12 سنة، ومش للكبار</div>
-  <div class="ds-dose-sub">ألم بعد العمليات (6–12 سنة): 1–2 مجم/كجم في اليوم — ومدة العلاج ماتعديش 4 أيام</div>
+  <div class="ds-dose-big">الجرعة بتتحسب على الوزن — من 1 لـ3 مجم/كجم في اليوم حسب الاستطباب (شوف الصفوف تحت)</div>
+  <div class="ds-dose-sub">التهاب المفاصل المزمن (1–12 سنة): 1–3 مجم/كجم في اليوم على جرعتين أو 3 جرعات<br>ألم بعد العمليات (6–12 سنة): 1–2 مجم/كجم في اليوم — ومدة العلاج ماتعديش 4 أيام<br>التركيز ده للأطفال من سنة لـ12 سنة — ومش للكبار</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.kid.q)}</div>
   <div class="ds-src">${esc(C.kid.src)} · <a href="${esc(C.kid.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
   <div class="ds-hint" style="margin-top:6px;">${esc('بيتحط جوه المستقيم، والأفضل بعد التبرز. لبوس 50 و100 مجم مش مخصصين للأطفال. جرعة الطفل بتتحسب على الوزن — راجع النشرة أو الطبيب.')}</div>`;
