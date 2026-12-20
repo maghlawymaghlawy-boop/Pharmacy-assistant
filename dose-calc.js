@@ -4181,7 +4181,7 @@ function dsSrcFormClash(row, h){
     const src=m[1].replace(/<[^>]+>/g,' ').toLowerCase().replace(/\s+/g,' ');
     const devs=dsQuoteDevices(src);
     if(devs.size && !dsFamAllowed(fam,nm).some(f=>devs.has(f))) return true;
-    const concFam=/^(liquid|drops|inj|topical|inhaler|neb)$/.test(fam);
+    const concFam=/^(liquid|drops|inj|topical|inhaler|neb)$/.test(fam) || String((row&&row.active)||'').indexOf('+')>=0;
     const st=concFam ? String((row&&row.strength)||(row&&row.st)||'').toLowerCase().replace(/\s+/g,'') : '';
     if(st){
       const nums=(src.match(/(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg|g|ml|iu|%)/g)||[]).map(x=>x.replace(/\s+/g,''));
