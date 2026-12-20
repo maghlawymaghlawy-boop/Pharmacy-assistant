@@ -4127,7 +4127,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5819,6 +5819,30 @@ function dsMethotrexateHtml(row){try{
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
  <div class="ds-hint" style="margin-top:6px;">${esc('بياخد معاه حمض فوليك حسب تعليمات الطبيب، ومتابعة تحاليل دم وكبد بانتظام. ممنوع في الحمل. الأطفال: الجرعة مش معتمدة إلا في علاج الأورام — راجع الطبيب.')}</div>`;
+}catch(e){ return ''; }}
+
+window.DS_ALN={
+ q:'The recommended dosage is one 70 mg tablet once weekly. … Patients should be instructed that if they miss a dose of Alendronic Acid Once Weekly, they should take one tablet on the morning after they remember. They should not take two tablets on the same day but should return to taking one tablet once a week, as originally scheduled on their chosen day. … Alendronate is not recommended for patients with renal impairment where creatinine clearance is less than 35 ml/min.',
+ src:'SmPC — Alendronic Acid 70 mg tablets (emc, UK) — مرجع دولي',url:'https://www.medicines.org.uk/emc/product/5206/smpc'};
+function dsAlendronateHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])alendron/i.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ if(!/tab|قرص|أقراص/.test(all)) return '';
+ const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
+ if(!mg) return dsUnderReviewCard(row,'التركيز مش واضح في اسم الصنف — محتاج النشرة قبل أي رقم.','');
+ const C=window.DS_ALN;
+ const weekly=(Math.abs(mg-70)<1e-9)||(Math.abs(mg-35)<1e-9);
+ if(!weekly) return dsUnderReviewCard(row,'التركيز ده جرعة يومية مش أسبوعية (10 أو 40 أو 5 مجم) — محتاج نشرة التركيز نفسه قبل أي رقم.','');
+ const warn='<div style="background:#fdecea;border:1px solid #f2b8b5;color:#a01a12;font-weight:800;padding:10px 12px;border-radius:10px;margin-bottom:10px;font-size:16px;">⚠ أليندرونات '+esc(String(mg))+' مجم جرعة أسبوعية — الجرعة اليومية خطر</div>';
+ return '<!--DSF-->'+warn+`<div class="ds-dose-big" style="font-size:17px;">أليندرونات ${esc(String(mg))} مجم — هشاشة العظام (كبار)</div>
+ <div class="ds-dose-big">قرص واحد مرة واحدة أسبوعيًا — في نفس اليوم كل أسبوع، الصبح على معدة فاضية</div>
+ <div class="ds-dose-sub">لو نسيت الجرعة: خدها صباح اليوم اللي تفتكر فيه — وممنوع قرصين في نفس اليوم، وارجع ليومك الأصلي<br>بيتبلع بمياه سادة بس، وتفضل واقف أو قاعد منتصب 30 دقيقة بعده ومن غير أكل<br>مش منصوح بيه لو كرياتينين كلييرنس أقل من 35 مل/دقيقة، ولا للأطفال تحت 18 سنة<br>الاستمرار بعد 5 سنين بيتقيّم مع الطبيب</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
 
 window.DS_PIRA={
