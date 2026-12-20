@@ -3460,7 +3460,61 @@ function dsKetorolacHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
+
+// ===== ofloxacin أقراص — SmPC (emc, UK) =====
+window.DS_OFLOXACIN={big:'200–400 مجم يوميًا — والسقف 800 مجم/يوم (400 مجم مرتين)',
+ age:'الكبار — الجرعة حسب نوع العدوى وشدة الحالة',
+ note:'حالات معينة ممكن تحتاج لحد 800 مجم/يوم مقسّمة 400 مجم مرتين — في العدوى الشديدة أو المقاومة أو لو الاستجابة ضعيفة. الجرعات الفردية بتتوزع على فترات متساوية.',
+ quote:'The dosage range for adults is 200 mg to 800 mg daily. Up to 400 mg may be given as a single dose, preferably in the morning.',
+ quote2:'In individual cases it may be necessary to increase the dose to a maximum total dose of 800 mg daily, which should be given as 400 mg twice daily, at approximately equal intervals.',
+ src:'SmPC — Ofloxacin 200 mg film-coated tablets (emc, UK)',url:'https://www.medicines.org.uk/emc/product/8481/smpc'};
+function dsOfloxacinHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])ofloxacin([^a-z]|$)/.test(a)) return '';
+ if(dsItemFamily(row)!=='oral') return '';
+ const C=window.DS_OFLOXACIN;
+ return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div><div class="ds-dose-big">${esc(C.big)}</div>
+  <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div><div class="ds-hint">${esc(C.note)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-quote">${esc(C.quote2)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+// ===== prednisolone أقراص — SmPC (emc, UK) =====
+window.DS_PREDNISOLONE={big:'البداية 5–60 مجم يوميًا حسب الحالة',
+ age:'الكبار والمسنين — والأطفال بس لو فيه داعي واضح وبأقل جرعة وأقصر مدة',
+ note:'الجرعة بتتحدد بالتجربة وتتراجع باستمرار حسب نشاط المرض، وبتتقسّم على اليوم عادة. أقل جرعة فعّالة لأقصر مدة. السقف مش رقم ثابت — بيعتمد على المرض.',
+ quote:'The initial dosage of Prednisolone Tablets may vary from 5mg to 60mg or more depending on the disorder being treated. Divided daily dosage is usually used.',
+ quote2:'The lowest effective dose should be used for the minimum period in order to minimise side effects.',
+ src:'SmPC — Prednisolone 5 mg tablets (emc, UK)',url:'https://www.medicines.org.uk/emc/product/14313/smpc'};
+function dsPrednisoloneHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])prednisolone([^a-z]|$)/.test(a)) return '';
+ if(dsItemFamily(row)!=='oral') return '';
+ const C=window.DS_PREDNISOLONE;
+ return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div><div class="ds-dose-big">${esc(C.big)}</div>
+  <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div><div class="ds-hint">${esc(C.note)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-quote">${esc(C.quote2)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+// ===== oxymetazoline بخاخ/نقط أنف — SmPC (HPRA أيرلندا) =====
+window.DS_OXYMETA={big:'1–2 بخة في كل فتحة أنف كل 6–8 ساعات',
+ age:'الكبار والأطفال فوق 12 سنة — ممنوع تحت 12 سنة',
+ note:'لو عندك ضغط عالي أو قلب أو سكر أو غدة درقية أو مشاكل كبد/كلى أو بتاخد MAOI، استشير الدكتور قبل الاستخدام.',
+ quote:'Adults and children over 12 years: 1-2 sprays per nostril every 6-8 hours unless otherwise advised by your doctor.',
+ quote2:'Not to be used for children under 12 years of age.',
+ src:'SmPC — Oxymetazoline nasal spray (HPRA, أيرلندا)',url:'https://assets.hpra.ie/products/Human/30668/Licence_PA2294-004-001_27032024151322.pdf'};
+function dsOxymetaHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])oxymetazoline([^a-z]|$)/.test(a)) return '';
+ const fam=dsItemFamily(row);
+ if(fam!=='nasalspray' && fam!=='nasaldrops') return '';
+ const C=window.DS_OXYMETA;
+ return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div><div class="ds-dose-big">${esc(C.big)}</div>
+  <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div><div class="ds-hint">${esc(C.note)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-quote">${esc(C.quote2)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
