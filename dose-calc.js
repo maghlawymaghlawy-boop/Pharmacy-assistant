@@ -4919,7 +4919,7 @@ function dsPregabalinHtml(row){
    let m=st.match(/(\d{2,3})\s*(?:mg|مجم)\s*\/\s*(\d(?:\.\d)?)\s*(?:ml|مل)/i); if(m) conc=parseFloat(m[1])/parseFloat(m[2]);
    if(!conc){ m=st.match(/(\d{2,3})\s*(?:mg|مجم)\s*\/\s*ml/i); if(m) conc=parseFloat(m[1]); }
    if(!conc) return dsUnderReviewCard(row,'تركيز الشراب/المحلول مش مسجل بشكل واضح (مجم/مل) — محتاج التركيز من العلبة قبل حساب المل.','');
-   const ml=(x)=>Math.round((x/conc)*10)/10;
+   const ml=(x)=>Math.round((x/conc)*100)/100;
    const lo=ml(150), hi=ml(600);
    return `${head}
   <div class="ds-dose-big">${esc(String(lo))} مل في اليوم (150 مجم)</div>
