@@ -4310,6 +4310,49 @@ window.DS_CONC_OK={
   ceftriaxone:{src:'Ceftriaxone 1 g powder for solution for injection/infusion — SmPC 4.2', note:'النشرة بتدي مدى 1–2 جم يوميًا للكبار و50–80 مجم/كجم للأطفال — حجم الفيال مش بيغيّر النص.'},
   cefotaxime:{src:'Cefotaxime SmPC 4.2', note:'النشرة بتدي مدى الجرعة اليومية حسب شدة العدوى — حجم الفيال مش بيغيّر النص.'}
 };
+// قرار سعيد 21 ديسمبر 00:50: حقن جرعته في النشرة بالكتلة تفتح حتى لو تركيز فيال النشرة مختلف،
+// بشرط إن الجرعة مش بالحجم. سطر توضيحي على الكارت + عدد الوحدات من تركيز الصنف نفسه.
+function dsInjMassOpen(row, h){
+  try{
+    if(dsFamOf(row)!=='inj') return false;
+    const qs=[...String(h).matchAll(/class="ds-quote"[^>]*>([\s\S]*?)<\/div>/g)].map(m=>m[1].replace(/<[^>]+>/g,' ').toLowerCase()).join(' ');
+    if(!qs.trim()) return false;
+    const hasMass=/(\d+(?:[.,]\d+)?)\s*(mg|mcg|\u00b5g|مجم|ميكروجرام)/.test(qs);
+    if(!hasMass) return false;
+    const volDose=/(\d+(?:[.,]\d+)?)\s*(ml|مل)\b[^.]{0,25}(once|daily|every|\bq\s?\d|per dose|كل|يومي|جرعة)/i.test(qs)
+               || /(dose|جرعة)[^.]{0,30}(\d+(?:[.,]\d+)?)\s*(ml|مل)\b/i.test(qs);
+    if(volDose) return false;
+    return true;
+  }catch(e){ return false; }
+}
+function dsInjMassNote(row, h){
+  try{
+    if(!dsInjMassOpen(row,h)) return '';
+    const src=(String(h).match(/class="ds-src"[^>]*>([\s\S]*?)<\/div>/)||[])[1]||'';
+    const srcTxt=src.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').toLowerCase();
+    const st=String((row&&(row.strength||row.st))||'').toLowerCase();
+    // نفس التركيز (مجم/مل) ⇒ مفيش ملاحظة حتى لو حجم الفيال مختلف
+    const _c=st.replace(/\s+/g,'');
+    let ic=null;
+    let _m1=_c.match(/^(\d+(?:[.,]\d+)?)mg\/(\d+(?:[.,]\d+)?)ml$/);
+    let _m2=_c.match(/^(\d+(?:[.,]\d+)?)mg\/ml$/);
+    if(_m1){ const a=parseFloat(_m1[1].replace(',','.')), b=parseFloat(_m1[2].replace(',','.')); if(b) ic=a/b; }
+    else if(_m2){ ic=parseFloat(_m2[1].replace(',','.')); }
+    if(ic!=null){
+      const sc=[...srcTxt.matchAll(/(\d+(?:[.,]\d+)?)\s*mg\s*\/\s*ml/g)].map(m=>parseFloat(String(m[1]).replace(',','.')));
+      if(sc.some(x=>Math.abs(x-ic)<1e-9)) return '';
+    }
+    // نفس التركيز مكتوب في سطر المصدر (مع اختلاف gm/g والمسافات) ⇒ مفيش ملاحظة
+    const ms=[...st.matchAll(/(\d+(?:[.,]\d+)?)\s*(gm|g|mg|mcg|\u00b5g|iu|%)(?![a-z])/g)];
+    if(ms.length && ms.every(m=>{
+      const num=String(m[1]).replace(',','.');
+      let u=m[2]==='gm'?'g':m[2];
+      const uu=(u==='g')?'(g|gm)':(u==='mcg'?'(mcg|\u00b5g|ug)':u);
+      return new RegExp('(^|[^0-9.,])'+num.replace('.','\\.')+'\\s*'+uu+'(?![a-z])').test(srcTxt);
+    })) return '';
+    return '<div class="ds-ref" style="margin-top:8px;">الجرعة دي منقولة من نشرة تركيز تاني لنفس المادة — الفرق في تركيز الفيال مش بيغيّر الجرعة لأنها بالكتلة.</div>';
+  }catch(e){ return ''; }
+}
 function dsSrcFormClash(row, h){
   try{
     const fam=dsFamOf(row);
@@ -4326,16 +4369,7 @@ function dsSrcFormClash(row, h){
       const _ok=(window.DS_CONC_OK||{});
       for(const _k of Object.keys(_ok)){ if(new RegExp('(^|[^a-z])'+_k+'([^a-z]|$)').test(_a)) return false; }
     }catch(e){}
-    // جرعة بالكتلة (مجم / مجم/كجم) في نص الاقتباس نفسه ⇒ تركيز الفيال مش بيغيّر الجرعة
-    try{
-      if(fam==='inj'){
-        const qm=String(h).match(/class="ds-quote"[^>]*>([\s\S]*?)<\/div>/);
-        const qt=(qm?qm[1]:'').replace(/<[^>]+>/g,' ').toLowerCase();
-        const hasMass=/(\d+(?:[.,]\d+)?)\s*(mg|mcg|\u00b5g|مجم|ميكروجرام)/.test(qt);
-        const hasVol=/\d+(?:[.,]\d+)?\s*ml\b/.test(qt);
-        if(hasMass && !hasVol) return false;
-      }
-    }catch(e){}
+    if(dsInjMassOpen(row,h)) return false;
     const concFam=/^(liquid|drops|inj|topical|inhaler|neb)$/.test(fam) || String((row&&row.active)||'').indexOf('+')>=0;
     const st=concFam ? String((row&&row.strength)||(row&&row.st)||'').toLowerCase().replace(/\s+/g,'') : '';
     if(st){
@@ -4423,7 +4457,7 @@ function dsVialCountLine(row, h){
 function dsResultHtml(row, who){
   let _h=dsResultHtmlInner(row, who);
   if(_h && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
-  try{ if(_h && !/تحت المراجعة/.test(_h)){ const vc=dsVialCountLine(row,_h); if(vc) _h+=vc; } }catch(e){}
+  try{ if(_h && !/تحت المراجعة/.test(_h)){ const vc=dsVialCountLine(row,_h); if(vc) _h+=vc; const mn=dsInjMassNote(row,_h); if(mn) _h+=mn; } }catch(e){}
   if(_h && _h.indexOf('<!--DSTOP-->')<0 && dsQuoteNoRoute(row,_h)){
     const oldy=/WHO Model Formulary 2008/i.test(String(_h));
     _h += '<div class="ds-ref">جرعة من المصدر — راجع النشرة للتأكد من الشكل.'+(oldy?' مصدر قديم (2008).':'')+'</div>';
