@@ -4330,6 +4330,8 @@ function dsInjMassNote(row, h){
     if(!dsInjMassOpen(row,h)) return '';
     const src=(String(h).match(/class="ds-src"[^>]*>([\s\S]*?)<\/div>/)||[])[1]||'';
     const srcTxt=src.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').toLowerCase();
+    // لازم سطر المصدر يذكر تركيز/جرعة أصلًا، وإلا مفيش أساس نقول إنها نشرة تركيز تاني
+    if(!/(\d+(?:[.,]\d+)?)\s*(mg|mcg|\u00b5g|g|gm|ml)\b/i.test(srcTxt)) return '';
     const st=String((row&&(row.strength||row.st))||'').toLowerCase();
     // نفس التركيز (مجم/مل) ⇒ مفيش ملاحظة حتى لو حجم الفيال مختلف
     const _c=st.replace(/\s+/g,'');
