@@ -4441,6 +4441,18 @@ function dsQuoteFamClash(row, h){
     return dsQuoteTextClash(row, parts.map(x=>x.replace(/<[^>]+>/g,' ')).join(' '));
   }catch(e){ return false; }
 }
+// سطر تحويل الوحدات: لما تركيز الصنف بوحدة والمصدر بوحدة تانية (ميكروجرام/مجم)
+function dsUnitEquivNote(row, h){
+  try{
+    const st=String((row&&(row.strength||row.st))||'').toLowerCase();
+    if(!/(mcg|\u00b5g|ميكروجرام)/.test(st)) return '';
+    const qs=[...String(h).matchAll(/class="ds-quote"[^>]*>([\s\S]*?)<\/div>/g)].map(m=>m[1].replace(/<[^>]+>/g,' ').toLowerCase()).join(' ');
+    const src=String((String(h).match(/class="ds-src"[^>]*>([\s\S]*?)<\/div>/)||[])[1]||'').toLowerCase();
+    const usesMg=/\d+(?:[.,]\d+)?\s*mg\b/.test(qs) || /\d+(?:[.,]\d+)?\s*mg\b/.test(src);
+    if(!usesMg) return '';
+    return '<div class="ds-ref" style="margin-top:8px;">تحويل الوحدات: 1000 ميكروجرام = 1 مجم — الجرعة في المصدر مكتوبة بالمجم والصنف ده بالميكروجرام.</div>';
+  }catch(e){ return ''; }
+}
 function dsVialCountLine(row, h){
   try{
     const form=String(row.form||'')+' '+String(row.en||'');
@@ -4483,7 +4495,7 @@ function dsVialCountLine(row, h){
 function dsResultHtml(row, who){
   let _h=dsResultHtmlInner(row, who);
   if(_h && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
-  try{ if(_h && !/تحت المراجعة/.test(_h)){ const vc=dsVialCountLine(row,_h); if(vc) _h+=vc; const mn=dsInjMassNote(row,_h); if(mn) _h+=mn; } }catch(e){}
+  try{ if(_h && !/تحت المراجعة/.test(_h)){ const vc=dsVialCountLine(row,_h); if(vc) _h+=vc; const mn=dsInjMassNote(row,_h); if(mn) _h+=mn; const ue=dsUnitEquivNote(row,_h); if(ue) _h+=ue; } }catch(e){}
   if(_h && _h.indexOf('<!--DSTOP-->')<0 && dsQuoteNoRoute(row,_h)){
     const oldy=/WHO Model Formulary 2008/i.test(String(_h));
     _h += '<div class="ds-ref">جرعة من المصدر — راجع النشرة للتأكد من الشكل.'+(oldy?' مصدر قديم (2008).':'')+'</div>';
@@ -4521,6 +4533,7 @@ function dsQuoteDevices(txt){
   if(/nasal spray/.test(t)) s.add('nasalspray');
   if(/nasal drop|nose drop/.test(t)) s.add('nasaldrops');
   if(/inhaler|inhalation|inhal|aerosol|evohaler|actuation|\bpuffs?\b/.test(t)) s.add('inhaler');
+  if(/intramuscular|subcutaneous|intravenous/.test(t)) s.add('inj');
   if(/suppositor|\brectal\b/.test(t)) s.add('supp');
   if(/\bcream\b|\bointment\b|\blotion\b|topical/.test(t)) s.add('topical');
   if(/\beye drop|ear drop|\bdrops?\b/.test(t)) s.add('drops');
