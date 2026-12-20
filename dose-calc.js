@@ -4123,7 +4123,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5545,6 +5545,56 @@ function dsDiclofenacHtml(row){try{
   <div class="ds-hint" style="margin-top:6px;">${esc('بيتحط جوه المستقيم، والأفضل بعد التبرز. أقل جرعة فعالة لأقصر مدة. ممنوع مع NSAID تاني (زي الإيبوبروفين أو الأسبرين)، وبيتقفل في قصور القلب وهبوط الشريان التاجي.')}</div>`;
  }
  return '';
+}catch(e){ return ''; }}
+
+window.DS_MET={
+ ir:{q:'The usual starting dose is 500 mg or 850 mg metformin hydrochloride 2 or 3 times daily given during or after meals. After 10 to 15 days the dose should be adjusted on the basis of blood glucose measurements. A slow increase of dose may improve gastrointestinal tolerability. The maximum recommended dose of metformin hydrochloride is 3 g daily, taken as 3 divided doses.',
+  src:'SmPC — Glucophage 500 mg film-coated tablets (metformin hydrochloride) — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/987/smpc'},
+ xr:{q:'The usual starting dose is one tablet of Glucophage SR 500 mg once daily. … Dosage increases should be made in increments of 500mg every 10-15 days, up to a maximum of 2000mg once daily with the evening meal. If glycaemic control is not achieved on Glucophage SR 2000mg once daily, Glucophage SR 1000mg twice daily should be considered, with both doses being given with food. … In patients already treated with metformin tablets, the starting dose of Glucophage SR should be equivalent to the daily dose of metformin immediate release tablets. … The dose of Glucophage SR 750 mg or Glucophage SR 1000 mg should be equivalent to the daily dose of metformin tablets (prolonged or immediate release), up to a maximum dose of 1500 mg or 2000 mg respectively, given with the evening meal.',
+  src:'SmPC — Glucophage SR 500 mg prolonged release tablets (metformin hydrochloride) — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/6298/smpc'},
+ xr850:{q:'Glucophage SR 850 mg is intended for patients who are already treated with metformin tablets (prolonged or immediate release). The dose of Glucophage SR 850 mg should be equivalent to the daily dose of metformin tablets (prolonged or immediate release). The maximum dose of prolonged release metformin hydrochloride is 2000 mg given with the evening meal.',
+  src:'SmPC — Glucophage SR 850 mg prolonged release tablets (metformin hydrochloride) — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/15848/smpc'}};
+function dsMetforminHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])metformin([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ if(!/tab|قرص|أقراص/.test(all)) return '';
+ if(/susp|syrup|شراب|محلول|لبوس|حقن|amp|vial|قطرة|فيال|أمبول/.test(all)) return '';
+ const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
+ if(!mg) return dsUnderReviewCard(row,'التركيز مش واضح في اسم الصنف — محتاج النشرة قبل أي رقم.','');
+ const C=window.DS_MET;
+ const xr=/(^|[^a-z])(xr|sr|s\.r|mr|ext|extended|prolonged)([^a-z]|$)/.test(all);
+ const cnt=n=>{const k=Math.round(n/mg);return (Math.abs(n/mg-k)<1e-9)?k:0;};
+ if(xr){
+  if(mg===500){
+   const c=cnt(2000);
+   return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميتفورمين أقراص ممتدة المفعول (كبار) — السكري النوع التاني</div>
+   <div class="ds-dose-big">500 مجم مرة واحدة في اليوم مع العشاء — وتزيد 500 مجم كل 10–15 يوم حسب قياس السكر</div>
+   <div class="ds-dose-sub">أقصى 2000 مجم مرة واحدة في اليوم مع العشاء${c?` (= ${esc(String(c))} أقراص من تركيز 500 مجم — محسوب)`:''}</div>
+   <div class="ds-quote" style="margin-top:8px;">${esc(C.xr.q)}</div>
+   <div class="ds-src">${esc(C.xr.src)} · <a href="${esc(C.xr.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+   <div class="ds-hint" style="margin-top:6px;">${esc('لو محتاج أكتر من 2000 مجم في اليوم، النشرة بترجع للأقراص العادية (لحد 3000 مجم)؛ ومريض بياخد أكتر من 2000 مجم مش بينقل لأقراص ممتدة. القرص بيتاخد كامل مع العشاء وممنوع يتقسم أو يتكسر.')}</div>`;
+  }
+  const maxD=(mg===750)?1500:2000;
+  const S=(mg===850)?C.xr850:C.xr;
+  const c=cnt(maxD);
+  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميتفورمين أقراص ممتدة المفعول ${esc(String(mg))} مجم (كبار) — السكري النوع التاني</div>
+  <div class="ds-dose-big">الجرعة بتعادل الجرعة اليومية اللي كان بياخدها من الأقراص العادية — مرة واحدة في اليوم مع العشاء</div>
+  <div class="ds-dose-sub">أقصى ${esc(String(maxD))} مجم في اليوم${c?` (= ${esc(String(c))} أقراص من تركيز ${esc(String(mg))} مجم — محسوب)`:''} — وتتأكد بعد 10–15 يوم بقياس السكر</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(S.q)}</div>
+  <div class="ds-src">${esc(S.src)} · <a href="${esc(S.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('التركيز ده معمول لمريض أصلاً على الميتفورمين — مش للبدء من الأول. القرص بيتاخد كامل مع العشاء وممنوع يتقسم أو يتكسر.')}</div>`;
+ }
+ const c=cnt(3000);
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميتفورمين أقراص (كبار) — السكري النوع التاني</div>
+ <div class="ds-dose-big">500 أو 850 مجم مرتين أو 3 مرات في اليوم مع الأكل أو بعده — وبعد 10–15 يوم تتظبط الجرعة على قياس السكر</div>
+ <div class="ds-dose-sub">أقصى جرعة 3000 مجم في اليوم على 3 جرعات${c?` (= ${esc(String(c))} أقراص من تركيز ${esc(String(mg))} مجم — محسوب)`:''}</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.ir.q)}</div>
+ <div class="ds-src">${esc(C.ir.src)} · <a href="${esc(C.ir.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+ <div class="ds-hint" style="margin-top:6px;">${esc('السقف اليومي بيتقلل مع وظايف الكلى: كرياتينين كلييرنس 60–89 → 3000 مجم · 45–59 → 2000 مجم · 30–44 → 1000 مجم · أقل من 30 ممنوع. لازم قياس وظايف الكلى قبل بدء العلاج وعلى الأقل مرة كل سنة. بيتوقف قبل صبغة الأشعة وبعد التخدير العام، ومع الجفاف أو القيء الشديد.')}</div>`;
 }catch(e){ return ''; }}
 
 window.DS_PIRA={
