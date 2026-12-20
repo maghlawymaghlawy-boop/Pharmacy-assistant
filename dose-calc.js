@@ -3185,7 +3185,29 @@ function dsComboGroupHtml(row){
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
 }
 
-function dsResultHtml(row, who){ const _h=dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
+function dsFormLeakGate(row, html){
+  try{
+    if(!html) return html;
+    const qs=(String(html).match(/<div class="ds-quote"[^>]*>([\s\S]*?)<\/div>/g)||[]).map(function(q){return q.replace(/<[^>]+>/g,' ').toLowerCase();}).join(' ');
+    if(!qs) return html;
+    const nm=(String(row&&row.en||'')+' '+String(row&&row.form||'')).toLowerCase();
+    const isInj=/vial|amp|i\.v|i\.m|حقن|فيال|أمبول|امبول/.test(nm);
+    const isTop=/cream|gel|lotion|ointment|كريم|جل|مرهم|لوشن/.test(nm);
+    const isSupp=/suppositor|rectal|لبوس|تحاميل/.test(nm);
+    const isEye=/eye drop|ear drop|نقط/.test(nm);
+    const qTop=/cream|ointment|lotion|applied to|topical/.test(qs);
+    const qOral=/tablets?|capsules?|by mouth|oral/.test(qs);
+    const qEye=/eye drop|ophthalmic|instil/.test(qs);
+    let bad=false;
+    if(isInj&&(qTop||qEye)) bad=true;
+    else if(isTop&&qOral) bad=true;
+    else if(isSupp&&qOral) bad=true;
+    else if(isEye&&qOral) bad=true;
+    if(!bad) return html;
+    return dsUnderReviewCard(row,'نص المرجع بيتكلم عن شكل تاني غير شكل الصنف ده — مفيش جرعة بتتعرض.','');
+  }catch(e){ return html; }
+}
+function dsResultHtml(row, who){ const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
   const f=String(row&&row.form||''), n=String(row&&row.en||'').toLowerCase(), t=f+' '+n;
