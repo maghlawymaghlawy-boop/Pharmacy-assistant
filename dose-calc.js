@@ -3752,6 +3752,8 @@ window.DS_DICLO_ORAL={warn:'الجرعة بتتحدد بالحالة — راج�
 function dsDicloOralHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
  if(!/(^|[^a-z])diclofenac([^a-z]|$)/.test(a)) return '';
+ if(!/(^|[^a-z])diclofenac\s+(sodium|diethylamine)([^a-z]|$)/.test(a)) return '';
+ if(/potassium|epolamine|pottasium/.test(a)) return '';
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
  if(/eye|ophthalm|gel|جل|cream|كريم|suppos|لبوس|ampoul|inject|i\.m|i\.v/i.test(nm)) return '';
  if(dsItemFamily(row)!=='oral') return '';
@@ -3771,6 +3773,8 @@ window.DS_DICLO_GEL={q:'Apply thin layers of Diclofenac 1% Gel in the affected a
 function dsDicloGelHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
  if(!/(^|[^a-z])diclofenac([^a-z]|$)/.test(a)) return '';
+ if(!/(^|[^a-z])diclofenac\s+(sodium|diethylamine)([^a-z]|$)/.test(a)) return '';
+ if(/potassium|epolamine|pottasium/.test(a)) return '';
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
  if(/eye|ophthalm|عين/i.test(nm)) return '';
  if(!/gel|جل|cream|كريم|emulgel|لوشن|lotion/i.test(nm)) return '';
@@ -3793,6 +3797,8 @@ window.DS_DICLO_EYE={warn:'الجرعة بتختلف حسب الاستطباب �
 function dsDicloEyeHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
  if(!/(^|[^a-z])diclofenac([^a-z]|$)/.test(a)) return '';
+ if(!/(^|[^a-z])diclofenac\s+(sodium|diethylamine)([^a-z]|$)/.test(a)) return '';
+ if(/potassium|epolamine|pottasium/.test(a)) return '';
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
  if(!/eye|ophthalm|عين/i.test(nm)) return '';
  const C=window.DS_DICLO_EYE;
