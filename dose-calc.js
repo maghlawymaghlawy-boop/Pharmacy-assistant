@@ -2983,6 +2983,39 @@ window.DS_PAIR_CACHE=window.DS_PAIR_CACHE||{};
   add('hydrochlorothiazide+valsartan|tab', CODIOVAN);
   add('hydrochlorothiazide+valsartan|caps', CODIOVAN);
 
+  var NEBILETPLUS={
+    ratios:{'5/12.5':1,'5/25':1},
+    strengthsText:'5/12.5 · 5/25',
+    title:'قرص واحد يوميًا',
+    lines:[['الاستطباب','ضغط الدم — لما يكون متظبط أصلًا على نيبيفولول + هيدروكلوروثيازيد كل واحد لوحده'],
+           ['الجرعة','قرص واحد يوميًا، والأفضل في نفس الميعاد كل يوم']],
+    cap:'السقف: قرص واحد في اليوم (5/12.5 أو 5/25)',
+    extra:'ممنوع في القصور الكلوي الشديد · الجرعة دي مش بداية علاج — للمريض المتظبط على المكوّنين',
+    ref:'منتج مركّب — تركيبة ثابتة (نيبيفولول + هيدروكلوروثيازيد).',
+    src:'Nebilet Plus 5 mg/12.5 mg (medicines.ie SPC)',
+    url:'https://medicines.ie/medicines/nebilet-plus-5-mg-12-5-mg-film-coated-tablets~A0001449/document/spc/026091/file',
+    quote:'Nebilet Plus 5 mg/12.5 mg is indicated in patients whose blood pressure is demonstrated to be adequately controlled on nebivolol 5 mg and hydrochlorothiazide 12.5 mg given concurrently. The dose is one tablet (5 mg/12.5 mg) daily, preferably at the same time of the day.',
+    quote2:'Nebilet Plus 5 mg/25 mg is indicated in patients whose blood pressure is demonstrated to be adequately controlled on nebivolol 5 mg and hydrochlorothiazide 25 mg given concurrently. The dose is one tablet (5 mg/25 mg) daily, preferably at the same time of the day.'
+  };
+  add('hydrochlorothiazide+nebivolol hydrochloride|tab', NEBILETPLUS);
+
+  var TRIJARDY={
+    allRatios:true,
+    strengthsText:'10/5/1000 · 25/5/1000 · 12.5/2.5/1000 · 5/2.5/1000',
+    title:'قرص واحد يوميًا في الصبح',
+    lines:[['الاستطباب','سكري نوع 2 في الكبار'],
+           ['الجرعة','قرص واحد يوميًا مع أكل في الصبح — الجرعة بتتظبط على حسب نظام المريض الحالي']],
+    cap:'السقف: 25 مجم إمباجليفلوزين + 5 مجم ليناجليبتين + 2000 مجم ميتفورمين في اليوم',
+    extra:'يتبلع كامل — ممنوع يتقسم أو يتكسر · مايبدأش لو eGFR أقل من 45 · يتوقف قبل صبغة بالأشعة · لو تركيز العلبة مش في القائمة اللي فوق، راجع النشرة — مفيش حساب آلي',
+    ref:'منتج مركّب — تركيبة ثابتة (إمباجليفلوزين + ليناجليبتين + ميتفورمين).',
+    src:'TRIJARDY XR (DailyMed NDA212614)',
+    url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=71873567-9594-452a-bb92-34a129adecac',
+    quote:'The maximum recommended dosage of TRIJARDY XR is 25 mg empagliflozin, 5 mg linagliptin and 2,000 mg metformin HCl.',
+    quote2:'Take once daily with a meal in the morning.',
+    quote3:'Individualize the starting dosage of TRIJARDY XR based on the patient\'s current regimen.'
+  };
+  add('empagliflozin+linagliptin+metformin|tab', TRIJARDY);
+
   // ===== دفعة 20 ديسمبر: 4 تركيبات كانت كروتها فاضية فعلًا =====
   var YASMIN={
     ratios:{'0.03/3':1},
@@ -3121,8 +3154,8 @@ function dsComboGroupHtml(row){
       '<div style="flex:0 0 40%;font-size:13px;color:#3d5a4c;font-weight:600;">'+esc(x[0])+'</div>'+
       '<div style="flex:1;font-size:14.5px;font-weight:700;color:#0d6b45;" dir="auto">'+esc(x[1])+'</div></div>';
   }).join('');
-  const strLine=(d.__strengths && d.__strengths.length>1)?
-    '<div class="ds-hint" style="margin-top:4px;font-weight:800;color:#0d6b45;">بيغطي التركيزات دي: '+esc(d.__strengths.join(' · '))+' — الجرعة واحدة فيها كلها.</div>':'';
+  const strLine=(d.__strengths && d.__strengths.length)?
+    '<div class="ds-hint" style="margin-top:4px;font-weight:800;color:#0d6b45;">'+(d.__strengths.length>1? 'بيغطي التركيزات دي: '+esc(d.__strengths.join(' · '))+' — الجرعة واحدة فيها كلها.' : 'التركيز: '+esc(d.__strengths[0])+'.')+'</div>':'';
   return '<div class="ds-dose-big" style="font-size:18px;margin-bottom:2px;">'+esc(d.title)+'</div>'+strLine+
     '<div style="margin-top:4px;">'+rows+'</div>'+
     '<div class="dg-kv" style="margin-top:8px;"><span>أقصى جرعة</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
