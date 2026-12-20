@@ -544,6 +544,45 @@ function dsComboStrengthBase(combo, row){
   }
   return null;
 }
+window.COMBO_CONC={"amoxicillin|clavulanic acid|457/5": {"label": "Augmentin Duo 400 mg/57 mg/5 ml powder for oral suspension", "comp": "400 مجم أموكسيسيلين + 57 مجم كلافولانيك لكل 5 مل", "src": "SmPC 4.2 (emc, UK)", "url": "https://www.medicines.org.uk/emc/product/10038/smpc", "bands": ["25 مجم/3.6 مجم/كجم/يوم — جرعتين كل 12 ساعة", "45 مجم/6.4 مجم/كجم/يوم — جرعتين كل 12 ساعة", "70 مجم/10 مجم/كجم/يوم — جرعتين كل 12 ساعة"], "w": ["4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0", "11.0", "12.0", "13.0", "14.0", "15.0", "16.0", "17.0", "18.0", "19.0", "20.0", "21.0", "22.0", "23.0", "24.0", "25.0", "26.0", "27.0", "28.0", "29.0", "30.0", "31.0", "32.0", "33.0", "34.0", "35.0", "36.0", "37.0", "38.0", "39.0"], "c1": ["0.6", "0.8", "1.0", "1.2", "1.4", "1.4", "1.6", "1.8", "2.0", "2.0", "2.2", "2.4", "2.6", "2.8", "2.8", "3.0", "3.2", "3.4", "3.4", "3.6", "3.8", "4.0", "4.2", "4.2", "4.4", "4.6", "4.8", "4.8", "5.0", "5.2", "5.4", "5.6", "5.6", "5.8", "6.0", "6.2"], "c2": ["1.2", "1.4", "1.8", "2.0", "2.4", "2.6", "2.8", "3.2", "3.4", "3.8", "4.0", "4.2", "4.6", "4.8", "5.2", "5.4", "5.6", "6.0", "6.2", "6.6", "6.8", "7.0", "7.4", "7.6", "8.0", "8.2", "8.4", "8.8", "9.0", "9.4", "9.6", "9.8", "10.2", "10.4", "10.8", "11.0"], "c3": ["NR", "NR", "NR", "NR", "NR", "NR", "NR", "NR", "5.4", "5.8", "6.2", "6.6", "7.0", "7.4", "8.0", "8.4", "8.8", "9.2", "9.6", "10.2", "10.6", "11.0", "11.4", "11.8", "12.4", "12.8", "13.2", "13.6", "14.0", "14.4", "15.0", "15.4", "15.8", "16.2", "16.6", "17.2"], "max": "للأطفال أقل من 40 كجم: أقصى جرعة يومية من النشرة 1000–2800 مجم أموكسيسيلين / 143–400 مجم كلافولانيك."}};
+// كارت تركيز محدد: جدول بالمللي مرتبط بتركيبة واحدة بس (قرار سعيد 21 ديسمبر 01:13)
+function dsConcKey(row){
+  const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/mg/g,'').replace(/ml/g,'').replace(/\s+/g,'');
+  return st;
+}
+function dsComboConcFor(row){
+  const C=window.COMBO_CONC||{};
+  const k=dsComboKeyOf(row&&row.active);
+  if(!k) return null;
+  const st=dsConcKey(row);
+  for(const key in C){ const parts=key.split('|'); const s2=parts.pop(); if(parts.join('|')===k && s2===st) return C[key]; }
+  return null;
+}
+function dsComboConcHtml(row){
+  try{
+    const d=dsComboConcFor(row);
+    if(!d) return '';
+    const n=d.w.length;
+    let rowsHtml='';
+    for(let i=0;i<n;i++){
+      rowsHtml+='<tr><td style="padding:2px 6px;border-bottom:1px solid #eee;">'+esc(d.w[i])+'</td>'+
+        '<td style="padding:2px 6px;border-bottom:1px solid #eee;text-align:center;">'+esc(d.c1[i])+'</td>'+
+        '<td style="padding:2px 6px;border-bottom:1px solid #eee;text-align:center;">'+esc(d.c2[i])+'</td>'+
+        '<td style="padding:2px 6px;border-bottom:1px solid #eee;text-align:center;">'+esc(d.c3[i])+'</td></tr>';
+    }
+    return '<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #ddd;">'+
+      '<div style="font-size:13px;font-weight:800;color:var(--primary-dark);">جدول الجرعة بالمللي حسب الوزن — تركيب '+esc(d.comp)+'</div>'+
+      '<div class="ds-hint" style="margin-top:4px;">الجدول ده من نشرة '+esc(d.label)+' — نفس تركيب الصنف ده بالظبط، فمايتحطش على تركيب تاني.</div>'+
+      '<div class="ds-ref" style="margin-top:6px;">'+d.bands.map(b=>'• '+esc(b)).join('<br>')+'</div>'+
+      '<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:12px;color:#1a6b4f;">افتح جدول الأوزان (كجم ← مل كل 12 ساعة)</summary>'+
+      '<table style="margin-top:6px;font-size:12px;border-collapse:collapse;"><thead><tr>'+
+      '<th style="padding:2px 6px;text-align:right;">الوزن</th><th style="padding:2px 6px;">25</th><th style="padding:2px 6px;">45</th><th style="padding:2px 6px;">70</th>'+
+      '</tr></thead><tbody>'+rowsHtml+'</tbody></table></details>'+
+      '<div class="ds-ref" style="margin-top:6px;">'+esc(d.max)+'</div>'+
+      '<div class="ds-src" style="margin-top:6px;">منقولة حرفيًا من '+esc(d.label)+' — '+esc(d.src)+' · <a href="'+esc(d.url)+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '</div>';
+  }catch(e){ return ''; }
+}
 const DS_VERIFIED_COMBO = new Set((()=>{ const C=window.COMBO_DOSE||{}; return Object.keys(C).filter(k=>C[k] && (C[k].adult||C[k].child)); })());
 function dsComboHtml(row){
   const combo=dsComboFor(row.active);
@@ -4507,7 +4546,7 @@ function dsResultHtml(row, who){
   let _h=dsResultHtmlInner(row, who);
   try{ if(_h && !/تحت المراجعة/.test(_h)){ const rg=dsRouteGate(row,_h); if(rg) return rg; } }catch(e){}
   if(_h && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
-  try{ if(_h && !/تحت المراجعة/.test(_h)){ const vc=dsVialCountLine(row,_h); if(vc) _h+=vc; const mn=dsInjMassNote(row,_h); if(mn) _h+=mn; const ue=dsUnitEquivNote(row,_h); if(ue) _h+=ue; } }catch(e){}
+  try{ if(_h && !/تحت المراجعة/.test(_h)){ const vc=dsVialCountLine(row,_h); if(vc) _h+=vc; const mn=dsInjMassNote(row,_h); if(mn) _h+=mn; const ue=dsUnitEquivNote(row,_h); if(ue) _h+=ue; const cc=dsComboConcHtml(row); if(cc) _h+=cc; } }catch(e){}
   if(_h && _h.indexOf('<!--DSTOP-->')<0 && dsQuoteNoRoute(row,_h)){
     const oldy=/WHO Model Formulary 2008/i.test(String(_h));
     _h += '<div class="ds-ref">جرعة من المصدر — راجع النشرة للتأكد من الشكل.'+(oldy?' مصدر قديم (2008).':'')+'</div>';
