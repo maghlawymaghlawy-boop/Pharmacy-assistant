@@ -4127,7 +4127,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -6493,6 +6493,32 @@ function dsAmpicillinInjHtml(row){try{
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">أمبيسيلين حقن (عضل/وريد) — عدوى بكتيرية حساسة للبنسلين</div>
  <div class="ds-dose-big">500 مجم 4–6 مرات في اليوم — والجرعة والمدة حسب مكان العدوى</div>
  <div class="ds-dose-sub">تسمم دم / التهاب شغاف / التهاب عظم: 500 مجم 4–6 مرات يوميًا (عضل أو وريد) لمدة 1–6 أسابيع<br>التهاب بريتوني أو عدوى داخل البطن: 500 مجم 4 مرات يوميًا<br>التهاب سحائي (كبار): 2 جم كل 6 ساعات وريد<br>أطفال: 150 مجم/كجم يوميًا وريد مقسمة على جرعات<br>قصور كلوي شديد (كرياتينين أقل من 10 مل/دقيقة): قلّل الجرعة أو باعد بينها — وجرعة إضافية بعد الغسيل<br>ممنوع في حساسية البنسلينات أو أي بيتا-لاكتام · اسأل عن الحساسية قبل أول جرعة</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){ return ''; }}
+
+window.DS_HYCOB={
+ q:'Adults and Paediatric population — Addisonian pernicious anaemias and other macrocytic anaemias without neurological involvement: Initially 250 to 1000 micrograms intramuscularly on alternate days for one or two weeks, then 250 micrograms weekly until the blood count is normal. Maintenance: 1000 micrograms every two to three months. Addisonian pernicious anaemia and other macrocytic anaemias with neurological involvement: Initially: 1000 micrograms on alternate days as long as improvement is occurring. Maintenance: 1000 micrograms every two of three months. … Prophylaxis of macrocytic anaemia associated with vitamin B12 deficiency … 1000 micrograms every two or three months.',
+ src:'SmPC — Hydroxocobalamin 1mg/ml Solution for Injection — emc، UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/100455/smpc'};
+function dsHydroxocobalaminInjHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])hydroxocobalamin([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ if(!/amp|أمبول|امبول|vial|فيال|inj|حقن|i\.m/.test(all)) return '';
+ if(/\b(oral|tablet|tab|capsule|cap)\b|قرص|كبسول/.test(all)) return '';
+ const mcg=(st.match(/(\d+(?:\.\d+)?)\s*(?:mcg|microgram|ميكروجرام)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mcg|microgram|ميكروجرام)/i)||[])[1];
+ const mg=(st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1];
+ const dose = mcg?parseFloat(mcg) : (mg?parseFloat(mg)*1000 : 0);
+ if(!dose) return '';
+ const n1 = 1000/dose; const amps = (Math.abs(n1-Math.round(n1))<1e-9)?Math.round(n1):0;
+ const how = (Math.abs(dose-1000)<1e-9)?'أمبول واحد':(amps?`${amps} أمبول (محسوب)`:'حسب تركيز الأمبول');
+ const C=window.DS_HYCOB;
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">هيدروكسوكوبالامين (فيتامين B12) حقن عضل — أنيميا نقص B12</div>
+ <div class="ds-dose-big">الجرعة المعتادة 1 مجم (1000 ميكروجرام) عضل — وعدد الأمبولات حسب تركيز علبتك</div>
+ <div class="ds-dose-sub">من علبة تركيزها ${dose} ميكروجرام: ${how} في الجرعة الواحدة<br>البداية (من غير أعراض عصبية): 1 مجم يوم بعد يوم لمدة أسبوع–أسبوعين، وبعدها 250 ميكروجرام أسبوعيًا لحد ما صورة الدم تظبط<br>لو فيه أعراض عصبية: 1 مجم يوم بعد يوم طول ما فيه تحسن<br>الصيانة: 1 مجم كل 2–3 شهور — وممنوع توقفها في الأنيميا الخبيثة<br>عضل فقط — مش للوريد ومش للأكل</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
