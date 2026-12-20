@@ -4379,6 +4379,16 @@ function dsSrcFormClash(row, h){
       try{
         const im=st.match(/(\d+(?:[.,]\d+)?)\s*mg\s*\/\s*(\d+(?:[.,]\d+)?)\s*ml/);
         const sm=src.match(/(\d+(?:[.,]\d+)?)\s*mg\s*\/\s*ml/);
+        // كتلة الفيال (مجم أو ميكروجرام) = تركيز النشرة × 1 مل ⇒ نفس التركيز (B12 depot 1000 ميكروجرام مقابل 1 مجم/مل)
+        if(!im && sm && /^(inj)$/.test(fam) && st.indexOf('/')<0){
+          const mm=st.match(/^(\d+(?:[.,]\d+)?)\s*(mg|mcg|\u00b5g|gm|g)$/);
+          if(mm){
+            let a=parseFloat(String(mm[1]).replace(',','.')); const uu=mm[2];
+            if(uu==='mcg'||uu==='\u00b5g') a=a/1000; else if(uu==='g'||uu==='gm') a=a*1000;
+            const c=parseFloat(String(sm[1]).replace(',','.'));
+            if(Math.abs(a-c)<1e-9) return false;
+          }
+        }
         if(im && sm){ const a=parseFloat(String(im[1]).replace(',','.')), b=parseFloat(String(im[2]).replace(',','.')), c=parseFloat(String(sm[1]).replace(',','.'));
           if(b && Math.abs(a/b-c)<1e-9) return false; }
       }catch(e){}
