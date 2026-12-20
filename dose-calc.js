@@ -4100,7 +4100,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -4844,3 +4844,27 @@ function dsSalbRow(C,title){
   <div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }
+
+// ===== بانثينول (ديكسابانثينول) — كارت الاستخدام على الجلد (SmPC Dexpanthenol 5% cream, EFDA) =====
+window.DS_PANT={big:'مرة لعدة مرات يوميًا حسب الحاجة — طبقة رقيقة على الجلد',
+ quote:'For cutaneous use only, which means it is applied directly to the affected area of skin. … Apply Dexipan once to several times daily as required.',
+ hint:'للاستخدام على الجلد فقط. لو الجلد متهيج باستمرار أو فيه جرح مفتوح أو علامات التهاب، راجع الصيدلي. النشرة دي مش محددة كمية بالجرام — التعليمات تكرار الاستخدام.',
+ src:'SmPC — Dexpanthenol 5 g/100 g cream (DEXIPAN) — EFDA (إثيوبيا)، مرجع دولي بلغته الأصلية',url:'https://www.efda.gov.et/wp-content/uploads/2023/12/Dexpanthenol-5-g-100-mg-cream-DEXIPAN-Gulf-Pharmaceutical-Industries-SmPC.pdf'};
+function dsPanthenolHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])(panthenol|dexpanthenol|d-panthenol)([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
+ if(/ampoul|vial|inject|أمبول|فيال|حقن|i\.v|i\.m|infusion/i.test(nm))
+   return dsUnderReviewCard(row,'الجرعة دي بالحقن وبتتحدد في المستشفى — محتاجة مصدر مخصوص للاستخدام الوريدي/العضلي.','');
+ if(/shampoo|شامبو|soap|صابون|wash|غسول/i.test(nm))
+   return dsUnderReviewCard(row,'ده غسول/شامبو مش مستحضر له جرعة — مفيش كارت جرعة ليه.','');
+ if(!/cream|gel|ointment|lotion|spray|كريم|جل|مرهم|لوشن|بخاخ|topical/i.test(nm)) return '';
+ const C=window.DS_PANT;
+ return `<div class="ds-dose-big" style="font-size:17px;">بانثينول للاستخدام على الجلد</div>
+  <div class="ds-dose-big">${esc(C.big)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){ return ''; }}
