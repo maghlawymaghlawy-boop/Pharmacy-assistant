@@ -4127,7 +4127,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5861,6 +5861,27 @@ function dsAlendronateHtml(row){try{
  <div class="ds-dose-sub">لو نسيت الجرعة: خدها صباح اليوم اللي تفتكر فيه — وممنوع قرصين في نفس اليوم، وارجع ليومك الأصلي<br>بيتبلع بمياه سادة بس، وتفضل واقف أو قاعد منتصب 30 دقيقة بعده ومن غير أكل<br>مش منصوح بيه لو كرياتينين كلييرنس أقل من 35 مل/دقيقة، ولا للأطفال تحت 18 سنة<br>الاستمرار بعد 5 سنين بيتقيّم مع الطبيب</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){ return ''; }}
+
+window.DS_MEL={
+ q:'The daily dose should be taken all at once. … Exacerbations of osteoarthrosis: 7.5 mg/day. If necessary, in the absence of improvement, the dose may be increased to 15 mg/day. … Rheumatoid arthritis, ankylosing spondylitis: 15 mg/day. According to the therapeutic response, the dose may be reduced to 7.5 mg/day … DO NOT EXCEED THE DOSE OF 15MG/DAY. … The recommended dose for long term treatment of rheumatoid arthritis and ankylosing spondylitis in elderly patients is 7.5 mg per day.',
+ src:'SmPC — Meloxicam 7.5 mg Tablets (emc, UK) — مرجع دولي',url:'https://www.medicines.org.uk/emc/product/15474/smpc'};
+function dsMeloxicamHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])meloxicam([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ if(!/tab|cap|قرص|أقراص|كبسول/.test(all)) return '';
+ if(/supp|لبوس|amp|أمبول|فيال|vial|حقن|inj/.test(all)) return '';
+ const C=window.DS_MEL;
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميلوكسيكام أقراص/كبسولات (كبار) — ألم والتهاب المفاصل</div>
+ <div class="ds-dose-big">قرص واحد مرة واحدة في اليوم — الجرعة 7.5 أو 15 مجم حسب الاستطباب (شوف الصفوف تحت)</div>
+ <div class="ds-dose-sub">خشونة المفاصل (نوبات): 7.5 مجم في اليوم، وتزيد لـ15 مجم لو مفيش تحسن<br>الروماتويد والتهاب الفقار اللاصق: 15 مجم في اليوم، وتقل لـ7.5 حسب الاستجابة<br>كبار السن على المدى الطويل (روماتويد أو فقار): 7.5 مجم في اليوم<br>أقصى جرعة 15 مجم في اليوم — ممنوع الزيادة</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+ <div class="ds-hint" style="margin-top:6px;">${esc('الجرعة كلها مرة واحدة، وأقل جرعة فعالة لأقصر مدة. ممنوع مع NSAID تاني (زي الإيبوبروفين أو الأسبرين)، وبيتقفل في قصور القلب والقرحة النشطة والقصور الكلوي الشديد.')}</div>`;
 }catch(e){ return ''; }}
 
 window.DS_PIRA={
