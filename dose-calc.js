@@ -3262,6 +3262,7 @@ function dsDeviceGate(row, html){
 // ===== كارت «جرعة كل مادة لوحدها» — للأصناف المركّبة اللي تركيزها مش معروف =====
 window.DS_REF_ING = window.DS_REF_ING || {
   'fluticasone+salmeterol':{
+    ranges:[[50,50],[100,500]],
     items:[
       {n:'سالمتيرول', d:'50 ميكروجرام مرتين يوميًا (استنشاق)',
        q:'One inhalation of 50 micrograms salmeterol and 100 micrograms fluticasone propionate twice daily.',
@@ -3271,6 +3272,7 @@ window.DS_REF_ING = window.DS_REF_ING || {
        src:'Seretide 250 Accuhaler SmPC 4.2 (emc 7597)', url:'https://www.medicines.org.uk/emc/product/7597/smpc'}
     ]},
   'hydrochlorothiazide+ramipril':{
+    ranges:[[2.5,10],[12.5,50]],
     items:[
       {n:'راميبريل', d:'البداية 2.5 مجم مرة يوميًا، والسقف 10 مجم/يوم',
        q:'TRITACE should be started gradually with an initial recommended dose of 2.5 mg daily.',
@@ -3281,6 +3283,7 @@ window.DS_REF_ING = window.DS_REF_ING || {
        src:'Hydrochlorothiazide 25 mg Tablets SmPC 4.2 (EFDA)', url:'https://www.efda.gov.et/wp-content/uploads/2024/03/Hydrochlorothiazide-25mg-Tablets_SALUTAS-PHARMA-GMBH.pdf'}
     ]},
   'amoxicillin+flucloxacillin':{
+    ranges:[[125,1000],[125,1000]],
     items:[
       {n:'أموكسيسيلين', d:'250 – 500 مجم كل 8 ساعات (أو 750 مجم – 1 جم كل 12 ساعة)',
        q:'250 mg to 500 mg every 8 hours or 750 mg to 1 g every 12 hours',
@@ -3296,6 +3299,24 @@ function dsRefIngHtml(row){
     if(ing.length<2) return null;
     const key=ing.map(function(x){return String(x).toLowerCase().trim();}).sort().join('+');
     const d=window.DS_REF_ING[key]; if(!d) return null;
+    // حارس التركيز: أي رقم في اسم الصنف لازم يقع في نطاق مادة من مواد التركيبة، وكل مادة لازم تلاقي رقمها
+    let nums=[]; try{
+      const t=String(row&&row.en||'');
+      const m=t.match(/(\d+(?:\.\d+)?)\s*(?:mg|mcg|µg|m\.?g)?\s*\/\s*(\d+(?:\.\d+)?)/i);
+      if(m){ nums=[parseFloat(m[1]),parseFloat(m[2])]; }
+    }catch(e){ nums=[]; }
+    let ok=false;
+    if(nums.length===2 && d.ranges && d.ranges.length){
+      const hit=(v)=>d.ranges.some(function(r){return v>=r[0]&&v<=r[1];});
+      const cover=(r)=>nums.some(function(v){return v>=r[0]&&v<=r[1];});
+      ok = nums.every(hit) && d.ranges.every(cover);
+    }
+    if(!ok){
+      return '<div class="ds-dose-big" style="font-size:17px;">التركيز مش في المرجع</div>'+
+        '<div style="display:flex;align-items:center;gap:8px;margin:6px 0 8px;"><span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">تحت المراجعة</span></div>'+
+        '<div class="empty-state">تركيز الصنف اللي في اسمه مش من التركيزات اللي المرجع بيغطيها — مفيش جرعة تتعرض للتركيبة دي. راجع النشرة.</div>'+
+        '<div class="ds-ref">المرجع بيغطي تركيزات محددة، ومفيش أي حساب بالتناسب.</div>';
+    }
     if(DS.mode==='adult'){
       const rows=d.items.map(function(x){
         const bad=!x.q||!x.url;
