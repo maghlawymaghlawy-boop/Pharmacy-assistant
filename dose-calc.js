@@ -3371,7 +3371,96 @@ function dsBudesonideNebHtml(row){
   }catch(e){ return ''; }
 }
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
+
+// ===== lamotrigine: جدول حسب الأدوية المصاحبة — SmPC Lamictal (emc, UK) =====
+window.DS_LAMOTRIGINE={
+  warn:'الجرعة بتتغير حسب الأدوية المصاحبة — راجع الجدول الصح قبل أي حساب.',
+  rows:[
+    {k:'مونوثيرابي (من غير فالبروات ولا محفّزات)',
+     q:'Monotherapy: 25 mg/day (once a day) | 50 mg/day (once a day) | 100-200 mg/day (once a day or two divided doses)'},
+    {k:'مع فالبروات (valproate)',
+     q:'Adjunctive therapy WITH valproate: 12.5 mg/day (given as 25 mg on alternate days) | 25 mg/day (once a day) | 100-200 mg/day (once a day or two divided doses). To achieve maintenance, doses may be increased by maximum of 25-50 mg every one to two weeks'},
+    {k:'من غير فالبروات ومع محفّزات (فينيتوين · كاربامازيبين · فينوباربيتون · بريميدون · ريفامبيسين · لوبينافير/ريتونافير)',
+     q:'Adjunctive therapy WITHOUT valproate and WITH inducers of lamotrigine glucuronidation: 50 mg/day (once a day) | 100 mg/day (two divided doses) | 200-400 mg/day (two divided doses)'}
+  ],
+  note:'الأسابيع 1+2 ← الأسابيع 3+4 ← جرعة الصيانة (بنفس الترتيب في كل صف). لأن فيه خطر طفح جلدي، الجرعة الابتدائية والزيادة مايتعدّاش. لو وقفت الدواء فترة، الرجوع ليه بيكون بجدول التصعيد من الأول.',
+  src:'SmPC — Lamictal 100 mg tablets، الجدول 1 (emc, UK)',
+  url:'https://www.medicines.org.uk/emc/product/4739/smpc'
+};
+function dsLamotrigineHtml(row){
+  try{
+    const a=String(row&&row.active||'').toLowerCase();
+    if(a.indexOf('+')>=0) return '';
+    if(!/(^|[^a-z])lamotrigine([^a-z]|$)/.test(a)) return '';
+    const fam=dsItemFamily(row);
+    if(fam!=='oral') return '';
+    const C=window.DS_LAMOTRIGINE;
+    const rows=C.rows.map(function(r){
+      const parts=r.q.split('|');
+      return `<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+        <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
+        <div class="dg-kv"><span>الأسابيع 1+2</span><b>${esc(parts[0]||'')}</b></div>
+        <div class="dg-kv"><span>الأسابيع 3+4</span><b>${esc(parts[1]||'')}</b></div>
+        <div class="dg-kv"><span>الصيانة</span><b>${esc(parts[2]||'')}</b></div>
+        <div class="ds-quote" style="margin-top:6px;">${esc(r.q)}</div>
+      </div>`;
+    }).join('');
+    return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
+      <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">الجرعة حسب الحالة</div>
+      ${rows}
+      <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
+      <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+  }catch(e){ return ''; }
+}
+
+
+// ===== moxifloxacin أقراص — SmPC (emc, UK) =====
+window.DS_MOXI={big:'400 مجم مرة واحدة يوميًا',age:'الكبار 18 سنة وأكبر — ممنوع تحت 18',
+ note:'قصور الكلى (حتى الغسيل) والقصور الكبدي الخفيف والمسنين: مفيش تعديل جرعة. مفيش بيانات كافية في ضعف الكبد الشديد.',
+ quote:'The recommended dose is one 400 mg film-coated tablet once daily.',src:'SmPC — Moxifloxacin 400 mg film-coated tablets (emc, UK)',url:'https://www.medicines.org.uk/emc/product/11701/smpc'};
+function dsMoxiHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])moxifloxacin([^a-z]|$)/.test(a)) return '';
+ if(dsItemFamily(row)!=='oral') return '';
+ const C=window.DS_MOXI;
+ return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div><div class="ds-dose-big">${esc(C.big)}</div>
+  <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div><div class="ds-hint">${esc(C.note)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+// ===== lactulose شراب — SmPC (emc, UK) =====
+window.DS_LACTULOSE={big:'بداية 15–45 مل يوميًا — والصيانة 15–30 مل يوميًا',age:'الكبار — والمسنين: مفيش توصيات خاصة',
+ note:'الجرعة بتتظبط على الاستجابة. ممكن تاخدها مرة واحدة أو مقسّمة 2–3 مرات. التأثير ممكن يتأخر 2–3 أيام.',
+ quote:'Adults 15-45 ml daily ... 15-30 ml daily',src:'SmPC — Laevolac lactulose solution (emc, UK)',url:'https://www.medicines.org.uk/emc/product/2796/smpc'};
+function dsLactuloseHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])lactulose([^a-z]|$)/.test(a)) return '';
+ const fam=dsItemFamily(row); if(fam!=='liquid' && fam!=='sachet') return '';
+ const C=window.DS_LACTULOSE;
+ return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div><div class="ds-dose-big">${esc(C.big)}</div>
+  <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div><div class="ds-hint">${esc(C.note)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+// ===== ketorolac أقراص — SmPC AEMPS إسبانيا =====
+window.DS_KETOROLAC={big:'10 مجم كل 4–6 ساعات — والسقف 40 مجم/يوم',age:'الكبار — والمسنين 65+: السقف أقل لو اتحقن قبل كده',
+ cap:'مدة العلاج ما تتعداش 7 أيام',note:'البداية لازم تكون في المستشفى. لو اتحقن قبل كده، مجموع الفموي والوريدي ما يتعداش 90 مجم/يوم للكبار و60 مجم للمسنين.',
+ quote:'La dosis oral recomendada de ketorolaco trometamol es de 1 comprimido (10 mg) cada 4 a 6 horas, de acuerdo con la intensidad del dolor, no debiendo sobrepasar los 4 comprimidos al día (40 mg/día).',
+ quote2:'La duración del tratamiento por vía oral no debe superar los 7 días.',
+ src:'Ficha Técnica — Ketorolaco Trometamol 10 mg comprimidos (AEMPS, إسبانيا)',url:'https://cima.aemps.es/cima/dochtml/ft/70105/FichaTecnica_70105.html'};
+function dsKetorolacHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])ketorolac([^a-z]|$)/.test(a)) return '';
+ if(dsItemFamily(row)!=='oral') return '';
+ const C=window.DS_KETOROLAC;
+ return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div><div class="ds-dose-big">${esc(C.big)}</div>
+  <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div><div class="dg-kv"><span>المدة</span><b>${esc(C.cap)}</b></div>
+  <div class="ds-hint">${esc(C.note)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-quote">${esc(C.quote2)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
