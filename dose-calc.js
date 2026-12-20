@@ -2428,6 +2428,72 @@ function dsGentHtml(row){
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
 }
 
+// ===== المركّبات: مفتاح المجموعة = نفس المواد + نفس تركيبة القوة من الاسم + نفس الشكل =====
+// كل مجموعة ليها مصدرها ونصها الحرفي. التجميع بيتم بالتركيبة بالظبط (50/1000 ≠ 50/850).
+function dsComboRatio(row){
+  const t=String(row&&row.en||'').toLowerCase();
+  const m=t.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+  return m? (m[1]+'/'+m[2]) : '';
+}
+function dsComboKey(row){
+  let ing=[]; try{ ing=dsIngredientList(row&&row.active)||[]; }catch(e){ ing=[]; }
+  if(ing.length<2) return '';
+  const ings=ing.map(function(s){ return String(s).toLowerCase().replace(/\s+/g,' ').trim(); }).sort().join('+');
+  const fam=(typeof dsFormFam==='function')? dsFormFam(row) : String(row&&row.form||'');
+  return ings+'|'+dsComboRatio(row)+'|'+fam;
+}
+window.DS_COMBO_GROUPS={
+  // ميتفورمين + فيلداجليبتين 50/1000 — Eucreas 50 mg/1000 mg (emc 11521)
+  'metformin hydrochloride+vildagliptin|50/1000|tab':{
+    src:'Eucreas 50 mg/1000 mg film-coated tablets (metformin + vildagliptin) — SmPC 4.2 (emc)',
+    url:'https://www.medicines.org.uk/emc/product/11521/smpc',
+    title:'قرص صبح وقرص مساءً',
+    lines:[
+      ['مش متحكم على الميتفورمين لوحده','فيلداجليبتين 50 مجم مرتين يوميًا + نفس جرعة الميتفورمين اللي بياخدها'],
+      ['جاي من فيلداجليبتين + ميتفورمين منفصلين','نفس الجرعة اللي كان عليها — قرص صبح وقرص مساء'],
+      ['مع سلفونيل يوريا','فيلداجليبتين 50 مجم مرتين + ميتفورمين زي ما هو · وممكن نقلل السلفونيل يوريا'],
+      ['مع إنسولين','فيلداجليبتين 50 مجم مرتين + ميتفورمين زي ما هو'],
+      ['كلى ضعيفة (GFR مل/دقيقة)','60–89: ميتفورمين لحد 3000 مجم/يوم · 45–59: 2000 والبداية نصها + فيلداجليبتين بحد أقصى 50 مجم/يوم · 30–44: 1000 · أقل من 30: ميتفورمين ممنوع']
+    ],
+    cap:'السقف: 100 مجم فيلداجليبتين/يوم · الميتفورمين حسب جرعة المريض وبحد أقصى 3000 مجم/يوم لو الكلى كويسة',
+    extra:'الجرعة بتتظبط على نظام المريض الحالي والاستجابة والتحمل · وظايفة الكلى تتقاس قبل البدء وبعدها مرة كل سنة على الأقل',
+    quote:'The dose of antihyperglycaemic therapy with Eucreas should be individualised on the basis of the patient\'s current regimen, effectiveness and tolerability while not exceeding the maximum recommended daily dose of 100 mg vildagliptin. Eucreas may be initiated at either the 50 mg/850 mg or 50 mg/1000 mg tablet strength twice daily, one tablet in the morning and the other in the evening.',
+    quote2:'For patients inadequately controlled at their maximal tolerated dose of metformin monotherapy: The starting dose of Eucreas should provide vildagliptin as 50 mg twice daily (100 mg total daily dose) plus the dose of metformin already being taken. For patients switching from co-administration of vildagliptin and metformin as separate tablets: Eucreas should be initiated at the dose of vildagliptin and metformin already being taken.',
+    quote3:'Renal impairment — GFR 60-89: Metformin maximum daily dose is 3000 mg; Vildagliptin no dose adjustment. GFR 45-59: Metformin maximum daily dose is 2000 mg, the starting dose is at most half of the maximum dose; Vildagliptin maximal daily dose is 50 mg. GFR 30-44: Metformin maximum daily dose is 1000 mg, the starting dose is at most half of the maximum dose. GFR <30: Metformin is contraindicated.',
+    kidQuote:'Paediatric population: Eucreas is not recommended for use in children and adolescents (< 18 years). The safety and efficacy of Eucreas in children and adolescents (< 18 years) have not been established. No data are available.'
+  }
+};
+function dsComboGroupHtml(row){
+  const key=dsComboKey(row);
+  if(!key) return null;
+  const d=window.DS_COMBO_GROUPS[key];
+  if(!d) return null;
+  const isChild=(DS.mode!=='adult');
+  const am=isChild?((typeof dsAgeMonths==='function')?dsAgeMonths():null):null;
+  if(isChild){
+    return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
+      '<div class="empty-state">مش موصى بيه للأطفال أقل من 18 سنة</div>'+
+      '<div class="ds-ref">منتج مركّب — الجرعة للكبار بس في المصدر.</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>';
+  }
+  const rows=d.lines.map(function(x){
+    return '<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #dfe6e2;">'+
+      '<div style="flex:0 0 40%;font-size:13px;color:#3d5a4c;font-weight:600;">'+esc(x[0])+'</div>'+
+      '<div style="flex:1;font-size:14.5px;font-weight:700;color:#0d6b45;" dir="auto">'+esc(x[1])+'</div></div>';
+  }).join('');
+  return '<div class="ds-dose-big" style="font-size:18px;margin-bottom:2px;">'+esc(d.title)+'</div>'+
+    '<div style="margin-top:4px;">'+rows+'</div>'+
+    '<div class="dg-kv" style="margin-top:8px;"><span>أقصى جرعة</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">منتج مركّب — تركيبة ثابتة (ميتفورمين + فيلداجليبتين).</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الكبار · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote2)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote3)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
 function dsResultHtml(row, who){ const _h=dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsFormFix(_h, row); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsItemFamily(row){
@@ -2511,6 +2577,8 @@ function dsResultHtmlRaw(row, who){
   if(dsIsNonDrug(row)) return dsNonDrugHtml(row);
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
+  // المركّبات — مجموعة واحدة لكل تركيبة بالظبط
+  try{ const _cg=dsComboGroupHtml(row); if(_cg) return _cg; }catch(e){}
   // جنتاميسين حقن — SmPC 4.2 (emc)
   try{ const _gn=dsGentHtml(row); if(_gn) return _gn; }catch(e){}
   // ديكلوفيناك بوتاسيوم فموي — SmPC 4.2 (emc)
