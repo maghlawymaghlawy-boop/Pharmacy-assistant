@@ -1209,7 +1209,7 @@ function dsUnitHtml(row, B){
   const other=(DS.mode==='adult')? B.unit.child : B.unit.adult;
   return `<div class="ds-dose-big" style="font-size:17px;">الجرعة — ${esc(B.en||row.active||'')}</div>
     <div class="dg-kv"><span>الفئة</span><b>${esc(c.age||'')}</b></div>
-    <div class="ds-quote" style="margin-top:8px;font-size:14px;font-weight:700;">${esc(c.text)}</div>
+    <div class="ds-hint" style="margin-top:8px;font-weight:700;">ملخص عربي: ${esc(c.text)}</div>
     ${other? `<div class="ds-ref">الفئة التانية (${esc(other.age)}): ${esc(other.text)} — بدّل التبويب فوق.</div>`:''}
     <div class="ds-src" style="margin-top:8px;">الجرعة منقولة حرفيًا من ${esc(c.src||'')} · <a href="${c.url||'#'}" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>
     <div class="ds-quote">${esc(c.quote||'')}</div>
@@ -4513,7 +4513,7 @@ function dsResultHtmlRaw(row, who){
       }
       const _u=_e.url||'';
       return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${_m==='adult'?'الكبار':'الأطفال'} — ${esc(row.activeRaw||row.active||'')}</div>
-        <div class="ds-quote" style="margin-top:6px;font-weight:700;">${esc(_e.text)}</div>
+        <div class="ds-hint" style="margin-top:6px;font-weight:700;">ملخص عربي: ${esc(_e.text)}</div>
         ${_e.max? `<div class="dg-kv"><span>أقصى جرعة</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(_e.max)}</b></div>`:''}
         <div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ${esc(_e.src||'')}${_u? ' · <a href="'+_u+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a>':''}</div>
         <div class="ds-quote">${esc(_e.quote||'')}</div>
