@@ -4503,6 +4503,8 @@ function dsQuoteFamClash(row, h){
 // فرق القوة: جرعة المرجع أعلى بكتير من قوة الصنف (مثال فوليك 400 ميكروجرام والمصدر 5 مجم)
 function dsStrengthGapNote(row, h){
   try{
+    const fam=dsFamOf(row);
+    if(fam!=='oral') return '';
     const st=String((row&&(row.strength||row.st))||'').toLowerCase();
     const m=st.match(/(\d+(?:[.,]\d+)?)\s*(mcg|\u00b5g|ميكروجرام|mg|مجم)/);
     if(!m) return '';
@@ -4512,12 +4514,12 @@ function dsStrengthGapNote(row, h){
     const itemMg=v*unitMg;
     if(!itemMg) return '';
     const txt=String(h).replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+    // أول جرعة مفردة مرتبطة بتكرار — مش مجموع اليوم
     const re=/(\d+(?:[.,]\d+)?)\s*(mg|مجم)\b/gi; let d, best=0;
     while((d=re.exec(txt))){
       const after=txt.slice(d.index+d[0].length, d.index+d[0].length+30);
       if(!/(once|twice|daily|every|per day|a day|q\s?\d|يوم|كل|جرعة)/i.test(after)) continue;
-      const val=parseFloat(String(d[1]).replace(',','.'));
-      if(val>best) best=val;
+      best=parseFloat(String(d[1]).replace(',','.')); break;
     }
     if(!best) return '';
     const ratio=best/itemMg;
