@@ -4123,7 +4123,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5639,7 +5639,7 @@ function dsSolifenacinHtml(row){try{
  if(liq){
   return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">سوليفيناسين معلق فموي (كبار) — فرط نشاط المثانة (تبول متكرر وإلحاح)</div>
   <div class="ds-dose-big">5 مل مرة واحدة في اليوم — ولو محتاج تزيد لـ10 مل</div>
-  <div class="ds-dose-sub">5 مل = 5 مجم · 10 مل = 10 مجم (محسوب من تركيز 1 مجم/مل) · ${esc(cap)}</div>
+  <div class="ds-dose-sub">5 مل = 5 مجم · 10 مل = 10 مجم — التحويل محسوب من تركيز 1 مجم/مل المعلن على العلبة، والمرجع أقراص فيسيكير · ${esc(cap)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
   <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
   <div class="ds-hint" style="margin-top:6px;">${esc('المرجع فوق لأقراص فيسيكير — جرعة المادة بالمجم هي هي، والتحويل لمل محسوب من تركيز المستحضر المكتوب على العلبة. بيسبب جفاف بق وإمساك وزغللة — ولو حصلت زغللة ماتسوقش. مش للأطفال.')}</div>`;
@@ -5650,6 +5650,29 @@ function dsSolifenacinHtml(row){try{
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
  <div class="ds-hint" style="margin-top:6px;">${esc('بيتبلع كامل بكوباية مياه، مع الأكل أو من غيره. مش للأطفال. بيسبب جفاف بق وإمساك وزغللة — ولو حصلت زغللة ماتسوقش.')}</div>`;
+}catch(e){ return ''; }}
+
+window.DS_VER={
+ q:'Hypertension: One tablet of Securon SR daily. For patients new to verapamil therapy, the physician should consider halving the initial dose to 120mg (one tablet Half Securon SR). Most patients respond to 240mg daily (one tablet Securon SR) given as a single dose. If control is not achieved after a period of at least one week, the dosage may be increased to a maximum of two Securon SR tablets daily (one in the morning and one in the evening at an interval of about twelve hours). … Angina pectoris: One tablet of Securon SR twice daily. … Secondary prevention of reinfarction after an acute myocardial infarction … : Treatment is to be started at least one week after an acute myocardial infarction. 360mg/day in divided doses, to be taken either as one Half Securon SR (120mg) tablet three times daily, or as one Securon SR (240mg) tablet in the morning and one Half Securon SR (120mg) tablet in the evening, on a daily basis.',
+ src:'SmPC — Securon SR 240 mg modified-release tablets (verapamil hydrochloride) — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/6243/smpc'};
+function dsVerapamilSrHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])verapamil([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ const sr=/(^|[^a-z])(sr|s\.r|retard|mr|m\.r|prolonged|ext|extended|modified)([^a-z]|$)/.test(all);
+ if(!sr) return '';
+ if(/amp|vial|أمبول|فيال|حقن|i\.v|iv /.test(all)) return '';
+ if(!/tab|cap|قرص|كبسولة|كبسول/.test(all)) return '';
+ const C=window.DS_VER;
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">فيراباميل ممتد المفعول (كبار) — الضغط العالي والذبحة الصدرية</div>
+ <div class="ds-dose-big">الجرعة حسب الاستطباب — 240 مجم مرة واحدة أو مرتين في اليوم (شوف الصفوف تحت)</div>
+ <div class="ds-dose-sub">الضغط العالي: 240 مجم مرة واحدة في اليوم — ولو مش متظبط بعد أسبوع على الأقل توصل 480 مجم على جرعتين<br>الذبحة الصدرية: 240 مجم مرتين في اليوم<br>بعد جلطة القلب (وقاية ثانوية، بعد أسبوع على الأقل): 360 مجم في اليوم مقسمة<br>المريض الجديد على فيراباميل: ممكن يبدأ بـ120 مجم في اليوم</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+ <div class="ds-hint" style="margin-top:6px;">${esc('القرص بيتاخد بكوباية مياه كافية، مع الأكل أو بعده بشوية — وممنوع يمضغ أو يتشفط. القرص ممكن يتقسم نصين من غير ما يتأثر مفعوله الممتد.')}</div>`;
 }catch(e){ return ''; }}
 
 window.DS_PIRA={
