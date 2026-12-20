@@ -4887,12 +4887,27 @@ function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[
   }catch(e){}
   return c; }
 
-// ===== باراسيتامول لبوس 125 مجم (أطفال 1–5 سنين) =====
+// ===== باراسيتامول لبوس — كارت لكل تركيز بمصدره =====
 window.DS_PARA_SUPP={
- q:'Children aged 1 to 5 years: 1 to 3 years: 1 suppository every 4 to 6 hours. 4 to 5 years: 1-2 suppositories every 4 to 6 hours. These doses may be repeated up to a maximum of 4 times in 24 hours. The dose should not be repeated more frequently than every 4 hours.',
- q2:'Only whole suppositories should be administered – do not break the suppository before administration.',
- src:'SmPC — Paraserts 125 mg Suppositories — emc, UK (مرجع دولي)',
- url:'https://www.medicines.org.uk/emc/product/8079/smpc'};
+ '125':{title:'باراسيتامول لبوس 125 مجم — خافض حرارة ومسكن (أطفال 1–5 سنين)',
+  big:'لبوسة واحدة كل 4–6 ساعات',
+  sub:'من 4 لـ5 سنين: لبوسة أو لبوسيتين كل 4–6 ساعات · أقصى 4 مرات في 24 ساعة · ممنوع تفكيك اللبوسة · مش أكتر من 3 أيام من غير استشارة · ماتجمعش مع أي حاجة تانية فيها باراسيتامول',
+  q:'Children aged 1 to 5 years: 1 to 3 years: 1 suppository every 4 to 6 hours. 4 to 5 years: 1-2 suppositories every 4 to 6 hours. These doses may be repeated up to a maximum of 4 times in 24 hours. The dose should not be repeated more frequently than every 4 hours.',
+  q2:'Only whole suppositories should be administered – do not break the suppository before administration.',
+  src:'SmPC — Paraserts 125 mg Suppositories — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/8079/smpc'},
+ '300':{title:'باراسيتامول لبوس 300 مجم — خافض حرارة ومسكن (أطفال 4–9 سنين)',
+  big:'لبوسة واحدة (300 مجم) كل 6 ساعات',
+  sub:'من 15 لـ24 كجم (حوالي 4–9 سنين) · أقصى 4 لبوسات في 24 ساعة · ممنوع تفكيك اللبوسة · ممنوع أكتر من 3 أيام من غير استشارة · ماتجمعش مع أي حاجة تانية فيها باراسيتامول',
+  q:'In children, it is imperative to respect the dosages defined according to the child\'s weight and therefore to choose an appropriate presentation. The recommended daily dose of paracetamol is approximately 60 mg/kg/day, divided into 4 doses, or approximately 15 mg/kg every 6 hours. Due to the risk of local toxicity, the administration of a suppository is not recommended more than 4 times per day.',
+  q2:'| 15kg - 24kg (4 to years old) | 300 mg (1 suppository) | 6 hours |',
+  src:'SmPC — Efferalgan 300 mg suppository — Rwanda FDA (مرجع دولي)',url:'https://rwandafda.gov.rw/wp-content/uploads/2024/10/Efferalgan_300_Suppository_Paracetamol_300_mg_SmPC.pdf'},
+ '500':{title:'باراسيتامول لبوس 500 مجم — خافض حرارة ومسكن (كبار ومن 10 سنين)',
+  big:'لبوسة أو لبوسيتين كل 4–6 ساعات',
+  sub:'من 10 لـ12 سنة (30–40 كجم): لبوسة واحدة كل 4–6 ساعات وأقصى 4 لبوسات في 24 ساعة · من 12 سنة وأكثر والكبار: أقصى 8 لبوسات في 24 ساعة · ممنوع تفكيك اللبوسة · مش أكتر من 3 أيام من غير استشارة',
+  q:'Children 10 years – 12 years (30 – 40 kg): 1 suppository every 4 to 6 hours up to a maximum of 4 suppositories in 24 hours. Adults + Children 12 years and over: 1 -2 suppositories every 4 to 6 hours up to a maximum of 8 suppositories in 24 hours.',
+  q2:'Only whole suppositories should be administered – do not break the suppository before administration.',
+  src:'SmPC — Paracetamol 500 mg Suppositories — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/8076/smpc'}
+};
 function dsParaSuppHtml(row){
  try{
   const a=String(row&&row.active||'').toLowerCase().trim();
@@ -4903,19 +4918,18 @@ function dsParaSuppHtml(row){
   if(!/لبوس|تحاميل|suppositor/i.test(nm)) return '';
   const st=String(row&&row.strength||'')+' '+String(row&&row.en||'');
   const m=st.match(/(\d{2,3})\s*(?:mg|مجم)/i);
-  const mg=m?parseFloat(m[1]):0;
-  if(mg!==125) return '';
-  const C=window.DS_PARA_SUPP;
-  return `<!--DSF--><div class="ds-dose-big" style="font-size:17px;">باراسيتامول لبوس 125 مجم — خافض حرارة ومسكن (أطفال 1–5 سنين)</div>
-  <div class="ds-dose-big">لبوسة واحدة كل 4–6 ساعات</div>
-  <div class="ds-dose-sub">من 4 لـ5 سنين: لبوسة أو لبوسيتين كل 4–6 ساعات · أقصى 4 مرات في 24 ساعة · ممنوع تفكيك اللبوسة · مش أكتر من 3 أيام من غير استشارة · ماتجمعش مع أي حاجة تانية فيها باراسيتامول</div>
-  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
-  <div class="ds-quote">${esc(C.q2)}</div>
-  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
-  <div class="ds-hint" style="margin-top:6px;">${esc('الكارت ده للبوس 125 مجم بس (1–5 سنين). لبوس بتركيز تاني أو لعمر أكبر ليه جداول تانية — راجع النشرة.')}</div>`;
+  const mg=m?String(parseFloat(m[1])):'' ;
+  const D=(mg&&window.DS_PARA_SUPP[mg])?window.DS_PARA_SUPP[mg]:null;
+  if(!D) return '';
+  return `<!--DSF--><div class="ds-dose-big" style="font-size:17px;">${esc(D.title)}</div>
+  <div class="ds-dose-big">${esc(D.big)}</div>
+  <div class="ds-dose-sub">${esc(D.sub)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(D.q)}</div>
+  ${D.q2?`<div class="ds-quote">${esc(D.q2)}</div>`:''}
+  <div class="ds-src">${esc(D.src)} · <a href="${esc(D.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('الكارت ده للبوس باراسيتامول بتركيز '+mg+' مجم بس. أي تركيز تاني ليه جدول تاني — راجع النشرة.')}</div>`;
  }catch(e){ return ''; }
 }
-
 // ===== بريجابالين (كبسولات / محلول فموي) — كارت ألم الأعصاب للكبار =====
 window.DS_PREGAB={
  q:'Pregabalin treatment can be started at a dose of 150 mg per day given as two or three divided doses. Based on individual patient response and tolerability, the dose may be increased to 300 mg per day after an interval of 3 to 7 days, and if needed, to a maximum dose of 600 mg per day after an additional 7-day interval.',
