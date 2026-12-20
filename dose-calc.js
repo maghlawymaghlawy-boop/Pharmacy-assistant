@@ -4068,7 +4068,7 @@ function dsParaErHtml(row){try{
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
  if(!/665|650|joint|ext|prolong|retard|modified|\bmr\b|\ber\b|\bsr\b|s\.r|x\.r/i.test(nm)) return '';
  const C=window.DS_PARA_ER;
- const sm=String(row&&row.strength||'').match(/(\d{3,4})(?:\s*(?:mg|مجم))?/i);
+ const sm=nm.match(/\b(500|650|665|1000)\s*(?:mg|مجم)/i)||String(row&&row.strength||'').match(/(\d{3,4})/);
  const st=sm?parseInt(sm[1],10):665;
  const tot=6*st;
  const bigTxt='قرصين 3 مرات يوميًا، بفاصل 6 ساعات على الأقل — أقصى 6 أقراص ('+tot+' مجم) في 24 ساعة';
@@ -4077,6 +4077,7 @@ function dsParaErHtml(row){try{
   <div class="ds-dose-big" style="font-size:17px;">${esc(bigTxt)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
+  <div class="ds-hint" style="margin-top:4px;">إجمالي المجم محسوب من تركيز الصنف ده (${esc(String(st))} مجم × 6 أقراص)، مش منقول من نشرة تركيز تاني.</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 // ===== ibuprofen ريتارد 800 — SmPC Brufen Retard (emc, UK) =====
