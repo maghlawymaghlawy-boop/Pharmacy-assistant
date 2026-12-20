@@ -2892,6 +2892,22 @@ window.DS_PAIR_CACHE=window.DS_PAIR_CACHE||{};
   };
   add('amlodipine+hydrochlorothiazide+valsartan|tab', EXFORGEHCT);
 
+  var FEMODENE={
+    ratios:{'0.03/0.075':1,'0.075/0.03':1,'20/75':1,'30/75':1},
+    title:'قرص واحد يوميًا لمدة 21 يوم',
+    lines:[['الاستطباب','منع الحمل (هرموني مركّب)'],
+           ['الجرعة','قرص واحد يوميًا 21 يوم، وبعدها 7 أيام راحة']],
+    cap:'قرص واحد بس في اليوم — مفيش جرعة أكبر',
+    extra:'أول شريط يبدأ في أول يوم الدورة · الشريط اللي بعده بعد 7 أيام راحة وعلى نفس يوم الأسبوع · قرص متأخر أقل من 12 ساعة: خده فورًا والحماية مستمرة · أكتر من 12 ساعة: محتاج وسيلة إضافية 7 أيام',
+    ref:'منتج مركّب — تركيبة ثابتة (إيثينيل إستراديول + جيستودين).',
+    src:'Femodene (emc 1123)',
+    url:'https://www.medicines.org.uk/emc/product/1123/smpc',
+    quote:'First treatment cycle: 1 tablet daily for 21 days, starting on the first day of the menstrual cycle.',
+    quote2:'Subsequent cycles: Tablet taking from the next pack of Femodene is continued after a 7-day interval, beginning on the same day of the week as the first pack.',
+    quote3:'A single delayed tablet should be taken as soon as possible, and if this can be done within 12 hours of the correct time, contraceptive protection is maintained.'
+  };
+  add('ethinyl estradiol+gestodene|tab', FEMODENE);
+
   add('hydrochlorothiazide+valsartan|tab', CODIOVAN);
   add('hydrochlorothiazide+valsartan|caps', CODIOVAN);
 })();
