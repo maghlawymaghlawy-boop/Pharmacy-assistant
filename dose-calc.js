@@ -4809,14 +4809,44 @@ function dsOralFormGate(row, html){
   }catch(e){ return html; }
 }
 const _dsResultHtmlCore=dsResultHtml;
+window.DS_DUP=null;
+function dsDupKeyOf(en,form,strength){
+  const n=v=>String(v==null?'':v).toLowerCase().replace(/\s+/g,' ').trim();
+  return n(en)+'|'+n(form)+'|'+n(strength);
+}
+function dsDupMap(){
+  if(window.DS_DUP) return window.DS_DUP;
+  const out={unify:new Map(),conflict:new Set(),keys:0};
+  try{
+    const rows=(window.DRUGS_DATA&&window.DRUGS_DATA.rows||[]).concat(window.DRUGS_EXTRA||[]);
+    const m=new Map();
+    for(let i=0;i<rows.length;i++){const r=rows[i]; if(!r) continue;
+      const key=dsDupKeyOf(r[0],r[4],r[5]);
+      const act=String(r[3]==null?'':r[3]).toLowerCase().replace(/\s+/g,' ').trim();
+      let e=m.get(key); if(!e){e={n:0,acts:new Set()}; m.set(key,e);}
+      e.n++; if(act) e.acts.add(act);
+    }
+    for(const [key,e] of m){ if(e.n<2) continue; out.keys++;
+      if(e.acts.size===1) out.unify.set(key,[...e.acts][0]);
+      else if(e.acts.size>1) out.conflict.add(key);
+    }
+  }catch(e){}
+  window.DS_DUP=out; return out;
+}
 function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[k]=row[k];
   c.activeRaw=String(row.active==null?'':row.active);
   c.active=String(row.active==null?'':row.active).toLowerCase().replace(/\s+/g,' ').trim();
   c.en=String(row.en==null?'':row.en).replace(/\s+/g,' ').trim();
   c.form=String(row.form==null?'':row.form).replace(/\s+/g,' ').trim();
   c.strength=String(row.strength==null?'':row.strength).replace(/\s+/g,' ').trim();
+  try{ const D=dsDupMap(); const key=dsDupKeyOf(c.en,c.form,c.strength);
+    if(D.conflict.has(key)) c.__dupConflict=true;
+    else if(D.unify.has(key)) c.active=D.unify.get(key);
+  }catch(e){}
   return c; }
-dsResultHtml=function(row,who){ const r=dsNormRow(row); return dsOralFormGate(r,_dsResultHtmlCore(r,who)); };
+dsResultHtml=function(row,who){ const r=dsNormRow(row);
+  if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
+  return dsOralFormGate(r,_dsResultHtmlCore(r,who)); };
 
 // ===== سالبوتامول — كارت مربوط بالشكل (SmPC: Evohaler 850 · Respirator 852 · Syrup 854 · Tablets BP) =====
 window.DS_SALB={
