@@ -4860,13 +4860,51 @@ function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[
     else if(D.unify.has(key)) c.active=D.unify.get(key);
   }catch(e){}
   return c; }
-dsResultHtml=function(row,who){ const r=dsNormRow(row);
+function dsFormFromName(r){ try{
+ const s=(String(r&&r.en||'')+' '+String(r&&r.ar||'')).toLowerCase();
+ if(!s.trim()) return '';
+ const T=[
+  [/(^|[^a-z])(eye|ear)[^a-z]{0,3}(oint|ointment)|ophth[a-z]*[^a-z]{0,3}oint|مرهم\s*(لل)?عين|مرهم عين/,'مرهم'],
+  [/(^|[^a-z])(eye|ear)[^a-z]{0,3}(drop|drops|dps)|ophthiole|ophthalmic|قطرة\s*(لل)?عين|قطرة للعين|نقط عين|قطرة عين/,'نقط'],
+  [/(^|[^a-z])supp(ositor(y|ies))?(^|[^a-z])|(^|[\s\-])لبوس([\s\-]|$)/,'لبوس'],
+  [/(^|[^a-z])syrup|sirup|(^|[\s\-])شراب([\s\-]|$)|(^|[^a-z])syr\./,'شراب'],
+  [/(^|[^a-z])susp(ension)?(^|[^a-z])|معلق|ساسبنسن/,'معلق'],
+  [/(^|[^a-z])(drop|drops|dps)(^|[^a-z])|(^|[\s\-])نقط([\s\-]|$)|(^|[\s\-])قطرة([\s\-]|$)/,'نقط'],
+  [/(^|[^a-z])cream|(^|[\s\-])كريم([\s\-]|$)|(^|[^a-z])cr\.(^|[^a-z])/,'كريم'],
+  [/(^|[^a-z])ointment|(^|[^a-z])oint\.?(^|[^a-z])|(^|[\s\-])مرهم([\s\-]|$)/,'مرهم'],
+  [/(^|[^a-z])gel(^|[^a-z])|(^|[\s\-])جل([\s\-]|$)/,'جل'],
+  [/(^|[^a-z])sachet|sachets|أكياس|اكياس|ساشيه|(^|[^a-z])saq/,'أكياس'],
+  [/(^|[^a-z])(amp|ampoule|ampoules|ampoul|nebule|nebules)(^|[^a-z])|(^|[\s\-])(أمبول|امبول)/,'أمبولات'],
+  [/(^|[^a-z])vial|(^|[\s\-])فيال([\s\-]|$)/,'فيال'],
+  [/(^|[^a-z])(tab|tabs|tablet|tablets|caplet|caplets)(^|[^a-z])|f\.c\.|(^|[\s\-])(قرص|أقراص|اقراص)([\s\-]|$)/,'أقراص'],
+  [/(^|[^a-z])(cap|caps|capsule|capsules)(^|[^a-z])|(^|[\s\-])كبسول(ات)?([\s\-]|$)/,'كبسولات'],
+  [/(^|[^a-z])(inhaler|evohaler|rotacap|turbuhaler|diskus)(^|[^a-z])|بخة استنشاق/,'بخاخ استنشاق'],
+  [/(^|[^a-z])spray|بخاخ/,'بخاخ'],
+  [/(^|[^a-z])lotion|لوشن/,'لوشن'],
+  [/(^|[^a-z])shampoo|شامبو/,'شامبو'],
+  [/(^|[^a-z])soap|صابون/,'صابون'],
+  [/(^|[^a-z])patch|لاصق/,'لاصق'],
+  [/(^|[^a-z])effervescent|فوار/,'فوار'],
+  [/(^|[^a-z])powder|بودرة|مسحوق/,'بودرة'],
+  [/(^|[^a-z])solution|محلول/,'محلول']
+ ];
+ for(const [re,f] of T){ if(re.test(s)) return f; }
+ return '';
+}catch(e){ return ''; }}
+
+dsResultHtml=function(row,who){ let r=dsNormRow(row);
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
+  const formBlank=!String((row&&row.form)||'').trim();
+  if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
   let h=dsOralFormGate(r,_dsResultHtmlCore(r,who));
   try{ const H=String(h||'');
-   if(h && /ds-dose-big|ds-quote/.test(H) && !String(r&&r.form||'').trim() && H.indexOf('الشكل الصيدلي مش مسجل')<0){
-    h='<div class="ds-hint" style="color:#8a6d3b;">الشكل الصيدلي مش مسجل في الكتالوج — راجع العلبة قبل ما تعتمد الجرعة.</div>'+h;
-  } }catch(e){}
+   if(h && formBlank && !r.__formName && /ds-dose-big|ds-quote/.test(H)){
+    const plainTxt=H.replace(/<[^>]+>/g,' ');
+    if(plainTxt.indexOf('تحت المراجعة')<0 && plainTxt.indexOf('مش مستحضر دوائي')<0 && plainTxt.indexOf('مفيش مادة فعالة')<0){
+     h='<div class="ds-hint" style="color:#8a6d3b;font-weight:700;">الشكل الصيدلي مش مسجل في الكتالوج — مفيش رقم جرعة معروض، راجع العلبة أو سجّل الشكل.</div>';
+    }
+   }
+  }catch(e){}
   return h; };
 
 // ===== سالبوتامول — كارت مربوط بالشكل (SmPC: Evohaler 850 · Respirator 852 · Syrup 854 · Tablets BP) =====
