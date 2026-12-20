@@ -394,7 +394,7 @@ function dsRender(){
     </div>
     ${row? `
     <div class="card" style="margin-bottom:12px;">
-      <p class="section-title" style="margin-bottom:6px;">${esc(row.en)} <span class="dg-sub">${esc(row.activeRaw||row.active||'المادة الفعالة غير محددة')}</span></p>
+      <p class="section-title" style="margin-bottom:6px;">${esc(row.en)} <span class="dg-sub">${esc(dsActiveDisplay(row)||'المادة الفعالة غير محددة')}</span></p>
       <div class="ds-seg">
         <button type="button" data-mode="child" class="${DS.mode==='child'?'on':''}">طفل</button>
         <button type="button" data-mode="adult" class="${DS.mode==='adult'?'on':''}">كبير</button>
@@ -4832,6 +4832,14 @@ function dsDupMap(){
     }
   }catch(e){}
   window.DS_DUP=out; return out;
+}
+
+function dsActiveDisplay(row){
+  try{ if(!row) return '';
+    const D=dsDupMap(); const key=dsDupKeyOf(row.en,row.form,row.strength);
+    if(D.unify.has(key)) return D.unify.get(key);
+  }catch(e){}
+  return String(row.activeRaw||row.active||'');
 }
 function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[k]=row[k];
   c.activeRaw=String(row.active==null?'':row.active);
