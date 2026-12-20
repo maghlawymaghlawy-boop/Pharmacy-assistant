@@ -4127,7 +4127,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -6211,3 +6211,33 @@ function dsChildRdaHtml(row){
   }catch(e){ return true; }
  };
 })();
+
+window.DS_MICV={
+ 400:{q:'Dans la majorité des cas, la durée du traitement est de 3 jours : introduire profondément dans le vagin 1 capsule le soir au coucher, de préférence en position allongée. En cas de candidose récidivante ou rebelle supposant des facteurs favorisants, le traitement peut être prolongé pendant 6 jours.',src:'RCP — GYNO-DAKTARIN 400 mg, capsule molle vaginale — ANSM, France (مرجع دولي، بالفرنسي)',url:'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0320406.htm'},
+ 200:{q:'Miconazole Nitrate Vaginal Suppositories USP, 200 mg: One suppository (miconazole nitrate, 200 mg) is inserted intravaginally once daily at bedtime for three consecutive days.',src:"Physician's insert — Miconazole Nitrate Vaginal Suppositories USP 200 mg (Actavis) — DailyMed, US (مرجع دولي)",url:'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=aa9e250b-f317-42cb-b8d2-e85de56f4ef7'},
+ 100:{q:'Adult females: One pessary inserted deeply into the vagina. This is best done in the reclining position. Repeat this procedure before retiring once nightly for 14 days or two pessaries inserted nightly for 7 days.',src:'SmPC — Gyno-Daktarin 100 mg Pessaries — HPRA, Ireland (مرجع دولي)',url:'https://assets.hpra.ie/products/Human/20782/LicenseSPC_PA0748-020-003_31032011160037.pdf'}
+};
+function dsMiconazoleVagHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])miconazole([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form).toLowerCase();
+ if(!/لبوس|تحاميل|ovule|pessar|supp|vaginal|مهبل/.test(all)) return '';
+ if(/كريم|cream|جل\b|\bgel\b|oral|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن/.test(all)) return '';
+ const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
+ const C=(Math.abs(mg-400)<1e-9)?window.DS_MICV[400]:(Math.abs(mg-200)<1e-9)?window.DS_MICV[200]:(Math.abs(mg-100)<1e-9)?window.DS_MICV[100]:null;
+ if(!C) return '';
+ const big=(Math.abs(mg-400)<1e-9)?'لبوسة واحدة 400 مجم في المهبل قبل النوم — 3 أيام في الغالب'
+  :(Math.abs(mg-200)<1e-9)?'لبوسة واحدة 200 مجم في المهبل قبل النوم — 3 أيام متتالية'
+  :'لبوسة واحدة 100 مجم في المهبل قبل النوم — 14 يوم، أو لبوسة 200 مجم (لبوستين من العلبة دي) في الليلة لمدة 7 أيام';
+ const sub=(Math.abs(mg-400)<1e-9)?'في الحالات المتكررة أو العنيدة ممكن العلاج يتمدد لـ6 أيام<br>العلبة 3 لبوسات — يعني كورس 3 أيام'
+  :(Math.abs(mg-200)<1e-9)?'العلبة المصرية 6 لبوسات — الكورس 3 أيام، والـ3 الباقيين حسب تعليمات الطبيب<br>قبل أي كورس تاني يتأكد التشخيص تاني'
+  :'الكورس الأطول (14 يوم) هو الأكثر استخدامًا في مصر<br>العلبة 7 لبوسات — يعني نص الكورس الطويل';
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميكونازول لبوس مهبلي ${mg} مجم — التهاب فطري مهبلي (كانديدا)</div>
+ <div class="ds-dose-big">${esc(big)}</div>
+ <div class="ds-dose-sub">${sub}<br>يُدخل بعمق في المهبل وانتِ مستلقية — وأفضل وقت قبل النوم<br>كمّلي الكورس حتى لو الأعراض (حكة وإفرازات) اختفت أو الدورة الشهرية بدأت<br>ممنوع مع الواقي الذكري أو الحاجز المهبلي من اللاتكس أثناء العلاج — بيقلل فاعليتهم<br>غسلي إيديكي قبل وبعد الاستخدام · مش للفم ولا للبلع</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){ return ''; }}
