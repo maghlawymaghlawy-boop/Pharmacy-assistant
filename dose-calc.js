@@ -4115,7 +4115,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -4964,4 +4964,44 @@ function dsTramadolHtml(row){try{
   <div class="ds-quote" style="margin-top:8px;">${esc(K.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(K.hint)}</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(K.src)} · <a href="${esc(K.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){ return ''; }}
+
+// ===== زنك (زنك عنصري) — SmPC Zinc Sulfate 20 mg (EFDA) · Solvazinc 45 mg (emc) · سقف ODS =====
+window.DS_ZINC={
+ ped:{big:'أقل من 6 شهور: 10 مجم زنك عنصري يوميًا لمدة 10–14 يوم · فوق 6 شهور: 20 مجم زنك عنصري يوميًا لمدة 10–14 يوم',
+  quote:'Acute Diarrhoea : For children below 6 months : 10mg elemental Zinc daily for 10-14 days. For children above 6 months : 20mg elemental Zinc daily for 10-14 days.',
+  hint:'الجرعة دي للإسهال الحاد عند الأطفال. القرص بيتفك في معلقة مع 5 مل مية أو لبن، ويتاخد بين الوجبات (ولو عمل اضطراب في المعدة ياخده مع الأكل).',
+  src:'SmPC — Zinc Sulfate Tablets USP 20 mg (PED-ZINC، Shelys) — EFDA (إثيوبيا)، مرجع دولي بلغته الأصلية',url:'https://www.efda.gov.et/wp-content/uploads/2024/02/Zinc-Sulfate-Tablets-USP-20mg_PED-ZINC_SHELYS-PHARMACEUTICALS-LTD.pdf'},
+ eff:{big:'قرص فوار في كوب مية، مرة لثلاث مرات يوميًا بعد الأكل — الكبار والأطفال فوق 30 كجم: قرص · 10–30 كجم: نص قرص · أقل من 10 كجم: نص قرص مرة واحدة يوميًا',
+  quote:'Adults: One tablet, dissolved in water, once to three times daily after meals. Children: More than 30kg: One tablet, dissolved in water, once to three times daily after meals. 10-30kg: ½ tablet, dissolved in water, once to three times daily after meals. Less than 10kg: ½ tablet, dissolved in water, once daily after meals.',
+  hint:'القرص بيتحل في مية قبل الشرب.',
+  src:'SmPC — Solvazinc 45 mg Effervescent Tablets (zinc sulfate) — emc, UK',url:'https://www.medicines.org.uk/emc/product/4930/smpc'},
+ cap:'Doses of 50 mg of zinc or more over a period of weeks can inhibit copper absorption, reduce immune function, and lower high-density lipoprotein cholesterol levels; however, it is unlikely that a person would obtain this much zinc from food alone. The Tolerable Upper Intake Level for zinc is 40 mg for adults, and it ranges from 4 to 34 mg for infants, children, and adolescents, depending on age.',
+ capSrc:'ODS — Zinc Fact Sheet (NIH Office of Dietary Supplements)',capUrl:'https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/'};
+function dsZincHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(/oxide/.test(a)) return '';
+ if(!/(^|[^a-z])(zinc|zinc sulfate|zinc sulphate|zinc gluconate|zinc acetate)([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
+ const sm=nm.match(/(\d{1,3})\s*(?:mg|مجم)/i); const st=sm?parseInt(sm[1],10):0;
+ const C=window.DS_ZINC;
+ const capNote=`<div class="ds-hint" style="margin-top:6px;">⚠ سقف الزنك اليومي للكبار 40 مجم، وللأطفال من 4 لـ34 مجم حسب السن (${esc(C.capSrc)}). جرعات 50 مجم أو أكتر لأسابيع بتأثر على امتصاص النحاس والمناعة.</div>
+  <div class="ds-src">السقف منقول حرفيًا من <a href="${esc(C.capUrl)}" target="_blank" rel="noopener">${esc(C.capSrc)}</a></div>`;
+ const isEff=/efferv|فوار/i.test(nm);
+ const isSolid=/tab|tabl|cap|قرص|كبسول|أقراص/i.test(nm);
+ const elemental=/elemental|عنصري/i.test(nm);
+ if(isEff && (st===0||st===45)) return `<div class="ds-dose-big" style="font-size:17px;">زنك فوار</div>
+  <div class="ds-dose-big">${esc(C.eff.big)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.eff.quote)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.eff.hint)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.eff.src)} · <a href="${esc(C.eff.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>${capNote}`;
+ if(isSolid && elemental && st>0 && st<=20) return `<div class="ds-dose-big" style="font-size:17px;">زنك ${esc(String(st))} مجم (زنك عنصري)</div>
+  <div class="ds-dose-big">${esc(C.ped.big)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.ped.quote)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.ped.hint)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.ped.src)} · <a href="${esc(C.ped.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>${capNote}`;
+ if(st>=40) return dsUnderReviewCard(row,'الكتالوج بيسجّل التركيز كرقم زنك من غير ما يوضح إن كان زنك عنصري ولا سلفات/جلوكونات — والفرق كبير (سلفات زنك 50 مجم ≈ 11 مجم زنك عنصري بس). محتاج النشرة توضح الملح والزنك العنصري قبل أي رقم. سقف الزنك اليومي للكبار 40 مجم زنك عنصري.',C.cap);
+ return dsUnderReviewCard(row,'مفيش مصدر مطابق للتركيز والشكل ده لحد الآن — محتاج نشرة بالتركيز نفسه.','');
 }catch(e){ return ''; }}
