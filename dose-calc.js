@@ -2656,6 +2656,104 @@ window.DS_COMBO_GROUPS={
   add('candesartan cilexetil+hydrochlorothiazide|16/12.5|tab', CDH);
 })();
 
+// ===== كارت العائلة — مفتوح بعد موافقة سعيد (chatevent-01MA8G4TGR0000000000000000) =====
+// شرط مايتنازلش عنه: الكارت الموحد مايطلعش غير لما نص النشرة يقول صراحة إن الجرعة مستقلة عن التركيبة،
+// والكارت يكتب على وشه التركيزات اللي بيغطيها.
+window.DS_FAMILY_ENABLED = true;
+
+function dsFamilyKey(row){
+  let ing=[]; try{ ing=dsIngredientList(row&&row.active)||[]; }catch(e){ ing=[]; }
+  if(ing.length<2) return '';
+  const ings=ing.map(dsComboIngName).sort().join('+');
+  const fam=(typeof dsFormFam==='function')? dsFormFam(row) : String(row&&row.form||'');
+  return ings+'|'+fam;
+}
+
+window.DS_FAMILY_GROUPS = {
+  // النشرة: «Eucreas may be initiated at either the 50 mg/850 mg or 50 mg/1000 mg tablet strength twice daily»
+  // وفيلداجليبتين 50 مجم مرتين في كل التركيزات، والميتفورمين حسب جرعة المريض.
+  'metformin+vildagliptin|tab': {
+    card:'metformin+vildagliptin|50/1000|tab',
+    doseIndependent:true,
+    why:'SmPC: "Eucreas may be initiated at either the 50 mg/850 mg or 50 mg/1000 mg tablet strength twice daily" — الجرعة بتتحدد بالفيلداجليبتين 50 مجم مرتين + الميتفورمين اللي المريض عليه، مش بالتركيبة.'
+  },
+  // الملصق: كل الجرعات محسوبة على محتوى الأوميبرازول، والتركيز 20 أو 40 بيتبع الاستطباب.
+  'omeprazole+sodium bicarbonate|caps': {
+    card:'omeprazole+sodium bicarbonate|40/1100|caps',
+    doseIndependent:true,
+    why:'FDA label: "All recommended doses throughout the labeling are based upon omeprazole" — والتركيز 20 أو 40 بيتحدد بالاستطباب مش بحاجة تانية.'
+  },
+  // النشرة: «Patient should use the strength corresponding to their previous treatment. The recommended dose is one tablet daily.»
+  'ezetimibe+rosuvastatin|tab': {
+    card:'ezetimibe+rosuvastatin|10/10|tab',
+    doseIndependent:true,
+    why:'SmPC: "Patient should use the strength corresponding to their previous treatment. The recommended dose is one Suvezen tablet daily."'
+  },
+  // النشرة: المدى 10/10 لحد 10/80، والتحويل للتركيبة بعد ضبط جرعة المكونين.
+  'atorvastatin+ezetimibe|tab': {
+    card:'atorvastatin+ezetimibe|10/10|tab',
+    doseIndependent:true,
+    why:'SmPC: "The dose range of Ezetimibe/Atorvastatin Tablets is 10/10 mg/day through 10/80 mg/day" + "after setting the appropriate doses the switch to the fixed dose combination of the appropriate strength is possible."'
+  }
+  // مستبعدة عن قصد:
+  // amlodipine+valsartan — النشرة بتربط كل تركيز بعلاج سابق معيّن (5/160 لمريض أملوديبين 5 أو فالسارتان 160)،
+  //   فكارت واحد لكل التركيزات هيعرض سطور مش بتاعة المريض.
+  // empagliflozin+linagliptin — النشرة بتقول ابدأ 10/5 وزوّد لـ25/5، يعني الجرعة مرتبطة بالتركيز نفسه.
+  // bisoprolol fumarate+hydrochlorothiazide — تركيز واحد بس في الكاتالوج، مفيش فايدة من كارت عائلة.
+};
+
+window.DS_FAMILY_CACHE={};
+function dsFamilyStrengths(key){
+  if(window.DS_FAMILY_CACHE[key]) return window.DS_FAMILY_CACHE[key];
+  const out={};
+  for(let i=0;i<DG_ROWS.length;i++){
+    const r=(typeof dgRow==='function')? dgRow(i) : null;
+    if(!r) break;
+    if(dsFamilyKey(r)!==key) continue;
+    const ratio=dsComboRatio(r);
+    if(ratio) out[ratio]=1;
+  }
+  const list=Object.keys(out).sort();
+  window.DS_FAMILY_CACHE[key]=list;
+  return list;
+}
+
+function dsFamilyCardHtml(row){
+  if(!window.DS_FAMILY_ENABLED) return null;
+  const key=dsFamilyKey(row);
+  if(!key) return null;
+  const fam=window.DS_FAMILY_GROUPS[key];
+  if(!fam || !fam.doseIndependent) return null;
+  const d=window.DS_COMBO_GROUPS[fam.card];
+  if(!d) return null;
+  const strengths=dsFamilyStrengths(key);
+  if(strengths.length<2) return null;      // تركيز واحد = مفيش داعي لكارت عائلة
+  const isChild=(DS.mode!=='adult');
+  if(isChild){
+    return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
+      '<div class="empty-state">مش موصى بيه للأطفال</div>'+
+      '<div class="ds-ref">'+esc(d.ref||'منتج مركّب — تركيبة ثابتة.')+'</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>';
+  }
+  const rows=d.lines.map(function(x){
+    return '<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #dfe6e2;">'+
+      '<div style="flex:0 0 40%;font-size:13px;color:#3d5a4c;font-weight:600;">'+esc(x[0])+'</div>'+
+      '<div style="flex:1;font-size:14.5px;font-weight:700;color:#0d6b45;" dir="auto">'+esc(x[1])+'</div></div>';
+  }).join('');
+  return '<div class="ds-dose-big" style="font-size:18px;margin-bottom:2px;">'+esc(d.title)+'</div>'+
+    '<div class="ds-hint" style="margin-top:4px;font-weight:800;color:#0d6b45;">بيغطي التركيزات دي: '+esc(strengths.join(' · '))+' — الجرعة واحدة فيها كلها.</div>'+
+    '<div style="margin-top:4px;">'+rows+'</div>'+
+    '<div class="dg-kv" style="margin-top:8px;"><span>أقصى جرعة</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">'+esc(d.ref||'منتج مركّب — تركيبة ثابتة.')+'</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الكبار · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote2)+'</div>'+
+    '<div class="ds-quote">'+esc(d.quote3)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
+
 function dsComboGroupHtml(row){
   const key=dsComboKey(row);
   if(!key) return null;
@@ -2771,6 +2869,7 @@ function dsResultHtmlRaw(row, who){
   // بخاخ أنف زايلوميتازولين 0.1% — تعليمات موضعية موثقة (قبل حارس الأنف)
   try{ if(dsIsXyloNasal01(row)){ const _xn=dsXyloNasalHtml(row); if(_xn) return _xn; } }catch(e){}
   // المركّبات — مجموعة واحدة لكل تركيبة بالظبط
+  try{ const _fc=dsFamilyCardHtml(row); if(_fc) return _fc; }catch(e){}
   try{ const _cg=dsComboGroupHtml(row); if(_cg) return _cg; }catch(e){}
   // جنتاميسين حقن — SmPC 4.2 (emc)
   try{ const _gn=dsGentHtml(row); if(_gn) return _gn; }catch(e){}
