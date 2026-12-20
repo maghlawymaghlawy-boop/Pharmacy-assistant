@@ -2471,6 +2471,7 @@ window.DS_COMBO_GROUPS={
     quote:'The dose of antihyperglycaemic therapy with Eucreas should be individualised on the basis of the patient\'s current regimen, effectiveness and tolerability while not exceeding the maximum recommended daily dose of 100 mg vildagliptin. Eucreas may be initiated at either the 50 mg/850 mg or 50 mg/1000 mg tablet strength twice daily, one tablet in the morning and the other in the evening.',
     quote2:'For patients inadequately controlled at their maximal tolerated dose of metformin monotherapy: The starting dose of Eucreas should provide vildagliptin as 50 mg twice daily (100 mg total daily dose) plus the dose of metformin already being taken. For patients switching from co-administration of vildagliptin and metformin as separate tablets: Eucreas should be initiated at the dose of vildagliptin and metformin already being taken.',
     quote3:'Renal impairment — GFR 60-89: Metformin maximum daily dose is 3000 mg; Vildagliptin no dose adjustment. GFR 45-59: Metformin maximum daily dose is 2000 mg, the starting dose is at most half of the maximum dose; Vildagliptin maximal daily dose is 50 mg. GFR 30-44: Metformin maximum daily dose is 1000 mg, the starting dose is at most half of the maximum dose. GFR <30: Metformin is contraindicated.',
+    ref:'منتج مركّب — تركيبة ثابتة (ميتفورمين + فيلداجليبتين).',
     kidQuote:'Paediatric population: Eucreas is not recommended for use in children and adolescents (< 18 years). The safety and efficacy of Eucreas in children and adolescents (< 18 years) have not been established. No data are available.'
   },
   'metformin+vildagliptin|50/850|tab':{
@@ -2489,6 +2490,7 @@ window.DS_COMBO_GROUPS={
     quote:'The dose of antihyperglycaemic therapy with Eucreas should be individualised on the basis of the patient\'s current regimen, effectiveness and tolerability while not exceeding the maximum recommended daily dose of 100 mg vildagliptin. Eucreas may be initiated at either the 50 mg/850 mg or 50 mg/1000 mg tablet strength twice daily, one tablet in the morning and the other in the evening.',
     quote2:'For patients inadequately controlled at their maximal tolerated dose of metformin monotherapy: The starting dose of Eucreas should provide vildagliptin as 50 mg twice daily (100 mg total daily dose) plus the dose of metformin already being taken. For patients switching from co-administration of vildagliptin and metformin as separate tablets: Eucreas should be initiated at the dose of vildagliptin and metformin already being taken.',
     quote3:'Renal impairment — GFR 60-89: Metformin maximum daily dose is 3000 mg; Vildagliptin no dose adjustment. GFR 45-59: Metformin maximum daily dose is 2000 mg, the starting dose is at most half of the maximum dose; Vildagliptin maximal daily dose is 50 mg. GFR 30-44: Metformin maximum daily dose is 1000 mg, the starting dose is at most half of the maximum dose. GFR <30: Metformin is contraindicated.',
+    ref:'منتج مركّب — تركيبة ثابتة (ميتفورمين + فيلداجليبتين).',
     kidQuote:'Paediatric population: Eucreas is not recommended for use in children and adolescents (< 18 years). The safety and efficacy of Eucreas in children and adolescents (< 18 years) have not been established. No data are available.'
   }
 };
@@ -2510,6 +2512,7 @@ window.DS_COMBO_GROUPS={
     quote:'Indication — Recommended Adult Dosage: Active Duodenal Ulcer 20 mg once daily for 4 weeks; some patients may require an additional 4 weeks. Active Benign Gastric Ulcer 40 mg once daily for 4 to 8 weeks. Treatment of Symptomatic GERD 20 mg once daily for up to 4 weeks. Treatment of EE due to Acid-Mediated GERD 20 mg once daily for 4 to 8 weeks.',
     quote2:'ZEGERID capsule: each 20 mg and 40 mg capsule contains 1,100 mg (13 mEq) of sodium bicarbonate. The total content of sodium in each capsule is 304 mg. Do not substitute two 20 mg ZEGERID capsules with one 40 mg ZEGERID capsule.',
     quote3:'ZEGERID Capsules: Swallow capsules intact with water. Do not open the capsule and do not administer with liquids other than water. Take on an empty stomach at least one hour before a meal.',
+    ref:'منتج مركّب — تركيبة ثابتة (أوميبرازول + بيكربونات صوديوم).',
     kidQuote:'Pediatric Use: Safety and effectiveness of ZEGERID have not been established in pediatric patients.'
   };
   add('omeprazole+sodium bicarbonate|40/1100|caps', OME);
@@ -2539,7 +2542,7 @@ function dsComboGroupHtml(row){
     '<div style="margin-top:4px;">'+rows+'</div>'+
     '<div class="dg-kv" style="margin-top:8px;"><span>أقصى جرعة</span><b dir="auto">'+esc(d.cap)+'</b></div>'+
     '<div class="ds-hint">'+esc(d.extra)+'</div>'+
-    '<div class="ds-ref">منتج مركّب — تركيبة ثابتة (ميتفورمين + فيلداجليبتين).</div>'+
+    '<div class="ds-ref">'+esc(d.ref||'منتج مركّب — تركيبة ثابتة.')+'</div>'+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — جرعة الكبار · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
     '<div class="ds-quote">'+esc(d.quote)+'</div>'+
     '<div class="ds-quote">'+esc(d.quote2)+'</div>'+
