@@ -303,9 +303,17 @@ function dsSearch(q){
     else if(qw.every(w=>nameWords.some(x=>x.startsWith(w)))) score=2;
     else if(qw.every(w=>actWords.some(x=>x.startsWith(w)))) score=4;
     if(score<0) continue;
-    out.push({i, en:r[0], ar:r[1], active:r[3], form:r[4], st:r[5], score});
+    let prim=0;
+    const ing=String(r[3]||'').toLowerCase().split('+').map(x=>x.trim()).filter(Boolean);
+    if(score>=4 && ing.length){
+      const first=dsNorm(ing[0]);
+      const anyIn=ing.some(x=>qw.every(w=>dsNorm(x).split(' ').some(y=>y.startsWith(w))));
+      if(qw.every(w=>first.split(' ').some(y=>y.startsWith(w)))) prim=0;
+      else if(anyIn) prim=1; else prim=2;
+    }
+    out.push({i, en:r[0], ar:r[1], active:r[3], form:r[4], st:r[5], score, prim});
   }
-  out.sort((a,b)=> a.score-b.score || String(a.en).length-String(b.en).length || String(a.en).localeCompare(String(b.en)));
+  out.sort((a,b)=> a.score-b.score || a.prim-b.prim || String(a.en).length-String(b.en).length || String(a.en).localeCompare(String(b.en)));
   // لو فيه نتايج بالاسم، منخلطش نتايج المادة الفعالة
   const byName = out.filter(x=>x.score<=2);
   const list = byName.length ? byName : out;
