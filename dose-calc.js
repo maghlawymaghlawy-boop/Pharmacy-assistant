@@ -5863,6 +5863,9 @@ function dsAlendronateHtml(row){try{
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
 
+window.DS_MELS={
+ q:'Rectal use … Rheumatoid arthritis, ankylosing spondylitis: 15 mg/day (one 15 mg suppository/day). … According to the therapeutic response, the dose may be reduced to 7.5 mg/day (one 7.5 mg suppository/day). DO NOT EXCEED THE DOSE OF 15 MG/DAY.',
+ src:'SmPC — Meloxicam 15 mg suppositories (HPRA, Ireland) — مرجع دولي',url:'https://assets.hpra.ie/products/Human/21377/LicenseSPC_PA0775-001-003_15032011154407.pdf'};
 window.DS_MEL={
  q:'The daily dose should be taken all at once. … Exacerbations of osteoarthrosis: 7.5 mg/day. If necessary, in the absence of improvement, the dose may be increased to 15 mg/day. … Rheumatoid arthritis, ankylosing spondylitis: 15 mg/day. According to the therapeutic response, the dose may be reduced to 7.5 mg/day … DO NOT EXCEED THE DOSE OF 15MG/DAY. … The recommended dose for long term treatment of rheumatoid arthritis and ankylosing spondylitis in elderly patients is 7.5 mg per day.',
  src:'SmPC — Meloxicam 7.5 mg Tablets (emc, UK) — مرجع دولي',url:'https://www.medicines.org.uk/emc/product/15474/smpc'};
@@ -5873,9 +5876,21 @@ function dsMeloxicamHtml(row){try{
  if(a.length>30) return '';
  const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
  const all=(en+' '+form+' '+st).toLowerCase();
- if(!/tab|cap|قرص|أقراص|كبسول/.test(all)) return '';
- if(/supp|لبوس|amp|أمبول|فيال|vial|حقن|inj/.test(all)) return '';
+ const isSupp=/supp|لبوس|rectal|تحاميل/.test(all);
+ if(!isSupp && !/tab|cap|قرص|أقراص|كبسول/.test(all)) return '';
+ if(/amp|أمبول|فيال|vial|حقن|inj/.test(all)) return '';
  const C=window.DS_MEL;
+ if(/supp|لبوس|rectal|تحاميل/.test(all)){
+  const mgS=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
+  if(!(Math.abs(mgS-15)<1e-9||Math.abs(mgS-7.5)<1e-9)) return dsUnderReviewCard(row,'النشرة المتاحة للبوس 7.5 و15 مجم — التركيز ده محتاج مصدره.','');
+  const S=window.DS_MELS;
+  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميلوكسيكام لبوس ${esc(String(mgS))} مجم (كبار) — ألم والتهاب المفاصل</div>
+  <div class="ds-dose-big">لبوسة واحدة ${esc(String(mgS))} مجم في اليوم — وممكن تنزل لـ7.5 مجم حسب الاستجابة</div>
+  <div class="ds-dose-sub">الروماتويد والتهاب الفقار اللاصق: 15 مجم في اليوم (لبوسة 15 مجم)<br>حسب الاستجابة ممكن الجرعة تقل لـ7.5 مجم في اليوم (لبوسة 7.5 مجم)<br>ممنوع تزيد عن 15 مجم في اليوم</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(S.q)}</div>
+  <div class="ds-src">${esc(S.src)} · <a href="${esc(S.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('للاستخدام المستقيمي بس. أقل جرعة فعالة لأقصر مدة، وممنوع مع NSAID تاني.')}</div>`;
+ }
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميلوكسيكام أقراص/كبسولات (كبار) — ألم والتهاب المفاصل</div>
  <div class="ds-dose-big">قرص واحد مرة واحدة في اليوم — الجرعة 7.5 أو 15 مجم حسب الاستطباب (شوف الصفوف تحت)</div>
  <div class="ds-dose-sub">خشونة المفاصل (نوبات): 7.5 مجم في اليوم، وتزيد لـ15 مجم لو مفيش تحسن<br>الروماتويد والتهاب الفقار اللاصق: 15 مجم في اليوم، وتقل لـ7.5 حسب الاستجابة<br>كبار السن على المدى الطويل (روماتويد أو فقار): 7.5 مجم في اليوم<br>أقصى جرعة 15 مجم في اليوم — ممنوع الزيادة</div>
