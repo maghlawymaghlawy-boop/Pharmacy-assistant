@@ -3554,6 +3554,7 @@ function dsEpinastineHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
  if(!/(^|[^a-z])epinastine([^a-z]|$)/.test(a)) return '';
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+ if(/oint|مرهم/i.test(nm)) return '';
  const fam=dsItemFamily(row); if(fam!=='drops' && !/eye|ophthalm/i.test(nm)) return '';
  if(!/eye|ophthalm|عين/i.test(nm)) return '';
  const C=window.DS_EPINASTINE;
@@ -3625,6 +3626,7 @@ function dsTobramycinHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
  if(!/(^|[^a-z])tobramycin([^a-z]|$)/.test(a)) return '';
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+ if(/oint|مرهم/i.test(nm)) return '';
  const fam=dsItemFamily(row); if(fam!=='drops' && !/eye|ophthalm/i.test(nm)) return '';
  if(!/eye|ophthalm|عين/i.test(nm)) return '';
  const C=window.DS_TOBRAMYCIN;
