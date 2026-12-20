@@ -4123,7 +4123,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5122,6 +5122,74 @@ function dsCalciumHtml(row){try{
 }catch(e){ return ''; }}
 
 // ===== بيراسيتام — أقراص 800 و1200 (SmPC Nootropil 800 emc 101129 / 1200 emc 101131) =====
+// ===== جنتاميسين — كارت مربوط بالشكل (نشرة مصرية + دستور الدواء المصري EDA) =====
+window.DS_GENT={
+ emessa:{q:'A small amount of Gentamicin Sulfate ointment or cream should be applied gently to lesions three to four times a day. The area treated may be covered with a gauze dressing if desired. In impetigo contagiosa, the crusts should be removed before application of Gentamicin Sulfate ointment to permit maximum contact between the antibiotic and the infection.',
+  src:'نشرة Gentamycin Emessa كريم/مرهم (جنتاميسين سلفات 1 مجم/جم = 0.1%) — مصر',url:'https://emessapharma.com/wp-content/uploads/2025/03/GENTAMICIN.pdf'},
+ edaTop:{q:'Dermatologic infections: Adult/pediatric: Topical: Apply 3 to 4 times daily to affected area',
+  src:'دستور الدواء المصري — Egyptian Drug Formulary (Antimicrobial) 2023 · EDA · EDREX GL.CAP.Care.018',url:'https://edaegypt.gov.eg/media/qzvhzsrl/egyptian-national-antimicrobial-formulary-2023-v1.pdf'},
+ edaEyeOint:{q:'Ophthalmic infections: Adult/pediatric: Ophthalmic: Ointment: Instill (1.25 cm) 2 to 3 times daily',
+  src:'دستور الدواء المصري — Egyptian Drug Formulary (Antimicrobial) 2023 · EDA · EDREX GL.CAP.Care.018',url:'https://edaegypt.gov.eg/media/qzvhzsrl/egyptian-national-antimicrobial-formulary-2023-v1.pdf'},
+ edaEyeDrops:{q:'Ophthalmic infections: Adult/pediatric: Ophthalmic: Solution: Instill 1 to 2 drops every 4 hours, up to 2 drops every hour for severe infections',
+  src:'دستور الدواء المصري — Egyptian Drug Formulary (Antimicrobial) 2023 · EDA · EDREX GL.CAP.Care.018',url:'https://edaegypt.gov.eg/media/qzvhzsrl/egyptian-national-antimicrobial-formulary-2023-v1.pdf'},
+ ear:{q:'The area should be cleaned and 2 - 3 drops instilled in the affected ear three to four times a day and at night, or more frequently if required.',
+  src:'SmPC — Genticin (gentamicin 0.3% w/v) Eye/Ear Drops — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/6552/smpc'},
+ edaInj:{q:'Conventional dosing: IV, IM: 3 to 5 mg/kg/day in divided doses every 8 hours … High-dose extended-interval dosing (once-daily dosing): IV: 5 to 7 mg/kg once daily; use with caution in patients with CrCl <40 mL/minute.',
+  src:'دستور الدواء المصري — Egyptian Drug Formulary (Antimicrobial) 2023 · EDA · EDREX GL.CAP.Care.018',url:'https://edaegypt.gov.eg/media/qzvhzsrl/egyptian-national-antimicrobial-formulary-2023-v1.pdf'},
+ inj7:{q:'Gentamicin is generally used at the start of combined antibiotic treatment and for a maximum duration of 7 days, with discontinuation usually after 48 to 72 hours of treatment (i.e. when results from antimicrobial susceptibility tests become available).',
+  src:'SmPC — Gentamicin 40 mg/ml Solution for Injection/Infusion — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/12877/smpc'}};
+function dsGentamicinHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])gentamicin([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), ar=String(row&&row.ar||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const nm=en+' '+ar, all=nm+' '+form+' '+st;
+ const C=window.DS_GENT;
+ const pct=(st.match(/(\d+(?:\.\d+)?)\s*%/)||nm.match(/(\d+(?:\.\d+)?)\s*%/)||[])[1];
+ const eyeish=/(^|[^a-z])eye([^a-z]|$)|(^|[^a-z])ear([^a-z]|$)|ophth|عين|أذن|اذن/.test(nm);
+ const inj=/(^|[^a-z])amp|أمبول|فيال|vial|inject|(^|[^a-z])i\.v|(^|[^a-z])i\.m|infusion|حقن/.test(all);
+ if(inj && !eyeish){
+  const ex='مثال محسوب: مريض 70 كجم × 5 مجم/كجم = 350 مجم في اليوم (مش رقم ثابت — بيتحسب على الوزن)';
+  return `<div class="ds-dose-big" style="font-size:17px;">جنتاميسين بالحقن (كبار) — العدوى البكتيرية الحادة (جرام سالب)</div>
+  <div class="ds-dose-big">الجرعة حسب وزن الجسم: 3–5 مجم/كجم/يوم مقسّمة كل 8 ساعات (الطريقة التقليدية)، أو 5–7 مجم/كجم مرة واحدة يوميًا (الجرعة اليومية الواحدة)</div>
+  <div class="ds-dose-sub">مفيش رقم مجم ثابت للصنف — الجرعة بتتحسب على الوزن ووظايفة الكلى</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.edaInj.q)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('الجرعة بتتظبط على وظايفة الكلى (CrCl): 60 أو أكتر → كل 24 ساعة · 40 لحد أقل من 60 → كل 36 ساعة · 20 لحد أقل من 40 → كل 48 ساعة · أقل من 20 → جرعة واحدة وبعدها حسب قياس مستوى الدواء في الدم. لازم متابعة مستوى الدواء في الدم (TDM). في السمنة (الوزن الفعلي > 1.25 × الوزن المثالي) الوزن المستخدم = 40% من الفرق + الوزن المثالي.')}</div>
+  <div class="ds-hint" style="margin-top:4px;">${esc(ex)}</div>
+  <div class="ds-hint" style="margin-top:4px;">${esc('جرعة السينرجي في العدوى الجرام موجب (زي شغاف القلب مع البنسلين) مختلفة تمامًا — ليها أرقام تانية في دستور الدواء المصري.')}</div>
+  <div class="ds-src">${esc(C.edaInj.src)} · <a href="${esc(C.edaInj.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.inj7.q)}</div>
+  <div class="ds-src">${esc(C.inj7.src)} · <a href="${esc(C.inj7.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+ }
+ if(eyeish){
+  const oint=/مرهم/.test(form)?true:(/كريم/.test(form)?false:/oint/.test(nm));
+  const S=oint?C.edaEyeOint:C.edaEyeDrops;
+  const big=oint?'شريط 1.25 سم من المرهم في العين المصابة 2–3 مرات يوميًا':'قطرة إلى قطرتين في العين المصابة كل 4 ساعات — وفي العدوى الشديدة قطرتين كل ساعة';
+  const sub=oint?'':'الأطفال والكبار نفس الجرعة';
+  return `<div class="ds-dose-big" style="font-size:17px;">جنتاميسين ${oint?'مرهم':'قطرة'} للعين/الأذن — التهاب العين/الأذن البكتيري</div>
+  <div class="ds-dose-big">${esc(big)}</div>
+  ${sub?`<div class="ds-dose-sub">${esc(sub)}</div>`:''}
+  <div class="ds-quote" style="margin-top:8px;">${esc(S.q)}</div>
+  <div class="ds-src">${esc(S.src)} · <a href="${esc(S.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.ear.q)}</div>
+  <div class="ds-src">${esc(C.ear.src)} · <a href="${esc(C.ear.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('تعليمات القطرة فوق من دستور الدواء المصري لمحلول العين 0.3%، وتعليمات الأذن من نشرة دولية لنفس التركيز 0.3%.')+(pct&&pct!=='0.3'?' '+esc('التركيز المسجل للصنف ده '+pct+'% — أكده على العلبة قبل الاستخدام.'):'')}</div>`;
+ }
+ if(/كريم|مرهم|cream|oint|gel/.test(form+' '+nm)){
+  const useE=(pct==='0.1');
+  const isO=/مرهم/.test(form)?true:(/كريم/.test(form)?false:/oint/.test(nm));
+  const S=useE?C.emessa:C.edaTop;
+  return `<div class="ds-dose-big" style="font-size:17px;">جنتاميسين ${isO?'مرهم':'كريم'} موضعي — التهاب جلد بكتيري سطحي</div>
+  <div class="ds-dose-big">تُدهن طبقة رقيقة على المكان المصاب 3–4 مرات يوميًا</div>
+  <div class="ds-dose-sub">كبار وأطفال — نفس تعليمات الاستخدام</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(S.q)}</div>
+  <div class="ds-src">${esc(S.src)} · <a href="${esc(S.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('للالتهابات الجلدية البكتيرية السطحية (impetigo، التهاب الجريبات، الإكزيما الملتهبة). في الـimpetigo بتشيل القشور قبل الدهان. لو حصل تهيج أو التهاب زيادة (superinfection) أوقف العلاج.')}</div>`;
+ }
+ return '';
+}catch(e){ return ''; }}
+
 window.DS_PIRA={
  q:'The daily dosage should begin at 7.2 g increasing by 4.8 g every three to four days up to a maximum of 24 g, divided in two or three doses. … Piracetam should be administered orally, and may be taken with or without food. The tablet(s) should be swallowed with liquid. It is recommended to take the daily dose in two to three sub-doses.',
  hint:'الاستطباب الوحيد المسجّل في النشرة دي هو الرجفة العضلية القشرية (myoclonus) مع علاجات تانية. الجرعة بتتظبط على وظايف الكلى — في القصور الكلوي بتتقلل، وفي الفشل الكلوي المتقدم ممنوع.',
