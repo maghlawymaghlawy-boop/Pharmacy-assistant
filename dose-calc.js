@@ -4127,7 +4127,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5793,6 +5793,32 @@ function dsClindamycinVagHtml(row){try{
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
  <div class="ds-hint" style="margin-top:6px;">${esc('بيتحط جوه المهبل قبل النوم. الكريم زيتي وممكن يضعف مفعول الواقي الذكري واللاتكس لمدة 3–5 أيام بعد الاستخدام.')}</div>`;
+}catch(e){ return ''; }}
+
+window.DS_MTX={
+ q:'In the treatment of psoriasis and rheumatoid arthritis, Methotrexate 2.5 mg Tablets (methotrexate) must only be taken once a week. Dosage errors in the use of Methotrexate 2.5 mg Tablets (methotrexate) can result in serious adverse reactions, including death. … Rheumatoid arthritis: It is recommended that a test dose of 5-10 mg should be administered, one week prior to therapy to detect idiosyncratic adverse reactions. In adults with severe, active classical or definite rheumatoid arthritis who are unresponsive or intolerant to conventional therapy, the recommended initial dose is 7.5 mg methotrexate once weekly. The schedule may be adjusted gradually to achieve an optimal response but should not exceed a total weekly dose of 20 mg. … Psoriasis: … In most cases of severe uncontrolled psoriasis, unresponsive to conventional therapy, 10-25 mg orally once a week and adjusted by the patient\'s response is recommended. The prescriber should specify the day of intake on the prescription.',
+ src:'SmPC — Methotrexate 2.5 mg Tablets (emc, UK) — مرجع دولي',url:'https://www.medicines.org.uk/emc/product/511/smpc'};
+function dsMethotrexateHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])methotrexate([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ if(!/tab|قرص|أقراص/.test(all)) return '';
+ if(/vial|فيال|amp|أمبول|حقن|inj|syringe|سرنجة|محلول/.test(all)) return '';
+ const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
+ if(!mg) return '';
+ const cnt=n=>{const k=Math.round(n/mg);return (Math.abs(n/mg-k)<1e-9)?k:0;};
+ const c75=cnt(7.5), c20=cnt(20);
+ const C=window.DS_MTX;
+ const warn='<div style="background:#fdecea;border:1px solid #f2b8b5;color:#a01a12;font-weight:800;padding:10px 12px;border-radius:10px;margin-bottom:10px;font-size:16px;">⚠ ميثوتريكسات جرعة أسبوعية — الجرعة اليومية خطأ قاتل</div>';
+ return '<!--DSF-->'+warn+`<div class="ds-dose-big" style="font-size:17px;">ميثوتريكسات أقراص — جرعة أسبوعية (روماتويد أو صدفية)</div>
+ <div class="ds-dose-big">مرة واحدة أسبوعيًا في نفس اليوم كل أسبوع — أبدًا مش كل يوم</div>
+ <div class="ds-dose-sub">الروماتويد: 7.5 مجم مرة واحدة أسبوعيًا كبداية${c75?` (${c75} أقراص من تركيز ${mg} مجم — محسوب)`:''} — وتتظبط بالتدريج بحد أقصى 20 مجم في الأسبوع${c20?` (${c20} أقراص — محسوب)`:''}<br>الصدفية: 10–25 مجم مرة واحدة أسبوعيًا حسب الاستجابة<br>جرعة اختبار 5–10 مجم قبل بدء العلاج بأسبوع<br>الطبيب لازم يحدد يوم الأخذ في الروشتة — والالتزام بالنظام الأسبوعي شرط للعلاج</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+ <div class="ds-hint" style="margin-top:6px;">${esc('بياخد معاه حمض فوليك حسب تعليمات الطبيب، ومتابعة تحاليل دم وكبد بانتظام. ممنوع في الحمل. الأطفال: الجرعة مش معتمدة إلا في علاج الأورام — راجع الطبيب.')}</div>`;
 }catch(e){ return ''; }}
 
 window.DS_PIRA={
