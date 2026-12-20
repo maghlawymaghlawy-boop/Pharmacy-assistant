@@ -4115,7 +4115,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5004,4 +5004,42 @@ function dsZincHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.ped.src)} · <a href="${esc(C.ped.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>${capNote}`;
  if(st>=40||st===0) return dsUnderReviewCard(row,'الكتالوج بيسجّل التركيز كرقم زنك من غير ما يوضح إن كان زنك عنصري ولا سلفات/جلوكونات — والفرق كبير (سلفات زنك 50 مجم ≈ 11 مجم زنك عنصري بس). محتاج النشرة توضح الملح والزنك العنصري قبل أي رقم. سقف الزنك اليومي للكبار 40 مجم زنك عنصري.',C.cap);
  return dsUnderReviewCard(row,'مفيش مصدر مطابق للتركيز والشكل ده لحد الآن — محتاج نشرة بالتركيز نفسه.','');
+}catch(e){ return ''; }}
+
+// ===== أوندانسيترون — أقراص/أقراص تتفتت بالفم + شراب (SmPC emc 5222 / 8945) =====
+window.DS_OND={
+ tab:{big:'8 مجم قبل العلاج الكيماوي أو الإشعاعي بـ1–2 ساعة، وبعدها 8 مجم كل 12 ساعة — وأقصى 5 أيام',
+  quote:'The recommended oral dose is 8mg taken 1 to 2 hours before chemotherapy or radiation treatment, followed by 8 mg every 12 hours for a maximum of 5 days to protect against delayed or prolonged emesis. … The recommended dose for oral administration is 8 mg to be taken twice daily.',
+  hint:'جرعة الأطفال بتتحسب بالمتر المربع أو الوزن — مش رقم مجم ثابت، ومابتتعرضش هنا كرقم.',
+  src:'SmPC — Ondansetron 4 mg film-coated tablets — emc, UK',url:'https://www.medicines.org.uk/emc/product/5222/smpc'},
+ hi:{big:'24 مجم جرعة واحدة قبل العلاج الكيماوي شديد التقيؤ بـ1–2 ساعة، مع 12 مجم ديكساميثازون بالفم',
+  quote:'For highly emetogenic chemotherapy a single dose of up to 24 mg ondansetron taken with 12 mg oral dexamethasone sodium phosphate, 1 to 2 hours before chemotherapy, may be used.',
+  hint:'الجرعة دي للعلاج الكيماوي شديد التقيؤ بس، وبقرار الطبيب.',
+  src:'SmPC — Ondansetron 4 mg film-coated tablets — emc, UK',url:'https://www.medicines.org.uk/emc/product/5222/smpc'},
+ syr:{ml:'10 مل (8 مجم) قبل العلاج بـ1–2 ساعة، وبعدها 10 مل بعد 12 ساعة — والجرعة المستمرة 10 مل مرتين يوميًا',
+  mg:'8 مجم في 10 مل (4 مجم في 5 مل)',
+  quote:'The recommended oral dose is 8 mg (10 ml, i.e., two 5 ml spoonfuls) 1-2 hours before treatment, followed by 8 mg (10 ml, i.e., two 5 ml spoonfuls) orally 12 hours later. … The recommended oral dose is 8 mg (10 ml, i.e., two 5 ml spoonfuls) to be taken twice daily.',
+  hint:'في العلاج شديد التقيؤ: حتى 30 مل (24 مجم) جرعة واحدة مع 12 مجم ديكساميثازون. جرعة الأطفال بالمتر المربع أو الوزن — مش رقم مجم ثابت.',
+  src:'SmPC — Ondansetron 4mg/5ml Syrup — emc, UK',url:'https://www.medicines.org.uk/emc/product/8945/smpc'}};
+function dsOndansetronHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])ondansetron([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
+ if(/ampoul|vial|inject|أمبول|فيال|حقن|i\.v|i\.m|infusion/i.test(nm))
+   return dsUnderReviewCard(row,'جرعة الحقن بتتحدد في المستشفى — محتاجة مصدر مخصوص للوريدي/العضلي.','');
+ const C=window.DS_OND;
+ if(/syrup|شراب/i.test(nm)) return `<div class="ds-dose-big" style="font-size:17px;">أوندانسيترون شراب</div>
+  <div class="ds-dose-big">${esc(C.syr.ml)}</div><div class="ds-dose-sub">${esc(C.syr.mg)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.syr.quote)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.syr.hint)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.syr.src)} · <a href="${esc(C.syr.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+ const st=(nm.match(/(\d{1,2})\s*(?:mg|مجم)/i)||[])[1];
+ const K=(st&&parseInt(st,10)>=24)?C.hi:C.tab;
+ return `<div class="ds-dose-big" style="font-size:17px;">أوندانسيترون أقراص</div>
+  <div class="ds-dose-big">${esc(K.big)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(K.quote)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(K.hint)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(K.src)} · <a href="${esc(K.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
