@@ -4492,8 +4492,13 @@ function dsUnitEquivNote(row, h){
     if(!/(mcg|\u00b5g|ميكروجرام)/.test(st)) return '';
     const qs=[...String(h).matchAll(/class="ds-quote"[^>]*>([\s\S]*?)<\/div>/g)].map(m=>m[1].replace(/<[^>]+>/g,' ').toLowerCase()).join(' ');
     const src=String((String(h).match(/class="ds-src"[^>]*>([\s\S]*?)<\/div>/)||[])[1]||'').toLowerCase();
-    const usesMg=/\d+(?:[.,]\d+)?\s*mg\b/.test(qs) || /\d+(?:[.,]\d+)?\s*mg\b/.test(src);
-    if(!usesMg) return '';
+    // لازم نفس قيمة الصنف بالمجم تكون موجودة كجرعة في النص (1000 ميكروجرام ⇒ 1 مجم)
+    const mm=st.match(/(\d+(?:[.,]\d+)?)\s*(mcg|\u00b5g|ميكروجرام)/);
+    if(!mm) return '';
+    const mgVal=parseFloat(String(mm[1]).replace(',','.'))/1000;
+    const num=String(mgVal).replace(/\.0+$/,'');
+    const re=new RegExp('(^|[^0-9.,])'+num.replace('.','\\.')+'\\s*mg\\b[^.]{0,24}(once|twice|three times|daily|every|per day|a day|q\\s?\\d|يومي|كل\\s|جرعة)','i');
+    if(!re.test(qs)) return '';
     return '<div class="ds-ref" style="margin-top:8px;">تحويل الوحدات: 1000 ميكروجرام = 1 مجم — الجرعة في المصدر مكتوبة بالمجم والصنف ده بالميكروجرام.</div>';
   }catch(e){ return ''; }
 }
@@ -4502,9 +4507,14 @@ function dsRouteGate(row, h){
   try{
     const fam=dsFamOf(row);
     if(!/^(oral|liquid|sachet|topical|supp)$/.test(fam)) return '';
-    let t=String(h).replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-    if(!/(intramuscular|intravenous|subcutaneous)/i.test(t)) return '';
-    return dsUnderReviewCard(row,'نص المرجع بيتكلم عن جرعة بالحقن (عضل/وريد) والشكل المسجل للصنف '+(DS_FAM_AR[fam]||fam)+' — مش هنعرض جرعة حقن على شكل فموي/موضعي. راجع نشرة الشكل ده.',null);
+    // المقتطف الظاهر بس (قبل «عرض النص الكامل») — مش كل نص الكارت
+    let t=String(h).split('عرض النص الكامل')[0];
+    t=t.replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+    const inj=/(intramuscular|intravenous|subcutaneous)/i.test(t);
+    if(!inj) return '';
+    const oral=/(by mouth|orally|\boral\b|عن طريق الفم|فموي)/i.test(t);
+    if(oral) return '';                       // المسار الفموي موجود ⇒ الكارت يتفتح
+    return dsUnderReviewCard(row,'المرجع فيه جرعة حقن بس (عضل/وريد) — مفيش جرعة فموية مؤكدة للشكل '+(DS_FAM_AR[fam]||fam)+'. راجع نشرة الشكل ده.',null);
   }catch(e){ return ''; }
 }
 function dsVialCountLine(row, h){
