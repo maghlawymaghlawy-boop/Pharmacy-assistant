@@ -5563,7 +5563,7 @@ function dsMetforminHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])metformin([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  if(!/tab|قرص|أقراص/.test(all)) return '';
  if(/susp|syrup|شراب|محلول|لبوس|حقن|amp|vial|قطرة|فيال|أمبول/.test(all)) return '';
@@ -5609,7 +5609,7 @@ function dsRabeprazoleHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])rabeprazole([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  if(!/tab|قرص|أقراص/.test(all)) return '';
  if(/susp|syrup|شراب|محلول|لبوس|حقن|amp|vial|قطرة|فيال|أمبول/.test(all)) return '';
@@ -5633,7 +5633,7 @@ function dsSolifenacinHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])solifenacin([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  const liq=/معلق|susp|syrup|شراب|محلول/.test(all);
  const solid=/tab|قرص|أقراص/.test(all);
@@ -5665,7 +5665,7 @@ function dsVerapamilSrHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])verapamil([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  const sr=/(^|[^a-z])(sr|s\.r|retard|mr|m\.r|prolonged|ext|extended|modified)([^a-z]|$)/.test(all);
  if(!sr) return '';
@@ -5689,7 +5689,7 @@ function dsVerapamilIrHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])verapamil([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  if(/(^|[^a-z])(sr|s\.r|retard|mr|m\.r|prolonged|ext|extended|modified)([^a-z]|$)/.test(all)) return '';
  if(/amp|vial|أمبول|فيال|حقن|i\.v|iv |susp|syrup|شراب|محلول|قطرة/.test(all)) return '';
@@ -5711,7 +5711,7 @@ function dsLevothyroxineHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])levothyroxine([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  if(/amp|vial|أمبول|فيال|حقن|susp|syrup|شراب|محلول|قطرة|drops/.test(all)) return '';
  if(!/tab|قرص|أقراص/.test(all)) return '';
@@ -5734,7 +5734,7 @@ function dsMinoxidilTopHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])minoxidil([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  if(/tab|قرص|أقراص/.test(all)) return dsUnderReviewCard(row,'نشرة مينوكسيديل المتاحة للاستخدام على الفروة بس — الأقراص الفموية محتاجة نشرة الأقراص قبل أي رقم.','');
  if(/foam|فوم|spray|بخاخ|gel|جل|cream|كريم|shampoo|شامبو/.test(all)) return '';
@@ -5766,7 +5766,7 @@ function dsClindamycinTopHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])clindamycin([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  if(!/top|محلول|لوشن|soln|solution|lotion/.test(all)) return '';
  if(/gel|جل|cream|كريم|foam|فوم|vag|cap|كبسول|amp|vial|ovule|لبوس/.test(all)) return '';
@@ -5783,7 +5783,7 @@ function dsClindamycinVagHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])clindamycin([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  if(!/vag|مهبل/.test(all)) return '';
  if(!/cream|كريم/.test(all)) return '';
@@ -5805,7 +5805,7 @@ function dsMethotrexateHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])methotrexate([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  if(!/tab|قرص|أقراص/.test(all)) return '';
  if(/vial|فيال|amp|أمبول|حقن|inj|syringe|سرنجة|محلول/.test(all)) return '';
@@ -5834,7 +5834,7 @@ function dsAlendronateHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])alendron/i.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  if(!/tab|قرص|أقراص/.test(all)) return '';
  const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
@@ -5876,7 +5876,7 @@ function dsMeloxicamHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])meloxicam([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  const isSupp=/supp|لبوس|rectal|تحاميل/.test(all);
  if(!isSupp && !/tab|cap|قرص|أقراص|كبسول/.test(all)) return '';
@@ -5912,7 +5912,7 @@ function dsTerbinafineHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])terbinafine([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  const T=window.DS_TERB;
  if(/tab|قرص|أقراص/.test(all)&&!/cream|كريم|spray|بخاخ|gel|جل/.test(all)){
@@ -5944,7 +5944,7 @@ function dsPiroxicamHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])piroxicam([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  if(/gel|جل|supp|لبوس|amp|أمبول|فيال|vial|حقن|inj/.test(all)) return '';
  if(!/tab|cap|قرص|أقراص|كبسول/.test(all)) return '';
@@ -5967,7 +5967,7 @@ function dsBisacodylHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])bisacodyl([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  if(!/لبوس|supp|rectal|تحاميل/.test(all)) return '';
  const mgB=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
@@ -5989,7 +5989,7 @@ function dsGlycerinHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])(glycerin|glycerol)([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  if(!/لبوس|supp|rectal/.test(all)) return '';
  if(/infant|paed|child|أطفال|رضع/.test(all)) return '';
@@ -6222,7 +6222,7 @@ function dsMiconazoleVagHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])miconazole([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form).toLowerCase();
  if(!/لبوس|تحاميل|ovule|pessar|supp|vaginal|مهبل/.test(all)) return '';
  if(/كريم|cream|جل\b|\bgel\b|oral|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن/.test(all)) return '';
@@ -6251,7 +6251,7 @@ function dsMetronidazoleSuppHtml(row){try{
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])metronidazole([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
- const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form).toLowerCase();
  if(!/لبوس|تحاميل|ovule|pessar|supp|suppos/.test(all)) return '';
  if(/كريم|cream|جل\b|\bgel\b|oral|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن|tablet|قرص|كبسول|capsul|حقن|injection|أمبول|امبول|vial|قطرة|drops|نقط/.test(all)) return '';
