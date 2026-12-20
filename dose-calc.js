@@ -3709,7 +3709,37 @@ function dsAtomoxetineHtml(row){try{
   <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+
+// ===== cholecalciferol (vitamin D3) — SmPC Colecalciferol 800 IU capsules (emc, UK) =====
+window.DS_VITD={warn:'الجرعة بتختلف حسب الحالة (وقاية / علاج نقص / هشاشة) — راجع الصف الصح.',
+ rows:[
+  {k:'علاج نقص فيتامين د (أقل من 25 نانومول/لتر)',q:'For vitamin D deficiency in adults and the elderly (serum levels <25 nmol/l (<10 ng/ml)), 1 - 4 capsules (800-3200 IU) daily for up to 12 weeks dependent upon the severity of the disease and the patient\u2019s response to treatment.'},
+  {k:'نقص بسيط / وقاية / استمرار (25–50 نانومول/لتر)',q:'For vitamin D insufficiency in adults and the elderly (serum levels 25 \u2013 50 nmol/l (10-20 ng/mL)), long term maintenance therapy following treatment of deficiency in adults and the elderly and prevention of vitamin D deficiency, 1- 2 Capsules (800-1600 IU) daily.'},
+  {k:'مع علاج هشاشة العظام',q:'As an adjunct to specific therapy for osteoporosis, 1 capsule daily.'},
+  {k:'حمل ورضاعة — علاج نقص',q:'Treatment of vitamin D deficiency 1 \u2013 5 capsules (800 \u2013 4000 IU) daily.'}
+ ],
+ note:'أقصى جرعة يومية 4,000 وحدة. الجرعات العالية (زي 50,000 وحدة أسبوعيًا) بتتحدد بوصفة الطبيب ومش ضمن الجدول ده. الكبسولة بتتبلع كاملة مع الأكل.',
+ src:'SmPC — Colecalciferol 800 IU Capsules, Soft (emc, UK)',url:'https://www.medicines.org.uk/emc/product/14391/smpc'};
+function dsVitDHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(a.length>40) return '';
+ if(!/(^|[^a-z])(cholecalciferol|colecalciferol|vitamin d3|vitamin d)([^a-z]|$)/.test(a)) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
+ if(/inject|i\.m|i\.v|ampoul|vial|أمبول|حقن/i.test(nm)) return '';
+ const fam=dsItemFamily(row); if(fam==='inj') return '';
+ const hi=/(\d[\d,\.]{2,})\s*(i\.?u\b|iu\b|وحدة)/i.exec(nm);
+ if(hi){ const n=parseInt(hi[1].replace(/[,\.]/g,''),10); if(n>=10000) return ''; }
+ const C=window.DS_VITD;
+ const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+   <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
+   <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
+ return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
+  <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">الجرعة حسب الحالة</div>${rows}
+  <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
+  <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
