@@ -4127,7 +4127,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5751,6 +5751,48 @@ function dsMinoxidilTopHtml(row){try{
  <div class="ds-quote" style="margin-top:8px;">${esc(k.q)}</div>
  <div class="ds-src">${esc(k.src)} · <a href="${esc(k.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
  <div class="ds-hint" style="margin-top:6px;">${esc('الفروة لازم تكون ناشفة قبل التحطيط. لو استخدمت صوابعك في التوزيع اغسل إيديك بعدها. ممنوع على الوجه أو أي منطقة تانية من الجسم.')}</div>`;
+}catch(e){ return ''; }}
+
+window.DS_CLINT={
+ q:'Apply a thin film of this medicine twice daily to the affected area. … Shake well before use.',
+ src:'SmPC — Dalacin T Topical Lotion (clindamycin) — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/3844/smpc'};
+window.DS_CLINV={
+ q:'One applicator full intravaginally at bedtime for 7 consecutive days. … In patients for whom a shorter treatment course is desirable, a 3 day regimen has been shown to be effective.',
+ src:'SmPC — Dalacin Cream 2% (clindamycin) — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/1080/smpc'};
+function dsClindamycinTopHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])clindamycin([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ if(!/top|محلول|لوشن|soln|solution|lotion/.test(all)) return '';
+ if(/gel|جل|cream|كريم|foam|فوم|vag|cap|كبسول|amp|vial|ovule|لبوس/.test(all)) return '';
+ const C=window.DS_CLINT;
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">كليندامايسين موضعي (كبار) — حبوب الشباب</div>
+ <div class="ds-dose-big">طبقة رقيقة على المكان المصاب مرتين في اليوم</div>
+ <div class="ds-dose-sub">يترج كويس قبل الاستخدام · ممنوع على العين أو الشفايف أو الجروح المفتوحة</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+ <div class="ds-hint" style="margin-top:6px;">${esc('بيتحط على الجلد الناشف بعد الغسيل. لو حصل جفاف أو لسعة شديدة قلل عدد المرات واتكلم مع الطبيب.')}</div>`;
+}catch(e){ return ''; }}
+function dsClindamycinVagHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])clindamycin([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ if(!/vag|مهبل/.test(all)) return '';
+ if(!/cream|كريم/.test(all)) return '';
+ if(/ovule|لبوس|cap|كبسول/.test(all)) return '';
+ const C=window.DS_CLINV;
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">كليندامايسين كريم مهبلي 2% (كبار) — التهاب المهبل البكتيري</div>
+ <div class="ds-dose-big">أبليكيتر كامل مرة واحدة قبل النوم — 7 أيام متتالية</div>
+ <div class="ds-dose-sub">أبليكيتر 2% = 5 جم كريم = 100 مجم كليندامايسين (محسوب من تركيز 2%) · ولو مطلوب كورس أقصر: 3 أيام بنفس الطريقة</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+ <div class="ds-hint" style="margin-top:6px;">${esc('بيتحط جوه المهبل قبل النوم. الكريم زيتي وممكن يضعف مفعول الواقي الذكري واللاتكس لمدة 3–5 أيام بعد الاستخدام.')}</div>`;
 }catch(e){ return ''; }}
 
 window.DS_PIRA={
