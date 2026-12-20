@@ -3903,7 +3903,37 @@ function dsPvpGargleHtml(row){try{
   <div class="ds-src">طريقة الاستخدام منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+
+// ===== sodium hyaluronate نقط عين — كارتين لكل تركيز، كل واحد بمصدره =====
+window.DS_HA_MAP={
+ '0.1':{q:'If not otherwise recommended, instill 1 or 2 drops of VISMED\u00ae LIGHT onto the eye as often as needed.',src:'SmPC — VISMED LIGHT 0.1% lubricant eye drops (sodium hyaluronate) — TRB Chemedica، مرجع دولي بالإنجليزي',url:'https://trbchemedica.co.uk/blogs/dry-eye-product-smpcs/vismed-light-smpc'},
+ '0.15':{q:'Dose: 1 drop in each eye, as often as necessary during the day.',src:'نشرة استخدام HYABAK 0.15% قطرة عين (sodium hyaluronate) — Laboratoires Théa، مرجع دولي بالإنجليزي',url:'https://www.thea-pharmaceuticals.co.uk/assets/products/Hyabak-Leaflet-Sep-2024.pdf'},
+ '0.18':{q:'If not otherwise recommended, instill 1 or 2 drops of VISMED\u00ae onto the eye as often as needed.',src:'SmPC — VISMED 0.18% lubricant eye drops (sodium hyaluronate) — TRB Chemedica، مرجع دولي بالإنجليزي',url:'https://trbchemedica.co.uk/blogs/dry-eye-product-smpcs/vismed-smpc'}
+};
+function dsHAEyeHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])sodium hyaluronate([^a-z]|$)/.test(a)) return '';
+ if(dsItemFamily(row)!=='drops') return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
+ if(!/eye|ophthalm|عين/i.test(nm)) return '';
+ let key=null;
+ const mp=nm.match(/(\d+(?:[.,]\d+)?)\s*%/);
+ if(mp) key=String(parseFloat(mp[1].replace(',','.')));
+ else {
+  const mm=nm.match(/(\d+(?:[.,]\d+)?)\s*mg\s*\/?\s*ml/);
+  if(mm) key=String(parseFloat((parseFloat(mm[1].replace(',','.'))/10).toFixed(2)));
+ }
+ if(!key) return '';
+ const C=window.DS_HA_MAP[key];
+ if(!C) return '';
+ return `<div class="ds-dose-big" style="font-size:17px;">جرعة نقط العين</div>
+  <div class="ds-dose-big">قطرة في العين حسب الحاجة خلال اليوم</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+  <div class="ds-hint" style="margin-top:6px;">قطرة مرطبة لسطح العين الجاف أو المتعب. التركيز ${esc(key)}% هو اللي النشرة دي بتتكلم عنه.</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
