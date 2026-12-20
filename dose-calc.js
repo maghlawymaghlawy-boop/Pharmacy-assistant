@@ -4123,7 +4123,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5619,6 +5619,37 @@ function dsRabeprazoleHtml(row){try{
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
  <div class="ds-hint" style="margin-top:6px;">${esc('بيتبلع كامل وممنوع يتكسر أو يتقسم. الاستطباب النادر (زولينجر-إليسون) بيبدأ بـ60 مجم ويوصل 120 مجم في اليوم — ده تحت إشراف طبي ومش بيتاخد من غير تشخيص.')}</div>`;
+}catch(e){ return ''; }}
+
+window.DS_SOL={
+ q:'The recommended dose is 5 mg solifenacin succinate once daily. If needed, the dose may be increased to 10 mg solifenacin succinate once daily. … Patients with severe renal impairment (creatinine clearance ≤ 30 ml/min) should be treated with caution and receive no more than 5 mg once daily. … Patients with moderate hepatic impairment (Child-Pugh score of 7 to 9) should be treated with caution and receive no more than 5 mg once daily. … The maximum dose of Vesicare should be limited to 5 mg when treated simultaneously with ketoconazole or therapeutic doses of other potent CYP3A4-inhibitors e.g. ritonavir, nelfinavir, itraconazole.',
+ src:'SmPC — Vesicare 5 mg film-coated tablets (solifenacin succinate) — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/5559/smpc'};
+function dsSolifenacinHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])solifenacin([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ const liq=/معلق|susp|syrup|شراب|محلول/.test(all);
+ const solid=/tab|قرص|أقراص/.test(all);
+ if(!liq && !solid) return '';
+ const C=window.DS_SOL;
+ const cap='أقصى 10 مجم في اليوم · وفي القصور الكلوي الشديد (كرياتينين كلييرنس ≤30 مل/دقيقة) أو الكبدي المتوسط أو مع مضاد قوي لـCYP3A4 (زي كيتوكونازول) أقصى 5 مجم بس';
+ if(liq){
+  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">سوليفيناسين معلق فموي (كبار) — فرط نشاط المثانة (تبول متكرر وإلحاح)</div>
+  <div class="ds-dose-big">5 مل مرة واحدة في اليوم — ولو محتاج تزيد لـ10 مل</div>
+  <div class="ds-dose-sub">5 مل = 5 مجم · 10 مل = 10 مجم (محسوب من تركيز 1 مجم/مل) · ${esc(cap)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('المرجع فوق لأقراص فيسيكير — جرعة المادة بالمجم هي هي، والتحويل لمل محسوب من تركيز المستحضر المكتوب على العلبة. بيسبب جفاف بق وإمساك وزغللة — ولو حصلت زغللة ماتسوقش. مش للأطفال.')}</div>`;
+ }
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">سوليفيناسين أقراص (كبار) — فرط نشاط المثانة (تبول متكرر وإلحاح)</div>
+ <div class="ds-dose-big">5 مجم مرة واحدة في اليوم — ولو محتاج تزيد لـ10 مجم مرة واحدة</div>
+ <div class="ds-dose-sub">${esc(cap)}</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+ <div class="ds-hint" style="margin-top:6px;">${esc('بيتبلع كامل بكوباية مياه، مع الأكل أو من غيره. مش للأطفال. بيسبب جفاف بق وإمساك وزغللة — ولو حصلت زغللة ماتسوقش.')}</div>`;
 }catch(e){ return ''; }}
 
 window.DS_PIRA={
