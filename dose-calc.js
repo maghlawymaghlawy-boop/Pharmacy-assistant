@@ -4127,7 +4127,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -6519,6 +6519,33 @@ function dsHydroxocobalaminInjHtml(row){try{
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">هيدروكسوكوبالامين (فيتامين B12) حقن عضل — أنيميا نقص B12</div>
  <div class="ds-dose-big">الجرعة المعتادة 1 مجم (1000 ميكروجرام) عضل — وعدد الأمبولات حسب تركيز علبتك</div>
  <div class="ds-dose-sub">من علبة تركيزها ${dose} ميكروجرام: ${how} في الجرعة الواحدة<br>البداية (من غير أعراض عصبية): 1 مجم يوم بعد يوم لمدة أسبوع–أسبوعين، وبعدها 250 ميكروجرام أسبوعيًا لحد ما صورة الدم تظبط<br>لو فيه أعراض عصبية: 1 مجم يوم بعد يوم طول ما فيه تحسن<br>الصيانة: 1 مجم كل 2–3 شهور — وممنوع توقفها في الأنيميا الخبيثة<br>عضل فقط — مش للوريد ومش للأكل</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){ return ''; }}
+
+window.DS_ZOL={
+ '4':{q:'Prevention of skeletal related events in patients with advanced malignancies involving bone — Adults and older people: The recommended dose in the prevention of skeletal related events in patients with advanced malignancies involving bone is 4 mg zoledronic acid every 3 to 4 weeks. … Treatment of TIH — The recommended dose in hypercalcaemia (albumin-corrected serum calcium ≥ 12.0 mg/dl or 3.0 mmol/l) is a single dose of 4 mg zoledronic acid. … Zometa 4 mg concentrate for solution for infusion, further diluted in 100 ml, should be given as a single intravenous infusion in no less than 15 minutes.',
+  src:'SmPC — Zometa 4 mg/5 ml concentrate for solution for infusion — emc، UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/12753/smpc'},
+ '5':{q:'Osteoporosis — For the treatment of post-menopausal osteoporosis, osteoporosis in men and the treatment of osteoporosis associated with long-term systemic glucocorticoid therapy, the recommended dose is a single intravenous infusion of 5 mg Aclasta administered once a year. … The infusion time must not be less than 15 minutes. … A single dose of Aclasta should not exceed 5 mg and the duration of infusion should be at least 15 minutes.',
+  src:'SmPC — Aclasta 5 mg solution for infusion — emc، UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/210/smpc'}};
+function dsZoledronicIvHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])zoledronic([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ if(!/vial|فيال|amp|أمبول|امبول|infus|i\.v|inj|حقن|soln|concentrate/.test(all)) return '';
+ const is4=/4\s*(?:mg|مجم)\s*\/\s*5\s*ml/.test(all)||(/4\s*(?:mg|مجم)/.test(all)&&/5\s*ml/.test(all));
+ const is5=/5\s*(?:mg|مجم)\s*\/\s*100\s*ml/.test(all)||(/5\s*(?:mg|مجم)/.test(all)&&/100\s*ml/.test(all));
+ const k=is4?'4':(is5?'5':null); if(!k) return '';
+ const C=window.DS_ZOL[k];
+ const big=is4?'4 مجم في الوريد كل 3–4 أسابيع (أورام) — أو جرعة واحدة 4 مجم لفرط كالسيوم الدم':'5 مجم في الوريد مرة واحدة في السنة — لهشاشة العظام';
+ const sub=is4?'الأورام: 4 مجم كل 3–4 أسابيع لمنع مضاعفات العظام في السرطانات المتقدمة<br>فرط كالسيوم الدم: جرعة واحدة 4 مجم<br>يُخفف في 100 مل ويُنقل في مدة لا تقل عن 15 دقيقة<br>معاه كالسيوم 500 مجم وفيتامين د 400 وحدة يوميًا · راقب الكرياتينين قبل كل جرعة · ترطيب كويس'
+  :'هشاشة العظام (بعد سن اليأس، الرجال، والهشاشة من الكورتيزون): 5 مجم مرة واحدة في السنة<br>النقل في مدة لا تقل عن 15 دقيقة · جرعة واحدة ما تزيدش عن 5 مجم<br>ترطيب كويس قبل النقل (مهم لكبار السن ومدرات البول) · كالسيوم وفيتامين د باستمرار · راقب الكرياتينين قبل كل جرعة';
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">حمض زوليدرونيك وريد ${is4?'4 مجم/5 مل':'5 مجم/100 مل'} — ${is4?'مضاعفات العظام في الأورام / فرط كالسيوم':'هشاشة العظام'}</div>
+ <div class="ds-dose-big">${esc(big)}</div>
+ <div class="ds-dose-sub">${sub}</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
