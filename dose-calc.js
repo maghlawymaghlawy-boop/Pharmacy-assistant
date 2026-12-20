@@ -4123,7 +4123,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5716,6 +5716,37 @@ function dsLevothyroxineHtml(row){try{
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
  <div class="ds-hint" style="margin-top:6px;">${esc('قبل الفطار أو أول وجبة في اليوم، على معدة فاضية. لازم متابعة بـTSH وتظبيط الجرعة بالتدريج — الزيادة السريعة خطر لو فيه مرض قلب. جرعة الأطفال بتتحسب بالمتر المربع — راجع النشرة أو الطبيب.')}</div>`;
+}catch(e){ return ''; }}
+
+window.DS_MIN={
+ m5:{q:'Men aged 18-65: Hair and scalp should be thoroughly dry prior to topical application of Regaine for Men Extra Strength Scalp Solution 5% w/v Cutaneous Solution. A dose of 1 ml … should be applied to the total affected areas of the scalp twice daily. The total dosage should not exceed 2 ml. If fingertips are used to facilitate drug application, hands should be washed afterwards. It may take twice daily applications for 2 months or more before evidence of hair growth can be expected. … Users should discontinue treatment if there is no improvement after one year.',
+  src:'SmPC — Regaine for Men Extra Strength Scalp Solution 5% w/v (minoxidil) — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/5765/smpc'},
+ m2:{q:'Women aged 18-65: Hair and scalp should be thoroughly dry prior to topical application of Regaine for Women Regular Strength. A dose of 1 ml … cutaneous solution should be applied to the total affected areas of the scalp twice daily. The total dosage should not exceed 2 ml. If fingertips are used to facilitate drug application, hands should be washed afterwards. It may take twice daily applications for four months or more before evidence of hair growth can be expected. … Users should discontinue treatment if there is no improvement after one year.',
+  src:'SmPC — Regaine for Women Regular Strength (minoxidil 2%) — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/102/smpc'}};
+function dsMinoxidilTopHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])minoxidil([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ if(/tab|قرص|أقراص/.test(all)) return dsUnderReviewCard(row,'نشرة مينوكسيديل المتاحة للاستخدام على الفروة بس — الأقراص الفموية محتاجة نشرة الأقراص قبل أي رقم.','');
+ if(/foam|فوم|spray|بخاخ|gel|جل|cream|كريم|shampoo|شامبو/.test(all)) return '';
+ const isLiq=/لوشن|محلول/.test(all)||/solution|lotion/.test(all);
+ if(!isLiq) return '';
+ const pct=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*%/)||en.match(/(\d+(?:\.\d+)?)\s*%/)||[])[1]||0);
+ if(pct!==2&&pct!==5) return '';
+ const C=(pct===5)?C5():C2();
+ function C5(){return window.DS_MIN.m5;} function C2(){return window.DS_MIN.m2;}
+ const k=(pct===5)?window.DS_MIN.m5:window.DS_MIN.m2;
+ const who=(pct===5)?'رجال 18–65 سنة':'نساء 18–65 سنة';
+ const wait=(pct===5)?'شهرين':'4 شهور';
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">مينوكسيديل ${esc(String(pct))}% محلول/لوشن للفروة — تساقط الشعر (${esc(who)})</div>
+ <div class="ds-dose-big">1 مل على فروة جافة تمامًا مرتين في اليوم — وأقصى 2 مل في اليوم</div>
+ <div class="ds-dose-sub">بيتحط على كل المنطقة المصابة من الفروة · النتيجة بتبان بعد ${esc(wait)} أو أكتر من الاستخدام المنتظم · لو مفيش تحسّن بعد سنة يتوقف · الشعر اللي طلع بيرجع يتساقط 3–4 شهور بعد التوقف</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(k.q)}</div>
+ <div class="ds-src">${esc(k.src)} · <a href="${esc(k.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+ <div class="ds-hint" style="margin-top:6px;">${esc('الفروة لازم تكون ناشفة قبل التحطيط. لو استخدمت صوابعك في التوزيع اغسل إيديك بعدها. ممنوع على الوجه أو أي منطقة تانية من الجسم.')}</div>`;
 }catch(e){ return ''; }}
 
 window.DS_PIRA={
