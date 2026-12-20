@@ -2986,6 +2986,7 @@ function dsQuoteDevices(txt){
   if(/sachet|\bpowder\b/.test(t)) s.add('sachet');
   if(/\bsyrup\b|suspension|oral solution|\belixir\b/.test(t)) s.add('liquid');
   if(/\btablets?\b|\bcapsules?\b|\bcaps\b|\btabs\b|chewable|lozenge|disintegrating/.test(t)) s.add('oral');
+  if(/\boral(ly)?\b|by mouth|per os/.test(t)) s.add('oral');
   if(/intravenous|intramuscular|injection|infusion|\bi\.v\.?\b|\bi\.m\.?\b/.test(t)) s.add('inj');
   return s;
 }
@@ -3032,10 +3033,16 @@ function dsDeviceGate(row, html){
       if(!famOk) return dsUnderReviewCard(row, 'نص المرجع بيتكلم عن محلول نيبولايزر/فيال جرعة واحدة — والشكل المسجل للصنف بودرة أو بخاخ استنشاق. النص نفسه مش بيتعرض عشان مايتقريش على الشكل الغلط.', null);
     }
     const devs=dsQuoteDevices(txt);
-    if(devs.size===1){
-      const d=[...devs][0];
-      const ok=(DS_FAM_COMPAT[fam]||[]).indexOf(d)>=0;
-      if(!ok) return dsUnderReviewCard(row, 'نص المرجع بيتكلم عن '+ (DS_FAM_AR[d]||d) +' — والشكل المسجل للصنف '+ (DS_FAM_AR[fam]||fam) +'. مفيش رقم من مصدر شكله مختلف — والنص نفسه مش بيتعرض عشان مايتقريش على الشكل الغلط.', null);
+    if(devs.size){
+      let compat=DS_FAM_COMPAT[fam]||[];
+      // نقط فموية = مسار فموي (سائل) — نقط العين/الأذن مش بتاخد الاستثناء ده
+      const _dt=String(row&&row.en||'')+' '+String(row&&row.form||'');
+      if(fam==='drops' && /oral|فموي|paed\.?\s*drops|infant drops|baby drops/i.test(_dt) && !/eye|ear|ophthalm|otic|عين|أذن|اذن/i.test(_dt)) compat=compat.concat(['oral','liquid']);
+      let ok=false; devs.forEach(function(dd){ if(compat.indexOf(dd)>=0) ok=true; });
+      if(!ok){
+        const d=[...devs][0];
+        return dsUnderReviewCard(row, 'نص المرجع بيتكلم عن '+ devs.size +' مسار ('+ [...devs].map(function(x){return DS_FAM_AR[x]||x;}).join(' / ') +') ومفيش فيهم الشكل المسجل للصنف ('+ (DS_FAM_AR[fam]||fam) +'). مفيش رقم من مصدر شكله مختلف — والنص نفسه مش بيتعرض عشان مايتقريش على الشكل الغلط.', null);
+      }
     }
     return html;
   }catch(e){ return html; }
