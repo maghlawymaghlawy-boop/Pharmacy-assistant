@@ -4886,6 +4886,36 @@ function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[
     else if(D.unify.has(key)) c.active=D.unify.get(key);
   }catch(e){}
   return c; }
+
+// ===== باراسيتامول لبوس 125 مجم (أطفال 1–5 سنين) =====
+window.DS_PARA_SUPP={
+ q:'Children aged 1 to 5 years: 1 to 3 years: 1 suppository every 4 to 6 hours. 4 to 5 years: 1-2 suppositories every 4 to 6 hours. These doses may be repeated up to a maximum of 4 times in 24 hours. The dose should not be repeated more frequently than every 4 hours.',
+ q2:'Only whole suppositories should be administered – do not break the suppository before administration.',
+ src:'SmPC — Paraserts 125 mg Suppositories — emc, UK (مرجع دولي)',
+ url:'https://www.medicines.org.uk/emc/product/8079/smpc'};
+function dsParaSuppHtml(row){
+ try{
+  const a=String(row&&row.active||'').toLowerCase().trim();
+  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+  if(!/(^|[^a-z])(paracetamol|acetaminophen)([^a-z]|$)/.test(a)) return '';
+  if(a.length>30) return '';
+  const nm=String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+String(row&&row.strength||'');
+  if(!/لبوس|تحاميل|suppositor/i.test(nm)) return '';
+  const st=String(row&&row.strength||'')+' '+String(row&&row.en||'');
+  const m=st.match(/(\d{2,3})\s*(?:mg|مجم)/i);
+  const mg=m?parseFloat(m[1]):0;
+  if(mg!==125) return '';
+  const C=window.DS_PARA_SUPP;
+  return `<!--DSF--><div class="ds-dose-big" style="font-size:17px;">باراسيتامول لبوس 125 مجم — خافض حرارة ومسكن (أطفال 1–5 سنين)</div>
+  <div class="ds-dose-big">لبوسة واحدة كل 4–6 ساعات</div>
+  <div class="ds-dose-sub">من 4 لـ5 سنين: لبوسة أو لبوسيتين كل 4–6 ساعات · أقصى 4 مرات في 24 ساعة · ممنوع تفكيك اللبوسة · مش أكتر من 3 أيام من غير استشارة · ماتجمعش مع أي حاجة تانية فيها باراسيتامول</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+  <div class="ds-quote">${esc(C.q2)}</div>
+  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('الكارت ده للبوس 125 مجم بس (1–5 سنين). لبوس بتركيز تاني أو لعمر أكبر ليه جداول تانية — راجع النشرة.')}</div>`;
+ }catch(e){ return ''; }
+}
+
 // ===== بريجابالين (كبسولات / محلول فموي) — كارت ألم الأعصاب للكبار =====
 window.DS_PREGAB={
  q:'Pregabalin treatment can be started at a dose of 150 mg per day given as two or three divided doses. Based on individual patient response and tolerability, the dose may be increased to 300 mg per day after an interval of 3 to 7 days, and if needed, to a maximum dose of 600 mg per day after an additional 7-day interval.',
@@ -5046,6 +5076,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
+  try{ const _ps=dsParaSuppHtml(r); if(_ps) return _ps; }catch(e){}
   try{ const _pg=dsPregabalinHtml(r); if(_pg) return _pg; }catch(e){}
   try{ const _pl=dsParaLiquidHtml(r); if(_pl) return _pl; }catch(e){}
   const _core=_dsResultHtmlCore(r,who); let h=(String(_core).indexOf('<!--DSF-->')>=0)?_core:dsOralFormGate(r,_core); h=dsOddFormGate(r,h);
@@ -5558,11 +5589,32 @@ window.DS_CHILD_RDA={
  'potassium':{ar:'بوتاسيوم',unit:'مجم',bands:[['من الولادة لـ6 شهور','400',0,6],['7–12 شهر','860',6,12],['1–3 سنين','2000',12,36],['4–8 سنين','2300',36,96],['9–13 سنة (أولاد / بنات)','2500 / 2300',96,156]],
   en:[['Birth to 6 months','400 mg'],['Infants 7–12 months','860 mg'],['Children 1–3 years','2,000 mg'],['Children 4–8 years','2,300 mg'],['Children 9–13 years (boys)','2,500 mg'],['Children 9–13 years (girls)','2,300 mg']],
   src:'NIH Office of Dietary Supplements — Potassium (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Potassium-Consumer/'},
+ 'phosphorus':{ar:'فوسفور',unit:'مجم',bands:[['من الولادة لـ6 شهور','100',0,6],['7–12 شهر','275',6,12],['1–3 سنين','460',12,36],['4–8 سنين','500',36,96],['9–13 سنة','1250',96,156]],
+  en:[['Birth to 6 months','100 mg'],['Infants 7–12 months','275 mg'],['Children 1–3 years','460 mg'],['Children 4–8 years','500 mg'],['Children 9–13 years','1,250 mg']],
+  src:'NIH Office of Dietary Supplements — Phosphorus (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Phosphorus-Consumer/'},
+ 'copper':{ar:'نحاس',unit:'ميكروجرام',bands:[['من الولادة لـ6 شهور','200',0,6],['7–12 شهر','220',6,12],['1–3 سنين','340',12,36],['4–8 سنين','440',36,96],['9–13 سنة','700',96,156]],
+  en:[['Birth to 6 months','200 mcg'],['Infants 7–12 months','220 mcg'],['Children 1–3 years','340 mcg'],['Children 4–8 years','440 mcg'],['Children 9–13 years','700 mcg']],
+  src:'NIH Office of Dietary Supplements — Copper (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Copper-Consumer/'},
+ 'iodine':{ar:'يود',unit:'ميكروجرام',bands:[['من الولادة لـ6 شهور','110',0,6],['7–12 شهر','130',6,12],['1–8 سنين','90',12,96],['9–13 سنة','120',96,156]],
+  en:[['Birth to 6 months','110 mcg'],['Infants 7–12 months','130 mcg'],['Children 1–8 years','90 mcg'],['Children 9–13 years','120 mcg']],
+  src:'NIH Office of Dietary Supplements — Iodine (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Iodine-Consumer/'},
+ 'manganese':{ar:'منجنيز',unit:'مجم',bands:[['من الولادة لـ6 شهور','0.003',0,6],['7–12 شهر','0.6',6,12],['1–3 سنين','1.2',12,36],['4–8 سنين','1.5',36,96],['9–13 سنة (أولاد / بنات)','1.9 / 1.6',96,156]],
+  en:[['Birth to 6 months','0.003 mg'],['Infants 7–12 months','0.6 mg'],['Children 1–3 years','1.2 mg'],['Children 4–8 years','1.5 mg'],['Boys 9–13 years','1.9 mg'],['Girls 9–13 years','1.6 mg']],
+  src:'NIH Office of Dietary Supplements — Manganese (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Manganese-Consumer/'},
+ 'niacin':{ar:'نياسين',unit:'مجم NE',bands:[['من الولادة لـ6 شهور','2',0,6],['7–12 شهر','4',6,12],['1–3 سنين','6',12,36],['4–8 سنين','8',36,96],['9–13 سنة','12',96,156]],
+  en:[['Birth to 6 months','2 mg'],['Infants 7–12 months','4 mg NE'],['Children 1–3 years','6 mg NE'],['Children 4–8 years','8 mg NE'],['Children 9–13 years','12 mg NE']],
+  src:'NIH Office of Dietary Supplements — Niacin (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Niacin-Consumer/'},
+ 'vitamin b6':{ar:'فيتامين ب6',unit:'مجم',bands:[['من الولادة لـ6 شهور','0.1',0,6],['7–12 شهر','0.3',6,12],['1–3 سنين','0.5',12,36],['4–8 سنين','0.6',36,96],['9–13 سنة','1.0',96,156]],
+  en:[['Birth to 6 months','0.1 mg'],['Infants 7–12 months','0.3 mg'],['Children 1–3 years','0.5 mg'],['Children 4–8 years','0.6 mg'],['Children 9–13 years','1.0 mg']],
+  src:'NIH Office of Dietary Supplements — Vitamin B6 (fact sheet)',url:'https://ods.od.nih.gov/factsheets/VitaminB6-Consumer/'},
+ 'vitamin k':{ar:'فيتامين ك',unit:'ميكروجرام',bands:[['من الولادة لـ6 شهور','2.0',0,6],['7–12 شهر','2.5',6,12],['1–3 سنين','30',12,36],['4–8 سنين','55',36,96],['9–13 سنة','60',96,156]],
+  en:[['Birth to 6 months','2.0 mcg'],['Infants 7–12 months','2.5 mcg'],['Children 1–3 years','30 mcg'],['Children 4–8 years','55 mcg'],['Children 9–13 years','60 mcg']],
+  src:'NIH Office of Dietary Supplements — Vitamin K (fact sheet)',url:'https://ods.od.nih.gov/factsheets/VitaminK-Consumer/'},
  'vitamin a':{ar:'فيتامين أ',unit:'ميكروجرام RAE',bands:[['من الولادة لـ6 شهور','400',0,6],['7–12 شهر','500',6,12],['1–3 سنين','300',12,36],['4–8 سنين','400',36,96],['9–13 سنة','600',96,156]],
   en:[['Birth to 6 months','400 mcg RAE'],['Infants 7–12 months','500 mcg RAE'],['Children 1–3 years','300 mcg RAE'],['Children 4–8 years','400 mcg RAE'],['Children 9–13 years','600 mcg RAE']],
   src:'NIH Office of Dietary Supplements — Vitamin A (fact sheet)',url:'https://ods.od.nih.gov/factsheets/VitaminA-Consumer/'}
 };
-window.DS_RDA_ALIAS={'ascorbic acid':'vitamin c','vitamin e acetate':'vitamin e','dl-alpha tocopherol':'vitamin e','alpha tocopherol':'vitamin e','tocopherol':'vitamin e','potassium chloride':'potassium','potassium citrate':'potassium','potassium gluconate':'potassium','potassium bicarbonate':'potassium','magnesium bisglycinate':'magnesium','magnesium glycinate':'magnesium','magnesium sulphate':'magnesium','magnesium sulfate':'magnesium','zinc sulphate':'zinc','zinc sulfate':'zinc','calcium acetate':'calcium','calcium chloride':'calcium','chromium picolinate':'chromium','folate':'folic acid','vitamin b9':'folic acid','folic acid bp':'folic acid','cyanocobalamin':'vitamin b12','mecobalamin':'vitamin b12','hydroxocobalamin':'vitamin b12','magnesium oxide':'magnesium','magnesium sulfate':'magnesium','magnesium hydroxide':'magnesium','magnesium citrate':'magnesium','ferrous sulfate':'iron','ferrous fumarate':'iron','ferrous gluconate':'iron','iron polysaccharide':'iron','cholecalciferol':'vitamin d3','vitamin d':'vitamin d3','retinol':'vitamin a','vitamin a palmitate':'vitamin a','zinc sulfate':'zinc','zinc gluconate':'zinc','calcium carbonate':'calcium','calcium citrate':'calcium','d-biotin':'biotin'};
+window.DS_RDA_ALIAS={'ascorbic acid':'vitamin c','phylloquinone':'vitamin k','vitamin k1':'vitamin k','phytomenadione':'vitamin k','pyridoxine':'vitamin b6','pyridoxine hydrochloride':'vitamin b6','niacinamide':'niacin','nicotinamide':'niacin','nicotinic acid':'niacin','copper sulphate':'copper','copper sulfate':'copper','copper gluconate':'copper','manganese sulphate':'manganese','manganese sulfate':'manganese','manganese gluconate':'manganese','potassium iodide':'iodine','sodium iodide':'iodine','phosphate':'phosphorus','sodium phosphate':'phosphorus','potassium phosphate':'phosphorus','vitamin e acetate':'vitamin e','dl-alpha tocopherol':'vitamin e','alpha tocopherol':'vitamin e','tocopherol':'vitamin e','potassium chloride':'potassium','potassium citrate':'potassium','potassium gluconate':'potassium','potassium bicarbonate':'potassium','magnesium bisglycinate':'magnesium','magnesium glycinate':'magnesium','magnesium sulphate':'magnesium','magnesium sulfate':'magnesium','zinc sulphate':'zinc','zinc sulfate':'zinc','calcium acetate':'calcium','calcium chloride':'calcium','chromium picolinate':'chromium','folate':'folic acid','vitamin b9':'folic acid','folic acid bp':'folic acid','cyanocobalamin':'vitamin b12','mecobalamin':'vitamin b12','hydroxocobalamin':'vitamin b12','magnesium oxide':'magnesium','magnesium sulfate':'magnesium','magnesium hydroxide':'magnesium','magnesium citrate':'magnesium','ferrous sulfate':'iron','ferrous fumarate':'iron','ferrous gluconate':'iron','iron polysaccharide':'iron','cholecalciferol':'vitamin d3','vitamin d':'vitamin d3','retinol':'vitamin a','vitamin a palmitate':'vitamin a','zinc sulfate':'zinc','zinc gluconate':'zinc','calcium carbonate':'calcium','calcium citrate':'calcium','d-biotin':'biotin'};
 function dsChildRdaKey(row){
  try{
   const a=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
