@@ -3838,7 +3838,69 @@ function dsVitCHtml(row){try{
   <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+
+// ===== sodium chloride نقط أنف — SmPC ABNAL 0.9% nasal drops (EFDA) =====
+window.DS_NACL_NASAL={big:'قطرة أو قطرتين في كل فتحة أنف حسب الحاجة',
+ age:'الأطفال والكبار — نفس الطريقة',
+ note:'بيحل ويطرّي المخاط السميك والقشري في الأنف. ممنوع الاستخدام الطويل المتكرر (بسبب البنزالكونيوم) — ممكن يعمل تورم في الغشاء المخاطي.',
+ quote:'Apply one or two drops in each nostril as needed or directed by the physician.',
+ quote2:'Saline solution is recommended for children and adults.',
+ src:'SmPC — Sodium Chloride 0.9% w/v Nasal Drops (ABNAL) — هيئة الدواء والغذاء الإثيوبية (EFDA)، مرجع دولي بالإنجليزي',url:'https://www.efda.gov.et/wp-content/uploads/2023/07/SODIUM-CHLORIDE-0.9-wv-NASAL-DROPS-ABNAL_Abacus-Parenteral-Drugs-Limited.pdf'};
+function dsNaClNasalHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])sodium chloride([^a-z]|$)/.test(a)) return '';
+ if(dsItemFamily(row)!=='nasaldrops') return '';
+ const nm=String(row&&row.en||'');
+ if(/spray|بخاخ/i.test(nm)) return '';
+ const C=window.DS_NACL_NASAL;
+ return `<div class="ds-dose-big" style="font-size:17px;">جرعة نقط الأنف</div>
+  <div class="ds-dose-big">${esc(C.big)}</div>
+  <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-quote">${esc(C.quote2)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+
+// ===== povidone-iodine محلول للجلد — SmPC Betadine Antiseptic 10% (PPB Kenya) =====
+window.DS_PVP_TOP={big:'استخدام مباشر (من غير تخفيف) حسب الحاجة',
+ note:'للاستخدام على الجلد والأغشية المخاطية بس. سيبها تنشف قبل أي غطاء. ممنوع في فرط نشاط الغدة الدرقية أو قبل/بعد علاج اليود المشع.',
+ quote:'Apply full strength as often as needed as a pain or wet soak.',
+ quote2:'Prolonged exposure to the solution may cause irritation or rarely severe skin reaction.',
+ src:'SmPC — Betadine Antiseptic Solution 10% (povidone-iodine) — مجلس الصيدلة والسموم الكيني (PPB)، مرجع دولي بالإنجليزي',url:'https://products.pharmacyboardkenya.org/uploads/BETADINE_ANTISEPTIC_10_SmPC.pdf'};
+function dsPvpTopHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])povidone([^a-z]|$)/.test(a)) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+ if(/gargle|mouth|غرغرة|vaginal|مهبل|douche|scrub|eye|ophthalm/i.test(nm)) return '';
+ if(!/sol|solution|cream|ointment|gel|محلول|كريم|مرهم|جل|spray/i.test(nm)) return '';
+ const C=window.DS_PVP_TOP;
+ return `<div class="ds-dose-big" style="font-size:17px;">طريقة الاستخدام</div>
+  <div class="ds-dose-big">${esc(C.big)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-quote">${esc(C.quote2)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
+  <div class="ds-src">طريقة الاستخدام منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+// ===== povidone-iodine غرغرة — SmPC Betadine Germicide Gargle 2% (PPB Kenya) =====
+window.DS_PVP_GARGLE={big:'تخفيف بمية بنفس الكمية — غرغرة 30 ثانية، وتتكرر كل 2–4 ساعات',
+ note:'للغرغرة أو المضمضة وبس — بلع المحلول ممنوع. ممنوع في فرط نشاط الغدة الدرقية أو قبل/بعد علاج اليود المشع، وممنوع للأطفال أقل من سنتين.',
+ quote:'Dilute Betadine Germicide Gargle 2% Mint with an equal volume of water and gargle or rinse for 30 seconds. Repeat every two to four hours for as long as required.',
+ quote2:'As a routine mouthwash: Effective up to dilution of one part Betadine Germicide Gargle 2% Mint with two parts of water, rinse mouth thoroughly & spit out, or as directed by physician or dentist.',
+ src:'SmPC — Betadine Germicide Gargle 2% Mint (povidone-iodine) — مجلس الصيدلة والسموم الكيني (PPB)، مرجع دولي بالإنجليزي',url:'https://products.pharmacyboardkenya.org/uploads/Betadine_Germicide_Gargle_2-Mint_.pdf'};
+function dsPvpGargleHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])povidone([^a-z]|$)/.test(a)) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
+ if(!/gargle|mouth|غرغرة|مضمضة|mouthwash/i.test(nm)) return '';
+ const C=window.DS_PVP_GARGLE;
+ return `<div class="ds-dose-big" style="font-size:17px;">طريقة الاستخدام</div>
+  <div class="ds-dose-big">${esc(C.big)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-quote">${esc(C.quote2)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
+  <div class="ds-src">طريقة الاستخدام منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
