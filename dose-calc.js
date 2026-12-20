@@ -4123,7 +4123,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5595,6 +5595,30 @@ function dsMetforminHtml(row){try{
  <div class="ds-quote" style="margin-top:8px;">${esc(C.ir.q)}</div>
  <div class="ds-src">${esc(C.ir.src)} · <a href="${esc(C.ir.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
  <div class="ds-hint" style="margin-top:6px;">${esc('السقف اليومي بيتقلل مع وظايف الكلى: كرياتينين كلييرنس 60–89 → 3000 مجم · 45–59 → 2000 مجم · 30–44 → 1000 مجم · أقل من 30 ممنوع. لازم قياس وظايف الكلى قبل بدء العلاج وعلى الأقل مرة كل سنة. بيتوقف قبل صبغة الأشعة وبعد التخدير العام، ومع الجفاف أو القيء الشديد.')}</div>`;
+}catch(e){ return ''; }}
+
+window.DS_RAB={
+ q:'Active Duodenal Ulcer and Active Benign Gastric Ulcer: The recommended oral dose for both active duodenal ulcer and active benign gastric ulcer is 20 mg to be taken once daily in the morning. … Erosive or Ulcerative Gastro-Oesophageal Reflux Disease (GORD): The recommended oral dose for this condition is 20 mg to be taken once daily for four to eight weeks. … For long-term management, a maintenance dose of PARIET 20 mg or 10 mg once daily can be used depending upon patient response. … Symptomatic treatment of moderate to very severe gastro-oesophageal reflux disease (symptomatic GORD): 10 mg once daily in patients without oesophagitis. … Eradication of H. pylori: … PARIET 20 mg twice daily + clarithromycin 500 mg twice daily and amoxicillin 1 g twice daily.',
+ src:'SmPC — PARIET 20 mg gastro-resistant tablets (rabeprazole sodium) — emc, UK (مرجع دولي)',url:'https://www.medicines.org.uk/emc/product/7867/smpc'};
+function dsRabeprazoleHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])rabeprazole([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form+' '+st).toLowerCase();
+ if(!/tab|قرص|أقراص/.test(all)) return '';
+ if(/susp|syrup|شراب|محلول|لبوس|حقن|amp|vial|قطرة|فيال|أمبول/.test(all)) return '';
+ const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
+ if(!mg) return dsUnderReviewCard(row,'التركيز مش واضح في اسم الصنف — محتاج النشرة قبل أي رقم.','');
+ const C=window.DS_RAB;
+ const tab20=(Math.abs(mg-20)>1e-9 && Math.abs(20/mg-Math.round(20/mg))<1e-9)?` (${Math.round(20/mg)} أقراص من تركيز ${mg} مجم — محسوب)`:'';
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">رابيبرازول أقراص (كبار) — قرحة المعدة والارتجاع</div>
+ <div class="ds-dose-big">10 أو 20 مجم مرة واحدة في اليوم قبل الأكل — الجرعة والمدة حسب الاستطباب (شوف الصفوف تحت)</div>
+ <div class="ds-dose-sub">قرحة الاثني عشر أو المعدة النشطة: 20 مجم مرة واحدة صباحًا${tab20}<br>ارتجاع المرئ (التهاب أو قرحة): 20 مجم مرة واحدة 4–8 أسابيع<br>صيانة الارتجاع: 10 أو 20 مجم مرة واحدة حسب الاستجابة<br>ارتجاع بدون التهاب: 10 مجم مرة واحدة، ولو الأعراض رجعت 10 مجم عند الحاجة<br>جرثومة المعدة: 20 مجم مرتين في اليوم مع مضادين حيويين لمدة 7 أيام (بوصفة طبية)</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+ <div class="ds-hint" style="margin-top:6px;">${esc('بيتبلع كامل وممنوع يتكسر أو يتقسم. الاستطباب النادر (زولينجر-إليسون) بيبدأ بـ60 مجم ويوصل 120 مجم في اليوم — ده تحت إشراف طبي ومش بيتاخد من غير تشخيص.')}</div>`;
 }catch(e){ return ''; }}
 
 window.DS_PIRA={
