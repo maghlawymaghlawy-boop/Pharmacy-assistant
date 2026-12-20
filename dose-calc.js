@@ -567,6 +567,8 @@ function dsComboConcHtml(row){
   try{
     const d=dsComboConcFor(row);
     if(!d) return '';
+    if(DS.mode!=='child') return '';   // الجدول جدول أطفال — مكانه تاب الطفل
+
     const n=d.w.length;
     let rowsHtml='';
     for(let i=0;i<n;i++){
@@ -608,9 +610,9 @@ function dsComboHtml(row){
     } else {
       line=`الجرعة منقولة من WHO Model Formulary 2008${dsPageTxt(d.page)} · <a href="${(window.WHO_ADULT_SRC||{}).url||''}" target="_blank" rel="noopener">افتح المرجع (PDF)</a>`;
     }
-    return `<button type="button" class="ds-srcbtn" id="dsSrcBtn">${DS.srcOpen?'▾':'▸'} المرجع والنص الأصلي</button>
+    return `<div class="ds-src" style="margin-top:6px;">${line}</div>
+    <button type="button" class="ds-srcbtn" id="dsSrcBtn">${DS.srcOpen?'▾':'▸'} عرض النص الكامل</button>
     <div class="ds-srcblock" id="dsSrcBlock" style="${DS.srcOpen?'':'display:none'}">
-      <div class="ds-src">${line}</div>
       <div class="ds-quote">${esc(d.full||d.dose)}</div>
       ${combo.setid? `<div class="ds-src" style="margin-top:6px;">تركيب الشراب من ملصق DailyMed/openFDA · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${encodeURIComponent(combo.setid)}" target="_blank" rel="noopener">افتح الملصق</a></div>`:''}
       <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">حساب آلي — راجع النشرة</span></div>
@@ -4492,13 +4494,21 @@ function dsUnitEquivNote(row, h){
     if(!/(mcg|\u00b5g|ميكروجرام)/.test(st)) return '';
     const qs=[...String(h).matchAll(/class="ds-quote"[^>]*>([\s\S]*?)<\/div>/g)].map(m=>m[1].replace(/<[^>]+>/g,' ').toLowerCase()).join(' ');
     const src=String((String(h).match(/class="ds-src"[^>]*>([\s\S]*?)<\/div>/)||[])[1]||'').toLowerCase();
-    // لازم نفس قيمة الصنف بالمجم تكون موجودة كجرعة في النص (1000 ميكروجرام ⇒ 1 مجم)
+    // أي معامل صحيح (×1000 أو ÷1000): جرعة مجم في النص لنفس المادة، مش تركيب ولا مادة تانية
     const mm=st.match(/(\d+(?:[.,]\d+)?)\s*(mcg|\u00b5g|ميكروجرام)/);
     if(!mm) return '';
-    const mgVal=parseFloat(String(mm[1]).replace(',','.'))/1000;
-    const num=String(mgVal).replace(/\.0+$/,'');
-    const re=new RegExp('(^|[^0-9.,])'+num.replace('.','\\.')+'\\s*mg\\b[^.]{0,24}(once|twice|three times|daily|every|per day|a day|q\\s?\\d|يومي|كل\\s|جرعة)','i');
-    if(!re.test(qs)) return '';
+    const mcgVal=parseFloat(String(mm[1]).replace(',','.'));
+    const others=/(calcium|elemental|iron|magnesium|potassium|sodium|zinc|phosph|folic|vitamin [a-z]|الكالسيوم|الحديد|الماغنسيوم|الزنك)/i;
+    const re=/(\d+(?:[.,]\d+)?)\s*mg\b[^.]{0,24}(once|twice|three times|daily|every|per day|a day|q\s?\d|يومي|كل\s|جرعة)/gi;
+    let m2, ok=false;
+    while((m2=re.exec(qs))){
+      const mgVal=parseFloat(String(m2[1]).replace(',','.'));
+      const before=qs.slice(Math.max(0,m2.index-30), m2.index);
+      if(others.test(before)) continue;                       // جرعة مادة تانية في نفس الجملة
+      const ratio=mcgVal/mgVal;
+      if(Math.abs(ratio-1000)<1e-6 || Math.abs(ratio-1)<1e-6){ ok=true; break; }
+    }
+    if(!ok) return '';
     return '<div class="ds-ref" style="margin-top:8px;">تحويل الوحدات: 1000 ميكروجرام = 1 مجم — الجرعة في المصدر مكتوبة بالمجم والصنف ده بالميكروجرام.</div>';
   }catch(e){ return ''; }
 }
