@@ -4021,7 +4021,7 @@ function dsSunHtml(row){try{
 
 // ===== paracetamol فموي — SmPC Paracetamol 500 mg Tablets (emc, UK) =====
 window.DS_PARA={big:'قرص أو قرصين (500–1000 مجم) كل 4–6 ساعات — بحد أقصى 4 جرعات و4000 مجم في 24 ساعة',
- bigLiquid:'500–1000 مجم كل 4–6 ساعات — بحد أقصى 4 جرعات و4000 مجم في 24 ساعة (الكمية بالمل حسب تركيز الشراب)',
+ bigLiquid:'500–1000 مجم كل 4–6 ساعات — بحد أقصى 4 جرعات و4000 مجم في 24 ساعة (الكمية بالمل حسب تركيز المستحضر)',
  warn:'التردد الحاكم: كل 4–6 ساعات وبحد أقصى 4 جرعات في 24 ساعة.',
  rows:[
   {k:'تعليمات الجرعة في النشرة',q:'Take every 4 to 6 hours, as required. Do not take more frequently than every 4 hours. Not more than 4 doses should be administered in any 24 hour period.'},
@@ -4763,3 +4763,26 @@ document.addEventListener('click', function(e){
   const open=e.target.closest && e.target.closest('#dsOpenCalc');
   if(open){ window.DG_DOSE_VIEW=true; if(typeof renderActiveTab==='function') renderActiveTab(); }
 });
+
+// ===== بوابة الشكل: اقتباس أقراص/كبسولات على شكل سائل (قاعدة المالك 11:39) =====
+function dsOralFormGate(row, html){
+  try{
+    if(!html) return html;
+    const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
+    if(/tab|tabl|cap|قرص|كبسول|أقراص|caplet|كبسولة/i.test(nm)) return html;
+    if(!/syrup|syr\b|susp|sachet|drops|drop|oral|شراب|معلق|أكياس|اكياس|نقط|بخاخ|spray|محلول|solution|لبوس|suppos/i.test(nm)) return html;
+    const body=String(html).replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ').replace(/<[^>]+>/g,' ');
+    const doseTab=/(\d+\s*(قرص|كبسول|tablet|capsule))|((قرص|قرصين|كبسول|كبسولتين|tablet|capsule)[^.<]{0,45}(يوميًا|يوميا|كل|مرة|مرات|جرعة|daily|once|twice|every|per day))/i;
+    const qtxt=(String(html).match(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g)||[]).map(function(q){return q.replace(/<[^>]+>/g,' ');}).join(' ');
+    const qTab=/قرص|كبسول|أقراص|tablet|capsul/i.test(qtxt);
+    if(!doseTab.test(body) && !qTab) return html;
+    const unit=/(\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?)\s*(مجم|ميكروجرام|ميكروجرامات|جم|وحدة دولية|وحدة|mg|mcg|microgram|micrograms|\biu\b)/i;
+    if(!unit.test(body)){
+      return dsUnderReviewCard(row,'المرجع المتاح بيوصف الجرعة بعدد الأقراص/الكبسولات بس من غير رقم بالوحدة الدوائية — محتاج مصدر فيه جرعة بالمجم تناسب الشكل السائل.','');
+    }
+    const notice='<div style="background:#FFF4E5;border:1px solid #F0C98B;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;color:#8A5A12;margin-bottom:8px;">المصدر ده لأقراص/كبسولات — الجرعة بالمجم صحيحة للمادة نفسها، لكن عدد الأقراص مش بينطبق على الشكل السائل؛ حوّل بتركيز المستحضر.</div>';
+    return notice+html;
+  }catch(e){ return html; }
+}
+const _dsResultHtmlCore=dsResultHtml;
+dsResultHtml=function(row,who){ return dsOralFormGate(row,_dsResultHtmlCore(row,who)); };
