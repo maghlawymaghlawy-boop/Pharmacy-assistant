@@ -4157,6 +4157,50 @@ function dsQuoteTextClash(row, txt){
     return !allowed.some(f=>devs.has(f));
   }catch(e){ return false; }
 }
+function dsFamOf(row){
+  let fam=dsItemFamily(row);
+  if(fam==='other'){
+    const nm0=(String(row&&row.form||'')+' '+String(row&&row.en||'')).toLowerCase();
+    if(/شامبو|صابون|شامبو|shampoo|soap|غسول|wash/.test(nm0)) fam='topical';
+  }
+  return fam;
+}
+function dsFamAllowed(fam, nm){
+  let allowed=(DS_FAM_COMPAT[fam]||[fam]).slice();
+  if(fam==='drops') allowed=['drops','oral','liquid'];
+  if(fam==='liquid' && /drops|نقط/.test(nm)) allowed=allowed.concat(['drops']);
+  return allowed;
+}
+function dsSrcFormClash(row, h){
+  try{
+    const fam=dsFamOf(row);
+    if(fam==='other') return false;
+    const nm=(String(row&&row.form||'')+' '+String(row&&row.en||'')).toLowerCase();
+    const m=String(h).match(/class="ds-src"[^>]*>([\s\S]*?)<\/div>/);
+    if(!m) return false;
+    const src=m[1].replace(/<[^>]+>/g,' ').toLowerCase().replace(/\s+/g,' ');
+    const devs=dsQuoteDevices(src);
+    if(devs.size && !dsFamAllowed(fam,nm).some(f=>devs.has(f))) return true;
+    const st=String((row&&row.strength)||(row&&row.st)||'').toLowerCase().replace(/\s+/g,'');
+    if(st){
+      const nums=(src.match(/(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg|g|ml|iu|%)/g)||[]).map(x=>x.replace(/\s+/g,''));
+      if(nums.length){
+        const stNums=(st.match(/\d+(?:[.,]\d+)?/g)||[]);
+        if(stNums.length && !nums.some(n=>stNums.some(sn=>n.indexOf(sn)===0))) return true;
+      }
+    }
+    return false;
+  }catch(e){ return false; }
+}
+function dsQuoteNoRoute(row, h){
+  try{
+    const parts=String(h).match(/class="ds-quote"[^>]*>([\s\S]*?)<\/div>/g);
+    if(!parts) return false;
+    const txt=parts.map(x=>x.replace(/<[^>]+>/g,' ')).join(' ').toLowerCase().replace(/\s+/g,' ');
+    if(!txt.trim()) return false;
+    return dsQuoteDevices(txt).size===0;
+  }catch(e){ return false; }
+}
 function dsQuoteFamClash(row, h){
   try{
     const parts=String(h).match(/class="ds-quote"[^>]*>([\s\S]*?)<\/div>/g);
@@ -4165,8 +4209,12 @@ function dsQuoteFamClash(row, h){
   }catch(e){ return false; }
 }
 function dsResultHtml(row, who){
-  const _h=dsResultHtmlInner(row, who);
-  if(_h && dsQuoteFamClash(row,_h)) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل تاني غير شكل الصنف ده، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
+  let _h=dsResultHtmlInner(row, who);
+  if(_h && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
+  if(_h && dsQuoteNoRoute(row,_h)){
+    const oldy=/WHO Model Formulary 2008/i.test(String(_h));
+    _h += '<div class="ds-ref">جرعة من المصدر — راجع النشرة للتأكد من الشكل.'+(oldy?' مصدر قديم (2008).':'')+'</div>';
+  }
   return _h;
 }
 function dsResultHtmlInner(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
