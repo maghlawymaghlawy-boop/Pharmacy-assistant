@@ -4073,7 +4073,7 @@ function dsParaErHtml(row){try{
  const tot=6*st;
  const bigTxt='قرصين 3 مرات يوميًا، بفاصل 6 ساعات على الأقل — أقصى 6 أقراص ('+tot+' مجم) في 24 ساعة';
  if(st===665){
-  return `<div class="ds-dose-big" style="font-size:17px;">باراسيتامول ممتد المفعول</div>
+  return `<div class="ds-dose-big" style="font-size:17px;">باراسيتامول أقراص ممتدة المفعول</div>
   <div class="ds-dose-big" style="font-size:17px;">${esc(bigTxt)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
@@ -4081,7 +4081,7 @@ function dsParaErHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
  }
  const shortQuote='Vuxna och ungdomar över 40 kg (över 12 år): 2 tabletter 3 gånger per dygn med minst 6 timmars mellanrum. Högst 6 tabletter per dygn.';
- return `<div class="ds-dose-big" style="font-size:17px;">باراسيتامول ممتد المفعول</div>
+ return `<div class="ds-dose-big" style="font-size:17px;">باراسيتامول أقراص ممتدة المفعول</div>
   <div class="ds-dose-big" style="font-size:17px;">${esc(bigTxt)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(shortQuote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
@@ -4107,7 +4107,7 @@ function dsIbuRetardHtml(row){try{
  if(stv && stv<=400){
    const C2=window.DS_IBU_PR; const tot=4*stv;
    const big2='كبسولة أو كبسولتين مرتين يوميًا، بفاصل 8 ساعات على الأقل بين الجرعتين — وأقصى 4 كبسولات ('+tot+' مجم) في 24 ساعة';
-   return `<div class="ds-dose-big" style="font-size:17px;">إيبوبروفين ممتد المفعول ${stv} مجم</div>
+   return `<div class="ds-dose-big" style="font-size:17px;">إيبوبروفين كبسولات ممتدة المفعول ${stv} مجم</div>
   <div class="ds-dose-big" style="font-size:17px;">${esc(big2)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C2.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C2.hint)}</div>
@@ -4116,7 +4116,7 @@ function dsIbuRetardHtml(row){try{
  }
  if(!/800/.test(nm)) return '';
  const C=window.DS_IBU_RET;
- return `<div class="ds-dose-big" style="font-size:17px;">إيبوبروفين ممتد المفعول 800 مجم</div>
+ return `<div class="ds-dose-big" style="font-size:17px;">إيبوبروفين أقراص ممتدة المفعول 800 مجم</div>
   <div class="ds-dose-big" style="font-size:17px;">${esc(C.big)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-quote">${esc(C.quote2)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
@@ -4797,6 +4797,32 @@ document.addEventListener('click', function(e){
 });
 
 // ===== بوابة الشكل: اقتباس أقراص/كبسولات على شكل سائل (قاعدة المالك 11:39) =====
+// ===== بوابة الأشكال غير المعتادة: كارت شكل تاني على شكل مخصوص =====
+function dsOddFormGate(row, html){ try{
+  if(!html) return html;
+  const H=String(html);
+  if(!/ds-dose-big|ds-quote/.test(H)) return html;
+  const nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+String(row&&row.form||'')).toLowerCase();
+  const plain=H.replace(/<[^>]+>/g,' ');
+  if(/مش مستحضر دوائي|مفيش مادة فعالة|تحت المراجعة/.test(plain)) return html;
+  const qs=(H.match(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g)||[]).map(function(q){return q.replace(/<[^>]+>/g,' ');}).join(' ');
+  const qtxt=qs.trim()?qs:plain;
+  const CATS=[
+    [/sublingual|buccal|تحت اللسان|شدق/i, /sublingual|buccal|under the tongue|تحت اللسان|شدق/i,'تحت اللسان/الشدق'],
+    [/vaginal|vag\.|pessar|مهبلي|مهبلية/i, /intravagin|insert[^.]{0,60}vagin|vaginally|pessar|مهبل(ي|ية)|داخل المهبل/i,'مهبلي'],
+    [/(^|[^a-z])(patch|plaster)(es)?([^a-z]|$)|لاصق/i, /patch|transdermal|لاصق/i,'لاصق جلدى'],
+    [/(^|[^a-z])(odf|oro-?dispersible films?|orodispersible films?|orodissolvable films?|oral (thin )?films?|thin films?)([^a-z]|$)|فيلم/i, /(^|[^a-z])(odf|film)([^a-z]|$)|فيلم/i,'فيلم فموي'],
+    [/mouth ?wash|mouthwash|gargle|مضمضة|غرغرة|غسول فم/i, /mouth ?wash|gargle|مضمضة|غرغرة|غسول فم|rinse/i,'غسول فم'],
+    [/(^|[^a-z])implant([^a-z]|$)|غرسة/i, /implant|غرسة/i,'غرسة']
+  ];
+  for(const c of CATS){
+    if(!c[0].test(nm)) continue;
+    if(c[1].test(qtxt)) return html;
+    return dsUnderReviewCard(row,'الشكل المسجل للصنف ('+c[2]+') مش من الأشكال اللي المرجع المتاح بيوصف جرعتها — مفيش رقم جرعة معروض، راجع نشرة الشكل ده.','');
+  }
+  return html;
+}catch(e){ return html; }}
+
 function dsOralFormGate(row, html){
   try{
     if(!html) return html;
@@ -4896,7 +4922,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
-  const _core=_dsResultHtmlCore(r,who); let h=(String(_core).indexOf('<!--DSF-->')>=0)?_core:dsOralFormGate(r,_core);
+  const _core=_dsResultHtmlCore(r,who); let h=(String(_core).indexOf('<!--DSF-->')>=0)?_core:dsOralFormGate(r,_core); h=dsOddFormGate(r,h);
   try{ const H=String(h||'');
    if(h && formBlank && !r.__formName && /ds-dose-big|ds-quote/.test(H)){
     const plainTxt=H.replace(/<[^>]+>/g,' ');
@@ -4973,7 +4999,7 @@ function dsPanthenolHtml(row){try{
    return dsUnderReviewCard(row,'ده غسول/شامبو مش مستحضر له جرعة — مفيش كارت جرعة ليه.','');
  if(!/cream|gel|ointment|lotion|spray|كريم|جل|مرهم|لوشن|بخاخ|topical/i.test(nm)) return '';
  const C=window.DS_PANT;
- return `<div class="ds-dose-big" style="font-size:17px;">بانثينول للاستخدام على الجلد</div>
+ return `<div class="ds-dose-big" style="font-size:17px;">بانثينول كريم — للاستخدام على الجلد</div>
   <div class="ds-dose-big">${esc(C.big)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div>
@@ -5008,7 +5034,7 @@ function dsTramadolHtml(row){try{
  if(!sr && st>100)
    return dsUnderReviewCard(row,'التركيز ده أكبر من 100 مجم والصنف مش مكتوب عليه ممتد المفعول — نشرة الأقراص العادية بتتكلم عن 50–100 مجم للجرعة بس.','');
  const C=window.DS_TRAM; const K=sr?C.sr:C.ir;
- const title=sr?'ترامادول ممتد المفعول':'ترامادول كبسولات';
+ const title=sr?'ترامادول أقراص ممتدة المفعول':'ترامادول كبسولات';
  return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(window.DS_TRAM_WARN)}</div>
   <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">${esc(title)}</div>
   <div class="ds-dose-big">${esc(K.big)}</div>
@@ -5043,12 +5069,12 @@ function dsZincHtml(row){try{
  const isEff=/efferv|فوار/i.test(nm);
  const isSolid=/tab|tabl|cap|قرص|كبسول|أقراص/i.test(nm);
  const elemental=/elemental|عنصري/i.test(nm);
- if(isEff && (st===0||st===45)) return `<div class="ds-dose-big" style="font-size:17px;">زنك فوار — نقص الزنك (مكمل)</div>
+ if(isEff && (st===0||st===45)) return `<div class="ds-dose-big" style="font-size:17px;">زنك أقراص فوارة — نقص الزنك (مكمل)</div>
   <div class="ds-dose-big">${esc(C.eff.big)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.eff.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.eff.hint)}</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.eff.src)} · <a href="${esc(C.eff.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>${capNote}`;
- if(isSolid && elemental && st===20) return `<div class="ds-dose-big" style="font-size:17px;">زنك ${esc(String(st))} مجم — الإسهال الحاد عند الأطفال</div>
+ if(isSolid && elemental && st===20) return `<div class="ds-dose-big" style="font-size:17px;">زنك أقراص ${esc(String(st))} مجم — الإسهال الحاد عند الأطفال</div>
   <div class="ds-dose-big">${esc(C.ped.big)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.ped.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.ped.hint)}</div>
@@ -5140,7 +5166,7 @@ function dsCalciumHtml(row){try{
  const C=window.DS_CALC;
  const maxTabs=Math.floor(8000/st);
  const elem=Math.round(st*0.4);
- const title='كالسيوم (كربونات) — حموضة وحرقان المعدة';
+ const title='كالسيوم (كربونات) أقراص للمضغ — حموضة وحرقان المعدة';
  if(st===500){
    const big='قرصين للجرعة الواحدة (تُمضغ أو تُمص) — بعد الأكل بساعة وقبل النوم، وبين الوجبات عند الحرقان. أقصى 16 قرص في 24 ساعة (8 جم كربونات كالسيوم)';
    return `<div class="ds-dose-big" style="font-size:17px;">${esc(title)}</div>
@@ -5189,7 +5215,7 @@ function dsGentamicinHtml(row){try{
  const inj=/(^|[^a-z])amp|أمبول|فيال|vial|inject|(^|[^a-z])i\.v|(^|[^a-z])i\.m|infusion|حقن/.test(all);
  if(inj && !eyeish){
   const ex='مثال محسوب: مريض 70 كجم × 5 مجم/كجم = 350 مجم في اليوم (مش رقم ثابت — بيتحسب على الوزن)';
-  return `<div class="ds-dose-big" style="font-size:17px;">جنتاميسين بالحقن (كبار) — العدوى البكتيرية الحادة (جرام سالب)</div>
+  return `<div class="ds-dose-big" style="font-size:17px;">جنتاميسين أمبولات/فيال محلول للحقن (كبار) — العدوى البكتيرية الحادة (جرام سالب)</div>
   <div class="ds-dose-big">الجرعة حسب وزن الجسم: 3–5 مجم/كجم/يوم مقسّمة كل 8 ساعات (الطريقة التقليدية)، أو 5–7 مجم/كجم مرة واحدة يوميًا (الجرعة اليومية الواحدة)</div>
   <div class="ds-dose-sub">مفيش رقم مجم ثابت للصنف — الجرعة بتتحسب على الوزن ووظايفة الكلى</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.edaInj.q)}</div>
@@ -5248,7 +5274,7 @@ function dsLornoxicamHtml(row){try{
  const C=window.DS_LORN;
  const inj=/(^|[^a-z])vial|فيال|amp|أمبول|inject|حقن|(^|[^a-z])i\.m|(^|[^a-z])i\.v/.test(all);
  if(inj){
-  return `<div class="ds-dose-big" style="font-size:17px;">لورنوكسيكام بالحقن (كبار) — الألم الحاد (بداية العلاج)</div>
+  return `<div class="ds-dose-big" style="font-size:17px;">لورنوكسيكام فيال بودرة محلول للحقن (كبار) — الألم الحاد (بداية العلاج)</div>
   <div class="ds-dose-big">8 مجم وريد أو عضل — وأقصى 16 مجم في اليوم (ممكن 8 مجم تانية خلال أول 24 ساعة)</div>
   <div class="ds-dose-sub">الفيال 8 مجم/2 مل — جرعة واحدة كبداية للعلاج، مش أكتر من 16 مجم في اليوم</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.inj.q)}</div>
@@ -5298,7 +5324,7 @@ function dsDiclofenacHtml(row){try{
  const mg=(st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||nm.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1];
  const v=mg?parseFloat(mg):0;
  if(inj && !supp){
-  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ديكلوفيناك بالحقن (كبار) — ألم حاد شديد</div>
+  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ديكلوفيناك أمبولات محلول للحقن (كبار) — ألم حاد شديد</div>
   <div class="ds-dose-big">75 مجم عضل مرة واحدة في اليوم (وفي الحالات الشديدة مرتين) — وأقصى 150 مجم في اليوم — ومش أكتر من يومين</div>
   <div class="ds-dose-sub">الأمبول 75 مجم/3 مل · لو محتاج علاج أطول يتحول لأقراص أو لبوس</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.amp.q)}</div>
