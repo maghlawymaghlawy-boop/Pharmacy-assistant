@@ -4039,7 +4039,9 @@ function dsParaHtml(row){try{
  if(/665|extended|prolong|retard|modified|x\.?r\.?\b|s\.?r\.?\b|\ber\b|\bmr\b|slow|joint/i.test(nm)) return '';
  const fam=dsItemFamily(row); if(fam==='inj'||fam==='supp') return '';
  const C=window.DS_PARA;
- const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+ const solid=/tab|tabl|cap|قرص|كبسول|اقراض|أقراص/i.test(nm);
+ const useRows=solid?C.rows:C.rows.slice(0,1);
+ const rows=useRows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
    <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
    <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
  return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
@@ -4049,7 +4051,46 @@ function dsParaHtml(row){try{
   <div class="ds-src">الجرعات منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+
+// ===== paracetamol ممتد المفعول (665/650/ER/MR) — SmPC Alvedon 665 mg MR (MPA السويد) =====
+window.DS_PARA_ER={big:'قرصين 3 مرات يوميًا، بفاصل 6 ساعات على الأقل — أقصى 6 أقراص (4000 مجم) في 24 ساعة',
+ note:'الأقراص بتتبلع كاملة من غير مضغ أو تكسير. مش مخصص لأقل من 40 كجم (أقل من 12 سنة). في ضعف الكلى الجرعة بتتقلل.',
+ quote:'Vuxna och ungdomar över 40 kg (över 12 år): 2 tabletter 3 gånger per dygn med minst 6 timmars mellanrum. Högst 6 tabletter per dygn. Maximal dos: 4000 mg/dygn.',
+ src:'SmPC — Alvedon 665 mg tablett med modifierad frisättning (paracetamol) — Läkemedelsverket/MPA السويد، مرجع دولي بلغته الأصلية',url:'https://docetp.mpa.se/LMF/Alvedon%20665%20mg%20modified-release%20tablet%20SmPC_09001bee83d4b21d.pdf'};
+function dsParaErHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])(paracetamol|acetaminophen)([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
+ if(!/665|650|joint|ext|prolong|retard|modified|\bmr\b|\ber\b|\bsr\b|s\.r|x\.r/i.test(nm)) return '';
+ const C=window.DS_PARA_ER;
+ return `<div class="ds-dose-big" style="font-size:17px;">باراسيتامول ممتد المفعول</div>
+  <div class="ds-dose-big" style="font-size:17px;">${esc(C.big)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+// ===== ibuprofen ريتارد 800 — SmPC Brufen Retard (emc, UK) =====
+window.DS_IBU_RET={big:'قرصين مرة واحدة يوميًا (مساءً) — وفي الحالات الشديدة 3 أقراص على جرعتين، أقصى 2400 مجم في 24 ساعة',
+ note:'الأقراص بتتبلع كاملة مع مية كتير، ممنوع مضغها أو تكسيرها. مش موصى بها لأقل من 12 سنة. أقل جرعة فعالة لأقصر مدة.',
+ quote:'Adults and children over 12 years of age: Two tablets taken as a single daily dose, preferably in the early evening well before retiring to bed.',
+ quote2:'In severe or acute conditions, total daily dosage may be increased to three tablets in two divided doses.',
+ src:'SmPC — Brufen Retard 800 mg prolonged-release tablets (ibuprofen) (emc, UK)',url:'https://www.medicines.org.uk/emc/product/1730/smpc'};
+function dsIbuRetardHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
+ if(!/(^|[^a-z])ibuprofen([^a-z]|$)/.test(a)) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
+ if(!/retard|prolong|modified|\bsr\b|\ber\b|s\.r|x\.r|ext/i.test(nm)) return '';
+ if(!/800/.test(nm)) return '';
+ const C=window.DS_IBU_RET;
+ return `<div class="ds-dose-big" style="font-size:17px;">إيبوبروفين ممتد المفعول 800 مجم</div>
+  <div class="ds-dose-big" style="font-size:17px;">${esc(C.big)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-quote">${esc(C.quote2)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
