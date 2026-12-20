@@ -4631,7 +4631,7 @@ function dsResultHtmlRaw(row, who){
         </div>`;}).join('');
       return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار — حسب السبب</div>
         ${_body}
-        <div class="ds-src" style="margin-top:8px;">${dsDoseSrcHtml(ad)}</div>
+        <div class="ds-src" style="margin-top:8px;">الملخص العربي مترجم من المرجع — ${dsDoseSrcHtml(ad)}</div>
         <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">ملخص عربي من النشرة — راجعها</span></div>`;
     }
     const seg=ad.src==='openFDA' ? null : String(ad.dose).match(/(ADULT[^;]*?(?:;|$))/i);
