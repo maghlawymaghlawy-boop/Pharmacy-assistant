@@ -4217,9 +4217,9 @@ window.DS_COMBO_EXACT={
  sacubitril_valsartan:{
   needs:['sacubitril','valsartan'],
   byStrength:[
-    {rx:/(^|\D)50\s*mg/, big:'قرص واحد 24/26 مجم مرتين يوميًا — جرعة البداية'},
-    {rx:/(^|\D)100\s*mg/, big:'قرص واحد 49/51 مجم مرتين يوميًا — ويتضاعف بعد 2–4 أسابيع لقرص 97/103 مجم مرتين يوميًا'},
-    {rx:/(^|\D)200\s*mg/, big:'قرص واحد 97/103 مجم مرتين يوميًا — الجرعة الهدف'}
+    {rx:/(^|\D)50\s*mg/, label:'قرص 24/26 مجم', big:'قرص واحد 24/26 مجم مرتين يوميًا — جرعة البداية'},
+    {rx:/(^|\D)100\s*mg/, label:'قرص 49/51 مجم', big:'قرص واحد 49/51 مجم مرتين يوميًا — ويتضاعف بعد 2–4 أسابيع لقرص 97/103 مجم مرتين يوميًا'},
+    {rx:/(^|\D)200\s*mg/, label:'قرص 97/103 مجم', big:'قرص واحد 97/103 مجم مرتين يوميًا — الجرعة الهدف'}
   ],
   quote:'The recommended starting dose of Entresto is one tablet of 49 mg/51 mg twice daily, except in the situations described below. The dose should be doubled at 2‑4 weeks to the target dose of one tablet of 97 mg/103 mg twice daily, as tolerated by the patient.',
   note:'الجرعة الهدف 97/103 مجم مرتين يوميًا حسب التحمل. ممنوع مع مثبط ACE أو ARB — ولو كان على مثبط ACE لازم يوقف 36 ساعة قبل البدء. جرعة البداية 24/26 مجم مرتين يوميًا لو مش على ACE/ARB أو كان على جرعة صغيرة، مع رفع أبطأ (كل 3–4 أسابيع).',
@@ -4239,9 +4239,9 @@ function dsComboExactHtml(row){
       const allThere=C.needs.every(n=>norm.some(p=>p.indexOf(n)>=0));
       if(!allThere) continue;
       const st=String(row.strength||row.st||'');
-      let big=C.big;
-      if(C.byStrength){ const hit=C.byStrength.find(x=>x.rx.test(st)); if(!hit) return null; big=hit.big; }
-      return `<!--DSCOMBO--><div class="ds-dose-big" style="font-size:17px;">جرعة ${esc(parts.join(' + '))} — ${esc(row.form||'')} ${esc(st)}</div>
+      let big=C.big, label='';
+      if(C.byStrength){ const hit=C.byStrength.find(x=>x.rx.test(st)); if(!hit) return null; big=hit.big; label=hit.label||''; }
+      return `<!--DSCOMBO--><div class="ds-dose-big" style="font-size:17px;">جرعة ${esc(parts.join(' + '))} — ${esc(label||((row.form||'')+' '+st))}</div>
         <div class="ds-dose-big">${esc(big)}</div>
         <div class="ds-hint" style="margin-top:8px;font-weight:700;">ملخص عربي: ${esc(C.note)}</div>
         <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
@@ -4356,8 +4356,6 @@ function dsResultHtmlInner(row, who){ { const _tp=dsTopSingleHtml(row); if(_tp) 
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
-    const a=String(row&&row.active||'');
-    if(a.indexOf('+')>=0) return true;
     const k=String(row&&row.en||'').toLowerCase().replace(/\s+/g,' ').trim();
     if(window.SUPP_DOSE && window.SUPP_DOSE[k]) return true;
     return false;
