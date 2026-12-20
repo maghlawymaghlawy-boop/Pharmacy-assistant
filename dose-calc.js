@@ -4123,7 +4123,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -4862,7 +4862,12 @@ function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[
   return c; }
 dsResultHtml=function(row,who){ const r=dsNormRow(row);
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
-  return dsOralFormGate(r,_dsResultHtmlCore(r,who)); };
+  let h=dsOralFormGate(r,_dsResultHtmlCore(r,who));
+  try{ const H=String(h||'');
+   if(h && /ds-dose-big|ds-quote/.test(H) && !String(r&&r.form||'').trim() && H.indexOf('الشكل الصيدلي مش مسجل')<0){
+    h='<div class="ds-hint" style="color:#8a6d3b;">الشكل الصيدلي مش مسجل في الكتالوج — راجع العلبة قبل ما تعتمد الجرعة.</div>'+h;
+  } }catch(e){}
+  return h; };
 
 // ===== سالبوتامول — كارت مربوط بالشكل (SmPC: Evohaler 850 · Respirator 852 · Syrup 854 · Tablets BP) =====
 window.DS_SALB={
@@ -5114,4 +5119,37 @@ function dsCalciumHtml(row){try{
   <div class="ds-hint" style="margin-top:8px;">سقف الكالسيوم كربونات 8 جم في اليوم — يعني 16 قرص من 500 مجم أو ${esc(String(maxTabs))} قرص من ${esc(String(st))} مجم. الرقم محسوب من تركيز الصنف ده؛ المصدر المتاح بيذكر 16 قرص لمنتج 500 مجم، ومفيش نشرة للتركيز ده عندنا.</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div>
   <div class="ds-src">السقف مرجعه ${esc(C.src)} — بس الرقم المطبوع هناك لمنتج 500 مجم. مفيش اقتباس حرفي على الكارت ده لأنه مش بتاع التركيز ده. · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){ return ''; }}
+
+// ===== بيراسيتام — أقراص 800 و1200 (SmPC Nootropil 800 emc 101129 / 1200 emc 101131) =====
+window.DS_PIRA={
+ q:'The daily dosage should begin at 7.2 g increasing by 4.8 g every three to four days up to a maximum of 24 g, divided in two or three doses. … Piracetam should be administered orally, and may be taken with or without food. The tablet(s) should be swallowed with liquid. It is recommended to take the daily dose in two to three sub-doses.',
+ hint:'الاستطباب الوحيد المسجّل في النشرة دي هو الرجفة العضلية القشرية (myoclonus) مع علاجات تانية. الجرعة بتتظبط على وظايف الكلى — في القصور الكلوي بتتقلل، وفي الفشل الكلوي المتقدم ممنوع.',
+ src800:'SmPC — Nootropil 800 mg film-coated tablets (piracetam) — emc, UK',u800:'https://www.medicines.org.uk/emc/product/101129/smpc',
+ src1200:'SmPC — Nootropil 1200 mg film-coated tablets (piracetam) — emc, UK',u1200:'https://www.medicines.org.uk/emc/product/101131/smpc'};
+function dsPiracetamHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])piracetam([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
+ if(/ampoul|vial|inject|أمبول|فيال|حقن|i\.v|i\.m|infusion/i.test(nm))
+   return dsUnderReviewCard(row,'جرعة البيراسيتام بالحقن بتتحدد في المستشفى — محتاجة مصدر مخصوص.','');
+ if(/syrup|شراب|oral soln|oral solution/i.test(nm))
+   return dsUnderReviewCard(row,'الشراب والمحلول الفموي محتاجين نشرة بالتركيز ده — مش هينفع كارت الأقراص.','');
+ const st=(nm.match(/(\d{3,4})\s*(?:mg|مجم)/i)||[])[1];
+ if(!st) return dsUnderReviewCard(row,'مفيش تركيز مسجّل للصنف — محتاج النشرة.','');
+ const stv=parseInt(st,10);
+ const C=window.DS_PIRA;
+ const startTabs=Math.round(7200/stv), maxTabs=Math.round(24000/stv);
+ if(stv!==800 && stv!==1200)
+   return dsUnderReviewCard(row,'مصدرنا المتاح لمنتجات 800 و1200 مجم — محتاج نشرة بالتركيز ده قبل أي رقم.','');
+ const big='ابدأ 7.2 جم يوميًا (='+startTabs+' قرص) مقسّمة على 2–3 جرعات، وزوّد 4.8 جم كل 3–4 أيام لحد أقصى 24 جم يوميًا (='+maxTabs+' قرص)';
+ const src = stv===800?C.src800:C.src1200, url = stv===800?C.u800:C.u1200;
+ return `<div class="ds-dose-big" style="font-size:17px;">بيراسيتام — الرجفة العضلية القشرية (myoclonus)</div>
+  <div class="ds-dose-big">${esc(big)}</div>
+  <div class="ds-dose-sub">عدد الأقراص محسوب من تركيز الصنف ده (${esc(String(stv))} مجم): 7.2 جم = ${esc(String(startTabs))} قرص · 24 جم = ${esc(String(maxTabs))} قرص</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(src)} · <a href="${esc(url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
