@@ -1154,9 +1154,20 @@ function dsNonDrugHtml(row){
 }
 function dsNoActiveHtml(row){
   const _f=String(row&&row.form||'').trim();
+  const _en=String(row&&row.en||'');
+  const _sup=/vitamin|فيتامين|omega|أوميجا|اوميجا|iron|حديد|zinc|زنك|calcium|كالسيوم|magnesium|ماغنسيوم|collagen|كولاجين|probiotic|lacto|بروبيوتيك|amino|أمينو|امينو|protein|بروتين|arginine|citrulline|coenzyme|coq\s?10|multivitamin|mineral|معادن|folic|فوليك|biotin|silymarin|glucosamine|chondroitin|spirulina|bee|pollen|antioxidant|lycopene|resveratrol|glutathione|taurine|carnitine|creatine|prebiotic|yeast|خميرة|lutein|inositol|choline|berberine|ashwagandha|maca|garlic|ثوم|honey|عسل|herbs|أعشاب|اعشاب|nad\+|vita\s?d|ginkgo/i;
+  const _drug=/\d+(?:[.,]\d+)?\s*(mg|mcg|µg|iu)\b/i.test(_en) && !_sup.test(_en);
+  if(_drug){
+    return `<div class="ds-dose-big" style="font-size:17px;">المادة الفعالة مش مسجّلة</div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0 8px;">
+      <span style="background:#FDF0E6;color:#8A4B12;font-size:11.5px;font-weight:800;border-radius:12px;padding:3px 10px;">دواء — المادة الفعالة مش مسجّلة في الكتالوج</span>
+    </div>
+    <div class="empty-state">اسم الصنف فيه تركيز${_f? ' ('+esc(_f)+')' : ''}، والكتالوج مسجّل الشكل بس مش المادة الفعالة — فمفيش جرعة نقدر نحسبها. المادة الفعالة محتاجة تتسجّل الأول. لو الصنف مكمّل مش دواء، فمفيش جرعة مرجعية أصلًا والقرار للصيدلي.</div>
+    <div class="ds-ref">راجع النشرة — الكارت ده مش جرعة.</div>`;
+  }
   return `<div class="ds-dose-big" style="font-size:17px;">مفيش مادة فعالة مسجّلة</div>
     <div style="display:flex;align-items:center;gap:8px;margin:6px 0 8px;">
-      <span style="background:#EEF3F1;color:#1f6b57;font-size:11.5px;font-weight:800;border-radius:12px;padding:3px 10px;">مكمّل غذائي/مستحضر أو دواء مش مسجّل المادة</span>
+      <span style="background:#EEF3F1;color:#1f6b57;font-size:11.5px;font-weight:800;border-radius:12px;padding:3px 10px;">مكمّل غذائي/مستحضر</span>
     </div>
     <div class="empty-state">الكتالوج مش مسجّل مادة فعالة للصنف ده${_f? ' ('+esc(_f)+')' : ''}، فمفيش جرعة مرجعية نقدر نحسبها — القرار للصيدلي. لو الصنف دواء فعلًا، المادة الفعالة محتاجة تتسجّل الأول.</div>
     <div class="ds-ref">راجع النشرة أو العلبة — الكارت ده مش جرعة.</div>`;
