@@ -5682,6 +5682,15 @@ function dsChildRdaHtml(row){
   }catch(e){}
   return h;
  };
+ // بروب: هل الكارت بيستخدم الوزن/السن فعلاً؟
+ try{
+  if(!window.__dsProbeWrapped){
+   window.__dsProbeWrapped=true; window.__dsProbe={w:false,a:false};
+   const _ow=dsWeight, _oa=dsAgeMonths;
+   dsWeight=function(){ try{ window.__dsProbe.w=true; }catch(e){} return _ow.apply(null,arguments); };
+   dsAgeMonths=function(){ try{ window.__dsProbe.a=true; }catch(e){} return _oa.apply(null,arguments); };
+  }
+ }catch(e){}
  window.dsChildInputs=function(row){
   try{
    if(DS.mode!=='child') return 'none';
@@ -5689,7 +5698,17 @@ function dsChildRdaHtml(row){
    if(/(^|[^a-z])(paracetamol|acetaminophen)([^a-z]|$)/.test(_a) && /لبوس|تحاميل|suppositor/i.test(_n) && /125\s*(mg|مجم)/i.test(_n)) return 'none';
    if(typeof dsChildRdaKey==='function' && dsChildRdaKey(row)) return 'age';
    if(!window.dsChildHasDose(row)) return 'none';
-   return 'both';
+   if(DS.__ciRow===row.i) return DS.__ciVal;
+   let _r='both';
+   try{
+    const svW=DS.weight, svA=DS.age, svU=DS.ageUnit;
+    const T=(w,a)=>{ DS.weight=w; DS.age=a; DS.ageUnit='year'; let h=''; try{ h=String(_prev(row,(typeof dsWhoFor==='function')?dsWhoFor(row.active):null)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); }catch(e){ h='ERR'; } return h; };
+    const t0=T('',''), tw=T('20',''), ta=T('','5');
+    _r = (tw!==t0) ? 'both' : ((ta!==t0) ? 'age' : 'none');
+    DS.weight=svW; DS.age=svA; DS.ageUnit=svU;
+   }catch(e){ _r='both'; }
+   DS.__ciRow=row.i; DS.__ciVal=_r;
+   return _r;
   }catch(e){ return 'both'; }
  };
  window.dsChildHasDose=function(row){
