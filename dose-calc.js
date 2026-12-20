@@ -2564,6 +2564,53 @@ window.DS_COMBO_GROUPS={
   add('amlodipine+valsartan|10/160|tab', EXF);
 })();
 
+// ===== مجموعات إضافية 3 =====
+(function(){
+  function add(key, obj){ window.DS_COMBO_GROUPS[key]=obj; }
+  var ATE={
+    src:'Ezetimibe/Atorvastatin 10 mg/10 mg Film-coated Tablets — SmPC 4.2 (emc)',
+    url:'https://www.medicines.org.uk/emc/product/101938/smpc',
+    ref:'منتج مركّب — تركيبة ثابتة (إزيتيميب + أتورفاستاتين).',
+    title:'قرص واحد يوميًا',
+    lines:[
+      ['الاستخدام','قرص واحد يوميًا — التركيز من 10/10 لحد 10/80 مجم/يوم'],
+      ['مين ينفعله','مريض متحكم على أتورفاستاتين + إزيتيميب منفصلين — مش للبداية'],
+      ['مع أدوية ربط الأحماض الصفراوية','خد الدواء قبلها ساعتين على الأقل أو بعدها بـ4 ساعات'],
+      ['مع أدوية فيروس سي (elbasvir/grazoprevir) أو letermovir','السقف 10/20 مجم/يوم']
+    ],
+    cap:'السقف: 10/80 مجم/يوم · ومع أدوية فيروس سي أو letermovir: 10/20 مجم/يوم بس',
+    extra:'مش للبداية كعلاج أول · letermovir مع ciclosporin: الاستخدام مش موصى بيه · المريض يفضل على حمية قليلة الدهون',
+    quote:'The dose range of Ezetimibe/Atorvastatin Tablets is 10/10 mg/day through 10/80 mg/day. The patient should be on an appropriate lipid-lowering diet and should continue on this diet during treatment with Ezetimibe/Atorvastatin Tablets.',
+    quote2:'Ezetimibe/Atorvastatin Tablets is not suitable for initial therapy. Treatment initiation or dose adjustment if necessary should only be done with the mono-components and after setting the appropriate doses the switch to the fixed dose combination of the appropriate strength is possible.',
+    quote3:'Co-administration with other medicines: Dosing of Ezetimibe/Atorvastatin Tablets should occur either ≥2 hours before or ≥4 hours after administration of a bile acid sequestrant. In patients taking hepatitis C antiviral agents elbasvir/grazoprevir or letermovir for cytomegalovirus prophylaxis infection concomitantly with Ezetimibe/Atorvastatin Tablets, the dose of Ezetimibe/Atorvastatin Tablets should not exceed 10/20 mg/day.',
+    kidQuote:'Paediatric population: The safety and efficacy of Ezetimibe/Atorvastatin Tablets in children has not been established. No data are available.'
+  };
+  add('atorvastatin+ezetimibe|10/10|tab', ATE);
+  add('atorvastatin+ezetimibe|10/20|tab', ATE);
+})();
+
+// ===== مجموعات إضافية 4 =====
+(function(){
+  function add(key, obj){ window.DS_COMBO_GROUPS[key]=obj; }
+  var BHZ={
+    src:'Emcoretic Tablets (bisoprolol fumarate 5 mg + hydrochlorothiazide 12.5 mg) — SmPC 4.2 (HPRA)',
+    url:'https://assets.hpra.ie/products/Human/19389/LicenseSPC_PA0654-008-001_01122005164216.pdf',
+    ref:'منتج مركّب — تركيبة ثابتة (بيسوبرولول + هيدروكلوروثيازيد).',
+    title:'قرص واحد يوميًا',
+    lines:[
+      ['ارتفاع ضغط الدم','قرص واحد يوميًا'],
+      ['كلى أو كبد ضعيفة شديد (تصفية كرياتينين أقل من 20 مل/دقيقة)','الجرعة بتتقل']
+    ],
+    cap:'السقف: قرص واحد يوميًا · وفي ضعف الكلى أو الكبد الشديد الجرعة بتتقل',
+    extra:'ممنوع في هبوط القلب غير المعالج · الصدمة القلبية · انسداد العقدة الجيبية أو الأذينية البطينية من الدرجة التانية أو التالتة · النبض أقل من 50 · الربو الشديد · بوتاسيوم أو صوديوم منخفض · مينفعش يتوقف فجأة في مرضى القلب الإقفاري',
+    quote:'Method of Administration: Oral. Adults: One tablet daily. In patients with moderate to severe impairment of renal (creatinine clearance < 20ml/min) or liver function the dose should be reduced. Elderly: As for adults.',
+    quote2:'It should not be used in cases of untreated or decompensated cardiac failure, cardiogenic shock, sinoatrial block, second or third degree AV block, marked bradycardia (heart rate less than 50 beats/min), acute myocardial infarction, severe asthma, patients with a known hypersensitivity to hydrochlorothiazide, severe renal or hepatic failure, hypokalaemia or hyponatraemia.',
+    quote3:'In patients with ischaemic heart disease, treatment should not be withdrawn abruptly.',
+    kidQuote:'Children: There is no paediatric experience with bisoprolol and it is not therefore recommended for children.'
+  };
+  add('bisoprolol fumarate+hydrochlorothiazide|5/12.5|tab', BHZ);
+})();
+
 function dsComboGroupHtml(row){
   const key=dsComboKey(row);
   if(!key) return null;
