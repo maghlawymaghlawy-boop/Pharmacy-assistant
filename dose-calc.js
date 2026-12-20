@@ -4305,6 +4305,11 @@ function dsFamAllowed(fam, nm){
   if(fam==='liquid' && /drops|نقط/.test(nm)) allowed=allowed.concat(['drops']);
   return allowed;
 }
+window.DS_CONC_OK={
+  // النشرة بتذكر مدى الجرعة اليومية (مش تركيز المنتج)، وحجم الفيال مش بيغيّر النص
+  ceftriaxone:{src:'Ceftriaxone 1 g powder for solution for injection/infusion — SmPC 4.2', note:'النشرة بتدي مدى 1–2 جم يوميًا للكبار و50–80 مجم/كجم للأطفال — حجم الفيال مش بيغيّر النص.'},
+  cefotaxime:{src:'Cefotaxime SmPC 4.2', note:'النشرة بتدي مدى الجرعة اليومية حسب شدة العدوى — حجم الفيال مش بيغيّر النص.'}
+};
 function dsSrcFormClash(row, h){
   try{
     const fam=dsFamOf(row);
@@ -4315,9 +4320,22 @@ function dsSrcFormClash(row, h){
     const src=m[1].replace(/<[^>]+>/g,' ').toLowerCase().replace(/\s+/g,' ');
     const devs=dsQuoteDevices(src);
     if(devs.size && !dsFamAllowed(fam,nm).some(f=>devs.has(f))) return true;
+    // استثناء موثّق (21 ديسمبر): مواد النشرة فيها بتغطي مدى الجرعة اليومية والتركيز مجرد حجم الفيال
+    try{
+      const _a=String((row&&row.active)||'').toLowerCase();
+      const _ok=(window.DS_CONC_OK||{});
+      for(const _k of Object.keys(_ok)){ if(new RegExp('(^|[^a-z])'+_k+'([^a-z]|$)').test(_a)) return false; }
+    }catch(e){}
     const concFam=/^(liquid|drops|inj|topical|inhaler|neb)$/.test(fam) || String((row&&row.active)||'').indexOf('+')>=0;
     const st=concFam ? String((row&&row.strength)||(row&&row.st)||'').toLowerCase().replace(/\s+/g,'') : '';
     if(st){
+      // تطابق التركيز: صنف مكتوب A mg/B ml يقابل مصدر مكتوب C mg/ml لو A/B = C
+      try{
+        const im=st.match(/(\d+(?:[.,]\d+)?)\s*mg\s*\/\s*(\d+(?:[.,]\d+)?)\s*ml/);
+        const sm=src.match(/(\d+(?:[.,]\d+)?)\s*mg\s*\/\s*ml/);
+        if(im && sm){ const a=parseFloat(String(im[1]).replace(',','.')), b=parseFloat(String(im[2]).replace(',','.')), c=parseFloat(String(sm[1]).replace(',','.'));
+          if(b && Math.abs(a/b-c)<1e-9) return false; }
+      }catch(e){}
       const nums=(src.match(/(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg|g|ml|iu|%)/g)||[]).map(x=>x.replace(/\s+/g,''));
       if(nums.length){
         const stNums=(st.match(/\d+(?:[.,]\d+)?/g)||[]);
