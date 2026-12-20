@@ -3317,6 +3317,14 @@ function dsRefIngHtml(row){
         '<div class="empty-state">تركيز الصنف اللي في اسمه مش من التركيزات اللي المرجع بيغطيها — مفيش جرعة تتعرض للتركيبة دي. راجع النشرة.</div>'+
         '<div class="ds-ref">المرجع بيغطي تركيزات محددة، ومفيش أي حساب بالتناسب.</div>';
     }
+    // مسموح: أقراص/كبسولات فقط — أي شكل تاني (استنشاق/جهاز/سائل/أكياس/موضعي) تحت المراجعة
+    let _fam=''; try{ _fam=dsItemFamily(row); }catch(e){ _fam=''; }
+    if(_fam!=='oral'){
+      return '<div class="ds-dose-big" style="font-size:17px;">الشكل مش قرص/كبسولة</div>'+
+        '<div style="display:flex;align-items:center;gap:8px;margin:6px 0 8px;"><span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">تحت المراجعة</span></div>'+
+        '<div class="empty-state">كارت «جرعة كل مادة» بيتعرض للأقراص والكبسولات بس. الشكل ده جرعته مربوطة بالمنتج نفسه — راجع النشرة.</div>'+
+        '<div class="ds-ref">مفيش جرعة تتعرض لشكل غير قرص/كبسولة.</div>';
+    }
     if(DS.mode==='adult'){
       const rows=d.items.map(function(x){
         const bad=!x.q||!x.url;
