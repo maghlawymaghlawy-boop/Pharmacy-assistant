@@ -4127,7 +4127,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
-function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtml(row, who){ const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -4813,7 +4813,7 @@ function dsOddFormGate(row, html){ try{
   const qtxt=qs.trim()?qs:plain;
   const CATS=[
     [/sublingual|buccal|تحت اللسان|شدق/i, /sublingual|buccal|under the tongue|تحت اللسان|شدق/i,'تحت اللسان/الشدق'],
-    [/vaginal|vag\.|pessar|مهبلي|مهبلية/i, /intravagin|insert[^.]{0,60}vagin|vaginally|pessar|مهبل(ي|ية)|داخل المهبل|dans le vagin|voie vaginale|v[ií]a vaginal/i,'مهبلي'],
+    [/vaginal|vag\.|pessar|مهبلي|مهبلية/i, /intravagin|insert[^.]{0,60}vagin|vaginally|pessar|مهبل(ي|ية)|داخل المهبل|dans le vagin|voie vaginale|v[ií]a vaginal|into the vagina|in the vagina/i,'مهبلي'],
     [/(^|[^a-z])(patch|plaster)(es)?([^a-z]|$)|لاصق/i, /patch|transdermal|لاصق/i,'لاصق جلدى'],
     [/(^|[^a-z])(odf|oro-?dispersible films?|orodispersible films?|orodissolvable films?|oral (thin )?films?|thin films?)([^a-z]|$)|فيلم/i, /(^|[^a-z])(odf|film)([^a-z]|$)|فيلم/i,'فيلم فموي'],
     [/mouth ?wash|mouthwash|gargle|مضمضة|غرغرة|غسول فم/i, /mouth ?wash|gargle|مضمضة|غرغرة|غسول فم|rinse/i,'غسول فم'],
@@ -6240,4 +6240,41 @@ function dsMiconazoleVagHtml(row){try{
  <div class="ds-dose-sub">${sub}<br>يُدخل بعمق في المهبل وانتِ مستلقية — وأفضل وقت قبل النوم<br>كمّلي الكورس حتى لو الأعراض (حكة وإفرازات) اختفت أو الدورة الشهرية بدأت<br>ممنوع مع الواقي الذكري أو الحاجز المهبلي من اللاتكس أثناء العلاج — بيقلل فاعليتهم<br>غسلي إيديكي قبل وبعد الاستخدام · مش للفم ولا للبلع</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){ return ''; }}
+
+window.DS_METSUP={
+ vag:{q:'Trichomonal vaginitis: 1 vaginal suppository once daily for 10 days. Suppository administered deeply into the vagina. Nonspecific vaginitis: 1 vaginal suppository administered deeply into the vagina, 1 time a day for 7 days. Absolutely essential is the simultaneous treatment of sexual partner of the patient, even in the absence of his symptoms of infection. The maximum duration of treatment with Mistol shall not exceed 10 days, and the number of courses of treatment - 2-3 per year.',src:'SmPC — Mistol 500 mg vaginal suppositories (metronidazole) — EFDA, Ethiopia (مرجع دولي)',url:'https://www.efda.gov.et/wp-content/uploads/2023/08/Metronidazole-BP-500-mg_Mistol-500-mg-Suppositories_Kusum-Healthcare-Pvt.-Ltd.pdf'},
+ rect:{q:'Adults and children over 10 years: 1 g suppository inserted into the rectum eight hourly for three days. Oral medication with 400 mg three times daily should be substituted as soon as this becomes feasible. If rectal medication must be continued for more than three days, the suppositories should be inserted at 12 hourly intervals.',src:'SmPC — Flagyl 1 g Suppositories (metronidazole) — منسوخ من eMC، UK (مرجع دولي)',url:'https://patient-info.co.uk/flagyl-500-mg-suppositories-89997/summary-of-medicine-characteristics'}
+};
+function dsMetronidazoleSuppHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])metronidazole([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String(row&&row.strength||'');
+ const all=(en+' '+form).toLowerCase();
+ if(!/لبوس|تحاميل|ovule|pessar|supp|suppos/.test(all)) return '';
+ if(/كريم|cream|جل\b|\bgel\b|oral|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن|tablet|قرص|كبسول|capsul|حقن|injection|أمبول|امبول|vial|قطرة|drops|نقط/.test(all)) return '';
+ const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
+ const g=(st.match(/(\d+(?:\.\d+)?)\s*(?:gm|g\b|جم)/i)||[])[1];
+ const isGram=g&&Math.abs(parseFloat(g)-1)<1e-9;
+ const isRect=/rectal|شرج|مستقيم/.test(all);
+ const isVag=/vag|مهبل/.test(all);
+ if(isRect&&isGram){
+  const C=window.DS_METSUP.rect;
+  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميترونيدازول لبوس شرجي 1 جم — عدوى بكتيريا لاهوائية (بديل للحقن)</div>
+  <div class="ds-dose-big">لبوسة واحدة 1 جم في الشرج كل 8 ساعات لمدة 3 أيام</div>
+  <div class="ds-dose-sub">بعد 3 أيام: كل 12 ساعة لو لازم يكمل بالشرج<br>حوّل لأقراص 400 مجم 3 مرات يوميًا بأسرع ما يمكن<br>الأطفال أكبر من 10 سنين بنفس الجرعة — ومش للاستخدام المهبلي<br>ممنوع الكحول أثناء العلاج و48 ساعة بعده</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+ }
+ if(isVag&&Math.abs(mg-500)<1e-9){
+  const C=window.DS_METSUP.vag;
+  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميترونيدازول لبوس مهبلي 500 مجم — التهاب مهبلي (تريكوموناس/بكتيري)</div>
+  <div class="ds-dose-big">لبوسة واحدة 500 مجم في المهبل قبل النوم — 7 أيام للالتهاب البكتيري، و10 أيام للتريكوموناس</div>
+  <div class="ds-dose-sub">تُدخل بعمق في المهبل · أقصى مدة 10 أيام، و2–3 كورسات في السنة كحد أقصى<br>علاج الشريك ضروري في التريكوموناس حتى لو مفيش أعراض<br>ممنوع الكحول أثناء العلاج و48 ساعة بعده · بيضعّف الواقي الذكري من اللاتكس</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+ }
+ return '';
 }catch(e){ return ''; }}
