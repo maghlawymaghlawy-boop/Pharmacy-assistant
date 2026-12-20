@@ -5501,6 +5501,58 @@ function dsPiracetamHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(src)} · <a href="${esc(url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
 
+// ===== تاب الأطفال: احتياجات يومية موثقة للأطفال (RDA) من NIH ODS =====
+window.DS_CHILD_RDA={
+ 'vitamin c':{ar:'فيتامين سي',unit:'مجم',bands:[['من الولادة لـ6 شهور','40'],['7–12 شهر','50'],['1–3 سنين','15'],['4–8 سنين','25'],['9–13 سنة','45']],
+  en:[['Birth to 6 months','40 mg'],['Infants 7–12 months','50 mg'],['Children 1–3 years','15 mg'],['Children 4–8 years','25 mg'],['Children 9–13 years','45 mg']],
+  src:'NIH Office of Dietary Supplements — Vitamin C (fact sheet)',url:'https://ods.od.nih.gov/factsheets/VitaminC-Consumer/'},
+ 'iron':{ar:'حديد',unit:'مجم',bands:[['من الولادة لـ6 شهور','0.27'],['7–12 شهر','11'],['1–3 سنين','7'],['4–8 سنين','10'],['9–13 سنة','8']],
+  en:[['Birth to 6 months','0.27 mg'],['Infants 7–12 months','11 mg'],['Children 1–3 years','7 mg'],['Children 4–8 years','10 mg'],['Children 9–13 years','8 mg']],
+  src:'NIH Office of Dietary Supplements — Iron (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Iron-Consumer/'},
+ 'zinc':{ar:'زنك',unit:'مجم',bands:[['من الولادة لـ6 شهور','2'],['7–12 شهر','3'],['1–3 سنين','3'],['4–8 سنين','5'],['9–13 سنة','8']],
+  en:[['Birth to 6 months','2 mg'],['Infants 7–12 months','3 mg'],['Children 1–3 years','3 mg'],['Children 4–8 years','5 mg'],['Children 9–13 years','8 mg']],
+  src:'NIH Office of Dietary Supplements — Zinc (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Zinc-Consumer/'},
+ 'vitamin d3':{ar:'فيتامين د3',unit:'ميكروجرام',bands:[['من الولادة لـ12 شهر','10 ميكروجرام (400 وحدة)'],['1–13 سنة','15 ميكروجرام (600 وحدة)']],
+  en:[['Birth to 12 months','10 mcg (400 IU)'],['Children 1–13 years','15 mcg (600 IU)']],
+  src:'NIH Office of Dietary Supplements — Vitamin D (fact sheet)',url:'https://ods.od.nih.gov/factsheets/VitaminD-Consumer/'},
+ 'calcium':{ar:'كالسيوم',unit:'مجم',bands:[['من الولادة لـ6 شهور','200'],['7–12 شهر','260'],['1–3 سنين','700'],['4–8 سنين','1000'],['9–13 سنة','1300']],
+  en:[['Birth to 6 months','200 mg'],['Infants 7–12 months','260 mg'],['Children 1–3 years','700 mg'],['Children 4–8 years','1,000 mg'],['Children 9–13 years','1,300 mg']],
+  src:'NIH Office of Dietary Supplements — Calcium (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Calcium-Consumer/'},
+ 'biotin':{ar:'بيوتين',unit:'ميكروجرام',bands:[['من الولادة لـ6 شهور','5'],['7–12 شهر','6'],['1–3 سنين','8'],['4–8 سنين','12'],['9–13 سنة','20']],
+  en:[['Birth to 6 months','5 mcg'],['Infants 7–12 months','6 mcg'],['Children 1–3 years','8 mcg'],['Children 4–8 years','12 mcg'],['Children 9–13 years','20 mcg']],
+  src:'NIH Office of Dietary Supplements — Biotin (fact sheet)',url:'https://ods.od.nih.gov/factsheets/Biotin-Consumer/'},
+ 'vitamin a':{ar:'فيتامين أ',unit:'ميكروجرام RAE',bands:[['من الولادة لـ6 شهور','400'],['7–12 شهر','500'],['1–3 سنين','300'],['4–8 سنين','400'],['9–13 سنة','600']],
+  en:[['Birth to 6 months','400 mcg RAE'],['Infants 7–12 months','500 mcg RAE'],['Children 1–3 years','300 mcg RAE'],['Children 4–8 years','400 mcg RAE'],['Children 9–13 years','600 mcg RAE']],
+  src:'NIH Office of Dietary Supplements — Vitamin A (fact sheet)',url:'https://ods.od.nih.gov/factsheets/VitaminA-Consumer/'}
+};
+window.DS_RDA_ALIAS={'ascorbic acid':'vitamin c','ferrous sulfate':'iron','ferrous fumarate':'iron','ferrous gluconate':'iron','iron polysaccharide':'iron','cholecalciferol':'vitamin d3','vitamin d':'vitamin d3','retinol':'vitamin a','vitamin a palmitate':'vitamin a','zinc sulfate':'zinc','zinc gluconate':'zinc','calcium carbonate':'calcium','calcium citrate':'calcium','d-biotin':'biotin'};
+function dsChildRdaKey(row){
+ try{
+  const a=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!a||a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+  if(window.DS_CHILD_RDA[a]) return a;
+  if(window.DS_RDA_ALIAS[a]) return window.DS_RDA_ALIAS[a];
+  return '';
+ }catch(e){ return ''; }
+}
+function dsChildRdaHtml(row){
+ try{
+  const k=dsChildRdaKey(row); if(!k) return '';
+  const D=window.DS_CHILD_RDA[k];
+  const rows=D.bands.map(b=>`<div class="dg-kv"><span>${esc(b[0])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(b[1])} ${esc(D.unit)}</b></div>`).join('');
+  const quote=D.en.map(r=>r[0]+' '+r[1]).join(' · ');
+  const st=String(row&&row.strength||'').trim();
+  return `<!--DSF--><div data-rda="1">
+  <div class="ds-dose-big" style="font-size:17px;">${esc(D.ar)} — الاحتياج اليومي للأطفال (RDA)</div>
+  <div class="ds-dose-sub">ده احتياج يومي موثّق للأطفال — مش جرعة علاج${st?` · تركيز المنتج ده: ${esc(st)}`:''}</div>
+  ${rows}
+  <div class="ds-quote" style="margin-top:8px;">${esc(quote)}</div>
+  <div class="ds-src">${esc(D.src)} · <a href="${esc(D.url)}" target="_blank" rel="noopener">افتح المصدر</a> · مرجع دولي</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('الأرقام دي احتياج يومي للأطفال الأصحاء حسب العمر، ومش جرعة علاج لنقص أو مرض — الحالات دي ليها جرعات تانية من النشرة.')}</div>
+  </div>`;
+ }catch(e){ return ''; }
+}
+
 // ===== بوابة تاب الأطفال: ممنوع كارت كبار يظهر في تاب الطفل =====
 (function(){
  const ADULT=/\(\s*كبار\s*\)|جرعة الكبار|Adults?\s*:|\(adult\)/i;
@@ -5527,7 +5579,7 @@ function dsPiracetamHtml(row){try{
    if(DS.mode==='child' && h){
     const g=window.dsChildGateInfo(row,h);
     if(g.adult) return '<!--DSF--><div data-nochild="1">'+ONE+'</div>';
-    if(g.rda) return '<!--DSF--><div data-rda="1">'+RDAW+'</div>'+h;
+    if(g.rda){ const _r=(typeof dsChildRdaHtml==='function')?dsChildRdaHtml(row):''; if(_r) return _r; return '<!--DSF--><div data-nochild="1">'+ONE+'</div>'; }
    }
   }catch(e){}
   return h;
