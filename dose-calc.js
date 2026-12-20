@@ -4072,13 +4072,21 @@ function dsParaErHtml(row){try{
  const st=sm?parseInt(sm[1],10):665;
  const tot=6*st;
  const bigTxt='قرصين 3 مرات يوميًا، بفاصل 6 ساعات على الأقل — أقصى 6 أقراص ('+tot+' مجم) في 24 ساعة';
- const noteTxt=C.note+' إجمالي المجم محسوب من تركيز الصنف ده ('+st+' مجم × 6 أقراص)، مش منقول من نشرة تركيز تاني.';
- return `<div class="ds-dose-big" style="font-size:17px;">باراسيتامول ممتد المفعول</div>
+ if(st===665){
+  return `<div class="ds-dose-big" style="font-size:17px;">باراسيتامول ممتد المفعول</div>
   <div class="ds-dose-big" style="font-size:17px;">${esc(bigTxt)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
-  <div class="ds-hint" style="margin-top:4px;">إجمالي المجم محسوب من تركيز الصنف ده (${esc(String(st))} مجم × 6 أقراص)، مش منقول من نشرة تركيز تاني.</div>
+  <div class="ds-hint" style="margin-top:4px;">إجمالي المجم محسوب من تركيز الصنف ده (${esc(String(st))} مجم × 6 أقراص).</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+ }
+ const shortQuote='Vuxna och ungdomar över 40 kg (över 12 år): 2 tabletter 3 gånger per dygn med minst 6 timmars mellanrum. Högst 6 tabletter per dygn.';
+ return `<div class="ds-dose-big" style="font-size:17px;">باراسيتامول ممتد المفعول</div>
+  <div class="ds-dose-big" style="font-size:17px;">${esc(bigTxt)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(shortQuote)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.note)}</div>
+  <div class="ds-hint" style="margin-top:4px;">النشرة المتاحة لمنتج 665 مجم — سيبت منها الجزء اللي بيخص عدد الأقراص والفاصل، وشلت جملة «Maximal dos: 4000 mg/dygn» لأنها لتركيز تاني. إجمالي المجم هنا محسوب من تركيز الصنف ده (${esc(String(st))} مجم × 6 أقراص = ${esc(String(tot))} مجم).</div>
+  <div class="ds-src">الاقتباس من ${esc(C.src)} (منتج 665 مجم) · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 // ===== ibuprofen ريتارد 800 — SmPC Brufen Retard (emc, UK) =====
 
@@ -4103,7 +4111,7 @@ function dsIbuRetardHtml(row){try{
   <div class="ds-dose-big" style="font-size:17px;">${esc(big2)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C2.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C2.hint)}</div>
-  <div class="ds-hint" style="margin-top:4px;">إجمالي المجم محسوب من تركيز الصنف ده (${esc(String(stv))} مجم × 4 كبسولات).</div>
+  <div class="ds-hint" style="margin-top:4px;">الاقتباس من نشرة كبسولات 300 مجم ممتدة المفعول — عدد الكبسولات نفسه في كل التركيزات، وإجمالي المجم هنا محسوب من تركيز الصنف ده (${esc(String(stv))} مجم × 4 كبسولات).</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C2.src)} · <a href="${esc(C2.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
  }
  if(!/800/.test(nm)) return '';
@@ -4864,7 +4872,7 @@ window.DS_SALB={
   src:'SmPC — Ventolin Evohaler 100 micrograms (salbutamol) — emc, UK',url:'https://www.medicines.org.uk/emc/product/850/smpc'},
  neb:{big:'2.5 مجم = 0.5 مل من محلول 5 مجم/مل، تتخفف لـ2 مل بمحلول ملح — وتزيد لـ5 مجم (1 مل). حتى 4 مرات يوميًا',
   quote:'Adults: Ventolin Respirator solution 0.5 ml (2.5 mg of salbutamol) should be diluted to a final volume of 2 ml with sterile normal saline. This may be increased to 1 ml (5 mg of salbutamol) diluted to a final volume of 2.5 ml. … Some adult patients may require higher doses of salbutamol up to 10 mg … Intermittent treatment may be repeated up to four times daily.',
-  hint:'أمبولات 2.5 مجم/2.5 مل تُستخدم زي ما هي من غير تخفيف. الجرعة دي بتتحدد مع الطبيب المعالج، والاستخدام المنزلي لحالات الربو الحادة للأطفال لازم بإشراف متخصص.',
+  hint:'الجرعة دي من نشرة محلول 5 مجم/مل. الأمبولات الجاهزة بتركيزات تانية (زي 2.5 مجم/2.5 مل) بتتحدد على النشرة بتاعتها. الاستخدام المنزلي لحالات الربو الحادة للأطفال لازم بإشراف متخصص.',
   src:'SmPC — Ventolin Respirator Solution 5 mg/ml (salbutamol) — emc, UK',url:'https://www.medicines.org.uk/emc/product/852/smpc'},
  tab:{big:'4 مجم 3–4 مرات يوميًا — وأقصى 8 مجم للجرعة الواحدة',
   quote:'The usual effective dose is 4mg three or four times per day. If adequate bronchodilation is not obtained each single dose may be gradually increased to as much as 8mg. However, it has been established that some patients obtain adequate relief with 2mg three or four times daily.',
@@ -4997,7 +5005,7 @@ function dsZincHtml(row){try{
   <div class="ds-quote" style="margin-top:8px;">${esc(C.eff.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.eff.hint)}</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.eff.src)} · <a href="${esc(C.eff.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>${capNote}`;
- if(isSolid && elemental && st>0 && st<=20) return `<div class="ds-dose-big" style="font-size:17px;">زنك ${esc(String(st))} مجم — الإسهال الحاد عند الأطفال</div>
+ if(isSolid && elemental && st===20) return `<div class="ds-dose-big" style="font-size:17px;">زنك ${esc(String(st))} مجم — الإسهال الحاد عند الأطفال</div>
   <div class="ds-dose-big">${esc(C.ped.big)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.ped.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.ped.hint)}</div>
@@ -5074,8 +5082,8 @@ window.DS_CALC={
 function dsCalciumHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase();
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
- if(!/(^|[^a-z])calcium([^a-z]|$)/.test(a)) return '';
- if(a.length>30) return '';
+ if(!/(^|[^a-z])calcium([^a-z])/.test(a) && !/(^|[^a-z])calcium$/.test(a)) return '';
+ if(a.length>40) return '';
  if(/heparin|folinate|leucovorin|polystyrene|gluconate|chloride|phosphate|acetate|dobesilate/i.test(a)) return '';
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
  if(/ampoul|vial|inject|أمبول|فيال|حقن|i\.v|i\.m|infusion/i.test(nm))
@@ -5089,12 +5097,21 @@ function dsCalciumHtml(row){try{
  const C=window.DS_CALC;
  const maxTabs=Math.floor(8000/st);
  const elem=Math.round(st*0.4);
- const big='قرصين للجرعة الواحدة (تُمضغ أو تُمص) — بعد الأكل بساعة وقبل النوم، وبين الوجبات عند الحرقان. أقصى '+maxTabs+' قرص في 24 ساعة (8 جم كربونات كالسيوم)';
- return `<div class="ds-dose-big" style="font-size:17px;">كالسيوم (كربونات) — حموضة وحرقان المعدة</div>
+ const title='كالسيوم (كربونات) — حموضة وحرقان المعدة';
+ if(st===500){
+   const big='قرصين للجرعة الواحدة (تُمضغ أو تُمص) — بعد الأكل بساعة وقبل النوم، وبين الوجبات عند الحرقان. أقصى 16 قرص في 24 ساعة (8 جم كربونات كالسيوم)';
+   return `<div class="ds-dose-big" style="font-size:17px;">${esc(title)}</div>
   <div class="ds-dose-big">${esc(big)}</div>
-  <div class="ds-dose-sub">القرص ${esc(String(st))} مجم كربونات = ${esc(String(elem))} مجم كالسيوم عنصري · الجرعة الواحدة ${esc(String(elem*2))} مجم كالسيوم عنصري</div>
+  <div class="ds-dose-sub">القرص 500 مجم كربونات = 200 مجم كالسيوم عنصري · الجرعة الواحدة 400 مجم كالسيوم عنصري</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div>
-  <div class="ds-hint" style="margin-top:4px;">عدد الأقراص الأقصى ومحتوى الكالسيوم محسوبين من تركيز الصنف ده (${esc(String(st))} مجم كربونات × ${esc(String(maxTabs))}).</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+ }
+ const big='الجرعة الواحدة '+st+' مجم كربونات كالسيوم ('+elem+' مجم كالسيوم عنصري) — تُمضغ أو تُمص بعد الأكل بساعة وقبل النوم، وبين الوجبات عند الحرقان';
+ return `<div class="ds-dose-big" style="font-size:17px;">${esc(title)}</div>
+  <div class="ds-dose-big">${esc(big)}</div>
+  <div class="ds-dose-sub">أقصى ${esc(String(maxTabs))} قرص في 24 ساعة = 8 جم كربونات كالسيوم (سقف المصدر)</div>
+  <div class="ds-hint" style="margin-top:8px;">سقف الكالسيوم كربونات 8 جم في اليوم — يعني 16 قرص من 500 مجم أو ${esc(String(maxTabs))} قرص من ${esc(String(st))} مجم. الرقم محسوب من تركيز الصنف ده؛ المصدر المتاح بيذكر 16 قرص لمنتج 500 مجم، ومفيش نشرة للتركيز ده عندنا.</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div>
+  <div class="ds-src">السقف مرجعه ${esc(C.src)} — بس الرقم المطبوع هناك لمنتج 500 مجم. مفيش اقتباس حرفي على الكارت ده لأنه مش بتاع التركيز ده. · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
