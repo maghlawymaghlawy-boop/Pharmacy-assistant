@@ -4813,7 +4813,7 @@ function dsOddFormGate(row, html){ try{
   const qtxt=qs.trim()?qs:plain;
   const CATS=[
     [/sublingual|buccal|تحت اللسان|شدق/i, /sublingual|buccal|under the tongue|تحت اللسان|شدق/i,'تحت اللسان/الشدق'],
-    [/vaginal|vag\.|pessar|مهبلي|مهبلية/i, /intravagin|insert[^.]{0,60}vagin|vaginally|pessar|مهبل(ي|ية)|داخل المهبل|dans le vagin|voie vaginale|v[ií]a vaginal|into the vagina|in the vagina/i,'مهبلي'],
+    [/vaginal|vag\.|pessar|مهبلي|مهبلية/i, /intravagin|insert[^.]{0,60}vagin|vaginally|pessar|مهبل(ي|ية)|داخل المهبل|dans le vagin|voie vaginale|v[ií]a vaginal|into the vagina|in the vagina|vaginal/i,'مهبلي'],
     [/(^|[^a-z])(patch|plaster)(es)?([^a-z]|$)|لاصق/i, /patch|transdermal|لاصق/i,'لاصق جلدى'],
     [/(^|[^a-z])(odf|oro-?dispersible films?|orodispersible films?|orodissolvable films?|oral (thin )?films?|thin films?)([^a-z]|$)|فيلم/i, /(^|[^a-z])(odf|film)([^a-z]|$)|فيلم/i,'فيلم فموي'],
     [/mouth ?wash|mouthwash|gargle|مضمضة|غرغرة|غسول فم/i, /mouth ?wash|gargle|مضمضة|غرغرة|غسول فم|rinse/i,'غسول فم'],
@@ -6257,7 +6257,7 @@ function dsMetronidazoleSuppHtml(row){try{
  if(/كريم|cream|جل\b|\bgel\b|oral|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن|tablet|قرص|كبسول|capsul|حقن|injection|أمبول|امبول|vial|قطرة|drops|نقط/.test(all)) return '';
  const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
  const g=(st.match(/(\d+(?:\.\d+)?)\s*(?:gm|g\b|جم)/i)||[])[1];
- const isGram=g&&Math.abs(parseFloat(g)-1)<1e-9;
+ const isGram=(g&&Math.abs(parseFloat(g)-1)<1e-9)||Math.abs(mg-1000)<1e-9;
  const isRect=/rectal|شرج|مستقيم/.test(all);
  const isVag=/vag|مهبل/.test(all);
  if(isRect&&isGram){
