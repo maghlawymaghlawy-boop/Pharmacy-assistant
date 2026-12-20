@@ -3218,11 +3218,15 @@ function dsFormLeakGate(row, html){
     const qTop=/cream|ointment|lotion|applied to|topical/.test(qs);
     const qOral=/tablets?|capsules?|by mouth|oral/.test(qs);
     const qEye=/eye drop|ophthalmic|instil/.test(qs);
+    const qsHead=qs.slice(0,320);
+    const isOralSolidH=/tab|cap|أقراص|كبسولات|كبسولة|قرص/.test(nm);
+    const qStrongOther=/patch|shampoo|suppositor|pessar|vaginally|rectal|ointment|onto the scalp|apply 1|apply one|instil|eye drop|ear drop|ophthalmic|solution to the (skin|scalp)/.test(qsHead);
     let bad=false;
     if(isInj&&(qTop||qEye)) bad=true;
     else if(isTop&&qOral) bad=true;
     else if(isSupp&&qOral) bad=true;
     else if(isEye&&qOral) bad=true;
+    else if(isOralSolidH&&qStrongOther) bad=true;
     if(!bad) return html;
     return dsUnderReviewCard(row,'نص المرجع بيتكلم عن شكل تاني غير شكل الصنف ده — مفيش جرعة بتتعرض.','');
   }catch(e){ return html; }
