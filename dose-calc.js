@@ -4492,7 +4492,8 @@ function dsUnitEquivNote(row, h){
   try{
     const st=String((row&&(row.strength||row.st))||'').toLowerCase();
     if(!/(mcg|\u00b5g|ميكروجرام)/.test(st)) return '';
-    const qs=[...String(h).matchAll(/class="ds-quote"[^>]*>([\s\S]*?)<\/div>/g)].map(m=>m[1].replace(/<[^>]+>/g,' ').toLowerCase()).join(' ');
+    // نص الكارت كله بدون سطر المصدر (الاقتباس ممكن يتقطع عند أول div جوه الكارت)
+    const qs=String(h).replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').toLowerCase();
     const src=String((String(h).match(/class="ds-src"[^>]*>([\s\S]*?)<\/div>/)||[])[1]||'').toLowerCase();
     // أي معامل صحيح (×1000 أو ÷1000): جرعة مجم في النص لنفس المادة، مش تركيب ولا مادة تانية
     const mm=st.match(/(\d+(?:[.,]\d+)?)\s*(mcg|\u00b5g|ميكروجرام)/);
