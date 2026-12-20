@@ -6225,7 +6225,7 @@ function dsMiconazoleVagHtml(row){try{
  const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form).toLowerCase();
  if(!/لبوس|تحاميل|ovule|pessar|supp|vaginal|مهبل/.test(all)) return '';
- if(/كريم|cream|جل\b|\bgel\b|oral|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن/.test(all)) return '';
+ if(/كريم|cream|جل\b|\bgel\b|\boral\b|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن/.test(all)) return '';
  const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
  const C=(Math.abs(mg-400)<1e-9)?window.DS_MICV[400]:(Math.abs(mg-200)<1e-9)?window.DS_MICV[200]:(Math.abs(mg-100)<1e-9)?window.DS_MICV[100]:null;
  if(!C) return '';
@@ -6254,7 +6254,7 @@ function dsMetronidazoleSuppHtml(row){try{
  const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form).toLowerCase();
  if(!/لبوس|تحاميل|ovule|pessar|supp|suppos/.test(all)) return '';
- if(/كريم|cream|جل\b|\bgel\b|oral|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن|tablet|قرص|كبسول|capsul|حقن|injection|أمبول|امبول|vial|قطرة|drops|نقط/.test(all)) return '';
+ if(/كريم|cream|جل\b|\bgel\b|\boral\b|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن|tablet|قرص|كبسول|capsul|حقن|injection|أمبول|امبول|vial|قطرة|drops|نقط/.test(all)) return '';
  const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
  const g=(st.match(/(\d+(?:\.\d+)?)\s*(?:gm|g\b|جم)/i)||[])[1];
  const isGram=(g&&Math.abs(parseFloat(g)-1)<1e-9)||Math.abs(mg-1000)<1e-9;
@@ -6290,7 +6290,7 @@ function dsIndomethacinSuppHtml(row){try{
  const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form).toLowerCase();
  if(!/لبوس|تحاميل|supp|rectal|شرج/.test(all)) return '';
- if(/كريم|cream|جل\b|\bgel\b|oral|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن|tablet|قرص|كبسول|capsul|حقن|injection|أمبول|امبول|vial|قطرة|drops|نقط/.test(all)) return '';
+ if(/كريم|cream|جل\b|\bgel\b|\boral\b|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن|tablet|قرص|كبسول|capsul|حقن|injection|أمبول|امبول|vial|قطرة|drops|نقط/.test(all)) return '';
  const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
  if(Math.abs(mg-100)>1e-9) return '';
  const C=window.DS_INDOSUP;
@@ -6312,7 +6312,7 @@ function dsPiroxicamSuppHtml(row){try{
  const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form).toLowerCase();
  if(!/لبوس|تحاميل|supp|rectal|شرج/.test(all)) return '';
- if(/كريم|cream|جل\b|\bgel\b|oral|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن|tablet|قرص|كبسول|capsul|حقن|injection|أمبول|امبول|vial|قطرة|drops|نقط/.test(all)) return '';
+ if(/كريم|cream|جل\b|\bgel\b|\boral\b|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن|tablet|قرص|كبسول|capsul|حقن|injection|أمبول|امبول|vial|قطرة|drops|نقط/.test(all)) return '';
  const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
  if(Math.abs(mg-20)>1e-9) return '';
  const C=window.DS_PIROSUP;
@@ -6326,6 +6326,9 @@ function dsPiroxicamSuppHtml(row){try{
 window.DS_METOSUP={
  q:"Toutes indications (adultes) — La dose recommandée est de 10 mg par prise, 1 à 3 fois par jour. La dose journalière maximale recommandée est de 30 mg ou 0,5 mg/kg. La durée de traitement maximale recommandée est de 5 jours. … Un intervalle minimal de 6 heures entre 2 administrations doit être respecté, même en cas de vomissements ou de rejet de la dose.",
  src:'RCP — PRIMPERAN 10 mg, suppositoire sécable — ANSM، فرنسا (مرجع دولي، بالفرنسي)',url:'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0253782.htm'};
+window.DS_METOSUP20={
+ q:"RESERVE A L'ADULTE. Voie rectale. 1 suppositoire contient 20 mg de métoclopramide. Nausées et vomissements retardés induits par les antimitotiques : 0,5 mg/kg/prise, 4 fois par jour, soit pour 40 kg de poids corporel, 1 suppositoire par prise, 4 fois par jour en respectant un intervalle d'au moins six heures entre les prises. Il est recommandé d'éviter une durée de traitement supérieure à 3 mois.",
+ src:'RCP — PRIMPERAN 20 mg, suppositoire — ANSM، فرنسا (مرجع دولي، بالفرنسي)',url:'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0203985.htm'};
 function dsMetoclopramideSuppHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase().trim();
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
@@ -6334,8 +6337,16 @@ function dsMetoclopramideSuppHtml(row){try{
  const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form).toLowerCase();
  if(!/لبوس|تحاميل|supp|rectal|شرج/.test(all)) return '';
- if(/كريم|cream|جل\b|\bgel\b|oral|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن|tablet|قرص|كبسول|capsul|حقن|injection|أمبول|امبول|vial|قطرة|drops|نقط/.test(all)) return '';
+ if(/كريم|cream|جل\b|\bgel\b|\boral\b|فم|بخاخ|spray|بودرة|powder|soln|محلول|لوشن|tablet|قرص|كبسول|capsul|حقن|injection|أمبول|امبول|vial|قطرة|drops|نقط/.test(all)) return '';
  const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
+ if(Math.abs(mg-20)<1e-9){
+  const C=window.DS_METOSUP20;
+  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميتوكلوبراميد لبوس شرجي 20 مجم — غثيان وقيء متأخر بعد الكيماوي (كبار بس)</div>
+  <div class="ds-dose-big">الجرعة 0.5 مجم/كجم للجرعة — 4 مرات في اليوم</div>
+  <div class="ds-dose-sub">مفيش رقم واحد للكارت ده لأن الجرعة بالوزن: لبوسة واحدة 20 مجم = جرعة شخص وزنه 40 كجم<br>محسوب: عدد اللبوسات في الجرعة = الوزن × 0.5 ÷ 20 (وزن 60 كجم = 1.5 لبوسة، 80 كجم = 2)<br>بين كل جرعتين 6 ساعات على الأقل — وممنوع أكتر من 4 جرعات في اليوم<br>الكارت ده للاستطباب المتأخر بعد الكيماوي؛ الاستخدامات التانية للكبار جرعتها 10 مجم للجرعة<br>ممنوع أكتر من 3 شهور · كبار السن والكلى والكبد: جرعة أقل · وقف فورًا لو حصلت حركات لا إرادية</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+ }
  if(Math.abs(mg-10)>1e-9) return '';
  const C=window.DS_METOSUP;
  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">ميتوكلوبراميد لبوس شرجي 10 مجم — غثيان وقيء</div>
