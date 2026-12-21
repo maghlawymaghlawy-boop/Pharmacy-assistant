@@ -563,8 +563,14 @@ window.VERIFIED_COMBO_ACTIVES = window.VERIFIED_COMBO_ACTIVES || {
   "amoxicillin|clavulanic acid": 1,
   "ezetimibe|simvastatin": 1,
   "metformin hydrochloride|vildagliptin": 1,
+  "metformin|vildagliptin": 1,
   "ezetimibe|rosuvastatin": 1,
-  "rosuvastatin|ezetimibe": 1
+  "atorvastatin|ezetimibe": 1,
+  "amlodipine|valsartan": 1,
+  "omeprazole|sodium bicarbonate": 1,
+  "bisoprolol fumarate|hydrochlorothiazide": 1,
+  "empagliflozin|linagliptin": 1,
+  "candesartan cilexetil|hydrochlorothiazide": 1
 };
 function dsActivesOfKey(key){
   const parts=String(key||'').split('|');
@@ -632,7 +638,8 @@ function dsComboConcFor(row){
     const acts=dsActivesOfKey(key);
     const itemActs=dsIngredientList(row&&row.active).slice().sort();
     const same=acts.length===itemActs.length && acts.slice().sort().every((x,idx)=>x===itemActs[idx]);
-    if(!acts.length || !same || !dsComboVerified(key, C[key])){
+    const Vv=window.VERIFIED_COMBO_ACTIVES||{};
+    if(!acts.length || !same || !(Vv[dsActivesKey(acts)]||Vv[key])){
       return {__blocked:true, why:'المصدر مش مسجّل أسماء المواد الفعالة بالحرف — مفيش كارت لحد ما نراجع النشرة.', acts:acts, itemActs:itemActs};
     }
     return C[key];
