@@ -4445,7 +4445,7 @@ function dsIbuRetardHtml(row){try{
 }catch(e){return '';}}
 
 const DS_TOP_SINGLE={
- 'mometasone furoate':{st:/(?:^|[^0-9.])0\.1(?![0-9])/, form:/كريم|مرهم/i, big:'طبقة رقيقة مرة واحدة يوميًا على المنطقة المصابة',
+ 'mometasone furoate':{st:/(?:^|[^0-9.])0\.1(?![0-9])/, form:/كريم|مرهم/i, forms:[{form:/لوشن/i, big:'نقط قليلة على المناطق المصابة — مرة واحدة يوميًا', quote:'Apply a few drops of mometasone furoate lotion to the affected skin areas once daily.', note:'مش منصوح بيه تحت سنتين من العمر.', age:'كبار وأطفال فوق سنتين', src:'SmPC — Elocom Lotion 0.1% w/w (Israel MOH)', url:'https://mohpublic.z6.web.core.windows.net/IsraelDrugs/Rishum02_2_259340726.pdf'}], big:'طبقة رقيقة مرة واحدة يوميًا على المنطقة المصابة',
    quote:'A thin film of Elocon Cream should be applied to the affected areas of skin once daily.',
    note:'الوجه والأطفال: أقل كمية متوافقة مع الفعالية ومدة لا تزيد عن 5 أيام. مش موصى بيه تحت سنتين (الفعالية والأمان ماتثبتوش).', age:'كبار وأطفال فوق سنتين',
    src:'SmPC — Elocon 0.1% w/w Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/78/smpc'},
@@ -4497,7 +4497,7 @@ const DS_TOP_SINGLE={
    quote:'Adults and adolescents (16 years of age and above): Treatment should be started with Protopic 0.1% twice a day and treatment should be continued until clearance of the lesion. If symptoms recur, twice daily treatment with Protopic 0.1% should be restarted. An attempt should be made to reduce the frequency of application or to use the lower strength Protopic 0.03% ointment if the clinical condition allows. … Generally, improvement is seen within one week of starting treatment. If no signs of improvement are seen after two weeks of treatment, further treatment options should be considered.',
    note:'التحسن عادةً في أول أسبوع. لو مفيش تحسن بعد أسبوعين راجع الطبيب. قلّل التكرار أو استخدم 0.03% لو الحالة سامحة. العلاج بيبدأه طبيب.', age:'16 سنة وفوق',
    src:'SmPC — Protopic 0.1% ointment (emc, UK)', url:'https://www.medicines.org.uk/emc/product/1612/smpc'},
- 'terbinafine':{st:/(^|[^0-9.])1\s*%/, form:/كريم/i, big:'دهان طبقة رقيقة على الجلد المصاب واللي حواليه — مرة أو مرتين يوميًا',
+ 'terbinafine':{st:/(^|[^0-9.])1\s*%/, form:/كريم/i, forms:[{form:/جل/i, big:'دهان طبقة رقيقة مع فرك خفيف على الجلد المصاب واللي حواليه — مرة واحدة يوميًا', quote:'Adults Lamisil DermGel is applied once daily for all indications. Duration and frequency of treatment Interdigital type tinea pedis: Once a day for 1 week Tinea corporis, tinea cruris: Once a day for 1 week Pityriasis versicolor: Once a day for 1 week. Relief of clinical symptoms usually occurs within a few days. Irregular use or premature discontinuation of treatment carries the risk of recurrence.', note:'نضّف وجفّف المنطقة قبل الدهان. المدة: أسبوع واحد لتينيا القدم والجسم والأربية والتيني الملوّن.', age:'كبار وأطفال 12 سنة وأكثر', src:'SmPC — Lamisil DermGel 1% gel (HPRA, IE)', url:'https://assets.hpra.ie/products/Human/13017/LicenseSPC_PA0013-045-006_08122016121051.pdf'}], big:'دهان طبقة رقيقة على الجلد المصاب واللي حواليه — مرة أو مرتين يوميًا',
    quote:'LAMISIL can be applied once or twice daily. … The likely duration of each treatment is as follows: Tinea corporis, cruris: 1 to 2 weeks; Tinea pedis: 1 week; Cutaneous candidiasis: 2 weeks; Pityriasis versicolor: 2 weeks. … Relief of clinical symptoms usually occurs within a few days. Irregular use or premature discontinuation of treatment carries the risk of recurrence. If there are no signs of improvement after two weeks, the diagnosis should be verified.',
    note:'المدة: تينيا الجسم/الأربية 1–2 أسبوع · تينيا القدم أسبوع · كانديدا الجلد أسبوعين · التينيا الملوّنة أسبوعين. لو مفيش تحسن بعد أسبوعين راجع الطبيب. الأطفال: الخبرة محدودة ومش موصى بيه تحت 12 سنة.', age:'كبار',
    src:'SmPC — Lamisil 1% w/w Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/6326/smpc'},
@@ -4552,12 +4552,18 @@ function dsTopSingleHtml(row){
     let base=act; try{ const b=dsBaseActives(row.active); if(b&&b.length===1) base=String(b[0]).toLowerCase().trim(); }catch(e){}
     const key=Object.keys(DS_TOP_SINGLE).find(k=>base.indexOf(k)===0||act.indexOf(k)===0);
     if(!key) return null;
-    const C=DS_TOP_SINGLE[key];
+    const C0=DS_TOP_SINGLE[key];
     const f=String(row.form||'')+' '+String(row.en||'');
-    if(!C.form.test(f)) return null;
-    if(C.notName && C.notName.test(String(row.en||'')+' '+String(row.ar||''))) return null;
+    if(C0.notName && C0.notName.test(String(row.en||'')+' '+String(row.ar||''))) return null;
     const st=String(row.strength||row.st||'').toLowerCase().replace(/\s+/g,'');
-    if(C.st && !C.st.test(st)) return null;
+    if(C0.st && !C0.st.test(st)) return null;
+    let C=C0;
+    if(Array.isArray(C0.forms)){
+      const v=C0.forms.find(x=>x.form && x.form.test(f));
+      if(v){ if(v.st && !v.st.test(st)) return null; C=v; }
+      else if(C0.form && C0.form.test(f)){ C=C0; }
+      else return null;
+    } else if(!C0.form.test(f)) return null;
     return `<!--DSTOP--><div class="ds-dose-big" style="font-size:17px;">جرعة ${esc(key)} موضعي — ${esc(row.form||'')}</div>
       <div class="ds-dose-big">${esc(C.big)}</div>
       <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
