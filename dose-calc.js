@@ -5518,6 +5518,13 @@ window.DS_SOLID_ADULT={
     src:'PROFENID 100 mg, suppositoire (kétoprofène) — RCP 4.2 (ANSM, FR)',
     url:'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0424522.htm'
   },
+  piroxicamInj:{
+    key:'piroxicam', inj:true, route:'عضل', mg:[20],
+    rows:[['كبار','أمبول واحد 20 مجم عضل مرة واحدة في اليوم — أقصى جرعة يومية 20 مجم'],['فوق ٦٠ سنة','ابدأ بـ10 مجم يوميًا — و20 مجم بس لو الـ10 مش كافية'],['أكبر من ٨٠ سنة','ممنوع'],['طريقة الإعطاء','عضل في عضلة كبيرة — الربع العلوي الخارجي من الأرداف، بتقنية معقّمة'],['مدة الاستخدام','للبداية بس، وبعدها يكمّل بالفم أو اللبوس'],['مبدأ عام','أقل جرعة فعّالة لأقصر مدة — وإعادة تقييم خلال 14 يوم']],
+    quote:'The maximum recommended daily dose is 20 mg. Intramuscular use: Piroxicam IM 20 mg/ml Solution for injection Piroxicam IM 20 mg/ml Solution for injection (ampoules) is suitable for initial treatment of acute inflammatory conditions and acute exacerbations of chronic inflammatory conditions. For continuation of treatment, oral or rectal forms (hard capsules, dispersible tablets, Flash tablets or suppositories) should be utilized. The recommended dosage of piroxicam IM 20 mg/ml Solution for injection (ampoules) is identical with the dosage of piroxicam, hard capsules. Intramuscular injection of Piroxicam IM 20 mg/ml Solution for injection (ampoules) should be made using aseptic technique into a large muscle. The preferred site is the upper outer quadrant of the buttock. Before the injection, a slight aspiration is necessary to help avoid direct injection into a blood vessel.',
+    src:'Piroxicam 20 mg/ml IM injection — SmPC 4.2 (NAFDAC, NG)',
+    url:'https://admin.greenbook.nafdac.gov.ng/uploadImage/smpc_files/2025/05/21/20250521cef4247d-e1eb-51e0-993d-05db4703ac80.pdf'
+  },
   aceclofenac:{
     mg:[100],
     rows:[['كبار','قرص واحد (100 مجم) صباحًا وقرص مساءً — يعني 200 مجم في اليوم'],['أقل من ١٨ سنة','مش منصوح بيه — مفيش بيانات'],['قصور كبدي','ابدأ بـ100 مجم في اليوم'],['طريقة الاستخدام','يُبلع القرص كامل مع كمية كافية من سائل — يُفضل مع الأكل أو بعده'],['مبدأ عام','أقل جرعة فعّالة لأقصر مدة']],
