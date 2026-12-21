@@ -7399,9 +7399,9 @@ function dsParaLiquidHtml(row){
   return `<!--DSF--><div class="ds-dose-big" style="font-size:17px;">باراسيتامول شراب/نقط (كبار) — خافض حرارة ومسكن</div>
   <div class="ds-dose-big">${esc(String(lo))}–${esc(String(hi))} مل (500–1000 مجم) كل 4–6 ساعات — وأقصى ${esc(String(cap))} مل (4000 مجم) في 24 ساعة</div>
   <div class="ds-dose-sub">المل محسوب على تركيز الصنف ده (${esc(String(conc))} مجم/مل) — محسوب</div>
-  <div class="ds-quote" style="margin-top:8px;">Adults: 500-1000 mg every 4-6 hours, maximum 4 g daily.</div>
-  <div class="ds-src">SmPC — Paracetamol 500 mg Tablets (emc, UK) · <a href="https://www.medicines.org.uk/emc/product/101491/smpc" target="_blank" rel="noopener">افتح المصدر</a></div>
-  <div class="ds-hint" style="margin-top:6px;">${esc('الجرعة بالمجم من نشرة أقراص 500 مجم؛ المل محسوب على تركيز الشراب ده. أقل جرعة فعالة لأقصر مدة، وماتجمعش مع أي منتج تاني فيه باراسيتامول.')}</div>`;
+  <div class="ds-quote" style="margin-top:8px;">${(Math.abs(conc-50)<0.01)? 'Adults and children over 16 years: Two - four 5mL spoonfuls (large end) up to 4 times a day. Do not give more than 4 doses in any 24 hour period. Leave at least 4 hours between doses.' : 'Adults: 500-1000 mg every 4-6 hours, maximum 4 g daily.'}</div>
+  <div class="ds-src">${(Math.abs(conc-50)<0.01)? 'SmPC — Paracetamol 250mg/5ml Oral Suspension (emc, UK) · <a href="https://www.medicines.org.uk/emc/product/6694/smpc" target="_blank" rel="noopener">افتح المصدر</a>' : 'SmPC — Paracetamol 500 mg Tablets (emc, UK) · <a href="https://www.medicines.org.uk/emc/product/101491/smpc" target="_blank" rel="noopener">افتح المصدر</a>'}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc((Math.abs(conc-50)<0.01)? 'الجرعة بالمل من نشرة المعلق بنفس التركيز (250 مجم/5 مل). ماتجمعش مع أي منتج تاني فيه باراسيتامول.' : 'الجرعة بالمجم من نشرة أقراص 500 مجم؛ المل محسوب على تركيز الشراب ده. أقل جرعة فعالة لأقصر مدة، وماتجمعش مع أي منتج تاني فيه باراسيتامول.')}</div>`;
  }catch(e){ return ''; }
 }
 function dsFormFromName(r){ try{
