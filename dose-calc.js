@@ -5343,6 +5343,13 @@ window.DS_SOLID_ADULT={
     src:'Acetylcysteine 600 mg effervescent tablets — SmPC 4.2 (HPRA, IE)',
     url:'https://assets.hpra.ie/products/Human/29750/Licence_PA23138-003-001_27092022151400.pdf'
   },
+  etoricoxib:{
+    mg:[30,60,90,120],
+    rows:[['خشونة المفاصل','30 مجم مرة يوميًا — تزيد لـ60 مجم'],['الروماتويد والتهاب الفقار','60 مجم مرة يوميًا — تزيد لـ90 مجم'],['نوبة النقرس الحادة','120 مجم مرة يوميًا']],
+    quote:'Osteoarthritis: The recommended dose is 30 mg once daily. In some patients with insufficient relief from symptoms, an increased dose of 60 mg once daily may increase efficacy. Rheumatoid arthritis: The recommended dose is 60 mg once daily. In some patients with insufficient relief from symptoms, an increased dose of 90 mg once daily may increase efficacy. Ankylosing spondylitis: The recommended dose is 60 mg once daily. In some patients with insufficient relief from symptoms, an increased dose of 90 mg once daily may increase efficacy.',
+    src:'Arcoxia 90 mg film-coated tablets — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/10617/smpc'
+  },
   bromhexine:{
     mg:[8],
     rows:[['كبار وأكبر من ١٢ سنة','قرص واحد (8 مجم) 3 مرات يوميًا']],
@@ -5472,6 +5479,22 @@ window.DS_SOL_BANDS={
     quote:'JARABE: Adultos: 10 ml cada 6-8 horas. No administrar más 3 veces al día. Población pediátrica y adolescentes: Niños de 2 -6 años, solo bajo control médico. La dosis se calcula en función del peso del paciente administrando 1 mg por kg/toma, cada 6-8 horas. No más de 3 tomas en 24 horas. kg ml 3 veces al día 10-15 2,5 16-20 3 21-30 5 Adolescentes 31- 45 7,5 Más de 45 10',
     src:'Levodropropizina Jarabe 6 mg/ml — Ficha técnica 4.2 (AEMPS, ES)',
     url:'https://cima.aemps.es/cima/pdfs/es/ft/60116/60116_ft.pdf'
+  },
+  dextromethorphan:{
+    conc:'3 مجم/مل (15 مجم/5 مل)', mgml:3,
+    rows:[['أقل من ١٢ سنة','ممنوع'],['١٢ سنة وأكثر','راجع تاب الكبار']],
+    adultRows:[['كبار وأكبر من ١٢ سنة','10 مل (15 مجم) 3–4 مرات يوميًا'],['أقصى جرعة يومية','40 مل']],
+    quote:'Adults and children 12 years and over: Oral. 15 mg (10 ml syrup) 3-4 times a day. Maximum daily dose: 40 ml syrup. Children under 12 years: This product is contraindicated in children under the age of 12 years.',
+    src:'Dextromethorphan 15 mg/5 ml syrup — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/16825/Licence_PA23490-010-001_08012026115234.pdf'
+  },
+  butamirate:{
+    conc:'1.5 مجم/مل (7.5 مجم/5 مل)', mgml:1.5,
+    rows:[['٤–٦ سنين','5 مل (7.5 مجم) 3 مرات يوميًا'],['٦–١٢ سنة','10 مل (15 مجم) 3 مرات يوميًا'],['١٢ سنة','15 مل (22.5 مجم) 3 مرات يوميًا'],['أكبر من ١٢ سنة','راجع تاب الكبار']],
+    adultRows:[['كبار','15 مل (22.5 مجم) 4 مرات يوميًا']],
+    quote:'Adolescence 12 years of age:15 ml (22,5mg) 3 times daily. Adults: 15 ml (22,5mg) 4 times daily. Children 4 -6 years of age: 5ml (7,5mg) 3 times daily. Children 6 -12 years of age: 10ml (15mg) 3 times daily.',
+    src:'Butamirate citrate 7.5 mg/5 ml syrup — SmPC 4.2 (EFDA, ET)',
+    url:'https://www.efda.gov.et/wp-content/uploads/2023/12/Butamirate-citrate-7.5-mg-Syrup-_Butagan-7.5mg-per-5mL-Syrup_ANFARM-HELLAS-S.A..pdf'
   },
 };
 function dsSolBandsHtml(row){try{
