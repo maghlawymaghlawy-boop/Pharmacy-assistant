@@ -5208,6 +5208,21 @@ window.DS_DEX_EYE={
     rows:[
       {k:'الكبار (والأطفال 2 سنة وأكثر بنفس الجرعة)', q:'One drop instilled into the conjunctival sac(s) every 4 to 6 hours while the patient is awake. During the initial 24 to 48 hours, the dosage may be increased to one drop every two hours while the patient is awake. Dosing should continue for 14 days not to exceed a maximum of 24 days. Frequency should be decreased gradually as warranted by improvement in clinical signs.'},
       {k:'قبل الاستخدام', q:'Shake the bottle well before use.'}
+    ]},
+  tobraOint:{src:'TOBRADEX 0.3% + 0.1% sterile ophthalmic ointment — SmPC 4.2 (FDA Ghana)', url:'https://fdaghana.gov.gh/wp-content/uploads/2025/08/Tobradex-0.3_-0.1-eye-ointment-tobramycin_dexamethasone-SMPC.pdf',
+    compQuote:'1 g of ointment contains 3 mg tobramycin and 1 mg dexamethasone.',
+    rows:[
+      {k:'الجرعة', q:'Apply a small amount (approximately 1 cm of the ointment) into the conjunctival sac(s) up to 3 or 4 times daily.'}
+    ]},
+  maxDrops:{src:'MAXITROL Eye Drops — SmPC 4.2 (emc)', url:'https://www.medicines.org.uk/emc/product/841/smpc',
+    compQuote:'1 ml suspension contains 1 mg dexamethasone, 6000 IU polymyxin B sulphate, 3500 IU neomycin sulphate (as base).',
+    rows:[
+      {k:'الجرعة', q:'Apply one or two drops to each affected eye up to six times daily or, more frequently if required.'}
+    ]},
+  maxOint:{src:'MAXITROL Ointment — SmPC 4.2 (emc)', url:'https://www.medicines.org.uk/emc/product/842/smpc',
+    compQuote:'1 gram ointment contains 1 mg dexamethasone, 6000 IU polymyxin B sulphate, and 3500 IU neomycin sulphate (as base).',
+    rows:[
+      {k:'الجرعة', q:'Apply a small amount into the conjunctival sac(s) up to three to four times daily or, may be used adjunctively with drops at bedtime.'}
     ]}
 };
 function dsDexEyeHtml(row){try{
@@ -5220,9 +5235,11 @@ function dsDexEyeHtml(row){try{
   if(/أمبول|امبول|فيال|vial|amp|أقراص|اقراص|tablet|كبسول|cap|شراب|syrup|lotion|لوشن|كريم|cream/i.test(form)) return '';
   const C=window.DS_DEX_EYE;
   const toks=a.split(/[+,]/).map(x=>x.trim()).filter(Boolean);
+  const isOint=/مرهم|ointment/i.test(String(row&&row.form||'')+' '+String(row&&row.en||''));
   let sub=null;
   if(toks.length===1) sub=C.alone;
-  else if(toks.length===2 && toks.some(x=>/tobramycin/.test(x))) sub=C.tobra;
+  else if(toks.length===2 && toks.some(x=>/tobramycin/.test(x))) sub=isOint?C.tobraOint:C.tobra;
+  else if(toks.length===3 && toks.some(x=>/neomycin/.test(x)) && toks.some(x=>/polymyxin/.test(x))) sub=isOint?C.maxOint:C.maxDrops;
   if(!sub) return '';
   const rows=sub.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
     <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
