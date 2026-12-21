@@ -6657,13 +6657,12 @@ function dsChildRdaHtml(row){
    const nm2=String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+stg;
    const isLiq=/drops|\bdrop\b|نقط|syrup|syr\b|susp|شراب|معلق/i.test(nm2);
    const hasConc=/\d+(?:[.,]\d+)?\s*(?:mg|mcg|microgram|micrograms|iu|i\.u\.?|units?|gm|gram|grams|g|مجم|ميكروجرام|وحدة|ألف وحدة|الف وحدة|جم)\s*(?:\/|per|لكل|فى|في)\s*(?:\d+(?:[.,]\d+)?\s*)?(?:ml|مل|drop|drops|نقطة|نقط|قطرة)/i.test(nm2);
-   if(isLiq && !hasConc){
-     return dsUnderReviewCard(row,'المرجع ده احتياج يومي مش جرعة، والصنف سائل من غير تركيز مسجل — مفيش طريقة نحوّل الرقم لنقط. راجع النشرة.',null);
-   }
+   // قرار سعيد 02:11: الـRDA مستثنى من قاعدة الشكل — الكارت يفضل، وبسطر قصير بدل ما نسمّي الحجم تركيز
+   var liqNoConc=(isLiq && !hasConc);
   }
   return `<!--DSF--><div data-rda="1">
   <div class="ds-dose-big" style="font-size:17px;">${esc(D.ar)} — الاحتياج اليومي للأطفال (RDA)</div>
-  <div class="ds-dose-sub">ده احتياج يومي موثّق للأطفال — مش جرعة علاج${stg?` · تركيز المنتج ده: ${esc(stg)}`:''}</div>
+  <div class="ds-dose-sub">${liqNoConc?'الاحتياج اليومي حسب السن — عدد النقط/المل بيتحدد من تركيز المستحضر':`ده احتياج يومي موثّق للأطفال — مش جرعة علاج${stg?` · تركيز المنتج ده: ${esc(stg)}`:''}`}</div>
   ${rows}
   <div class="ds-quote" style="margin-top:8px;">${esc(quote)}</div>
   <div class="ds-src">${esc(D.src)} · <a href="${esc(D.url)}" target="_blank" rel="noopener">افتح المصدر</a> · مرجع دولي</div>
