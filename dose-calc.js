@@ -2071,6 +2071,20 @@ try{
       } }
     };
   }
+  // إيثامسيلات (Etamsylate) — RCP فرنسي (ANSM): 3 أقراص 500 مجم يوميًا
+  if(!window.BNF_DOSE['ethamsylate']){
+    window.BNF_DOSE['ethamsylate']={
+      en:'Ethamsylate',
+      onlySt:'500',
+      unit:{ adult:{
+        age:'كبار',
+        text:'3 أقراص يوميًا (قرص 500 مجم) عن طريق الفم — في هشاشة الشعيرات الدموية وغزارة الدورة',
+        quote:'Posologie — 3 comprimés par jour. Mode d’administration — Voie orale.',
+        src:'RCP — DICYNONE 500 mg comprimé (ANSM, France)',
+        url:'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0430719.htm'
+      } }
+    };
+  }
   // إيتوبرايد + دياسيرين + مولنوبيرافير — نشرات تنظيمية: جرعات الكبار بالنص
   if(!window.BNF_DOSE['itopride']){
     window.BNF_DOSE['itopride']={
@@ -6520,7 +6534,8 @@ function dsResultHtmlRaw(row, who){
     const _bu=(()=>{ const B=window.BNF_DOSE||{}; const raw=String(row.active||'').toLowerCase().trim(); if(B[raw]&&B[raw].unit) return B[raw]; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].unit) return B[k]; } return null; })();
     const _ivHas=(()=>{ try{ if(dsAdultFor(row.active)) return true; }catch(e){} const r=String(row.active||'').toLowerCase().trim(); const bases=[r].concat(dsBaseActives(row.active).map(b=>DS_SYN[b]||b)); for(const V of [window.IV_DOSE||{}, window.FDA_DOSE||{}, window.ADULT_DOSE||{}, window.ADULT_LABELS||{}]){ for(const k of bases){ if(V[k]) return true; } } return false; })();
     const _buSkip = _ivHas && dsIsInjectForm(row);
-    if(_bu && dsIngredientList(row.active).length<=1 && !_buSkip){
+    const _buStOk = !(_bu && _bu.onlySt) || String(row.st||row.strength||'').indexOf(_bu.onlySt)>=0;
+    if(_bu && _buStOk && dsIngredientList(row.active).length<=1 && !_buSkip){
       if(dsIsInjectForm(row)){
         return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${DS.mode==='adult'?'الكبار':'الأطفال'} — ${esc(row.activeRaw||row.active||'')}</div>
           <div class="empty-state">مفيش جرعة حقن/وريد للمادة دي في المرجع — الجرعة اللي عندنا فموية.</div>
