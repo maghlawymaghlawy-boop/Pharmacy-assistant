@@ -657,7 +657,7 @@ function dsComboConcHtml(row){
     if(blk && blk.lines && blk.lines.length){
       const li=blk.lines.map(x=>'<li style="margin-bottom:3px;">'+esc(x)+'</li>').join('');
       return '<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #ddd;">'+
-        '<div style="font-size:13px;font-weight:800;color:var(--primary-dark);">جرعة '+esc(d.comp)+' — من نشرة نفس التركيب</div>'+
+        '<div style="font-size:13px;font-weight:800;color:var(--primary-dark);">'+(DS.mode==='child'?'التركيب ':'جرعة ')+esc(d.comp)+' — من نشرة نفس التركيب</div>'+
         (blk.quote? '<div class="ds-quote" style="margin-top:6px;">'+esc(blk.quote)+'</div>':'')+
         '<ul style="margin:6px 18px 0 0;padding:0;font-size:13px;line-height:1.7;">'+li+'</ul>'+
         '<div class="ds-src" style="margin-top:6px;">منقولة حرفيًا من '+esc(d.label)+' — '+esc(d.src)+' · <a href="'+esc(d.url)+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
@@ -7210,3 +7210,21 @@ function dsMannitolIvHtml(row){try{
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
+
+// ===== سطر فرق القوة (جرعة المرجع أعلى من قوة الصنف) — خطوة أخيرة على كل كارت =====
+(function(){
+  if(window.__dsStrengthGapWrapped) return;
+  window.__dsStrengthGapWrapped=true;
+  const _prevSG=dsResultHtml;
+  dsResultHtml=function(row,who){
+    let h=_prevSG(row,who);
+    try{
+      const t=String(h||'');
+      if(t && t.indexOf('أعلى من قوة الصنف')<0 && t.indexOf('تحت المراجعة')<0 && t.indexOf('مفيش جرعة')<0 && t.indexOf('ds-quote')>=0){
+        const g=dsStrengthGapNote(dsNormRow(row), t);
+        if(g) h=t+g;
+      }
+    }catch(e){}
+    return h;
+  };
+})();
