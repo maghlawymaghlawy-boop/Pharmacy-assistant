@@ -5427,6 +5427,20 @@ window.DS_SOLID_ADULT={
     src:'Arcoxia 90 mg film-coated tablets — SmPC 4.2 (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/10617/smpc'
   },
+  citicoline:{
+    mg:[500],
+    rows:[['كبار','500–1000 مجم يوميًا'],['الجرعة اليومية الأكثر فاعلية في الدراسات','500–2000 مجم يوميًا'],['إصابات الرأس','فموي 500 مجم – 2 جم يوميًا، والعلاج 12 أسبوع أو أكثر'],['أقل من ٥٠٠ مجم','الجرعة الأقل من كبسولة واحدة مش منصوح بيها']],
+    quote:'Posología y método de administración: La dosis de Citicolina recomendada generalmente es de 500 a 1000 mg diarios. Los estudios clínicos indican que la dosis oral diaria más efectiva para Citicolina varía de 500 a 2000 mg diarios. Tratamiento de los traumatismos craneoencefálicos y secuelas - Administración oral: Adultos: entre 500 mg y 2 g/día iniciando el tratamiento en las primeras 24 horas de producido el traumatismo. El tratamiento se debe prolongar 12 semanas o más.',
+    src:'Citicolina — Resumen de las Características del Producto 4.2 (CECMED, CU)',
+    url:'https://www.cecmed.cu/file/4662/download?token=fnJNA-Fy'
+  },
+  rivastigmine:{
+    mg:[1.5,3,4.5,6],
+    rows:[['الجرعة الابتدائية','1.5 مجم مرتين يوميًا مع الفطار والعشاء'],['زيادة الجرعة','لو اتحملت كويس بعد أسبوعين على الأقل: 3 مجم مرتين يوميًا'],['بعد كده','4.5 مجم ثم 6 مجم مرتين يوميًا — حسب التحمل'],['أقصى جرعة','6 مجم مرتين يوميًا'],['طريقة الاستخدام','الكبسولات تُبلع كاملة']],
+    quote:'Rivastigmine should be administered twice a day, with morning and evening meals. The capsules should be swallowed whole. Initial dose: 1.5 mg twice a day. Dose titration: The starting dose is 1.5 mg twice a day. If this dose is well tolerated after a minimum of two weeks of treatment, the dose may be increased to 3 mg twice a day. Subsequent increases to 4.5 mg and then 6 mg twice a day should also be based on good tolerability of the current dose.',
+    src:'Exelon — EPAR Product Information 4.2 (EMA)',
+    url:'https://www.ema.europa.eu/en/documents/product-information/exelon-epar-product-information_en.pdf'
+  },
   mirogabalin:{
     mg:[2.5,5,10,15],
     rows:[['بداية العلاج','5 مجم مرتين يوميًا'],['الزيادة','5 مجم كل مرة بفاصل أسبوع على الأقل'],['الجرعة المستهدفة','15 مجم مرتين يوميًا'],['حسب العمر والأعراض','بين 10 و15 مجم مرتين يوميًا'],['قصور كلوي','الجرعة والفواصل بتتعدل حسب الكرياتينين']],
