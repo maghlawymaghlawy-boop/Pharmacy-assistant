@@ -5336,20 +5336,42 @@ window.DS_SOL_BANDS={
     src:'Zaditen 1 mg/5 ml oral solution — SmPC 4.2 (HPRA, IE)',
     url:'https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf'
   },
+  cetirizine:{
+    conc:'10 مجم/مل (نقط فموية)', mgml:10, unit:'drops',
+    rows:[['٢–٦ سنين','5 نقط (2.5 مجم) مرتين يوميًا'],['٦–١٢ سنة','10 نقط (5 مجم) مرتين يوميًا'],['١٢ سنة وأكثر','راجع تاب الكبار']],
+    quote:'Children aged 2 to 6 years: 2.5 mg twice daily (5 drops twice daily) Children aged 6 to 12 years: 5 mg twice daily (10 drops twice daily). Adolescents 12 years and above: 10 mg daily (20 drops).',
+    src:'Cetirizine 10 mg/ml oral drops — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/22533/Licence_PA0891-008-004_02102023122152.pdf'
+  },
+  chlorpheniramine:{
+    conc:'0.4 مجم/مل (2 مجم/5 مل)', mgml:0.4,
+    rows:[['١–٢ سنة','2.5 مل (1 مجم) مرتين يوميًا'],['٢–٦ سنين','2.5 مل (1 مجم) كل 4–6 ساعات'],['٦–١٢ سنة','5 مل (2 مجم) كل 4–6 ساعات'],['١٢ سنة وأكثر','راجع تاب الكبار']],
+    quote:'Children aged 1 - 2 years: 2.5ml (1mg) twice daily. Maximum daily dose: 5ml (2mg) in any 24 hours. Children aged 2 - 6 years: 2.5ml (1mg) every 4 to 6 hourly. Maximum daily dose: 15ml (6mg) in any 24 hours. Children aged 6 - 12 years: 5ml (2mg) every 4 to 6 hourly. Maximum daily dose: 30ml (12mg) in any 24 hours. Adults and children 12 years and over: 10ml (4mg) every 4 to 6 hourly. Maximum daily dose: 60ml (24mg) in any 24 hours.',
+    src:'Piriton (chlorphenamine) 2 mg/5 ml syrup — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/3928/smpc'
+  },
+  bilastine:{
+    conc:'2.5 مجم/مل (محلول فموي)', mgml:2.5,
+    rows:[['٢–١١ سنة (وزن ١٥ كجم أو أكثر)','4 مل (10 مجم) مرة يوميًا'],['١٢ سنة وأكثر','راجع تاب الكبار']],
+    quote:'Children 2 to 11 years of age with a body weight of at least 15 kg: 10 mg bilastine (4 ml of oral solution) once daily for the relief of symptoms of allergic rhino-conjunctivitis (seasonal allergic rhinitis and perennial allergic rhinitis) and urticaria.',
+    src:'Bilastine 2.5 mg/ml oral solution — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/22436/Licence_PA0865-018-003_28102026124557.pdf'
+  },
 };
 function dsSolBandsHtml(row){try{
   const a=String(row&&row.active||'').toLowerCase();
   const nm=String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+String(row&&row.ar||'');
   if(!/شراب|محلول|نقط|syrup|syp|solution|drops/i.test(nm)) return '';
+  if(/[+&]|,|\sو\s/.test(a)) return '';
   let C=null, sub='';
   for(const k of Object.keys(window.DS_SOL_BANDS)){ if(new RegExp('(^|[^a-z])'+k+'([^a-z]|$)').test(a)){ C=window.DS_SOL_BANDS[k]; sub=k; break; } }
   if(!C) return '';
   if(/قطرة عين|نقط عين|eye|ophth|أذن|اذن|أنف|انف/i.test(nm)) return '';
   try{ if(C.mgml){ let m=String(dsConcKey(row)||'').match(/^mgml:([0-9.]+)$/); if(!m){ const raw=(String((row&&(row.strength||row.st))||'')+' '+String((row&&row.en)||'')).toLowerCase().replace(/\s+/g,''); const m2=raw.match(/(\d+(?:[.,]\d+)?)mg\/ml/); if(m2) m=[null,m2[1]]; } if(!m) return ''; const v=parseFloat(String(m[1]).replace(',','.')); if(!isFinite(v)||Math.abs(v-C.mgml)>0.0001) return ''; } }catch(e){}
   const rows=C.rows.map(r=>`<div class="dg-kv"><span>${esc(r[0])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(r[1])}</b></div>`).join('');
-  return `<div class="ds-dose-big" style="font-size:17px;">${esc(sub)} ${esc(C.conc)} — شراب</div>
+  return `<div class="ds-dose-big" style="font-size:17px;">${esc(sub)} ${esc(C.conc)} — ${C.unit==='drops'?'نقط':'شراب'}</div>
     ${rows}
-    <div class="ds-hint" style="font-size:13px;margin-top:6px;">الجرعة بالمل من المحلول — راجع تركيز العلبة قبل القياس.</div>
+    <div class="ds-hint" style="font-size:13px;margin-top:6px;">${C.unit==='drops'?'الجرعة بعدد النقط — راجع تركيز العلبة قبل القياس.':'الجرعة بالمل من المحلول — راجع تركيز العلبة قبل القياس.'}</div>
     <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
     <div class="ds-src">منقولة حرفيًا من ${esc(C.src)} · <a href="${C.url}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
