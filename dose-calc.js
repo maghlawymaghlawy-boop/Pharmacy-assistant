@@ -5424,6 +5424,14 @@ window.DS_SOL_BANDS={
     src:'Deslor 0.5 mg/ml oral solution — SmPC 4.2 (HPRA, IE)',
     url:'https://assets.hpra.ie/products/Human/20341/Licence_PA0711-202-002_10122024145040.pdf'
   },
+  nifuroxazide:{
+    conc:'220 مجم/5 مل (44 مجم/مل)', mgml:44, requireOral:true, suspOK:true,
+    rows:[['أكثر من سنتين','5 مل (220 مجم) 3 مرات يوميًا'],['مدة العلاج','3 أيام كحد أقصى'],['أقل من سنتين','ممنوع']],
+    adultRows:[['كبار','مفيش جرعة كبار مسجلة في النشرة — النشرة بتحدد جرعة الأطفال فوق سنتين بس']],
+    quote:'Unless otherwise prescribed by the doctor, the usual dose is as follows: Children over 2 years: 1 teaspoon (5 ml) 3 times / day. The treatment should not exceed 3 days. Contraindications: Hypersensitivity to nitrofuran derivatives or to any of the constituents of the suspension; premature infants and new-borns (0-1 months) and children under 2 years of age.',
+    src:'Antinal (nifuroxazide 220 mg/5 ml) oral suspension — leaflet 4.2/4.3',
+    url:'https://frilab.ch/wp-content/uploads/2019/11/Antinal-EN.pdf'
+  },
   metoclopramide:{
     conc:'2 مجم/مل (10 مجم/5 مل)', mgml:2, requireOral:true, suspOK:true,
     rows:[['١–٣ سنين (١٠–١٤ كجم)','0.5 مل (1 مجم) حتى 3 مرات يوميًا (محسوب)'],['٣–٥ سنين (١٥–١٩ كجم)','1 مل (2 مجم) حتى 3 مرات يوميًا (محسوب)'],['٥–٩ سنين (٢٠–٢٩ كجم)','1.25 مل (2.5 مجم) حتى 3 مرات يوميًا (محسوب)'],['٩–١٨ سنة (٣٠–٦٠ كجم)','2.5 مل (5 مجم) حتى 3 مرات يوميًا (محسوب)'],['١٥–١٨ سنة (أكثر من ٦٠ كجم)','5 مل (10 مجم) حتى 3 مرات يوميًا (محسوب)']],
