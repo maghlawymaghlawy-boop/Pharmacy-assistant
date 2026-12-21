@@ -5427,6 +5427,20 @@ window.DS_SOLID_ADULT={
     src:'Arcoxia 90 mg film-coated tablets — SmPC 4.2 (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/10617/smpc'
   },
+  dapoxetine30:{
+    key:'dapoxetine', mg:[30],
+    rows:[['رجال ١٨–٦٤ سنة','30 مجم (قرص) قبل النشاط الجنسي بـ1–3 ساعات'],['التكرار','مرة واحدة كل 24 ساعة كحد أقصى — ومش استخدام يومي مستمر'],['لو الاستجابة مش كافية','ممكن تزيد لـ60 مجم بشرط مفيش أعراض جانبية متوسطة/شديدة'],['أكبر من ٦٥ سنة','مش منصوح بيه']],
+    quote:'Adult men (aged 18 to 64 years): The recommended starting dose for all patients is 30 mg, taken as needed approximately 1 to 3 hours prior to sexual activity. Treatment with Priligy should not be initiated with the 60 mg dose. Priligy is not intended for continuous daily use. Priligy should be taken only when sexual activity is anticipated. Priligy must not be taken more frequently than once every 24 hours. If the individual response to 30 mg is insufficient and the patient has not experienced moderate or severe adverse reactions or prodromal symptoms suggestive of syncope, the dose may be increased to a maximum recommended dose of 60 mg taken as needed approximately 1 to 3 hours prior to sexual activity.',
+    src:'Priligy 60 mg film-coated tablets — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/29543/Licence_PA1113-033-002_08072026135224.pdf'
+  },
+  dapoxetine60:{
+    key:'dapoxetine', mg:[60],
+    rows:[['رجال ١٨–٦٤ سنة','60 مجم قبل النشاط الجنسي بـ1–3 ساعات — بس بعد ما يبدأ بـ30 مجم'],['ممنوع','البداية بـ60 مجم مباشرة'],['التكرار','مرة واحدة كل 24 ساعة كحد أقصى'],['أكبر من ٦٥ سنة','مش منصوح بيه']],
+    quote:'Adult men (aged 18 to 64 years): The recommended starting dose for all patients is 30 mg, taken as needed approximately 1 to 3 hours prior to sexual activity. Treatment with Priligy should not be initiated with the 60 mg dose. Priligy is not intended for continuous daily use. Priligy should be taken only when sexual activity is anticipated. Priligy must not be taken more frequently than once every 24 hours. If the individual response to 30 mg is insufficient and the patient has not experienced moderate or severe adverse reactions or prodromal symptoms suggestive of syncope, the dose may be increased to a maximum recommended dose of 60 mg taken as needed approximately 1 to 3 hours prior to sexual activity.',
+    src:'Priligy 60 mg film-coated tablets — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/29543/Licence_PA1113-033-002_08072026135224.pdf'
+  },
   ambroxol:{
     mg:[30],
     rows:[['كبار','قرص واحد (30 مجم) 3 مرات يوميًا (كل 8 ساعات) — أقصى 90 مجم في اليوم'],['لو محتاج جرعة أعلى','قرصين (60 مجم) مرتين يوميًا (كل 12 ساعة) — أقصى 120 مجم في اليوم'],['أطفال','المستحضر ده للكبار بس — ممنوع للأطفال']],
