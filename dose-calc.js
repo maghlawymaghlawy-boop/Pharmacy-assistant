@@ -4618,6 +4618,9 @@ function dsStrengthGapNote(row, h){
     while((d=re.exec(txt))){
       const after=txt.slice(d.index+d[0].length, d.index+d[0].length+30);
       if(!/(once|twice|daily|every|per day|a day|q\s?\d|يوم|كل|جرعة)/i.test(after)) continue;
+      // الرقم لازم يكون جرعة للمادة دي — مش احتياج مادة تانية مذكورة في نفس النص (كالسيوم، حديد…)
+      const before=txt.slice(Math.max(0,d.index-90), d.index);
+      if(/calcium|magnesium|iron|ferrous|phosphate|sodium|potassium|zinc|protein|fibre|fiber|كالسيوم|ماغنسيوم|حديد|فوسفات|صوديوم|بوتاسيوم|زنك/i.test(before)) continue;
       best=parseFloat(String(d[1]).replace(',','.')); break;
     }
     if(!best) return '';
