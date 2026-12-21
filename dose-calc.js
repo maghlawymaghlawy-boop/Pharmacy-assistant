@@ -5759,6 +5759,14 @@ window.DS_SOL_BANDS={
     src:'Bisolvon Oral Solution (bromhexine 4 mg/5 ml) — SmPC 4.2 (HPRA, IE)',
     url:'https://assets.hpra.ie/products/Human/18183/Licence_PA23180-015-001_15112023155448.pdf'
   },
+  bromhexine2:{
+    conc:'2 مجم/مل (نقط فموية)', mgml:2, unit:'drops', requireOral:true,
+    rows:[['٢–٦ سنين','20 نقطة (2.7 مجم) 3 مرات يوميًا — أقصى 8 مجم في اليوم'],['٦–١٢ سنة','30 نقطة (2 مل = 4 مجم) 3 مرات يوميًا — أقصى 12 مجم في اليوم'],['١٢ سنة وأكثر','راجع تاب الكبار']],
+    adultRows:[['كبار و١٢ سنة وأكثر','60 نقطة (4 مل = 8 مجم) 3 مرات يوميًا'],['أقصى جرعة يومية','24 مجم — وممكن تتضاعف في بداية العلاج لو الطبيب طلب'],['بعد كل جرعة','اشرب كوباية ماء أو أي سائل — واشرب سوائل كتير خلال اليوم']],
+    quote:'Solución oral 2 mg/ml Adultos y niños mayores de 12 años: 4 ml (60 gotas) equivalentes a 8 mg de bromhexina hidrocloruro, 3 veces al día Niños de 6 a 12 años: 2 ml (30 gotas) equivalentes a 4 mg de bromhexina hidrocloruro, 3 veces al día Niños de 2 a 6 años: 20 gotas (2,7 mg de bromhexina hidrocloruro), 3 veces al día Se recomienda beber un vaso de agua o cualquier otro líquido después de cada dosis (excepto cuando sea necesario admistrar el medicamento disuelto en un vaso de agua). Tomar abundante cantidad de líquido durante el día. Dosis diarias totales recomendadas: Niños de entre 2 y 6 años: 8 mg/día Niños mayores de 6 años hasta 12 años: 12 mg/día Adultos y niños mayores de 12 años: 24 mg/día Dosis diarias máximas recomendadas: La dosis máxima diaria recomendada, que puede ser necesaria al inicio del tratamiento, no debería exceder el doble de la dosis diaria recomendada en adultos',
+    src:'Pectodil 2 mg/ml solución oral (bromhexina hidrocloruro) — Ficha Técnica 4.2 (AEMPS, ES)',
+    url:'https://cima.aemps.es/cima/dochtml/ft/39295/FT_39295.html'
+  },
   carbocisteine:{
     conc:'50 مجم/مل (250 مجم/5 مل)', mgml:50,
     rows:[['٢–٥ سنين','1.25–2.5 مل 4 مرات يوميًا'],['٦–١٢ سنة','5 مل 3 مرات يوميًا'],['أقل من سنتين','ممنوع'],['١٢ سنة وأكثر','راجع تاب الكبار']],
