@@ -143,6 +143,25 @@ function dsIngredientList(active){
   }
   return out;
 }
+function dsAdultTrimKid(text){
+  try{
+    let t=String(text||'');
+    const KID=/\b(children|infants?|neonates?|pediatric|paediatric)\b[^.]{0,60}?(\d+\s*(to|[-–])\s*(under\s*)?\d+|under\s*\d+|less than\s*\d+)/i;
+    const m=t.match(KID);
+    if(m && m.index>0) t=t.slice(0,m.index).replace(/[\s،,;:.]+$/,'')+'…';
+    return t;
+  }catch(e){ return String(text||''); }
+}
+function dsKidLabel(e){
+  try{
+    if(!e) return false;
+    const s=String(e.ind||'')+' '+String(e.brand||'')+' '+String(e.en||'');
+    if(/جرعة أطفال|أطفال من الملصق/.test(String(e.ind||''))) return true;
+    if(/children|infant|pediatric|paediatric|\bkids\b/i.test(s)) return true;
+    if(/\(\s*\d+\s*[–-]\s*\d+\s*(سنين|years)\s*\)/.test(String(e.max||''))) return true;
+    return false;
+  }catch(_){ return false; }
+}
 function dsAdultFor(active){
   const D=window.WHO_ADULT||{};
   const F=window.FDA_DOSE||{};
@@ -150,12 +169,12 @@ function dsAdultFor(active){
   const L=window.ADULT_LABELS||{};
   for(const b of dsBaseActives(active)){
     const k=DS_SYN[b]||b;
-    if(D[k]) return D[k];
-    if(D[b]) return D[b];
-    if(F[k] && F[k].adult) return F[k].adult;
-    if(F[b] && F[b].adult) return F[b].adult;
-    if(A[k] && A[k].adult) return A[k].adult;
-    if(A[b] && A[b].adult) return A[b].adult;
+    if(D[k] && !dsKidLabel(D[k])) return D[k];
+    if(D[b] && !dsKidLabel(D[b])) return D[b];
+    if(F[k] && F[k].adult && !dsKidLabel(F[k].adult)) return F[k].adult;
+    if(F[b] && F[b].adult && !dsKidLabel(F[b].adult)) return F[b].adult;
+    if(A[k] && A[k].adult && !dsKidLabel(A[k].adult)) return A[k].adult;
+    if(A[b] && A[b].adult && !dsKidLabel(A[b].adult)) return A[b].adult;
     if(L[k] && L[k].adult) return L[k].adult;
     if(L[b] && L[b].adult) return L[b].adult;
     const RV=window.__DS_RV||(window.__DS_RV=(function(){const m={};Object.keys(DS_SYN).forEach(function(k){if(DS_SYN[k]&&!m[DS_SYN[k]])m[DS_SYN[k]]=k;});return m;})());
@@ -167,9 +186,29 @@ function dsAdultFor(active){
   return null;
 }
 
+
+// كارت الكبار مايعرضش أرقام أقسام الأطفال من ملصق مشترك (قاعدة 21 ديسمبر)
+(function(){
+  try{
+    if(window.__dsAdultTrimWrapped) return; window.__dsAdultTrimWrapped=true;
+    const _prev=dsAdultFor;
+    window.dsAdultFor=dsAdultFor=function(active){
+      const e=_prev(active);
+      try{ if(e && typeof e==='object' && e.dose){ const c={}; for(const k in e) c[k]=e[k]; c.dose=dsAdultTrimKid(e.dose); return c; } }catch(_){}
+      return e;
+    };
+  }catch(e){}
+})();
+
 // مقتطف قصير من نص النشرة: أول جملتين (أو جملة الجرعة المعتادة لو موجودة) + «…» — من غير أي إعادة صياغة.
 function dsAdultShort(text){
   let t=String(text||'').replace(/\s+/g,' ').trim();
+  // قاعدة (21 ديسمبر): كارت الكبار مايعرضش أي رقم من أقسام الأطفال في ملصق مشترك
+  try{
+    const KID=/\b(children|infants?|neonates?|pediatric|paediatric)\b[^.]{0,40}?(2\s*to\s*under\s*6|6\s*to\s*under\s*12|under\s*6|under\s*2|2\s*[–-]\s*6\s*years|6\s*[–-]\s*11\s*years)/i;
+    const m=t.match(KID);
+    if(m && m.index>0){ t=t.slice(0,m.index).trim().replace(/[،,;:]$/,'')+'…'; }
+  }catch(e){}
   t=t.replace(/^\d*\.?\s*DOSAGE\s*(AND|&)?\s*ADM[A-Za-z]*\s*/i,'').trim();
   if(!t) return '';
   const all=t.split(/(?<=[.;:])\s+/).filter(x=>x.trim());
@@ -1046,6 +1085,17 @@ window.dsOpenRow=function(i){
     try{ if(dsIsTopicalForm(obj)) DS.mode='adult'; else if(!DS.mode) DS.mode='child'; }catch(e){ if(!DS.mode) DS.mode='child'; }
     window.DG_DOSE_VIEW=true;
     if(typeof renderActiveTab==='function') renderActiveTab();
+    // قاعدة (الأب 21 ديسمبر): أي صنف ملوش جرعة أطفال مسجّلة يفتح على تاب الكبار
+    try{
+      if(DS.mode==='child'){
+        const el=document.getElementById('dsResult');
+        const txt=el? String(el.innerText||'') : '';
+        if(/مفيش جرعة أطفال في المصادر|مش متوفرة في المرجع/.test(txt)){
+          DS.mode='adult';
+          if(typeof renderActiveTab==='function') renderActiveTab();
+        }
+      }
+    }catch(e){}
     dsScrollToCard();
     return true;
   }catch(e){ return false; }
