@@ -1960,6 +1960,20 @@ try{
         quote:'Neonates, infants and children 15 days to 12 years of age (< 50 kg): 50-80 mg/kg Once daily — Intra-abdominal infections; Complicated urinary tract infections (including pyelonephritis); Community acquired pneumonia; Hospital acquired pneumonia. 80-100 mg/kg (max 4 g) Once daily — Bacterial meningitis.'}
     };
   }
+  if(!window.IV_DOSE['mannitol']){
+    window.IV_DOSE['mannitol']={
+      adult:{text:'فشل كلوي حاد: 50–200 جم في 24 ساعة (500–2000 مل من محلول 10%) — وأقصى 50 جم (500 مل) في المرة الواحدة · ارتفاع ضغط المخ أو العين: 1.5–2 جم/كجم (15–20 مل/كجم) على 30–60 دقيقة',
+        max:'200 جم/24 ساعة',
+        src:'Mannitol 10% Solution for Infusion BP — SmPC 4.2 (emc, UK)',
+        url:'https://www.medicines.org.uk/emc/product/1839/smpc',
+        quote:'The general dose range is 50 to 200 g mannitol (500 ml to 2000 ml/day) in a 24 hour period, with a dosage limit of 50 g (500ml mannitol) on any one occasion. In most instances, adequate response will be achieved at a dosage of 50 to 100 g mannitol/day (500 ml to 1000 ml /day). The usual dose is 1.5 to 2g/kg bw (15 to 20 ml/kg bw), infused over 30 to 60 minutes.'},
+      child:{text:'0.5–1.5 جم/كجم (5–15 مل/كجم) — وتتكرر مرة أو مرتين بعد 4–8 ساعات لو لزم · جرعة اختبار في القصور الكلوي: 200 مجم/كجم (2 مل/كجم) على 3–5 دقايق',
+        max:'1.5 جم/كجم للجرعة',
+        src:'Mannitol 10% Solution for Infusion BP — SmPC 4.2 (emc, UK)',
+        url:'https://www.medicines.org.uk/emc/product/1839/smpc',
+        quote:'In renal insufficiency, the test dose should be 200 mg mannitol/kg bw (2 ml/kg bw) over 3-5 minutes. The treatment dose ranges from 0.5 to 1.5 g/kg bw (5 ml/kg bw to 15 ml/kg bw). This dose may be repeated once or twice, after an interval of 4 to 8 hours, if necessary.'}
+    };
+  }
 }catch(e){}
 
 // ===== أسيتيل سيستايين 600 مجم فموي — NACSYS 600mg Effervescent Tablets SmPC 4.2 (emc 8576) =====
