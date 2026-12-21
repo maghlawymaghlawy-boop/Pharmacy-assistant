@@ -5539,6 +5539,13 @@ window.DS_SOLID_ADULT={
     src:'Melox 10 mg/ml solution for injection (meloxicam) — SmPC 4.2 (MPA, SE)',
     url:'https://docetp.mpa.se/LMF/Melox%20solution%20for%20injection%20ENG%20SmPC_09001bee807a4a43.pdf'
   },
+  methylpredAcet:{
+    key:'methylprednisolone', inj:true, route:'عضل/داخل المفصل', mg:[40], general:true,
+    rows:[['كبار','من 0.1 لـ2 مل لكل حقنة — حسب مكان الحقنة والحالة'],['التكرار','ما تتكررش غير لو الأعراض رجعت أو استمرت'],['طريقة الإعطاء','عضل أو داخل المفصل — والحقنة ماتكونش سطحية عشان مايحصلش ضمور تحت الجلد'],['معادلة','4 مجم ميثيل بريدنيزولون = 5 مجم بريدنيزون']],
+    quote:"Equivalence anti-inflammatoire (équipotence) pour 5 mg de prednisone: 4 mg de méthylprednisolone. Posologie 1/10 à 2 mL par injection selon le lieu de l'injection et l'affection à traiter. Il faut éviter que l'injection ne soit trop superficielle en raison du risque d'atrophie sous-cutanée. L'injection ne sera répétée qu'en cas de réapparition ou de persistance des symptômes.",
+    src:'DEPO-MEDROL 40 mg/1 mL, suspension injectable (méthylprednisolone acétate) — RCP 4.2 (ANSM, FR)',
+    url:'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0442300.htm'
+  },
   methylpredSucc:{
     key:'methylprednisolone', inj:true, route:'عضل/وريد', mg:[500,1000],
     rows:[['كبار','الجرعة بتتحدد حسب الحالة — الجرعة الأولية من 10 لـ500 مجم'],['رفض الطعم','لحد 1 جم في اليوم — ومحدودة بـ48–72 ساعة'],['الربو الحاد','40 مجم وريد وتتكرر حسب الاستجابة'],['طريقة الإعطاء','وريد أو عضل — لحد 250 مجم وريد على 5 دقايق على الأقل، والجرعات العالية على 30 دقيقة على الأقل'],['التوقيف','بالتدريج مش مرة واحدة']],
@@ -5683,11 +5690,12 @@ function dsSolidAdultHtml(row){try{
   }
   if(!C) return '';
   const rows=C.rows.map(r=>`<div class="dg-kv"><span>${esc(r[0])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(r[1])}</b></div>`).join('');
-  return `<div class="ds-dose-big" data-dssolid="1" style="font-size:17px;">${esc(String(row.active||''))} ${esc(String(row.strength||row.st||''))} — جرعة الكبار${C.inj?' (حقن)':''}</div>
+  const _html=`<div class="ds-dose-big" data-dssolid="1" style="font-size:17px;">${esc(String(row.active||''))} ${esc(String(row.strength||row.st||''))} — جرعة الكبار${C.inj?' (حقن)':''}</div>
     ${C.route? `<div class="dg-kv"><span>${C.needSupp?'طريقة الإعطاء':'المسار'}</span><b>${esc(C.route)}</b></div>`:''}
     ${rows}
     <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
     <div class="ds-src">منقولة حرفيًا من ${esc(C.src)} · <a href="${C.url}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+  return C.general? `<div data-dsgeneral="1">${_html}</div>` : _html;
 }catch(e){ return ''; }}
 
 // ===== كروت الشراب بفئات سنية — نشرة المحلول الفموي لكل مادة =====
