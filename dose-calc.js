@@ -5059,6 +5059,21 @@ window.DS_TOP_COMBO={
     compQuote:'Clioquinol 3% and hydrocortisone 1% cream',
     src:'Vioform Hydrocortisone Cream — Product Monograph, Dosage and Administration (Knight Therapeutics, CA)',
     url:'https://knighttx.com/CA/products_info/Vioform-EN.pdf'
+  },
+  'balsam peru|benzyl benzoate|bismuth oxide|bismuth subgallate|hydrocortisone|zinc oxide':{
+    label:'بلسان بيرو + بنزيل بنزوات + أكسيد بزموت + بزموت سبجالات + هيدروكورتيزون أسيتات 0.25% + أكسيد زنك',
+    comp:'هيدروكورتيزون أسيتات 0.25% + بلسان بيرو + بنزيل بنزوات + أكسيد بزموت + بزموت سبجالات + أكسيد زنك',
+    salt:'هيدروكورتيزون أسيتات 0.25%',
+    use:'بعد تنظيف المكان وتجفيفه: يُدهن المرهم على شاش أو بالكانيولا جوه الشرج — بالليل والصبح وبعد كل تبرز (بحد أقصى 4 مرات يوميًا)',
+    maxDur:'أسبوع واحد بالكتير',
+    potency:'خفيف (mild) — تركيز 0.25% بس',
+    why:'كورتيزون خفيف + مواد مهدئة ومطهرة — للبواسير والالتهاب حول الشرج.',
+    quote:'Apply ointment to the affected area at night, in the morning and after each evacuation up to a maximum of 4 applications a day. Thoroughly cleanse the affected area, dry and apply ointment on a gauze dressing. For internal conditions use rectal nozzle provided.',
+    quote2:'Use for a maximum period of one week. Prolonged or excessive use may produce systemic corticosteroid effects. Do not use for more than 7 days unless under the direction of a doctor.',
+    potencyQuote:'Each 100g of ointment contains: Hydrocortisone acetate 0.25g',
+    compQuote:'Each 100g of ointment contains: Hydrocortisone acetate 0.25g',
+    src:'Anusol HC Ointment — SmPC 4.2 (emc)',
+    url:'https://www.medicines.org.uk/emc/product/1719/smpc'
   }
 };
 function dsTopComboKey(row){
