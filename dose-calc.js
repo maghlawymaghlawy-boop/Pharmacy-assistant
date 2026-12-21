@@ -5525,6 +5525,20 @@ window.DS_SOLID_ADULT={
     src:'Piroxicam 20 mg/ml IM injection — SmPC 4.2 (NAFDAC, NG)',
     url:'https://admin.greenbook.nafdac.gov.ng/uploadImage/smpc_files/2025/05/21/20250521cef4247d-e1eb-51e0-993d-05db4703ac80.pdf'
   },
+  ketoprofenInj:{
+    key:'ketoprofen', inj:true, route:'عضل', mg:[100],
+    rows:[['كبار','100–200 مجم في اليوم عضل — من أمبول لـ2 أمبول، مقسّمين على حقنتين بفاصل 6 ساعات على الأقل'],['أقصى جرعة يومية','200 مجم'],['ممنوع','الحقن الوريدي'],['مدة الحقن العضلي','من 5 لـ15 يوم كحد أقصى — وبعدها يكمّل بالفم أو اللبوس'],['قصور كلوي وكبار السن','ابدأ بجرعة أقل وأقل جرعة فعّالة']],
+    quote:'Se debe utilizar la dosis eficaz más baja durante el menor tiempo necesario para aliviar los síntomas. Adultos: 100-200 mg al día, por vía intramuscular. No debe administrarse Orudis 100 mg solución inyectable por vía intravenosa. La dosis recomendada es de 1 a 2 ampollas al día (dividido en 2 inyecciones con un intervalo mínimo de 6 horas). En cuanto se obtenga una respuesta satisfactoria, la administración del medicamento se efectuará por vía oral o rectal. La duración máxima del tratamiento por vía intramuscular es de 5 a 15 días. La dosis máxima diaria es de 200 mg.',
+    src:'Orudis 100 mg solución inyectable (ketoprofeno) — Ficha Técnica 4.2 (AEMPS, ES)',
+    url:'https://cima.aemps.es/cima/dochtml/ft/55857/FT_55857.html'
+  },
+  meloxicamInj:{
+    key:'meloxicam', inj:true, route:'عضل', mg:[15],
+    rows:[['كبار','أمبول واحد 15 مجم عضل مرة واحدة في اليوم'],['أقصى جرعة','ممنوع تزيد عن 15 مجم في اليوم'],['كبار السن / زيادة خطر الأعراض','7.5 مجم في اليوم (نص أمبول 15 مجم)'],['غسيل كلوي','أقصى 7.5 مجم في اليوم (نص أمبول)'],['مدة العلاج','حقنة واحدة للبداية — وفي حالات استثنائية 2–3 أيام كحد أقصى']],
+    quote:'1 ampoule of 15 mg once a day, administered intramusculary. DO NOT EXCEED THE DOSE OF 15 mg/day. Treatment will normally be limited to a single injection for treatment initiation, with a maximum duration of administration of 2 to 3 days in exceptional cases (for example, when the oral and rectal route may not be used). Undesirable effects may be minimized by using the lowest effective dose for the shortest duration necessary to control symptoms. Special populations Elderly patients and patients at increased risk of adverse effects In the elderly, the recommended dose is 7.5 mg / day. In patients with an increased risk of side effects, treatment should begin at a dose of 7.5 mg daily (1 / 2 ampoule of 15mg). Renal impairment In patients with renal impairment undergoing hemodialysis, dosage should not exceed 7.5 mg / day (1/2 ampoule of 15mg). No dosage reduction is necessary in patients with mild to moderate renal impairment (ie patients with a creatinine clearance over 25 ml / min).',
+    src:'Melox 10 mg/ml solution for injection (meloxicam) — SmPC 4.2 (MPA, SE)',
+    url:'https://docetp.mpa.se/LMF/Melox%20solution%20for%20injection%20ENG%20SmPC_09001bee807a4a43.pdf'
+  },
   aceclofenac:{
     mg:[100],
     rows:[['كبار','قرص واحد (100 مجم) صباحًا وقرص مساءً — يعني 200 مجم في اليوم'],['أقل من ١٨ سنة','مش منصوح بيه — مفيش بيانات'],['قصور كبدي','ابدأ بـ100 مجم في اليوم'],['طريقة الاستخدام','يُبلع القرص كامل مع كمية كافية من سائل — يُفضل مع الأكل أو بعده'],['مبدأ عام','أقل جرعة فعّالة لأقصر مدة']],
@@ -5653,7 +5667,7 @@ function dsSolidAdultHtml(row){try{
     if(!cand.needSupp && _isSupp) continue;
     if(cand.needTab && _isSach) continue;
     if(cand.needSach && !_isSach) continue;
-    if(cand.inj){ if(!_isInj) continue; C=cand; break; }
+    if(cand.inj){ if(!_isInj) continue; if(cand.mg && mg!=null && cand.mg.indexOf(mg)<0) continue; if(cand.mg && mg==null) continue; C=cand; break; }
     if(_isInj) continue;
     if(cand.mg && mg!=null && cand.mg.indexOf(mg)<0) continue;
     if(cand.mg && mg==null) continue;
