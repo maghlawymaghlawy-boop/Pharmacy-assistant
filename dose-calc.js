@@ -1981,6 +1981,7 @@ try{
   }
   if(!window.IV_DOSE['mannitol']){
     window.IV_DOSE['mannitol']={
+      conc:'10',
       adult:{text:'فشل كلوي حاد: 50–200 جم في 24 ساعة (500–2000 مل من محلول 10%) — وأقصى 50 جم (500 مل) في المرة الواحدة · ارتفاع ضغط المخ أو العين: 1.5–2 جم/كجم (15–20 مل/كجم) على 30–60 دقيقة',
         max:'200 جم/24 ساعة',
         src:'Mannitol 10% Solution for Infusion BP — SmPC 4.2 (emc, UK)',
@@ -4148,7 +4149,7 @@ function dsPvpGargleHtml(row){try{
  if(!/(^|[^a-z])povidone([^a-z]|$)/.test(a)) return '';
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
  if(!/gargle|mouth|غرغرة|مضمضة|mouthwash/i.test(nm)) return '';
- if(!/2\s*%/.test(nm)) return '';
+ if(!/(?:^|[^0-9.,])2\s*%(?![0-9])/.test(nm)) return '';
  const C=window.DS_PVP_GARGLE;
  return `<div class="ds-dose-big" style="font-size:17px;">طريقة الاستخدام</div>
   <div class="ds-dose-big">${esc(C.big)}</div>
@@ -4377,39 +4378,39 @@ function dsIbuRetardHtml(row){try{
 }catch(e){return '';}}
 
 const DS_TOP_SINGLE={
- 'mometasone furoate':{st:/0\.1/, form:/كريم|مرهم/i, big:'طبقة رقيقة مرة واحدة يوميًا على المنطقة المصابة',
+ 'mometasone furoate':{st:/(?:^|[^0-9.])0\.1(?![0-9])/, form:/كريم|مرهم/i, big:'طبقة رقيقة مرة واحدة يوميًا على المنطقة المصابة',
    quote:'A thin film of Elocon Cream should be applied to the affected areas of skin once daily.',
    note:'الوجه والأطفال: أقل كمية متوافقة مع الفعالية ومدة لا تزيد عن 5 أيام. مش موصى بيه تحت سنتين (الفعالية والأمان ماتثبتوش).', age:'كبار وأطفال فوق سنتين',
    src:'SmPC — Elocon 0.1% w/w Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/78/smpc'},
- 'clobetasol propionate':{st:/0\.05/, form:/كريم|مرهم/i, big:'طبقة رقيقة مع فرك لطيف — مرة أو مرتين يوميًا حتى التحسن',
+ 'clobetasol propionate':{st:/(?:^|[^0-9.])0\.05(?![0-9])/, form:/كريم|مرهم/i, big:'طبقة رقيقة مع فرك لطيف — مرة أو مرتين يوميًا حتى التحسن',
    quote:'Apply thinly and gently rub in using only enough to cover the entire affected area once or twice a day until improvement occurs (in the more responsive conditions this may be within a few days), then reduce the frequency of application or change the treatment to a less potent preparation.',
    note:'أقوى مجموعة كورتيزون موضعي — الاستخدام المطوّل خطر؛ بعد التحسن بدّل لنوع أضعف.', age:'كبار وأطفال فوق سنة',
    src:'SmPC — Clobetasol Propionate 0.05% w/w Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/939/smpc'},
- 'ketoprofen':{st:/2\.5/, form:/جل|كريم/i, big:'دهان موضعي مع مساج لطيف — مرتين لثلاث مرات يوميًا',
+ 'ketoprofen':{st:/(?:^|[^0-9.])2\.5(?![0-9])/, form:/جل|كريم/i, big:'دهان موضعي مع مساج لطيف — مرتين لثلاث مرات يوميًا',
    quote:'Powergel should be applied topically to the affected area two or three times daily. Maximum duration of use should not exceed 10 days.',
    note:'ممنوع تحت 12 سنة. أقصى مدة 10 أيام.', age:'كبار وأطفال 12 سنة وفوق',
    src:'SmPC — Powergel 2.5% w/w Gel (emc, UK)', url:'https://www.medicines.org.uk/emc/product/1614/smpc'},
- 'ketoconazole':{st:/2\s*%/, form:/كريم|مرهم/i, big:'دهان على المنطقة المصابة واللي حواليها — مرة أو مرتين يوميًا',
+ 'ketoconazole':{st:/(?:^|[^0-9.,])2\s*%(?![0-9])/, form:/كريم|مرهم/i, big:'دهان على المنطقة المصابة واللي حواليها — مرة أو مرتين يوميًا',
    quote:'It is recommended that Nizoral 2% cream be applied once or twice daily to cover the affected and immediate surrounding area.',
    note:'مدة العلاج: التينيا الملوّنة 2–3 أسابيع · التهابات الخمائر 2–3 أسابيع. راجع النشرة للمدة حسب الحالة. الأطفال (17 سنة وأقل): الأمان والفعالية ماتثبتوش في النشرة.', age:'كبار — الأطفال مش مثبت في النشرة',
    src:'SmPC — Nizoral 2% Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/15620/smpc'},
- 'adapalene':{st:/0\.1/, form:/جل|كريم/i, big:'طبقة رقيقة على مناطق حب الشباب — مرة واحدة يوميًا قبل النوم',
+ 'adapalene':{st:/(?:^|[^0-9.])0\.1(?![0-9])/, form:/جل|كريم/i, big:'طبقة رقيقة على مناطق حب الشباب — مرة واحدة يوميًا قبل النوم',
    quote:'Differin Gel should be applied to the acne affected areas once a day before retiring and after washing. A thin film of gel should be applied, with the fingertips, avoiding the eyes and lips.',
    note:'اغسل الوجه قبل الدهان وجففه. تجنّب العين والشفايف. ماتدرسش تحت 12 سنة.', age:'12 سنة وفوق',
    src:'SmPC — Differin 0.1% w/w Gel (emc, UK)', url:'https://www.medicines.org.uk/emc/product/921/smpc'},
- 'fusidic acid':{st:/2\s*%/, form:/كريم|مرهم/i, big:'دهان لطيف — 3 أو 4 مرات يوميًا',
+ 'fusidic acid':{st:/(?:^|[^0-9.,])2\s*%(?![0-9])/, form:/كريم|مرهم/i, big:'دهان لطيف — 3 أو 4 مرات يوميًا',
    quote:'Uncovered lesions - apply gently three or four times daily. Covered lesions - less frequent applications may be adequate.',
    note:'الجروح المغطاة: تكرار أقل قد يكون كافيًا.', age:'كبار وأطفال',
    src:'SmPC — Fucidin 20 mg/g Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/5510/smpc'},
- 'tioconazole':{st:/28|1\s*%|^$/, form:/محلول|نقط|كريم/i, big:'دهان على الأظافر المتأثرة والجلد اللي حواليها — كل 12 ساعة',
+ 'tioconazole':{st:/(?:^|[^0-9])28(?![0-9])|(?:^|[^0-9.,])1\s*%(?![0-9])|^$/, form:/محلول|نقط|كريم/i, big:'دهان على الأظافر المتأثرة والجلد اللي حواليها — كل 12 ساعة',
    quote:'The solution should be applied to the affected nails and immediately surrounding skin every twelve hours using the applicator brush supplied.',
    note:'مدة العلاج تصل لستة أشهر وقابلة للتمديد لسنة. الأطفال: النشرة بتقول مفيش احتياطات خاصة — نفس جرعة الكبار.', age:'كبار وأطفال (نفس جرعة الكبار)',
    src:'SmPC — Tioconazole 28% w/w Nail Solution (emc, UK)', url:'https://www.medicines.org.uk/emc/product/1071/smpc'},
- 'permethrin':{st:/5/, form:/كريم/i, big:'دهان على الجسم كله (ماعدا الوش والرأس للكبار) — ويتغسل بعد 8–12 ساعة',
+ 'permethrin':{st:/(?:^|[^0-9.])5(?![0-9])/, form:/كريم/i, big:'دهان على الجسم كله (ماعدا الوش والرأس للكبار) — ويتغسل بعد 8–12 ساعة',
    quote:'Adults and adolescents over 12 years of age: Apply up to 30 g of cream (corresponding to one tube of 30 g). The application should be repeated 7 – 14 days after the first treatment. … Children aged from 6 - 12 years: Apply up to 15 g of cream (corresponding to ½ tube of 30 g). The application should be repeated 7 – 14 days after the first treatment. … Children aged from 2 months - 5 years: Up to 7.5 g of cream (corresponding to ¼ tube of 30 g). The application should be repeated 7 – 14 days after the first treatment. … The whole body should be washed thoroughly 8 – 12 hours after treatment.',
    note:'الكبار وأكبر من 12 سنة: حتى 30 جم · 6–12 سنة: حتى 15 جم · من شهرين لـ5 سنين: حتى 7.5 جم — والإعادة بعد 7–14 يوم. ممنوع تحت شهرين. الحكة بتاعة الجرب ممكن تفضل أسبوعين بعد العلاج.', age:'من شهرين وفوق',
    src:'SmPC — Permethrin 5% w/w Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/15508/smpc'},
- 'silver sulfadiazine':{st:/1\s*%|^$/, form:/كريم/i, big:'طبقة 3–5 مم على مكان الحرق — وتتغير كل 24 ساعة على الأقل',
+ 'silver sulfadiazine':{st:/(?:^|[^0-9.,])1\s*%(?![0-9])|^$/, form:/كريم/i, big:'طبقة 3–5 مم على مكان الحرق — وتتغير كل 24 ساعة على الأقل',
    quote:'The burn wound should be cleaned and FLAMAZINE Cream applied over all the affected areas to a depth of 3-5mm. … In burns, FLAMAZINE Cream should be re-applied at least every 24 hours, or more frequently if the volume of exudate is large.',
    note:'ممنوع تحت 3 شهور. للحرق والقروح وجروح الجلد — راجع النشرة للمدة وطريقة التغطية.', age:'كبار وأطفال فوق 3 شهور',
    src:'SmPC — Flamazine Cream 1.0% w/w (MHRA, UK)', url:'https://mhraproducts4853.blob.core.windows.net/docs/e152ce787d0abae7f2401c511d5fbb4ad8edc9e3'},
@@ -4421,11 +4422,11 @@ const DS_TOP_SINGLE={
    quote:'Urea 10% w/w Cream is applied topically. Wash affected areas well, rinse off all traces of soap, dry, and apply sparingly twice daily. Occlusive dressings may be used but are usually unnecessary because of the self-occlusive nature of the cream.',
    note:'لجفاف الجلد المزمن والتقرّن. ممنوع على الجلد المبلول أو المجروح. تركيز 20% له استخدام تاني — مش الكارت ده.', age:'مش محددة في النشرة',
    src:'SmPC — Urea 10% w/w Cream (HPRA, Ireland)', url:'https://assets.hpra.ie/products/Human/30893/Final_PA2325-008-001_25022019164430.pdf'},
- 'fluticasone propionate':{st:/0\.05/, form:/كريم/i, big:'طبقة رقيقة مع فرك لطيف — مرة أو مرتين يوميًا حتى التحسن',
+ 'fluticasone propionate':{st:/(?:^|[^0-9.])0\.05(?![0-9])/, form:/كريم/i, big:'طبقة رقيقة مع فرك لطيف — مرة أو مرتين يوميًا حتى التحسن',
    quote:'Apply thinly and gently rub in using only enough to cover the entire affected area once or twice a day for up to 4 weeks until improvement occurs, then reduce the frequency of application or change the treatment to a less potent preparation. Allow adequate time for absorption after each application before applying an emollient.',
    note:'مدة تصل لـ4 أسابيع، وبعد التحسن قلّل التكرار أو بدّل لنوع أضعف. سيب وقت كافي للامتصاص قبل ما تحط مرطب.', age:'من 3 شهور وفوق',
    src:'SmPC — Cutivate 0.05% w/w Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/13769/smpc'},
- 'tacrolimus':{st:/0\.1/, form:/مرهم/i, big:'دهان على المنطقة المصابة — مرتين يوميًا لحد ما الجلد يصفى',
+ 'tacrolimus':{st:/(?:^|[^0-9.])0\.1(?![0-9])/, form:/مرهم/i, big:'دهان على المنطقة المصابة — مرتين يوميًا لحد ما الجلد يصفى',
    quote:'Adults and adolescents (16 years of age and above): Treatment should be started with Protopic 0.1% twice a day and treatment should be continued until clearance of the lesion. If symptoms recur, twice daily treatment with Protopic 0.1% should be restarted. An attempt should be made to reduce the frequency of application or to use the lower strength Protopic 0.03% ointment if the clinical condition allows. … Generally, improvement is seen within one week of starting treatment. If no signs of improvement are seen after two weeks of treatment, further treatment options should be considered.',
    note:'التحسن عادةً في أول أسبوع. لو مفيش تحسن بعد أسبوعين راجع الطبيب. قلّل التكرار أو استخدم 0.03% لو الحالة سامحة. العلاج بيبدأه طبيب.', age:'16 سنة وفوق',
    src:'SmPC — Protopic 0.1% ointment (emc, UK)', url:'https://www.medicines.org.uk/emc/product/1612/smpc'},
@@ -4433,7 +4434,7 @@ const DS_TOP_SINGLE={
    quote:'LAMISIL can be applied once or twice daily. … The likely duration of each treatment is as follows: Tinea corporis, cruris: 1 to 2 weeks; Tinea pedis: 1 week; Cutaneous candidiasis: 2 weeks; Pityriasis versicolor: 2 weeks. … Relief of clinical symptoms usually occurs within a few days. Irregular use or premature discontinuation of treatment carries the risk of recurrence. If there are no signs of improvement after two weeks, the diagnosis should be verified.',
    note:'المدة: تينيا الجسم/الأربية 1–2 أسبوع · تينيا القدم أسبوع · كانديدا الجلد أسبوعين · التينيا الملوّنة أسبوعين. لو مفيش تحسن بعد أسبوعين راجع الطبيب. الأطفال: الخبرة محدودة ومش موصى بيه تحت 12 سنة.', age:'كبار',
    src:'SmPC — Lamisil 1% w/w Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/6326/smpc'},
- 'mupirocin':{st:/2\s*%|^$/, form:/مرهم|كريم/i, big:'دهان على المنطقة المصابة — حتى 3 مرات يوميًا',
+ 'mupirocin':{st:/(?:^|[^0-9.,])2\s*%(?![0-9])|^$/, form:/مرهم|كريم/i, big:'دهان على المنطقة المصابة — حتى 3 مرات يوميًا',
    quote:'Mupirocin Ointment should be applied to the affected area up to three times a day for up to 10 days.',
    note:'أقصى مدة 10 أيام. ممنوع الخلط مع مستحضرات تانية.', age:'كبار وأطفال',
    src:'SmPC — Mupirocin 2% w/w Ointment (emc, UK)', url:'https://www.medicines.org.uk/emc/product/3365/smpc'}
@@ -4852,7 +4853,7 @@ window.DS_ST_TOP['betamethasone']={
  label:'بيتاميثازون فاليرات 0.1%',
  formRe:/كريم|مرهم|cream|ointment/i,
  notFormRe:/قطرة|نقط|lotion|لوشن|جل|gel|بخاخ|spray|شامبو/,
- stRe:/0[.,]1\s*%|0[.,]122\s*%|1\s*mg\s*\/?\s*g/i,
+ stRe:/(?:^|[^0-9.,])0[.,]1(?:22)?\s*%(?![0-9])|(?:^|[^0-9.,])1\s*mg\s*\/?\s*g(?![0-9])/i,
  potency:'قوي (potent)',
  potencyQuote:'Betnovate is a potent topical corticosteroid.',
  use:'مرة أو مرتين يوميًا — طبقة رقيقة على المنطقة المصابة وتُدلَّك بلطف',
@@ -5246,7 +5247,16 @@ function dsResultHtmlRaw(row, who){
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('levocetirizine')>=0){ const _h=dsLevoCetHtml(row); if(_h) return _h; } }catch(e){}
   try{
     const _ivB=(()=>{ const B=window.IV_DOSE||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]) return B[k]; } return null; })();
-    if(_ivB && dsIsInjectForm(row)){
+    const _concOk=(()=>{
+      try{
+        const c=String(_ivB&&_ivB.conc||'').trim(); if(!c) return true;
+        const all=(String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String((row&&(row.strength||row.st))||'')).toLowerCase();
+        const m=all.match(/(\d+(?:[.,]\d+)?)\s*%/);
+        if(!m) return true;
+        return Math.abs(parseFloat(m[1].replace(',','.'))-parseFloat(c))<0.001;
+      }catch(e){ return true; }
+    })();
+    if(_ivB && dsIsInjectForm(row) && _concOk){
       const _m=(DS.mode==='adult')?'adult':'child';
       const _e=_ivB[_m];
       if(!_e){
@@ -5328,6 +5338,12 @@ function dsResultHtmlRaw(row, who){
       return `<div class="ds-dose-big" style="font-size:15px;">${_lab}</div>
         <div class="empty-state">الشكل الصيدلي (${esc(_een)}) مش فموي — مفيش جرعة فموية بتعرض ليه.</div>
         <div class="ds-ref">قطرة عين/أنف/أذن — أي رقم فموي في المرجع مش للشكل ده. راجع النشرة.</div>`;
+    }
+    const _inj=(()=>{ try{ return dsIsInjectForm(row); }catch(e){ return false; } })();
+    if(_inj){
+      return `<div class="ds-dose-big" style="font-size:15px;">${_lab}</div>
+        <div class="empty-state">شكل حقن/وريد — التركيز ده مش له مصدر مسجّل — تحت المراجعة.</div>
+        <div class="ds-ref">مفيش مصدر بنفس التركيز للشكل ده، وممنوع ننقل جرعة تركيز تاني. راجع النشرة.</div>`;
     }
     const _src = who || (DS.mode==='adult'? dsAdultFor(row.active) : null);
     if(_src && (_src.dose||_src.text)) return dsTextOnly(_src, _lab) + `<div class="ds-ref">الشكل الصيدلي (${esc(_no)}) مش فموي — مفيش جرعة فموية بتعرض ليه. راجع النشرة.</div>`;
