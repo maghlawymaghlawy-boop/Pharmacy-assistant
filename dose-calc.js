@@ -570,15 +570,28 @@ window.VERIFIED_COMBO_ACTIVES = window.VERIFIED_COMBO_ACTIVES || {
   "omeprazole|sodium bicarbonate": 1,
   "bisoprolol fumarate|hydrochlorothiazide": 1,
   "empagliflozin|linagliptin": 1,
-  "candesartan cilexetil|hydrochlorothiazide": 1
+  "candesartan cilexetil|hydrochlorothiazide": 1,
+  "glibenclamide|metformin": 1
 };
+// مرادفات أسماء المواد: الاسم الأمريكي (USAN) ≡ الدولي (INN) — نفس المادة.
+// المصدر الموثّق: DailyMed setid 2239742b-74e1-4bc2-b5a8-15c4758d6f7b — العنوان «GLYBURIDE AND METFORMIN HYDROCHLORIDE tablet»
+// وأي مرادف جديد لازم يتسجّل هنا بمصدره (مرجع رسمي بيسمّي المادة بالاسمين).
+window.COMBO_ACTIVE_SYNONYMS = window.COMBO_ACTIVE_SYNONYMS || {
+  "glyburide": "glibenclamide"
+};
+function dsActiveNorm(name){
+  const n=String(name||'').toLowerCase().trim();
+  const S=window.COMBO_ACTIVE_SYNONYMS||{};
+  return S[n]||n;
+}
 function dsActivesOfKey(key){
+  const _norm=x=>dsActiveNorm(x);
   const parts=String(key||'').split('|');
   if(parts.length<2) return [];
   // صيغة مجموعات: "مادة1+مادة2|تركيز|شكل"
-  if(parts[0].indexOf('+')>=0) return parts[0].split('+').map(x=>x.trim()).filter(Boolean);
+  if(parts[0].indexOf('+')>=0) return parts[0].split('+').map(x=>_norm(x.trim())).filter(Boolean);
   // صيغة COMBO_CONC: "مادة1|مادة2|تركيز"
-  return parts.slice(0,-1).map(x=>x.trim()).filter(Boolean);
+  return parts.slice(0,-1).map(x=>_norm(x.trim())).filter(Boolean);
 }
 function dsActivesKey(list){ return (list||[]).slice().sort().join('|'); }
 window.DS_COMBO_GROUPS=window.DS_COMBO_GROUPS||{};
