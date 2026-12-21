@@ -5350,6 +5350,20 @@ window.DS_SOLID_ADULT={
     src:'Arcoxia 90 mg film-coated tablets — SmPC 4.2 (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/10617/smpc'
   },
+  bisacodyl:{
+    mg:[5],
+    rows:[['كبار','قرص واحد إلى قرصين (5–10 مجم) مرة يوميًا قبل النوم'],['أقل من ١٨ سنة','ممنوع'],['طريقة الاستخدام','يُبلع القرص كامل مع كمية كافية من الماء — يبدأ بأقل جرعة']],
+    quote:'Adults: 1 to 2 coated tablets (5-10 mg) daily before bedtime. Should not be used in children or adolescents under the age of 18 years. It is recommended to start with the lowest dose. It is recommended to take the coated tablets at night to have a bowel movement the following morning. They should be swallowed whole with an adequate amount of fluid.',
+    src:'Dulcolax Adult 5 mg Gastro-resistant Tablets — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/361/smpc'
+  },
+  bisacodylSupp:{
+    key:'bisacodyl', needSupp:true, route:'شرجي', mg:[10],
+    rows:[['١٢ سنة وأكثر','لبوسة واحدة 10 مجم مرة يوميًا'],['أقل من ١٢ سنة','ممنوع'],['طريقة الاستخدام','تُدخل في فتحة الشرج بالسن المدبب الأول — بتأثر عادةً في 20 دقيقة (10–30 دقيقة)']],
+    quote:'Adults and children over 12 years: one 10 mg suppository daily for immediate effect. Should not be used in children and adolescents under the age of 12 years. Instructions for use: Suppositories are usually effective in about 20 minutes (usual range 10 to 30 minutes). They should be unwrapped and inserted into the rectum pointed end first.',
+    src:'Dulcolax Twelve Plus 10 mg Suppositories — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/11240/smpc'
+  },
   nifuroxazide:{
     mg:[200],
     rows:[['كبار فقط','4 كبسولات (800 مجم) يوميًا على 2–4 جرعات'],['مدة العلاج','7 أيام كحد أقصى'],['أقل من ١٨ سنة','ممنوع — الدواء ده للكبار بس']],
@@ -5390,7 +5404,8 @@ function dsSolidAdultHtml(row){try{
   const a=String(row&&row.active||'').toLowerCase();
   const nm=String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+String(row&&row.ar||'');
   const _isInj=/أمبول|امبول|فيال|vial|\bamps?\b|injection|حقن/i.test(nm)||/أمبول|امبول|فيال|inject/i.test(String(row.form||row.shape||row.f||''));
-  if(!_isInj && !/أقراص|اقراص|كبسول|أكياس|اكياس|tab|caps|sachet|eff/i.test(nm)) return '';
+  const _isSupp=/لبوس|تحاميل|تحميلة|suppositor|\bsupp\b/i.test(nm)||/لبوس|تحاميل|supp/i.test(String(row.form||row.shape||row.f||''));
+  if(!_isInj && !_isSupp && !/أقراص|اقراص|كبسول|أكياس|اكياس|tab|caps|sachet|eff/i.test(nm)) return '';
   if(!_isInj && /شراب|syrup|محلول|solution|نقط|drops|حقن|أمبول|امبول|فيال|vial|amp/i.test(nm)) return '';
   if(/[+&]|,|\sو\s/.test(a)) return '';
   const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
@@ -5398,8 +5413,12 @@ function dsSolidAdultHtml(row){try{
   const mg=m? parseFloat(m[1].replace(',','.')) : null;
   let C=null;
   for(const k of Object.keys(window.DS_SOLID_ADULT)){
-    if(!new RegExp('(^|[^a-z])'+k+'([^a-z]|$)').test(a)) continue;
-    const cand=window.DS_SOLID_ADULT[k];
+    const cand0=window.DS_SOLID_ADULT[k];
+    const kk0=(cand0&&cand0.key)?cand0.key:k;
+    if(!new RegExp('(^|[^a-z])'+kk0+'([^a-z]|$)').test(a)) continue;
+    const cand=cand0;
+    if(cand.needSupp && !_isSupp) continue;
+    if(!cand.needSupp && _isSupp) continue;
     if(cand.inj){ if(!_isInj) continue; C=cand; break; }
     if(_isInj) continue;
     if(cand.mg && mg!=null && cand.mg.indexOf(mg)<0) continue;
@@ -5409,7 +5428,7 @@ function dsSolidAdultHtml(row){try{
   if(!C) return '';
   const rows=C.rows.map(r=>`<div class="dg-kv"><span>${esc(r[0])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(r[1])}</b></div>`).join('');
   return `<div class="ds-dose-big" data-dssolid="1" style="font-size:17px;">${esc(String(row.active||''))} ${esc(String(row.strength||row.st||''))} — جرعة الكبار${C.inj?' (حقن)':''}</div>
-    ${C.route? `<div class="dg-kv"><span>المسار</span><b>${esc(C.route)}</b></div>`:''}
+    ${C.route? `<div class="dg-kv"><span>${C.needSupp?'طريقة الإعطاء':'المسار'}</span><b>${esc(C.route)}</b></div>`:''}
     ${rows}
     <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
     <div class="ds-src">منقولة حرفيًا من ${esc(C.src)} · <a href="${C.url}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
@@ -5423,6 +5442,14 @@ window.DS_SOL_BANDS={
     quote:'Children 1 through 5 years of age: 2.5 ml (1.25 mg) Deslor oral solution once a day. Children 6 through 11 years of age: 5 ml (2.5 mg) Deslor oral solution once a day. The recommended dose of Deslor is 10 ml (5 mg) oral solution once a day. The safety and efficacy of Deslor 0.5 mg/ml oral solution in children below the age of 1 year have not been established.',
     src:'Deslor 0.5 mg/ml oral solution — SmPC 4.2 (HPRA, IE)',
     url:'https://assets.hpra.ie/products/Human/20341/Licence_PA0711-202-002_10122024145040.pdf'
+  },
+  docusate:{
+    conc:'50 مجم/5 مل (10 مجم/مل)', mgml:10, requireOral:true, suspOK:true,
+    rows:[['أطفال','مفيش جرعة أطفال للتركيز ده — الأطفال فوق ٦ شهور ليهم محلول 0.25%']],
+    adultRows:[['كبار','10–15 مل 3 مرات يوميًا'],['أقصى جرعة يومية','50 مل'],['طريقة الاستخدام','جرعة واحدة متبوعة بكمية كبيرة من الماء أو عصير أو لبن — يبدأ بجرعة كبيرة وتقل مع التحسن']],
+    quote:'Adults: 10ml to 15ml three times a day. Take as a single dose followed by plenty of water or flavoured drink e.g. milk or orange juice. Maximum daily dose 50ml. Treatment should be commenced with large doses which should be decreased as the condition of the patient improves.',
+    src:'Docusate Sodium Adult 50mg/5ml Oral Solution — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/2690/smpc'
   },
   nifuroxazide:{
     conc:'220 مجم/5 مل (44 مجم/مل)', mgml:44, requireOral:true, suspOK:true,
