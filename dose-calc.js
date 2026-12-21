@@ -5105,6 +5105,22 @@ window.DS_TOP_COMBO={
     compQuote:'Urea 10.0 % w/w · Lactic acid 5.0 % w/w · Hydrocortisone 1.0 % w/w',
     src:'Calmurid HC Cream — SmPC 4.2 (HPRA, IE)',
     url:'https://assets.hpra.ie/products/Human/19151/Licence_PA22743-003-001_23052019162507.pdf'
+  },
+  'cinchocaine|hydrocortisone':{
+    label:'سنكوكايين هيدروكلوريد 0.5% + هيدروكورتيزون 0.5%',
+    comp:'سنكوكايين هيدروكلوريد 5 مجم/جم + هيدروكورتيزون 5 مجم/جم',
+    salt:'هيدروكورتيزون (قاعدة)',
+    use:'مرتين يوميًا (صبح وليل) وبعد كل تبرز — على منطقة الشرج والمستقيم والجلد حواليهم بس',
+    maxDur:'7 أيام بالكتير',
+    potency:'خفيف (mild)',
+    why:'كورتيزون خفيف + مخدّر موضعي — للبواسير والشق الشرجي والألم حول الشرج.',
+    face:'الاستخدام المتكرر أو المطول بيزود احتمال التحسس، خصوصًا من السنكوكايين.',
+    quote:'Apply the ointment twice a day (morning and evening) and after each bowel movement, or as prescribed by the doctor.',
+    quote2:'Treatment with Uniroid-HC Ointment should be limited to seven days. Patients should be advised to return to their doctor if the condition persists beyond this time.',
+    potencyQuote:'Each gram of ointment contains hydrocortisone 5 mg and cinchocaine hydrochloride 5 mg',
+    compQuote:'Each gram of ointment contains hydrocortisone 5 mg and cinchocaine hydrochloride 5 mg',
+    src:'Uniroid-HC Ointment — SmPC 4.2 (emc)',
+    url:'https://www.medicines.org.uk/emc/product/1718/smpc'
   }
 };
 function dsTopComboKey(row){
