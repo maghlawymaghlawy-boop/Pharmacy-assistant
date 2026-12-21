@@ -5346,7 +5346,7 @@ window.DS_SOLID_ADULT={
   etoricoxib:{
     mg:[30,60,90,120],
     rows:[['خشونة المفاصل','30 مجم مرة يوميًا — تزيد لـ60 مجم'],['الروماتويد والتهاب الفقار','60 مجم مرة يوميًا — تزيد لـ90 مجم'],['نوبة النقرس الحادة','120 مجم مرة يوميًا']],
-    quote:'Osteoarthritis: The recommended dose is 30 mg once daily. In some patients with insufficient relief from symptoms, an increased dose of 60 mg once daily may increase efficacy. Rheumatoid arthritis: The recommended dose is 60 mg once daily. In some patients with insufficient relief from symptoms, an increased dose of 90 mg once daily may increase efficacy. Ankylosing spondylitis: The recommended dose is 60 mg once daily. In some patients with insufficient relief from symptoms, an increased dose of 90 mg once daily may increase efficacy.',
+    quote:'Osteoarthritis: The recommended dose is 30 mg once daily. In some patients with insufficient relief from symptoms, an increased dose of 60 mg once daily may increase efficacy. Rheumatoid arthritis: The recommended dose is 60 mg once daily. In some patients with insufficient relief from symptoms, an increased dose of 90 mg once daily may increase efficacy. Ankylosing spondylitis: The recommended dose is 60 mg once daily. In some patients with insufficient relief from symptoms, an increased dose of 90 mg once daily may increase efficacy. Acute gouty arthritis: The recommended dose is 120 mg once daily. In clinical trials for acute gouty arthritis, etoricoxib was given for 8 days.',
     src:'Arcoxia 90 mg film-coated tablets — SmPC 4.2 (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/10617/smpc'
   },
