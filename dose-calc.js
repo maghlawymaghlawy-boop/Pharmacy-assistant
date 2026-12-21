@@ -5350,6 +5350,13 @@ window.DS_SOLID_ADULT={
     src:'Arcoxia 90 mg film-coated tablets — SmPC 4.2 (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/10617/smpc'
   },
+  omeprazole:{
+    inj:true, route:'وريد',
+    rows:[['البديل عن العلاج بالفم','40 مجم وريد مرة يوميًا'],['متلازمة زولينجر-إليسون','جرعة أولى 60 مجم وريد يوميًا'],['لو الجرعة أكثر من 60 مجم يوميًا','تتقسم على مرتين يوميًا'],['طريقة الإعطاء','تسريب وريدى على 20–30 دقيقة']],
+    quote:'Adults Alternative to oral therapy: In patients where the use of oral medicinal products is inappropriate, intravenous omeprazole 40 mg once daily is recommended. In patients with Zollinger-Ellison Syndrome the recommended initial dose of omeprazole given intravenously is 60 mg daily. Higher daily doses may be required and the dose should be adjusted individually. When doses exceed 60 mg daily, the dose should be divided and given twice daily. Method of administration: Omeprazole is to be administered in an intravenous infusion for 20-30 minutes.',
+    src:'Omeprazole 40 mg powder for solution for infusion vials — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/8756/smpc'
+  },
   ondansetron:{
     inj:true, route:'عضل/وريد',
     rows:[['قبل الكيماوي/الإشعاع','8 مجم (4 مل) وريد أو عضل'],['كيماوي عالي الإحداث','أقصى جرعة أولى 16 مجم (8 مل) تسريب وريدى على 15 دقيقة على الأقل'],['ممنوع','أي جرعة واحدة أكبر من 16 مجم']],
@@ -5402,6 +5409,14 @@ window.DS_SOL_BANDS={
     quote:'Children 1 through 5 years of age: 2.5 ml (1.25 mg) Deslor oral solution once a day. Children 6 through 11 years of age: 5 ml (2.5 mg) Deslor oral solution once a day. The recommended dose of Deslor is 10 ml (5 mg) oral solution once a day. The safety and efficacy of Deslor 0.5 mg/ml oral solution in children below the age of 1 year have not been established.',
     src:'Deslor 0.5 mg/ml oral solution — SmPC 4.2 (HPRA, IE)',
     url:'https://assets.hpra.ie/products/Human/20341/Licence_PA0711-202-002_10122024145040.pdf'
+  },
+  domperidone:{
+    conc:'1 مجم/مل', mgml:1, requireOral:true, suspOK:true,
+    rows:[['أقل من ١٢ سنة أو أقل من ٣٥ كجم','مفيش جرعة أطفال مسجلة في المرجع ده']],
+    adultRows:[['١٢ سنة وأكثر و٣٥ كجم أو أكثر','10 مل (10 مجم) حتى 3 مرات يوميًا'],['أقصى جرعة يومية','30 مل (30 مجم)'],['مدة العلاج','أقصر مدة ممكنة — عادةً لا تتجاوز أسبوع']],
+    quote:'Adults and adolescents (12 years of age and older and weighing 35 kg or more). 10 ml (of oral suspension containing domperidone 1mg per ml) up to three times per day with a maximum dose of 30 ml per day. Usually, the maximum treatment duration should not exceed one week.',
+    src:'Domperidone 1 mg/ml Oral Suspension — SmPC 4.2 (UK)',
+    url:'https://patient-info.co.uk/domperidone-1-mg-ml-oral-suspension-91656/summary-of-medicine-characteristics'
   },
   ketotifen:{
     conc:'0.2 مجم/مل (1 مجم/5 مل)', mgml:0.2,
@@ -5511,7 +5526,7 @@ window.DS_SOL_BANDS={
 function dsSolBandsHtml(row){try{
   const a=String(row&&row.active||'').toLowerCase();
   const nm=String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+String(row&&row.ar||'');
-  if(!/شراب|محلول|نقط|syrup|syp|solution|drops/i.test(nm)) return '';
+  if(!/شراب|محلول|نقط|معلق|syrup|syp|susp|solution|drops/i.test(nm)) return '';
   if(/[+&]|,|\sو\s/.test(a)) return '';
   let C=null, sub='';
   // تركيز الصنف (مجم/مل) — بنقارن بيه عشان نختار النسخة الصح من النشرة
@@ -5538,11 +5553,11 @@ function dsSolBandsHtml(row){try{
   if(/قطرة عين|نقط عين|eye|ophth|أذن|اذن/i.test(nm)) return '';
   if(C.nasal && !_nasal) return '';
   if(!C.nasal && _nasal) return '';
-  if(C.requireOral && !/oral|فموي|شراب|syrup/i.test(nm)) return '';
+  if(C.requireOral && !/oral|فموي|شراب|syrup/i.test(nm) && !(C.suspOK && /معلق|suspension/i.test(nm))) return '';
 
   const _rowsSrc = (DS.mode==='adult' && C.adultRows) ? C.adultRows : C.rows;
   const rows=_rowsSrc.map(r=>`<div class="dg-kv"><span>${esc(r[0])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(r[1])}</b></div>`).join('');
-  const _formAr = C.nasal ? 'نقط أنف' : (C.unit==='drops'?'نقط':'شراب');
+  const _formAr = C.nasal ? 'نقط أنف' : (C.unit==='drops'?'نقط': (/معلق|susp/i.test(String(row.form||'')+' '+String(row.en||''))?'معلق':'شراب'));
   return `<div class="ds-dose-big" data-dsband="1" style="font-size:17px;">${esc(sub)} ${esc(C.conc)} — ${_formAr}</div>
     ${rows}
     <div class="ds-hint" style="font-size:13px;margin-top:6px;">${C.nasal?'عدد النقط في كل فتحة أنف — راجع تركيز العلبة.':(C.unit==='drops'?'الجرعة بعدد النقط — راجع تركيز العلبة قبل القياس.':'الجرعة بالمل من المحلول — راجع تركيز العلبة قبل القياس.')}</div>
