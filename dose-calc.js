@@ -5385,6 +5385,20 @@ window.DS_SOL_BANDS={
     src:'Cetirizine 1 mg/ml oral solution — SmPC 4.2 (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/6752/smpc'
   },
+  xylometazoline:{
+    conc:'0.05% (0.5 مجم/مل)', mgml:0.5, nasal:true,
+    rows:[['٦–١١ سنة','1–2 نقطة في كل فتحة أنف مرة أو مرتين يوميًا'],['أقل من ٦ سنين','ممنوع'],['١٢ سنة وأكثر','راجع تاب الكبار']],
+    quote:'Children aged 6-11 years: 1-2 drops into each nostril 1-2 times a day as required, for a maximum of 5 days. Maximum daily use: no more than 2 doses should be given in any 24 hours. Otrivine Child Nasal Drops are contra-indicated in children under 6 years of age.',
+    src:'Otrivine Child Nasal Drops (xylometazoline 0.05%) — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/6156/smpc'
+  },
+  xylometazoline2:{
+    conc:'0.1% (1 مجم/مل)', mgml:1, nasal:true,
+    rows:[['١٢ سنة وأكثر (كبار)','2–3 نقط في كل فتحة أنف 1–3 مرات يوميًا'],['أقل من ١٢ سنة','راجع تاب الأطفال']],
+    quote:'Adults and children 12 years of age and above: 2-3 drops into each nostril 1-3 times a day as required, for a maximum of 5 days. Maximum daily use: no more than 3 doses should be given in any 24 hours.',
+    src:'Otrivine Adult Nasal Drops (xylometazoline 0.1%) — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/1412/smpc'
+  },
 };
 function dsSolBandsHtml(row){try{
   const a=String(row&&row.active||'').toLowerCase();
@@ -5412,12 +5426,16 @@ function dsSolBandsHtml(row){try{
     C=cand; sub=base; break;
   }
   if(!C) return '';
-  if(/قطرة عين|نقط عين|eye|ophth|أذن|اذن|أنف|انف/i.test(nm)) return '';
+  const _nasal=/أنف|انف|nasal/i.test(nm);
+  if(/قطرة عين|نقط عين|eye|ophth|أذن|اذن/i.test(nm)) return '';
+  if(C.nasal && !_nasal) return '';
+  if(!C.nasal && _nasal) return '';
 
   const rows=C.rows.map(r=>`<div class="dg-kv"><span>${esc(r[0])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(r[1])}</b></div>`).join('');
-  return `<div class="ds-dose-big" data-dsband="1" style="font-size:17px;">${esc(sub)} ${esc(C.conc)} — ${C.unit==='drops'?'نقط':'شراب'}</div>
+  const _formAr = C.nasal ? 'نقط أنف' : (C.unit==='drops'?'نقط':'شراب');
+  return `<div class="ds-dose-big" data-dsband="1" style="font-size:17px;">${esc(sub)} ${esc(C.conc)} — ${_formAr}</div>
     ${rows}
-    <div class="ds-hint" style="font-size:13px;margin-top:6px;">${C.unit==='drops'?'الجرعة بعدد النقط — راجع تركيز العلبة قبل القياس.':'الجرعة بالمل من المحلول — راجع تركيز العلبة قبل القياس.'}</div>
+    <div class="ds-hint" style="font-size:13px;margin-top:6px;">${C.nasal?'عدد النقط في كل فتحة أنف — راجع تركيز العلبة.':(C.unit==='drops'?'الجرعة بعدد النقط — راجع تركيز العلبة قبل القياس.':'الجرعة بالمل من المحلول — راجع تركيز العلبة قبل القياس.')}</div>
     <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
     <div class="ds-src">منقولة حرفيًا من ${esc(C.src)} · <a href="${C.url}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
