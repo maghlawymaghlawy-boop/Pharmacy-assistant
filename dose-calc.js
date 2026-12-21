@@ -5534,11 +5534,46 @@ window.DS_ST_FIX={
   // تصحيح بيانات: حجم علبة متسجل في خانة التركيز (بلاغ QA 21 ديسمبر)
   'omnitaxime 500ml/1vial 5ml س ق':'500mg'
 };
+
+// ===== تصحيح الشكل من الاسم نفسه (نسختنا بس — مش داتا المصدر) =====
+// بيتفعّل بس لما الاسم فيه دليل واحد قاطع على الشكل، ويخالف الشكل المسجّل.
+window.DS_FORM_FAM=window.DS_FORM_FAM||{ 'بخاخ':'بخاخ','بخاخ استنشاق':'بخاخ','سبراي':'بخاخ','لوشن':'لوشن','شامبو':'شامبو','صابون':'صابون','لاصق':'لاصق','فوار':'فوار','قلم/سرنجة معبأة':'قلم/سرنجة معبأة','قطرة':'قطرة','نقط':'قطرة','أمبول':'أمبول','أمبولات':'أمبول','فيال':'فيال','محلول':'محلول','كبسولات':'كبسولات','كريم':'كريم','مرهم':'مرهم','جل':'جل','أكياس':'أكياس','أقراص':'أقراص','لبوس':'لبوس','شراب':'شراب','معلق':'معلق','بودرة':'بودرة','شامبو':'شامبو','لوشن':'لوشن' };
+function dsFormFixName(en){
+  var nm=String(en||''); var found=[];
+  var add=function(f){ if(found.indexOf(f)<0) found.push(f); };
+  if(/\bvials?\b|فيال/i.test(nm)) add('فيال');
+  if(/\bampoules?\b|\bamps?\b|أمبول/i.test(nm)) add('أمبول');
+  if(/\brubber cap\b|\bpolypropylene bag\b|\bi\.v\.?\s*bag\b|\binfusion bag\b/i.test(nm)) add('محلول');
+  if(/\bsachets?\b|\bsach\b|أكياس|ساشيه/i.test(nm)) add('أكياس');
+  if(/\boint\.?\b|\bointment\b|مرهم/i.test(nm)) add('مرهم');
+  if(/\bgel\b/i.test(nm)) add('جل');
+  if(/\bcream\b|كريم/i.test(nm)) add('كريم');
+  if(/\bdrops?\b|قطرة|نقط/i.test(nm)) add('قطرة');
+  if(/\bsyrup\b|\bsyr\b|شراب/i.test(nm)) add('شراب');
+  if(/\bsusp(ension)?\b|معلق/i.test(nm)) add('معلق');
+  if(/\bsupp(ositor(y|ies))?\b|لبوس/i.test(nm)) add('لبوس');
+  if(/\btablets?\b|\btabs?\b|أقراص/i.test(nm)) add('أقراص');
+  if(/\bcapsules?\b|\bcaps\b|كبسول/i.test(nm)) add('كبسولات');
+  if(/\binhaler\b|بخاخ/i.test(nm)) add('بخاخ');
+  if(/\bspray\b|سبراي/i.test(nm)) add('بخاخ');
+  if(/\bi\.v\.?\s*inf|\binfusion\b|\binf\.\b/i.test(nm)) add('محلول');
+  if(/\bsolution\b|\bsoln\b|\bsol\.\b|محلول/i.test(nm)) add('محلول');
+  if(/\blotion\b|لوشن/i.test(nm)) add('لوشن');
+  if(/\bshampoo\b|شامبو/i.test(nm)) add('شامبو');
+  if(/\bpatch\b|لاصق/i.test(nm)) add('لاصق');
+  if(/\beffervescent\b|فوار/i.test(nm)) add('فوار');
+  if(/\bpowder\b|بودرة|مسحوق/i.test(nm)) add('بودرة');
+  if(/\b(pen|pens|kwikpen|solostar|flextouch|cartridge|syringe|autoinjector)\b|قلم|سرنجة/i.test(nm)) add('قلم/سرنجة معبأة');
+  if(found.length!==1) return '';
+  return found[0];
+}
+
 function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[k]=row[k];
   c.activeRaw=String(row.active==null?'':row.active);
   c.active=String(row.active==null?'':row.active).toLowerCase().replace(/\s+/g,' ').trim();
   c.en=String(row.en==null?'':row.en).replace(/\s+/g,' ').trim();
   c.form=String(row.form==null?'':row.form).replace(/\s+/g,' ').trim();
+  try{ var _ff=dsFormFixName(c.en); if(_ff && _ff!==(window.DS_FORM_FAM[c.form]||c.form)){ c.form=_ff; c.__formFixed=true; } }catch(e){}
   c.strength=String(row.strength==null?'':row.strength).replace(/\s+/g,' ').trim();
   try{ const _fx=(window.DS_ST_FIX||{})[String(c.en||'').toLowerCase().trim()]; if(_fx) c.strength=_fx; }catch(e){}
   try{ const D=dsDupMap(); const key=dsDupKeyOf(c.en,c.form,c.strength);
