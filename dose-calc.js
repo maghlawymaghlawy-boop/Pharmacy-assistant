@@ -4783,6 +4783,7 @@ function dsUnitEquivNote(row, h){
 function dsStripInjQuotes(row, h){
   try{
     if(!h) return h;
+    if(true) return h;   // v379: النص بيتخفي بس في كارت «تحت المراجعة»، مش على الكارت المفتوح
     const f=String(row&&row.form||'')+' '+String(row&&row.en||'');
     if(/فيال|أمبول|امبول|vial|ampoule|inject|حقن|i\.v|i\.m|infusion/i.test(f)) return h;
     const BAD=/(intramuscular|intravenous|subcutaneous|for injection|injectable|infusion|\bIV\b|\bIM\b|i\.v\.|i\.m\.)/;
@@ -4797,8 +4798,13 @@ function dsRouteGate(row, h){
     let t=String(h).split('عرض النص الكامل')[0];
     t=t.replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
     const inj=/(intramuscular|intravenous|subcutaneous|for injection|injectable|infusion|\bvial\b|ampoule)/i.test(t);
-    if(!inj) return '';
     const oral=/(by mouth|orally|\boral\b|عن طريق الفم|فموي)/i.test(t);
+    // جرعة حقن فيها رقم على شكل سائل (شراب/معلق/نقط) = النص مش بتاع الشكل ده، حتى لو كلمة oral موجودة في اسم الصنف
+    const injDose=/(intravenous|intramuscular|subcutaneous|\bIV\b|\bIM\b|i\.v\.|i\.m\.)[^.]{0,60}?\d/i.test(t);
+    const oralPhrase=/(by mouth|orally|given orally|عن طريق الفم)/i.test(t);
+    // قاعدة الأب: الكارت اللي «تحت المراجعة» مايعرضش أي نص منقول — ولو النص فيه جرعة حقن على شكل مش حقن يتقفل بسبب المسار
+    if(injDose && /تحت المراجعة/.test(t)) return dsUnderReviewCard(row,'المرجع فيه جرعة حقن (عضل/وريد) على شكل مش حقن — النص مش بيتعرض. راجع نشرة الشكل ده.',null);
+    if(!inj) return '';
     if(oral) return '';                       // المسار الفموي موجود ⇒ الكارت يتفتح
     return dsUnderReviewCard(row,'المرجع فيه جرعة حقن بس (عضل/وريد) — مفيش جرعة فموية مؤكدة للشكل '+(DS_FAM_AR[fam]||fam)+'. راجع نشرة الشكل ده.',null);
   }catch(e){ return ''; }
