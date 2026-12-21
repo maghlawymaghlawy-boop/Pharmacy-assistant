@@ -5089,6 +5089,22 @@ window.DS_TOP_COMBO={
     compQuote:'Pramosone Cream 1% is a topical preparation containing hydrocortisone acetate 1% w/w and pramoxine hydrochloride 1% w/w.',
     src:'Pramosone Cream — Prescribing Information, Dosage and Administration (DailyMed, US)',
     url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6a9fb75b-a2f7-4eca-8dce-d7eb5c122476'
+  },
+  'hydrocortisone|lactic acid|urea':{
+    label:'يوريا 10% + حمض اللاكتيك 5% + هيدروكورتيزون 1%',
+    comp:'يوريا 10% + حمض اللاكتيك 5% + هيدروكورتيزون 1%',
+    salt:'هيدروكورتيزون (قاعدة)',
+    use:'يُدهن على المكان المصاب مرتين يوميًا',
+    maxDur:'تحت 3 سنين: ممنوع العلاج المستمر أكتر من 3 أسابيع',
+    potency:'خفيف (mild)',
+    why:'مقشّر مرطّب (يوريا + لاكتيك) + كورتيزون خفيف — للجلد الجاف السميك الملتهب.',
+    face:'لو حصل لسعة على جرح مفتوح أو غشاء مخاطي: اغسله بماء. لو اللسعة مانعة الاستخدام، خففه بكمية مساوية من الكريم المائي.',
+    quote:'Apply twice daily to the affected areas or as directed by the physician.',
+    quote2:'Continuous treatment longer than three weeks should be avoided in patients under the age of three years because of the possibility of adrenocortical suppression and growth retardation.',
+    potencyQuote:'Urea 10.0 % w/w · Lactic acid 5.0 % w/w · Hydrocortisone 1.0 % w/w',
+    compQuote:'Urea 10.0 % w/w · Lactic acid 5.0 % w/w · Hydrocortisone 1.0 % w/w',
+    src:'Calmurid HC Cream — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/19151/Licence_PA22743-003-001_23052019162507.pdf'
   }
 };
 function dsTopComboKey(row){
@@ -5108,6 +5124,23 @@ function dsTopComboKey(row){
     };
     const norm=[...new Set(toks.map(map))].sort();
     return norm.join('|');
+  }catch(e){ return ''; }
+}
+function dsTopComboReasonHtml(row){
+  try{
+    const a=String(row&&row.active||'').toLowerCase();
+    if(a.indexOf('hydrocortisone')<0) return '';
+    if(a.indexOf('+')<0 && a.indexOf(',')<0) return '';
+    const k=dsTopComboKey(row);
+    if(!k || window.DS_TOP_COMBO[k]) return '';
+    const form=String(row&&row.form||'');
+    if(!/كريم|مرهم|cream|ointment/i.test(form)) return '';
+    const nm=form+' '+String(row&&row.en||'')+' '+String(row&&row.ar||'');
+    if(/قطرة|نقط|lotion|لوشن|جل|gel|بخاخ|spray|شامبو|لبوس|suppos|فيال|vial|حقن|inject|eye|ear|عيني|للعين|عين|أذن|اذن|أنف|انف/i.test(nm)) return '';
+    const parts=String(row&&row.activeRaw||row&&row.active||'').split(/[+,]/).map(x=>x.trim()).filter(Boolean);
+    return '<div data-dscombo="2"><div class="ds-dose-big" style="font-size:17px;">تركيبة موضعية — '+esc(parts.join(' + '))+'</div>'+
+      '<div class="empty-state">مفيش نشرة مسجّلة عندنا بنفس التركيبة كاملة (كل مادة وكل تركيز)، فمفيش جرعة معتمدة نعرضها للشكل ده.</div>'+
+      '<div class="ds-ref">السبب مكتوب صريح: أي رقم من نشرة تركيبة تانية أو من مادة واحدة مش صالح للتركيبة دي. راجع نشرة الصنف نفسه.</div></div>';
   }catch(e){ return ''; }
 }
 function dsTopComboHtml(row){
@@ -5142,7 +5175,7 @@ function dsTopComboHtml(row){
   }catch(e){ return ''; }
 }
 
-function dsResultHtmlInner(row, who){ { try{ const _tc=dsTopComboHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtmlInner(row, who){ { try{ const _tc=dsTopComboHtml(row)||dsTopComboReasonHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
