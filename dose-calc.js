@@ -5504,6 +5504,20 @@ window.DS_SOLID_ADULT={
     src:'Dulcolax Twelve Plus 10 mg Suppositories — SmPC 4.2 (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/11240/smpc'
   },
+  aceclofenac:{
+    mg:[100],
+    rows:[['كبار','قرص واحد (100 مجم) صباحًا وقرص مساءً — يعني 200 مجم في اليوم'],['أقل من ١٨ سنة','مش منصوح بيه — مفيش بيانات'],['قصور كبدي','ابدأ بـ100 مجم في اليوم'],['طريقة الاستخدام','يُبلع القرص كامل مع كمية كافية من سائل — يُفضل مع الأكل أو بعده'],['مبدأ عام','أقل جرعة فعّالة لأقصر مدة']],
+    quote:'Adults The recommended dose is 200 mg daily, taken as two separate 100 mg doses, one tablet in the morning and one in the evening. Paediatric population There are no clinical data on the use of Vitafen in children and therefore it is not recommended for use in children under 18 years of age. Hepatic insufficiency There is some evidence that the dose of Vitafen should be reduced in patients with hepatic impairment and it is suggested that an initial daily dose of 100 mg be used. Undesirable effects may be minimised by using the lowest effective dose for the shortest duration necessary to control symptoms. Method of administration Vitafen 100mg Tablets are supplied for oral administration and should be swallowed whole with a sufficient quantity of liquid. To be taken preferably with or after food. When aceclofenac was administered to fasting and fed healthy volunteers only the rate and not the extent of aceclofenac absorption was affected.',
+    src:'Vitafen 100mg Film-coated Tablets (aceclofenac) — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/24921/Licence_PA1113-009-001_11042024115708.pdf'
+  },
+  dexketoprofen:{
+    mg:[25], needTab:true,
+    rows:[['كبار','25 مجم كل 8 ساعات — أو 12.5 مجم كل 4–6 ساعات'],['أقصى جرعة يومية','75 مجم'],['كبار السن / قصور كبدي أو كلوي بسيط','ابدأ بـ50 مجم في اليوم، وزوّد بعد ما التأثير يبان'],['أقل من ١٨ سنة','ممنوع'],['مدة العلاج','استخدام قصير المدى — لحد ما الأعراض تهدأ'],['طريقة الاستخدام','يُبلع القرص مع كمية كافية من الماء']],
+    quote:'Adults According to the nature and severity of pain, the recommended dose is generally 12.5 mg every 4-6 hours or 25 mg every 8 hours. The total daily dose should not exceed 75 mg. Undesirable effects may be minimised by using the lowest effective dose for the shortest duration necessary to control symptoms. Dexketoprofen Rowex is not intended for long term use and the treatment must be limited to the symptomatic period. Paediatric population Dexketoprofen trometamol has not been studied in children and adolescents. Therefore, the safety and efficacy in children and adolescents have not been established and the product should not be used in children and adolescents. Elderly In elderly patients it is recommended to start the therapy at the lower end of the dose range (50 mg total daily dose). The dose may be increased to that recommended for the general population only after good general tolerance has been ascertained. Hepatic dysfunction Patients with mild to moderate hepatic dysfunction should start therapy at reduced doses (50 mg total daily dose) and be closely monitored. Dexketoprofen Rowex should not be used in patients with severe hepatic dysfunction.',
+    src:'Dexketoprofen Rowex 25 mg Film-coated tablets — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/20371/Licence_PA0711-216-002_02112021131820.pdf'
+  },
   nifuroxazide:{
     mg:[200],
     rows:[['كبار فقط','4 كبسولات (800 مجم) يوميًا على 2–4 جرعات'],['مدة العلاج','7 أيام كحد أقصى'],['أقل من ١٨ سنة','ممنوع — الدواء ده للكبار بس']],
@@ -5601,6 +5615,7 @@ function dsSolidAdultHtml(row){try{
   const nm=String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+String(row&&row.ar||'');
   const _isInj=/أمبول|امبول|فيال|vial|\bamps?\b|injection|حقن/i.test(nm)||/أمبول|امبول|فيال|inject/i.test(String(row.form||row.shape||row.f||''));
   const _isSupp=/لبوس|تحاميل|تحميلة|suppositor|\bsupp\b/i.test(nm)||/لبوس|تحاميل|supp/i.test(String(row.form||row.shape||row.f||''));
+  const _isSach=/أكياس|اكياس|sachet|granul|powder/i.test(nm);
   if(!_isInj && !_isSupp && !/أقراص|اقراص|كبسول|أكياس|اكياس|tab|caps|sachet|eff/i.test(nm)) return '';
   if(!_isInj && /شراب|syrup|محلول|solution|نقط|drops|حقن|أمبول|امبول|فيال|vial|amp/i.test(nm)) return '';
   if(/[+&]|,|\sو\s/.test(a)) return '';
@@ -5615,6 +5630,7 @@ function dsSolidAdultHtml(row){try{
     const cand=cand0;
     if(cand.needSupp && !_isSupp) continue;
     if(!cand.needSupp && _isSupp) continue;
+    if(cand.needTab && _isSach) continue;
     if(cand.inj){ if(!_isInj) continue; C=cand; break; }
     if(_isInj) continue;
     if(cand.mg && mg!=null && cand.mg.indexOf(mg)<0) continue;
