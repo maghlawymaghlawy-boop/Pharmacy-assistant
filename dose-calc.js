@@ -5525,6 +5525,20 @@ window.DS_SOLID_ADULT={
     src:'Gemifloxacin 320 mg film-coated tablets — SmPC 4.2 (NAFDAC, NG)',
     url:'https://admin.greenbook.nafdac.gov.ng/uploadImage/smpc_files/2023/08/27/202308278756877c-4459-5301-bdb6-14429da48935.pdf'
   },
+  trimebutine100:{
+    key:'trimebutine', mg:[100],
+    rows:[['كبار فقط','قرص واحد 100 مجم 3 مرات يوميًا'],['استثنائيًا','ممكن تزيد لحد قرص 200 مجم 3 مرات يوميًا'],['مدة العلاج','علاج قصير المدى']],
+    quote:'RESERVE A L\'ADULTE. La posologie usuelle est de 1 comprimé de 100 mg, 3 fois par jour et qui peut être augmentée exceptionnellement jusqu\'à 1 comprimé de 200 mg, 3 fois par jour. Le traitement par DEBRIDAT 200 mg doit être de courte durée.',
+    src:'DEBRIDAT 200 mg comprimé — RCP 4.2 (ANSM, FR)',
+    url:'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0392702.htm'
+  },
+  trimebutine200:{
+    key:'trimebutine', mg:[200],
+    rows:[['كبار فقط','قرص 200 مجم 3 مرات يوميًا — استثنائيًا'],['الجرعة المعتادة','قرص 100 مجم 3 مرات يوميًا'],['مدة العلاج','لازم تكون قصيرة']],
+    quote:'RESERVE A L\'ADULTE. La posologie usuelle est de 1 comprimé de 100 mg, 3 fois par jour et qui peut être augmentée exceptionnellement jusqu\'à 1 comprimé de 200 mg, 3 fois par jour. Le traitement par DEBRIDAT 200 mg doit être de courte durée.',
+    src:'DEBRIDAT 200 mg comprimé — RCP 4.2 (ANSM, FR)',
+    url:'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0392702.htm'
+  },
   mesalazine:{
     mg:[500,1000],
     rows:[['كبار — مرض نشط','لحد 4 جم مرة يوميًا أو مقسّمة على 2–3 جرعات (جرعة فردية)'],['كبار — علاج صيانة','2 جم مرة يوميًا (وممكن مقسّمة)'],['أطفال ٦ سنين وأكثر','الجرعة بالوزن (مجم/كجم) — بحد أقصى 4 جم/يوم']],
