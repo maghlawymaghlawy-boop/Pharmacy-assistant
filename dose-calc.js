@@ -5427,6 +5427,20 @@ window.DS_SOLID_ADULT={
     src:'Arcoxia 90 mg film-coated tablets — SmPC 4.2 (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/10617/smpc'
   },
+  mirogabalin:{
+    mg:[2.5,5,10,15],
+    rows:[['بداية العلاج','5 مجم مرتين يوميًا'],['الزيادة','5 مجم كل مرة بفاصل أسبوع على الأقل'],['الجرعة المستهدفة','15 مجم مرتين يوميًا'],['حسب العمر والأعراض','بين 10 و15 مجم مرتين يوميًا'],['قصور كلوي','الجرعة والفواصل بتتعدل حسب الكرياتينين']],
+    quote:'通常、成人には、ミロガバリンとして初期用量1回5mgを1日2回経口投与し、その後1回用量として5mgずつ1週間以上の間隔をあけて漸増し、1回15mgを1日2回経口投与する。なお、年齢、症状により1回10mgから15mgの範囲で適宜増減し、1日2回投与する。腎機能障害患者に投与する場合は、次の表に示すクレアチニンクリアランス値を参考として投与量及び投与間隔を調節すること。',
+    src:'タリージェ錠 (Tarlige / mirogabalin) — 電子添文 用法及び用量 (PMDA, JP)',
+    url:'https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/430574_1190026F1028_1_14'
+  },
+  thioctic:{
+    key:'thioctic', mg:[600],
+    rows:[['كبار','قرص واحد 600 مجم مرة يوميًا — حوالي نص ساعة قبل الفطار'],['طريقة الاستخدام','على معدة فاضية، يُبلع القرص كامل مع كمية كافية من سوائل'],['مدة العلاج','الاعتلال العصبي السكري مرض مزمن — ممكن يحتاج علاج طويل'],['أطفال ومراهقين','ممنوع — مفيش خبرة سريرية']],
+    quote:'Lieto vienu Thioctacid HR 600 mg apvalkoto tableti (atbilst 600 mg tioktiskābes) vienu reizi dienā, apmēram pusstundu pirms brokastīm, ja nav ordinēts citādi. Ja perifēriskas (sensomotoriskas) diabētiskas polineiropātijas simptomi ir smagi, sākumā ieteicama tioktiskābes parenterāla terapija. Lietošanas veids: Thioctacid HR 600 mg jālieto tukšā dūšā, tabletes norijot veselas un uzdzerot pietiekami daudz šķidruma. Ārstēšanas ilgums: Tā kā diabētiskā neiropātija ir hroniska slimība, iespējams, ir nepieciešama ilgstoša terapija. Pediatriskā populācija: Thioctacid HR 600 mg ir kontrindicēts bērniem.',
+    src:'Thioctacid HR 600 mg apvalkotās tablets — SmPC 4.2 (ZVA, LV)',
+    url:'https://dati.zva.gov.lv/zalu-registrs/info/96-0380/smpc'
+  },
   linezolid:{
     mg:[600],
     rows:[['كبار','600 مجم (قرص) مرتين يوميًا'],['مدة العلاج','10–14 يوم متواصل (الالتهاب الرئوي المكتسب من المستشفى/المجتمع والتهاب الجلد والأنسجة اللينة المعقّد)'],['أقصى مدة','28 يوم'],['كبار السن / قصور كلوي','مفيش تعديل في الجرعة']],
