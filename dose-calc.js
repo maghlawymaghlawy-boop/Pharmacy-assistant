@@ -5399,6 +5399,14 @@ window.DS_SOL_BANDS={
     src:'Otrivine Adult Nasal Drops (xylometazoline 0.1%) — SmPC 4.2 (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/1412/smpc'
   },
+  ambroxol:{
+    conc:'3 مجم/مل (15 مجم/5 مل)', mgml:3,
+    rows:[['٢–٥ سنين','2.5 مل (7.5 مجم) 3 مرات يوميًا (محسوب)'],['٦–١٢ سنة','5 مل (15 مجم) 2–3 مرات يوميًا (محسوب)'],['أقل من سنتين','ممنوع'],['١٢ سنة وأكثر','راجع تاب الكبار']],
+    adultRows:[['كبار و١٢ سنة وأكثر','10 مل (30 مجم) 3 مرات يوميًا أول 2–3 أيام (محسوب)'],['بعد كده','10 مل (30 مجم) مرتين يوميًا (محسوب)'],['لو محتاج جرعة أعلى','20 مل (60 مجم) مرتين يوميًا (محسوب)']],
+    quote:'Adults and children over 12 years: Typically, during the first 2 to 3 days corresponding to 90 mg of ambroxol hydrochloride per day should be taken 3 times daily (every 8 hours). After that, take 60 mg ambroxol hydrochloride per day twice a day (every 12 hours). At the dosage for adults and children over 12 years, an increased effectiveness is possible with the dosage corresponding to 120 mg of ambroxol hydrochloride per day divided to two times a day (every 12 hours). Paediatric population: Children 2 – 5 years: The usual dose is 22.5 mg. divided to 3 times a day. Children 6 – 12 years: The usual dose is 30-45 mg. divided 2 to 3 times a day. Ambroxol is contraindicated for use in children less than 2 years of age.',
+    src:'Ambroxol hydrochloride syrup — SmPC 4.2 (Thai FDA)',
+    url:'https://drug.fda.moph.go.th/media.php?id=809651334000287744&name=SMPC_Ambroxol_Syrup.pdf'
+  },
 };
 function dsSolBandsHtml(row){try{
   const a=String(row&&row.active||'').toLowerCase();
@@ -5431,7 +5439,8 @@ function dsSolBandsHtml(row){try{
   if(C.nasal && !_nasal) return '';
   if(!C.nasal && _nasal) return '';
 
-  const rows=C.rows.map(r=>`<div class="dg-kv"><span>${esc(r[0])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(r[1])}</b></div>`).join('');
+  const _rowsSrc = (DS.mode==='adult' && C.adultRows) ? C.adultRows : C.rows;
+  const rows=_rowsSrc.map(r=>`<div class="dg-kv"><span>${esc(r[0])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(r[1])}</b></div>`).join('');
   const _formAr = C.nasal ? 'نقط أنف' : (C.unit==='drops'?'نقط':'شراب');
   return `<div class="ds-dose-big" data-dsband="1" style="font-size:17px;">${esc(sub)} ${esc(C.conc)} — ${_formAr}</div>
     ${rows}
