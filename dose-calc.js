@@ -5874,13 +5874,16 @@ function dsDupMap(){
     const m=new Map();
     for(let i=0;i<rows.length;i++){const r=rows[i]; if(!r) continue;
       const key=dsDupKeyOf(r[0],r[4],r[5]);
-      const act=dsActKey(r[3]);
-      let e=m.get(key); if(!e){e={n:0,acts:new Set()}; m.set(key,e);}
-      e.n++; if(act) e.acts.add(act);
+      const raw=String(r[3]==null?'':r[3]).toLowerCase().replace(/\s+/g,' ').trim();
+      const nrm=dsActKey(r[3]);
+      let e=m.get(key); if(!e){e={n:0,acts:new Set(),norms:new Set(),cnt:new Map()}; m.set(key,e);}
+      e.n++; if(raw){ e.acts.add(raw); e.norms.add(nrm); e.cnt.set(raw,(e.cnt.get(raw)||0)+1); }
     }
     for(const [key,e] of m){ if(e.n<2) continue; out.keys++;
-      if(e.acts.size===1) out.unify.set(key,[...e.acts][0]);
-      else if(e.acts.size>1) out.conflict.add(key);
+      if(e.norms.size===1){
+        let best='',bn=-1; for(const [raw,c] of e.cnt){ if(c>bn){bn=c;best=raw;} }
+        out.unify.set(key,best);
+      } else if(e.norms.size>1) out.conflict.add(key);
     }
   }catch(e){}
   window.DS_DUP=out; return out;
