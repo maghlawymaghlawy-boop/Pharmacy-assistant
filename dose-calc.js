@@ -210,6 +210,8 @@ function dsAdultShort(text){
     if(m && m.index>0){ t=t.slice(0,m.index).trim().replace(/[،,;:]$/,'')+'…'; }
   }catch(e){}
   t=t.replace(/^\d*\.?\s*DOSAGE\s*(AND|&)?\s*ADM[A-Za-z]*\s*/i,'').trim();
+  // (v380) لو الملصق فيه قسم ADULT صريح، كارت الكبار يبدأ منه
+  try{ const ai=t.search(/\bADULTS?\b/); if(ai>40 && /\d/.test(t.slice(ai))) t=t.slice(ai); }catch(e){}
   if(!t) return '';
   const all=t.split(/(?<=[.;:])\s+/).filter(x=>x.trim());
   // جرعة الكبار: نستبعد جمل الأطفال (mg/kg أو فئات سنية) إلا لو مفيش غيرها
@@ -221,6 +223,12 @@ function dsAdultShort(text){
   const withBoth=pool.filter(x=>NUMRE.test(x)&&FREQRE.test(x));
   const withNum=pool.filter(x=>NUMRE.test(x));
   if(withBoth.length) pool=withBoth; else if(withNum.length) pool=withNum;
+  // (v380) جمل توصية المسار من غير رقم مش جرعة — مانبدأش بيها كارت مفتوح
+  const routeOnly=x=>/^\W*(intravenous|intramuscular|subcutaneous)\b/i.test(x) || /recommended for patients who cannot tolerate/i.test(x);
+  const noRoute=pool.filter(x=>!routeOnly(x));
+  if(noRoute.length) pool=noRoute;
+  // لو مفيش جملة فيها رقم بالوحدات، نقبل أي جملة فيها رقم (زي mg/kg للكبار)
+  if(!pool.some(x=>NUMRE.test(x))){ const anyNum=pool.filter(x=>/\d/.test(x)); if(anyNum.length) pool=anyNum; }
   const keyIdx=pool.findIndex(x=>/recommended (dose|dosage)|usual (adult )?dose|the dose|starting dose|initial dose/i.test(x));
   let pick=(keyIdx>=0? pool.slice(keyIdx,keyIdx+2) : pool.slice(0,2)).join(' ');
   if(pick.length>260) pick=pick.slice(0,257).replace(/[ ,;:.]+$/,'')+'…';
