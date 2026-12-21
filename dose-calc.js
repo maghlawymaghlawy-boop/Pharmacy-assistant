@@ -2071,6 +2071,43 @@ try{
       } }
     };
   }
+  // أزاثيوبرين + ترانيكساميك — SmPC إنجليزي (emc): جرعات الكبار بالنص
+  if(!window.BNF_DOSE['azathioprine']){
+    window.BNF_DOSE['azathioprine']={
+      en:'Azathioprine',
+      unit:{ adult:{
+        age:'كبار',
+        text:'البداية 1–3 مجم/كجم/يوم وتُعدّل حسب الاستجابة والتحمل الدموي · بعد الزرع: حتى 5 مجم/كجم/يوم أول يوم، ثم صيانة 1–4 مجم/كجم/يوم',
+        quote:'In general, starting dosage is from 1 to 3 mg/kg bodyweight/day, and should be adjusted, within these limits, depending on the clinical response (which may not be evident for weeks or months) and haematological tolerance.',
+        src:'SmPC — Azathioprine tablets 50 mg (emc, UK)',
+        url:'https://www.medicines.org.uk/emc/product/14296/smpc'
+      } }
+    };
+  }
+  if(!window.BNF_DOSE['linezolid']){
+    window.BNF_DOSE['linezolid']={
+      en:'Linezolid',
+      unit:{ adult:{
+        age:'كبار',
+        text:'600 مجم كل 12 ساعة (الالتهاب الرئوي المكتسب من المستشفى أو المجتمع، والتهاب الجلد والأنسجة البكتيري المعقد) لمدة 10–14 يوم',
+        quote:'600 mg twice daily for 10 to 14 days. A 600 mg dose is provided by 30 ml of reconstituted suspension (i.e. six 5 ml spoonfuls).',
+        src:'SmPC — Zyvox 100 mg/5 ml granules for oral suspension (emc, UK)',
+        url:'https://www.medicines.org.uk/emc/product/10017/smpc'
+      } }
+    };
+  }
+  if(!window.BNF_DOSE['tranexamic acid']){
+    window.BNF_DOSE['tranexamic acid']={
+      en:'Tranexamic acid',
+      unit:{ adult:{
+        age:'كبار',
+        text:'الجرعة القياسية 15–25 مجم/كجم (2–3 أقراص) مرتين لثلاث مرات يوميًا · نزيف الدورة: قرصين 3 مرات يوميًا لحد 4 أيام، وأقصى 4 جم (8 أقراص) في اليوم',
+        quote:'The recommended standard dosage is 15-25 mg /kg bodyweight (i.e. 2-3 tablets) two to three times daily.',
+        src:'SmPC — Tranexamic Acid 500 mg Tablets (emc, UK)',
+        url:'https://www.medicines.org.uk/emc/product/14622/smpc'
+      } }
+    };
+  }
   // أمبيسيلين — SmPC كبسولات (NAFDAC): جرعات الكبار بالنص
   window.BNF_DOSE=window.BNF_DOSE||{};
   if(!window.BNF_DOSE['ampicillin']){
@@ -6444,8 +6481,9 @@ function dsResultHtmlRaw(row, who){
   }catch(e){}
   try{
     const _bu=(()=>{ const B=window.BNF_DOSE||{}; const raw=String(row.active||'').toLowerCase().trim(); if(B[raw]&&B[raw].unit) return B[raw]; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].unit) return B[k]; } return null; })();
-    if(_bu && dsIngredientList(row.active).length<=1){
-
+    const _ivHas=(()=>{ try{ if(dsAdultFor(row.active)) return true; }catch(e){} const r=String(row.active||'').toLowerCase().trim(); const bases=[r].concat(dsBaseActives(row.active).map(b=>DS_SYN[b]||b)); for(const V of [window.IV_DOSE||{}, window.FDA_DOSE||{}, window.ADULT_DOSE||{}, window.ADULT_LABELS||{}]){ for(const k of bases){ if(V[k]) return true; } } return false; })();
+    const _buSkip = _ivHas && dsIsInjectForm(row);
+    if(_bu && dsIngredientList(row.active).length<=1 && !_buSkip){
       if(dsIsInjectForm(row)){
         return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${DS.mode==='adult'?'الكبار':'الأطفال'} — ${esc(row.activeRaw||row.active||'')}</div>
           <div class="empty-state">مفيش جرعة حقن/وريد للمادة دي في المرجع — الجرعة اللي عندنا فموية.</div>
