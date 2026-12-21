@@ -5427,6 +5427,13 @@ window.DS_SOLID_ADULT={
     src:'Arcoxia 90 mg film-coated tablets — SmPC 4.2 (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/10617/smpc'
   },
+  linezolid:{
+    mg:[600],
+    rows:[['كبار','600 مجم (قرص) مرتين يوميًا'],['مدة العلاج','10–14 يوم متواصل (الالتهاب الرئوي المكتسب من المستشفى/المجتمع والتهاب الجلد والأنسجة اللينة المعقّد)'],['أقصى مدة','28 يوم'],['كبار السن / قصور كلوي','مفيش تعديل في الجرعة']],
+    quote:'Recommended dosage and duration of treatment for adults: The maximum treatment duration is 28 days. The dose recommendation for the solution for infusion and the tablets/granules for oral suspension are identical and are as follows: Nosocomial pneumonia, community acquired pneumonia, complicated skin and soft tissue infections - 600 mg twice daily for 10-14 consecutive days. Elderly: No dose adjustment is required. Renal impairment: No dose adjustment is required.',
+    src:'Zyvox 600 mg Film-Coated Tablets — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/1688/smpc'
+  },
   dapoxetine30:{
     key:'dapoxetine', mg:[30],
     rows:[['رجال ١٨–٦٤ سنة','30 مجم (قرص) قبل النشاط الجنسي بـ1–3 ساعات'],['التكرار','مرة واحدة كل 24 ساعة كحد أقصى — ومش استخدام يومي مستمر'],['لو الاستجابة مش كافية','ممكن تزيد لـ60 مجم بشرط مفيش أعراض جانبية متوسطة/شديدة'],['أكبر من ٦٥ سنة','مش منصوح بيه']],
