@@ -5028,6 +5028,37 @@ window.DS_TOP_COMBO={
     compQuote:'Each gram of cream contains 10mg clotrimazole and 11.2mg hydrocortisone acetate (equivalent to 10mg hydrocortisone).',
     src:'Canesten HC Cream — SmPC 4.2 (emc)',
     url:'https://www.medicines.org.uk/emc/product/6970/smpc'
+  },
+  'hydrocortisone|oxytetracycline':{
+    label:'أوكسي تتراسيكلين هيدروكلوريد 3% + هيدروكورتيزون 1%',
+    comp:'أوكسي تتراسيكلين 30 مجم/جم + هيدروكورتيزون 10 مجم/جم',
+    salt:'هيدروكورتيزون (قاعدة)',
+    use:'بعد تنظيف المكان كويس: كمية صغيرة من المرهم تُدهن بلطف — من مرتين لـ4 مرات يوميًا',
+    maxDur:'7 أيام من غير تحسّن ⇒ وقّف',
+    potency:'خفيف (mild)',
+    why:'مضاد بكتيري واسع المدى + كورتيزون خفيف — للالتهابات الجلدية البكتيرية المصحوبة بالتهاب.',
+    quote:'After thorough cleansing of the affected skin areas, a small amount of the ointment should be applied gently. Applications should be made two to four times daily.',
+    quote2:'Terra-Cortril Ointment should not be continued for more than seven days in the absence of any clinical improvement, since in this situation occult extension of infection may occur due to the masking effect of the steroid.',
+    potencyQuote:'Each gram of Terra-Cortril Ointment contains 30mg oxytetracycline as oxytetracycline hydrochloride Ph. Eur. and 10mg hydrocortisone Ph. Eur.',
+    compQuote:'Each gram of Terra-Cortril Ointment contains 30mg oxytetracycline as oxytetracycline hydrochloride Ph. Eur. and 10mg hydrocortisone Ph. Eur.',
+    src:'Terra-Cortril Ointment — SmPC 4.2 (emc)',
+    url:'https://www.medicines.org.uk/emc/product/1995/smpc'
+  },
+  'clioquinol|hydrocortisone':{
+    label:'كليوكينول 3% + هيدروكورتيزون 1%',
+    comp:'كليوكينول 3% + هيدروكورتيزون 1%',
+    salt:'هيدروكورتيزون (قاعدة)',
+    use:'طبقة رقيقة على المكان المصاب — من مرتين لـ3 مرات يوميًا',
+    maxDur:'لو مفيش تحسّن في أسبوع ⇒ وقّف',
+    potency:'خفيف (mild)',
+    why:'مضاد بكتيري ومضاد فطري + كورتيزون خفيف — لالتهابات الجلد المصحوبة بعدوى.',
+    face:'ممنوع على المساحات الكبيرة أو الجلد المتآكل — وممنوع تحت تغطية محكمة.',
+    quote:'Apply VIOFORM HYDROCORTISONE (clioquinol/hydrocortisone) to the affected area in a thin layer 2 to 3 times daily.',
+    quote2:'If no improvement occurs within 1 week, therapy should be discontinued.',
+    potencyQuote:'Clioquinol 3% and hydrocortisone 1% cream',
+    compQuote:'Clioquinol 3% and hydrocortisone 1% cream',
+    src:'Vioform Hydrocortisone Cream — Product Monograph, Dosage and Administration (Knight Therapeutics, CA)',
+    url:'https://knighttx.com/CA/products_info/Vioform-EN.pdf'
   }
 };
 function dsTopComboKey(row){
