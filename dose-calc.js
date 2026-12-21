@@ -4566,6 +4566,43 @@ function dsTopSingleHtml(row){
       ${C.note? `<div class="ds-ref">${esc(C.note)}</div>`:''}`;
   }catch(e){ return null; }
 }
+function dsOloMomeNasalHtml(row){
+  try{
+    const act=String(row&&row.active||'').toLowerCase();
+    if(!/(^|[^a-z])olopatadine([^a-z]|$)/.test(act)) return '';
+    if(!/(^|[^a-z])mometasone([^a-z]|$)/.test(act)) return '';
+    const nm=String(row.form||'')+' '+String(row.en||'');
+    if(!/(أنف|انف|nasal)/i.test(nm)) return '';
+    if(!/(بخاخ|spray)/i.test(nm)) return '';
+    const q='Adults and adolescents (12 years and older): The usual recommended dose is two actuations in each nostril twice daily (morning and evening). Children below 12 years: Ryaltris is not recommended for use in children below 12 years of age as safety and efficacy has not been established in this age group.';
+    return `<div data-dsgeneral="1"><div class="ds-dose-big" style="font-size:17px;">${esc(String(row.active||''))} — بخاخ أنف مركّب</div>
+      <div class="ds-dose-big">بختين في كل فتحة أنف مرتين يوميًا (صباح ومساء)</div>
+      <div class="dg-kv"><span>الفئة العمرية</span><b>١٢ سنة وأكثر</b></div>
+      <div class="dg-kv"><span>أقل من ١٢ سنة</span><b>مش منصوح بيه</b></div>
+      <div class="ds-quote" style="margin-top:8px;">${esc(q)}</div>
+      <div class="ds-src" style="margin-top:6px;">منقولة حرفيًا من SmPC — Ryaltris 25 micrograms + 600 micrograms/actuation nasal spray (emc, UK) · <a href="https://www.medicines.org.uk/emc/product/12898/smpc" target="_blank" rel="noopener">افتح النشرة</a></div></div>`;
+  }catch(e){ return ''; }
+}
+function dsMometasoneNasalHtml(row){
+  try{
+    const act=String(row&&row.active||'').toLowerCase();
+    if(act.indexOf('+')>=0) return '';
+    if(!/(^|[^a-z])mometasone([^a-z]|$)/.test(act)) return '';
+    const nm=String(row.form||'')+' '+String(row.en||'');
+    if(!/(أنف|انف|nasal)/i.test(nm)) return '';
+    if(!/(بخاخ|spray)/i.test(nm)) return '';
+    if(/استنشاق|inhaler/i.test(nm)) return '';
+    const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
+    if(!/50mcg|50µg|0\.05%/.test(st)) return '';
+    const q='Seasonal Allergic or Perennial Rhinitis - Adults (including older patients) and children 12 years of age and older: The usual recommended dose is two actuations (50 micrograms/actuation) in each nostril once daily (total dose 200 micrograms). Once symptoms are controlled, dose reduction to one actuation in each nostril (total dose 100 micrograms) may be effective for maintenance.';
+    return `<div data-dsgeneral="1"><div class="ds-dose-big" style="font-size:17px;">${esc(String(row.active||''))} 50 ميكروجرام/بخة — بخاخ أنف</div>
+      <div class="ds-dose-big">بختين في كل فتحة أنف مرة واحدة يوميًا (200 ميكروجرام في اليوم)</div>
+      <div class="dg-kv"><span>الصيانة</span><b>بخة واحدة في كل فتحة أنف (100 ميكروجرام) لما الأعراض تتحكم</b></div>
+      <div class="dg-kv"><span>الفئة العمرية</span><b>١٢ سنة وأكثر (وكبار السن بنفس الجرعة)</b></div>
+      <div class="ds-quote" style="margin-top:8px;">${esc(q)}</div>
+      <div class="ds-src" style="margin-top:6px;">منقولة حرفيًا من SmPC — Nasonex 50 micrograms/actuation Nasal Spray (emc, UK) · <a href="https://www.medicines.org.uk/emc/product/1663/smpc" target="_blank" rel="noopener">افتح النشرة</a></div></div>`;
+  }catch(e){ return ''; }
+}
 function dsClotrimazoleVagHtml(row){
   try{
     const act=String(row&&row.active||'').toLowerCase();
@@ -5677,7 +5714,7 @@ function dsSolBandsHtml(row){try{
     <div class="ds-src">منقولة حرفيًا من ${esc(C.src)} · <a href="${C.url}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
 
-function dsResultHtmlInner(row, who){ { try{ const _ds=dsSolBandsHtml(row); if(_ds){ const _rg=dsRouteGate(row,_ds); return _rg||_ds; } }catch(e){} } { try{ const _sd=dsSolidAdultHtml(row); if(_sd && DS.mode==='adult'){ const _rg2=dsRouteGate(row,_sd); return _rg2||_sd; } }catch(e){} } { try{ const _dx=dsDexEyeHtml(row); if(_dx) return _dx; }catch(e){} } { try{ const _tc=dsTopComboHtml(row)||dsTopComboReasonHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsKetoShampooHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsClotrimazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtmlInner(row, who){ { try{ const _ds=dsSolBandsHtml(row); if(_ds){ const _rg=dsRouteGate(row,_ds); return _rg||_ds; } }catch(e){} } { try{ const _sd=dsSolidAdultHtml(row); if(_sd && DS.mode==='adult'){ const _rg2=dsRouteGate(row,_sd); return _rg2||_sd; } }catch(e){} } { try{ const _dx=dsDexEyeHtml(row); if(_dx) return _dx; }catch(e){} } { try{ const _om=dsOloMomeNasalHtml(row); if(_om) return _om; }catch(e){} }{ try{ const _tc=dsTopComboHtml(row)||dsTopComboReasonHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _mn=dsMometasoneNasalHtml(row); if(_mn) return _mn; }catch(e){} }{ try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsKetoShampooHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsClotrimazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
