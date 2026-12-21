@@ -3871,7 +3871,7 @@ window.DS_EPINASTINE={big:'قطرة واحدة في كل عين مصابة مر�
  note:'مفيش خبرة من الدراسات أكتر من 8 أسابيع. المسنين: مفيش تعديل مطلوب.',
  quote:'The recommended dose for adults is one drop instilled in each affected eye twice daily, during the symptomatic period.',
  quote2:'There is no experience in clinical studies with the use of Relestat for more than 8 weeks.',
- src:'SmPC — Relestat 0.5 mg/ml eye drops (epinastine) (emc, UK)',url:'https://www.medicines.org.uk/emc/product/29/smpc'};
+ src:'SmPC — Relestat eye drops, solution (epinastine) (emc, UK)',url:'https://www.medicines.org.uk/emc/product/29/smpc'};
 function dsEpinastineHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
  if(!/(^|[^a-z])epinastine([^a-z]|$)/.test(a)) return '';
