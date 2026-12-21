@@ -2215,6 +2215,7 @@ try{
   if(!window.BNF_DOSE['ampicillin']){
     window.BNF_DOSE['ampicillin']={
       en:'Ampicillin',
+      onlyForm:'كبسولات',
       unit:{ adult:{
         age:'كبار',
         text:'أذن/أنف/حلق: 250 مجم 4 مرات يوميًا · شعبي: 250 مجم 4 مرات يوميًا (علاج عالي الجرعة: 1 جم 4 مرات) · التهاب رئوي: 500 مجم 4 مرات يوميًا · مسالك بولية: 500 مجم 3 مرات يوميًا',
@@ -5071,6 +5072,28 @@ function dsInjMassNote(row, h){
     return '<div class="ds-ref" style="margin-top:8px;">الجرعة دي منقولة من نشرة تركيز تاني لنفس المادة — الفرق في تركيز الفيال مش بيغيّر الجرعة لأنها بالكتلة.</div>';
   }catch(e){ return ''; }
 }
+// بوابة دائمة (21 ديسمبر): الكارت مايستشهدش بنشرة شكل مختلف عن شكل الصنف — كلمة بكلمة
+const DS_FORM_OPP={
+  'أقراص':/capsul|suppositor|suspension|syrup|sirop|ampoule|vial|injection|infusion|cream|ointment|sachet|granule/i,
+  'كبسولات':/tablet|comprim|suppositor|suspension|syrup|sirop|ampoule|vial|injection|infusion|cream|ointment|sachet/i,
+  'معلق':/tablet|comprim|capsul|suppositor|ampoule|vial|injection|infusion|cream|ointment/i,
+  'شراب':/tablet|comprim|capsul|suppositor|ampoule|vial|injection|infusion|cream|ointment|sachet/i,
+  'أمبولات':/tablet|comprim|capsul|suspension|syrup|sirop|cream|ointment|suppositor|sachet/i,
+  'فيال':/tablet|comprim|capsul|suspension|syrup|sirop|cream|ointment|suppositor|sachet/i,
+  'لبوس':/tablet|comprim|capsul|suspension|syrup|sirop|ampoule|vial|cream|ointment/i,
+  'تحاميل':/tablet|comprim|capsul|suspension|syrup|sirop|ampoule|vial|cream|ointment/i,
+  'أكياس':/tablet|comprim|capsul|suppositor|ampoule|vial|cream|ointment/i
+};
+function dsFormWordClash(row, h){
+  try{
+    const form=String(row&&row.form||'').trim();
+    const opp=DS_FORM_OPP[form]; if(!opp) return false;
+    const m=String(h).match(/class="ds-src"[^>]*>([\s\S]*?)<\/div>/); if(!m) return false;
+    const src=m[1].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+    if(!/SmPC|smPC|RCP|ملصق|DailyMed|emc|ANSM|HPRA|FDA|WHO|ملخص/i.test(src)) return false;
+    return opp.test(src);
+  }catch(e){ return false; }
+}
 function dsSrcFormClash(row, h){
   try{
     const fam=dsFamOf(row);
@@ -5290,7 +5313,7 @@ function dsResultHtml(row, who){
   }catch(e){}
   try{ if(_h){ const rg=dsRouteGate(row,_h); if(rg) return rg; } }catch(e){}
   try{ _h=dsStripInjQuotes(row,_h); }catch(e){}
-  if(_h && String(_h).indexOf('data-dsgeneral')<0 && String(_h).indexOf('data-dsband')<0 && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
+  if(_h && String(_h).indexOf('data-dsgeneral')<0 && String(_h).indexOf('data-dsband')<0 && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h) || dsFormWordClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
   try{
     const _cc=dsComboConcFor(row);
     const _ccHtml=_cc? dsComboConcHtml(row) : '';
