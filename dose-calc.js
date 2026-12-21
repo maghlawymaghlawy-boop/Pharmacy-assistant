@@ -4602,6 +4602,14 @@ const DS_TOP_SINGLE={
    quote:'Aplicar una o dos veces al día (preferentemente por la noche o mañana y noche) sobre las zonas afectadas, abarcando la zona adyacente.',
    note:'ملخص عربي: المدة المعتادة 3–4 أسابيع. للجلد بس. المرجع إسباني (وكالة الدواء الإسبانية AEMPS) للتركيبة نفسها 2% كريم.',
    age:'12 سنة وأكثر', src:'Ficha Técnica — Zalaín 20 mg/g crema (sertaconazol nitrato) — AEMPS, España', url:'https://cima.aemps.es/cima/dochtml/ft/59077/FT_59077.html'},
+ 'minoxidil':{st:/(?:^|[^0-9.])5\s*%(?![0-9])/, form:/فوم|foam/i, big:'نص غطاء (1 جم) على فروة الرأس الجافة مرتين يوميًا — وأقصى 2 جم في اليوم',
+   quote:'A dose of 1 g (equivalent to the volume of half a capful) Regaine for Men Extra Strength Scalp Foam 5% w/w Cutaneous Foam should be applied to the total affected areas of the scalp twice daily. The total daily dosage should not exceed 2 g.',
+   note:'رجال 18–49 سنة. ممكن تحتاج 8 أسابيع أو أكتر قبل ما يبان نمو الشعر، ولو مفيش تحسن بعد 16 أسبوع يوقف. لو رجع الشعر لازم الاستخدام مرتين يوميًا مستمر. للفروة بس.',
+   age:'رجال 18–49 سنة', src:'SmPC 4.2 — Regaine for Men Extra Strength Scalp Foam 5% w/w Cutaneous Foam (emc, UK)', url:'https://www.medicines.org.uk/emc/product/5781/smpc'},
+ 'desonide':{st:/(?:^|[^0-9.])0\.05\s*%(?![0-9])/, form:/كريم/i, big:'دهان طبقة رقيقة على المناطق المصابة — 2 أو 3 مرات يوميًا حسب شدة الحالة',
+   quote:'Desonide Cream or Lotion should be applied to the affected areas as a thin film two or three times daily depending on the severity of the condition.',
+   note:'كورتيزون خفيف–متوسط. يوقف لما الحالة تتحكم. لو مفيش تحسن في أسبوعين راجع الطبيب. ممنوع تحت تغطية محكمة (occlusive).',
+   age:'مش محددة في النشرة', src:'FDA label — DESOWEN (desonide) Cream 0.05%, Dosage and Administration (NDA 019048)', url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=81a8b199-524e-40e4-898a-c485cbf8bc22'},
  'fluticasone propionate':{st:/(?:^|[^0-9.])0\.05(?![0-9])/, form:/كريم/i, big:'طبقة رقيقة مع فرك لطيف — مرة أو مرتين يوميًا حتى التحسن',
    quote:'Apply thinly and gently rub in using only enough to cover the entire affected area once or twice a day for up to 4 weeks until improvement occurs, then reduce the frequency of application or change the treatment to a less potent preparation. Allow adequate time for absorption after each application before applying an emollient.',
    note:'مدة تصل لـ4 أسابيع، وبعد التحسن قلّل التكرار أو بدّل لنوع أضعف. سيب وقت كافي للامتصاص قبل ما تحط مرطب.', age:'من 3 شهور وفوق',
@@ -4671,6 +4679,8 @@ window.DS_VAG_CREAM={
    note:'ملخص عربي: الأبليكيتر بيتحط عميق في المهبل والمريضة نايمة على ضهرها ورجليها مثنيين، قبل النوم. لو الأعراض فضلت بعد العلاج أو رجعت خلال شهرين، لازم مراجعة الطبيب. المرجع إسباني (AEMPS) لنفس التركيبة 2% كريم مهبلي.',
    src:'Ficha Técnica — Gine-Canestén 20 mg/g crema vaginal (clotrimazol) — AEMPS, España', url:'https://cima.aemps.es/cima/pdfs/es/ft/56825/56825_ft.pdf'}
 };
+// ===== موضعي: مينوكسيديل فوم 5% + ديسونيد 0.05% كريم (DS_TOP_SINGLE) =====
+
 function dsVagCreamHtml(row){
   try{
     const act=String((row&&row.active)||'').toLowerCase();
