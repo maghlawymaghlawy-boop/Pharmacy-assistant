@@ -2131,6 +2131,41 @@ try{
       } }
     };
   }
+  // ميبيفيرين كبسولات 200 مجم + بيروسيكام أقراص — SmPC إنجليزي (emc): جرعات الكبار بالنص
+  if(!window.BNF_DOSE['mebeverine']) window.BNF_DOSE['mebeverine']={en:'Mebeverine'};
+  if(!window.BNF_DOSE['mebeverine'].forms){
+    window.BNF_DOSE['mebeverine'].en='Mebeverine';
+    window.BNF_DOSE['mebeverine'].forms={
+      'أقراص':{ onlySt:'135mg',
+        age:'كبار (ومسنين)',
+        text:'قرص 135 مجم 3 مرات يوميًا قبل الأكل بـ20 دقيقة — وبعد كام أسبوع لما المفعول يبان ممكن تُقلَّل الجرعة تدريجيًا',
+        quote:'Adults (including the elderly): One tablet three times a day, preferably 20 minutes before meals. After a period of several weeks, when the desired effect has been obtained, the dosage may be gradually reduced.',
+        src:'SmPC — Mebeverine 135mg film-coated tablets (emc, UK)',
+        url:'https://www.medicines.org.uk/emc/product/2315/smpc'
+      },
+      'كبسولات':{ onlySt:'200mg',
+        age:'كبار (18 سنة وأكثر)',
+        text:'كبسولة 200 مجم مرتين يوميًا — واحدة الصبح وواحدة بالليل',
+        quote:'One capsule of 200 mg twice daily, to be given one in the morning and one in the evening.',
+        src:'SmPC — Mebeverine 200 mg modified release capsules (emc, UK)',
+        url:'https://www.medicines.org.uk/emc/product/8896/smpc'
+      }
+    };
+  }
+  if(!window.BNF_DOSE['piroxicam']){
+    window.BNF_DOSE['piroxicam']={
+      en:'Piroxicam',
+      forms:{
+        'أقراص':{
+          age:'كبار',
+          text:'أقصى جرعة يومية 20 مجم — أقل جرعة فعّالة لأقصر مدة، ومراجعة الحالة خلال 14 يوم · تُؤخذ مع الأكل أو بعده',
+          quote:'The maximum recommended daily dose is 20 mg.',
+          src:'SmPC — Feldene Melt 20 mg tablets (piroxicam, emc UK)',
+          url:'https://www.medicines.org.uk/emc/product/112/smpc'
+        }
+      }
+    };
+  }
   // ألفاكالسيدول نقط فموية — SmPC One-Alpha drops (emc): تحويل الميكروجرام للمل من تركيز النقط
   if(!window.BNF_DOSE['alfacalcidol']){
     window.BNF_DOSE['alfacalcidol']={
@@ -5134,8 +5169,8 @@ const DS_FORM_OPP={
   'كبسولات':/tablet|comprim|suppositor|suspension|syrup|sirop|ampoule|vial|injection|infusion|cream|ointment|sachet/i,
   'معلق':/tablet|comprim|capsul|suppositor|ampoule|vial|injection|infusion|cream|ointment/i,
   'شراب':/tablet|comprim|capsul|suppositor|ampoule|vial|injection|infusion|cream|ointment|sachet/i,
-  'أمبولات':/tablet|comprim|capsul|suspension|syrup|sirop|cream|ointment|suppositor|sachet/i,
-  'فيال':/tablet|comprim|capsul|suspension|syrup|sirop|cream|ointment|suppositor|sachet/i,
+  'أمبولات':/tablet|comprim|capsul|syrup|sirop|cream|ointment|suppositor|sachet/i,
+  'فيال':/tablet|comprim|capsul|syrup|sirop|cream|ointment|suppositor|sachet/i,
   'لبوس':/tablet|comprim|capsul|suspension|syrup|sirop|ampoule|vial|cream|ointment/i,
   'تحاميل':/tablet|comprim|capsul|suspension|syrup|sirop|ampoule|vial|cream|ointment/i,
   'أكياس':/tablet|comprim|capsul|suppositor|ampoule|vial|cream|ointment/i,
@@ -6111,6 +6146,7 @@ function dsSolidAdultHtml(row){try{
     C=cand; break;
   }
   if(!C) return '';
+  try{ if(dsFormWordClash(row, '<div class="ds-src">'+String(C.src||'')+'</div>')) return ''; }catch(e){}
   const rows=C.rows.map(r=>`<div class="dg-kv"><span>${esc(r[0])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(r[1])}</b></div>`).join('');
   const _html=`<div class="ds-dose-big" data-dssolid="1" style="font-size:17px;">${esc(String(row.active||''))} ${esc(String(row.strength||row.st||''))} — جرعة الكبار${C.inj?' (حقن)':''}</div>
     ${C.route? `<div class="dg-kv"><span>${C.needSupp?'طريقة الإعطاء':'المسار'}</span><b>${esc(C.route)}</b></div>`:''}
