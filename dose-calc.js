@@ -2046,6 +2046,16 @@ try{
         quote:'Neonates, infants and children 15 days to 12 years of age (< 50 kg): 50-80 mg/kg Once daily — Intra-abdominal infections; Complicated urinary tract infections (including pyelonephritis); Community acquired pneumonia; Hospital acquired pneumonia. 80-100 mg/kg (max 4 g) Once daily — Bacterial meningitis.'}
     };
   }
+  // إيثامسيلات أمبولات — RCP فرنسي (ANSM): 250 مجم/2 مل، وريد/عضل بمسار صريح
+  if(!window.IV_DOSE['ethamsylate']){
+    window.IV_DOSE['ethamsylate']={
+      adult:{text:'في النزيف الحاد: 2–3 أمبولات (الأمبولة 250 مجم/2 مل) 3 مرات يوميًا — وريد أو عضل · قبل العملية بساعة: أمبولتان · بعد العملية: أمبولة وريد/عضل مرتين يوميًا',
+        max:'حسب الحالة — راجع النشرة',
+        src:'RCP — DICYNONE 250 mg/2 ml, solution injectable (ANSM, France)',
+        url:'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0429557.htm',
+        quote:'Adultes: · en urgence: 2 à 3 ampoules, trois fois par jour, en I.V. ou I.M. · en pré-opératoire: 1 heure avant l’intervention, 2 ampoules I.V. ou I.M. · en per-opératoire: à la demande · en post-opératoire: 1 ampoule I.V. ou I.M., 2 fois par jour.'}
+    };
+  }
   // إيزوميبرازول + أوميبرازول — SmPC إنجليزي (emc): جرعات الكبار بالنص
   if(!window.BNF_DOSE['esomeprazole']){
     window.BNF_DOSE['esomeprazole']={
