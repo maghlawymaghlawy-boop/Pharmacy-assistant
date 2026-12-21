@@ -2046,6 +2046,45 @@ try{
         quote:'Neonates, infants and children 15 days to 12 years of age (< 50 kg): 50-80 mg/kg Once daily — Intra-abdominal infections; Complicated urinary tract infections (including pyelonephritis); Community acquired pneumonia; Hospital acquired pneumonia. 80-100 mg/kg (max 4 g) Once daily — Bacterial meningitis.'}
     };
   }
+  // إيزوميبرازول + أوميبرازول — SmPC إنجليزي (emc): جرعات الكبار بالنص
+  if(!window.BNF_DOSE['esomeprazole']){
+    window.BNF_DOSE['esomeprazole']={
+      en:'Esomeprazole',
+      unit:{ adult:{
+        age:'كبار',
+        text:'التهاب المريء الارتجاعي التآكلي: 40 مجم مرة واحدة يوميًا لمدة 4 أسابيع — ولو ما شفيش أو الأعراض مستمرة: 4 أسابيع كمان',
+        quote:'Treatment of erosive reflux esophagitis: 40 mg once daily for 4 weeks. An additional 4 weeks treatment is recommended for patients in whom esophagitis has not healed or who have persistent symptoms.',
+        src:'SmPC — Nexium 40 mg gastro-resistant tablets (esomeprazole, emc UK)',
+        url:'https://www.medicines.org.uk/emc/product/4658/smpc'
+      } }
+    };
+  }
+  if(!window.BNF_DOSE['omeprazole']){
+    window.BNF_DOSE['omeprazole']={
+      en:'Omeprazole',
+      unit:{ adult:{
+        age:'كبار',
+        text:'قرحة الاثني عشر النشطة: 20 مجم مرة واحدة يوميًا (الشفاء عادةً في أسبوعين) · القرحة ضعيفة الاستجابة: 40 مجم مرة واحدة يوميًا · الوقاية من الانتكاس: 20 مجم يوميًا (10 مجم تكفي بعض المرضى)',
+        quote:'The recommended dose in patients with an active duodenal ulcer is Losec 20 mg once daily. In most patients healing occurs within two weeks. For those patients who may not be fully healed after the initial course, healing usually occurs during a further two weeks treatment period. In patients with poorly responsive duodenal ulcer Losec 40 mg once daily is recommended and healing is usually achieved within four weeks.',
+        src:'SmPC — Losec Capsules 20mg (omeprazole, emc UK)',
+        url:'https://www.medicines.org.uk/emc/product/1509/smpc'
+      } }
+    };
+  }
+  // أمبيسيلين — SmPC كبسولات (NAFDAC): جرعات الكبار بالنص
+  window.BNF_DOSE=window.BNF_DOSE||{};
+  if(!window.BNF_DOSE['ampicillin']){
+    window.BNF_DOSE['ampicillin']={
+      en:'Ampicillin',
+      unit:{ adult:{
+        age:'كبار',
+        text:'أذن/أنف/حلق: 250 مجم 4 مرات يوميًا · شعبي: 250 مجم 4 مرات يوميًا (علاج عالي الجرعة: 1 جم 4 مرات) · التهاب رئوي: 500 مجم 4 مرات يوميًا · مسالك بولية: 500 مجم 3 مرات يوميًا',
+        quote:'Usual adult dosage (including elderly patients): Ear, nose and throat infections: 250mg four times a day. Bronchitis: Routine therapy: 250mg four times a day. High-dosage therapy: 1 g four times a day. Pneumonia: 500 mg four times a day. Urinary tract infections: 500 mg three times a day.',
+        src:'SmPC — Ampicillin Capsules (NAFDAC, NG)',
+        url:'https://www.nafdac.gov.ng/wp-content/uploads/Files/SMPC/DEC_21/AMPICIILLIN-CAPSULES.pdf'
+      } }
+    };
+  }
   if(!window.IV_DOSE['mannitol']){
     window.IV_DOSE['mannitol']={
       conc:'10',
