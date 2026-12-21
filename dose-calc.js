@@ -4962,7 +4962,126 @@ function dsSteroidTopHtml(row){
   }catch(e){ return ''; }
 }
 
-function dsResultHtmlInner(row, who){ { try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+
+// ===== كروت تركيبات موضعية — نشرة بنفس التركيبة بالحرف (كل مادة وكل تركيز) =====
+window.DS_TOP_COMBO={
+  'fusidic acid|hydrocortisone':{
+    label:'حمض الفيوسيديك 2% + هيدروكورتيزون أسيتات 1%',
+    comp:'حمض الفيوسيديك 2% + هيدروكورتيزون أسيتات 1%',
+    salt:'هيدروكورتيزون أسيتات',
+    use:'طبقة رقيقة على المكان المصاب مرتين يوميًا لحد ما الحالة تتحسن',
+    maxDur:'أسبوعين (14 يوم) بالكتير',
+    potency:'خفيف (mild)',
+    why:'مضاد بكتيري + كورتيزون خفيف — للأكزيما والالتهاب الجلدي اللي عليه عدوى بكتيرية.',
+    quote:'Uncovered lesions – a small quantity should be applied to the affected area twice daily until a satisfactory response is obtained. A single treatment course should not normally exceed 2 weeks.',
+    quote2:'Limiting therapy with topical fusidic acid and hydrocortisone acetate to no more than 14 days at a time will minimise the risk of developing resistance.',
+    potencyQuote:'Hydrocortisone is classed as a mild corticosteroid.',
+    compQuote:'Fucidin H cream contains fusidic acid Ph.Eur.2% and hydrocortisone acetate Ph.Eur.1%.',
+    src:'Fucidin H Cream — SmPC 4.1/4.2 (emc)',
+    url:'https://www.medicines.org.uk/emc/product/5511/smpc'
+  },
+  'hydrocortisone|miconazole':{
+    label:'مايكونازول نترات 2% + هيدروكورتيزون أسيتات (يعادل هيدروكورتيزون 1%)',
+    comp:'مايكونازول نترات 2% + هيدروكورتيزون أسيتات 1%',
+    salt:'هيدروكورتيزون أسيتات',
+    use:'طبقة رقيقة على المكان المصاب مرتين يوميًا مع التدليك بلطف لحد ما الكريم يتشرب',
+    maxDur:'7 أيام بالكتير',
+    potency:'خفيف (mild)',
+    why:'مضاد فطري + كورتيزون خفيف — للالتهاب الفطري اللي عليه التهاب جلدي في أول مرحلة العلاج.',
+    face:'ممنوع على الوجه والعين والأغشية المخاطية',
+    age:'أقل من 10 سنين بأمر الطبيب بس',
+    quote:'Apply the cream twice a day to the affected area, rubbing in gently until the cream has been absorbed by the skin.',
+    quote2:'The maximum period of treatment is 7 days.',
+    potencyQuote:'Hydrocortisone acetate equivalent to hydrocortisone 1% w/w.',
+    compQuote:'Miconazole nitrate 2% w/w; Hydrocortisone acetate equivalent to hydrocortisone 1% w/w.',
+    src:'Daktacort Hydrocortisone Cream — SmPC 4.1/4.2 (emc)',
+    url:'https://www.medicines.org.uk/emc/product/1557/smpc'
+  },
+  'aesculin|cinchocaine|framycetin|hydrocortisone':{
+    label:'إسكولين 1% + سنكوكايين 0.5% + فراميسيتين 1% + هيدروكورتيزون 0.5%',
+    comp:'إسكولين 1% + سنكوكايين هيدروكلوريد 0.5% + فراميسيتين سلفات 1% + هيدروكورتيزون 0.5%',
+    salt:'هيدروكورتيزون (قاعدة)',
+    use:'يُدهن على السطح الخارجي أو بالكانيولا جوه الشرج — مرتين يوميًا وبعد كل تبرز',
+    maxDur:'أسبوع واحد',
+    potency:'خفيف (mild)',
+    why:'كورتيزون خفيف + مخدّر موضعي + مضاد بكتيري + مضاد للالتهاب — للبواسير والشق الشرجي.',
+    age:'تحت 3 سنين: ممنوع العلاج المستمر أكتر من 3 أسابيع (خطر كبت الكظرية).',
+    quote:'Application to external surface or by means of the cannula into the rectum, twice daily and after each bowel movement.',
+    quote2:'Treatment should last for a week.',
+    potencyQuote:'Each gram of ointment contains 5 mg of Hydrocortisone, 5 mg of Cinchocaine Hydrochlroide, 10 mg of Aesculin and 10 mg of Framycetin Sulphate.',
+    compQuote:'Each gram of ointment contains 5 mg of Hydrocortisone, 5 mg of Cinchocaine Hydrochlroide, 10 mg of Aesculin and 10 mg of Framycetin Sulphate.',
+    src:'Proctosedyl Ointment — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/17963/Licence_PA1113-029-001_15122023135155.pdf'
+  },
+  'clotrimazole|hydrocortisone':{
+    label:'كلوتريمازول 1% + هيدروكورتيزون أسيتات (يعادل هيدروكورتيزون 1%)',
+    comp:'كلوتريمازول 10 مجم/جم + هيدروكورتيزون أسيتات 11.2 مجم/جم (يعادل هيدروكورتيزون 10 مجم/جم)',
+    salt:'هيدروكورتيزون أسيتات',
+    use:'طبقة رقيقة متساوية على المكان المصاب مرتين يوميًا مع التدليك بلطف',
+    maxDur:'7 أيام بالكتير',
+    potency:'خفيف (mild)',
+    why:'مضاد فطري + كورتيزون خفيف — للالتهاب الفطري الجلدي اللي عليه التهاب.',
+    face:'أقصى كمية يوميًا للبالغ 50 كجم ≈ 2 سم كريم (500 مجم) مقسّمة على مرتين.',
+    quote:'Canesten HC Cream should be thinly and evenly applied to the affected area twice daily and rubbed in gently. Treatment should be for a maximum of 7 days.',
+    quote2:'A total daily dose of 10 mg cream per kg body weight should not be exceeded. For an adult weighing 50 kg the maximum daily dose is 500 mg cream which equals approximately 2 cm of cream to be divided into 2 applications per day.',
+    potencyQuote:'Each gram of cream contains 10mg clotrimazole and 11.2mg hydrocortisone acetate (equivalent to 10mg hydrocortisone).',
+    compQuote:'Each gram of cream contains 10mg clotrimazole and 11.2mg hydrocortisone acetate (equivalent to 10mg hydrocortisone).',
+    src:'Canesten HC Cream — SmPC 4.2 (emc)',
+    url:'https://www.medicines.org.uk/emc/product/6970/smpc'
+  }
+};
+function dsTopComboKey(row){
+  try{
+    const a=String(row&&row.active||'').toLowerCase();
+    if(!a) return '';
+    const toks=a.split(/[+,]/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);
+    if(toks.length<2) return '';
+    const map=x=>{
+      let t=x.replace(/\s*\d+(?:[.,]\d+)?\s*%/g,'').replace(/\s*\(.*\)$/,'').trim();
+      t=t.replace(/\s+(nitrate|acetate|hydrochloride|sodium|base|dihydrate|monohydrate|sulphate|sulfate)$/,'').trim();
+      if(t==='framycetine') t='framycetin';
+      if(t==='esculoside'||t==='esculin') t='aesculin';
+      if(/^(fucidic|fusidic)( acid)?$/.test(t)||t==='fusidate') t='fusidic acid';
+      if(/hydrocortisone$/.test(t)) t='hydrocortisone';
+      return t;
+    };
+    const norm=[...new Set(toks.map(map))].sort();
+    return norm.join('|');
+  }catch(e){ return ''; }
+}
+function dsTopComboHtml(row){
+  try{
+    const k=dsTopComboKey(row);
+    if(!k) return '';
+    const C=window.DS_TOP_COMBO[k];
+    if(!C) return '';
+    const form=String(row&&row.form||'');
+    const nm=form+' '+String(row&&row.en||'')+' '+String(row&&row.ar||'');
+    if(!/كريم|مرهم|cream|ointment/i.test(form)) return '';
+    if(/قطرة|نقط|lotion|لوشن|جل|gel|بخاخ|spray|شامبو|لبوس|suppos|فيال|vial|حقن|inject/i.test(nm)) return '';
+    if(/eye|ear|عيني|للعين|عين|أذن|اذن|أنف|انف/i.test(nm)) return '';
+    const pack=String((row&&(row.strength||row.st))||'');
+    return '<div data-dscombo="1"><div class="ds-dose-big" style="font-size:17px;">تركيبة موضعية — '+esc(C.label)+'</div>'+
+      '<div class="ds-hint" style="font-size:13px;">'+esc(C.why)+'</div>'+
+      '<div class="ds-dose-big" style="font-size:15px;">طريقة الاستخدام: '+esc(C.use)+'</div>'+
+      '<div class="dg-kv"><span>أقصى مدة</span><b>'+esc(C.maxDur)+'</b></div>'+
+      '<div class="dg-kv"><span>قوة الكورتيزون</span><b>'+esc(C.potency)+'</b></div>'+
+      (C.face? '<div class="ds-hint" style="color:#B8443A;font-size:13px;">'+esc(C.face)+'</div>':'')+
+      (C.age? '<div class="dg-kv"><span>السن</span><b>'+esc(C.age)+'</b></div>':'')+
+      (pack? '<div class="dg-kv"><span>العلبة</span><b dir="ltr" style="unicode-bidi:isolate;">'+esc(pack)+'</b></div>':'')+
+      '<div class="ds-ref">الجرعة هنا «طريقة استخدام» مش رقم مجم — والتركيزات مكتوبة من النشرة. لو علبتك مكتوب عليها تركيز غير اللي فوق، راجع النشرة.</div>'+
+      '<button type="button" class="ds-srcbtn" id="dsSrcBtn">▾ المرجع والنص الأصلي</button>'+
+      '<div class="ds-srcblock" id="dsSrcBlock">'+
+      '<div class="ds-quote">'+esc(C.compQuote)+'</div>'+
+      '<div class="ds-quote">'+esc(C.quote)+'</div>'+
+      '<div class="ds-quote">'+esc(C.quote2)+'</div>'+
+      '<div class="ds-quote">'+esc(C.potencyQuote)+'</div>'+
+      '<div class="ds-src">منقولة حرفيًا من '+esc(C.src)+' · <a href="'+C.url+'" target="_blank" rel="noopener">افتح المصدر</a></div>'+
+      '</div></div>';
+  }catch(e){ return ''; }
+}
+
+function dsResultHtmlInner(row, who){ { try{ const _tc=dsTopComboHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
@@ -5705,6 +5824,17 @@ function dsDupKeyOf(en,form,strength){
   const n=v=>String(v==null?'':v).toLowerCase().replace(/\s+/g,' ').trim();
   return n(en)+'|'+n(form)+'|'+n(strength);
 }
+function dsActKey(act){
+  try{
+    let a=String(act==null?'':act).toLowerCase().replace(/\s+/g,' ').trim();
+    if(!a) return '';
+    const TYPO={'fucidic acid':'fusidic acid','fucidic':'fusidic acid','framycetine':'framycetin','esculoside':'aesculin','iodochlorhydroxyquin':'clioquinol','clioquinol (iodochlorhydroxyquin)':'clioquinol'};
+    const toks=a.split(/[+,]/).map(x=>x.replace(/\s*\d+(?:[.,]\d+)?\s*%/g,'').replace(/\s+/g,' ').trim()).filter(Boolean)
+      .map(x=>TYPO[x]||x.replace(/\s*\(.*\)$/,'').trim());
+    const uniq=[...new Set(toks)].sort();
+    return uniq.join('+');
+  }catch(e){ return String(act==null?'':act).toLowerCase(); }
+}
 function dsDupMap(){
   if(window.DS_DUP) return window.DS_DUP;
   const out={unify:new Map(),conflict:new Set(),keys:0};
@@ -5713,7 +5843,7 @@ function dsDupMap(){
     const m=new Map();
     for(let i=0;i<rows.length;i++){const r=rows[i]; if(!r) continue;
       const key=dsDupKeyOf(r[0],r[4],r[5]);
-      const act=String(r[3]==null?'':r[3]).toLowerCase().replace(/\s+/g,' ').trim();
+      const act=dsActKey(r[3]);
       let e=m.get(key); if(!e){e={n:0,acts:new Set()}; m.set(key,e);}
       e.n++; if(act) e.acts.add(act);
     }
