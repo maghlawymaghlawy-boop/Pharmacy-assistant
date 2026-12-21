@@ -5525,6 +5525,20 @@ window.DS_SOLID_ADULT={
     src:'Gemifloxacin 320 mg film-coated tablets — SmPC 4.2 (NAFDAC, NG)',
     url:'https://admin.greenbook.nafdac.gov.ng/uploadImage/smpc_files/2023/08/27/202308278756877c-4459-5301-bdb6-14429da48935.pdf'
   },
+  mesalazine:{
+    mg:[500,1000],
+    rows:[['كبار — مرض نشط','لحد 4 جم مرة يوميًا أو مقسّمة على 2–3 جرعات (جرعة فردية)'],['كبار — علاج صيانة','2 جم مرة يوميًا (وممكن مقسّمة)'],['أطفال ٦ سنين وأكثر','الجرعة بالوزن (مجم/كجم) — بحد أقصى 4 جم/يوم']],
+    quote:'Ulcerative Colitis - Adults: Active disease - Individual dosage of up to 4g mesalazine once daily or in two or three divided doses. Maintenance treatment - Individual dosage. Recommended dosage, 2g mesalazine once daily. Can also be taken in divided doses.',
+    src:'Pentasa Slow Release Tablets 500 mg — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/913/smpc'
+  },
+  hyoscine:{
+    key:'hyoscin', inj:true, route:'عضل/وريد',
+    rows:[['كبار','أمبول واحد (20 مجم) عضل أو وريد'],['التكرار','يتكرر بعد نص ساعة لو محتاج'],['الحقن الوريدي','يكون ببطء (نادرًا ما يحصل هبوط واضح في الضغط أو صدمة لو اتحقن بسرعة)'],['أقصى جرعة يومية','100 مجم'],['أطفال','مش منصوح بيه']],
+    quote:'Adults: One ampoule (20 mg) intramuscularly or intravenously, repeated after half an hour if necessary. Intravenous injection should be performed slowly (in rare cases a marked drop in blood pressure and even shock may be produced by Buscopan). When used in endoscopy this dose may need to be repeated more frequently. Maximum daily dose of 100mg. Paediatric population: Not recommended for children.',
+    src:'Buscopan Ampoules 20 mg/ml — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/890/smpc'
+  },
   cefoperazone:{
     inj:true, route:'وريد/عضل',
     rows:[['كبار وأكبر من ١٢ سنة','2–4 جم كل 12 ساعة — وريد أو عضل'],['الجرعة اليومية المعتادة','2–4 جم في اليوم مقسّمة على جرعات متساوية كل 12 ساعة'],['عدوى شديدة','ممكن تزيد الجرعة وتقصّر الفاصل: 12 جم/يوم على 3 جرعات كل 8 ساعات، ولحد 16 جم/يوم'],['أطفال','الجرعة بالوزن (مجم/كجم) — راجع النشرة']],
