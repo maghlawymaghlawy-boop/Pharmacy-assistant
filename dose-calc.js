@@ -4658,6 +4658,40 @@ function dsComboExactHtml(row){
   }catch(e){ return null; }
   return null;
 }
+// ===== كريم مهبلي (ميكونازول/كلوتريمازول 2%) — بوابة اسم «مهبل» =====
+window.DS_VAG_CREAM={
+ miconazole:{st:/(?:^|[^0-9.])2\s*%(?![0-9])/, age:'18 سنة وأكثر',
+   big:'أبليكيترين (10 جم) في المهبل ليلًا — 7 أيام · أو أبليكيتر واحد ليلًا — 14 يوم',
+   quote:'Adults (aged 18 years and older): The contents of two applicators (10 g of cream) inserted high into the vagina at night for 7 days. Alternatively, the contents of one applicator inserted high into the vagina at night for 14 days.',
+   note:'دهان مهبلي بس. كمّل المدة كاملة حتى لو الأعراض خفت. لو الأعراض فضلت بعد العلاج أو رجعت خلال شهرين، لازم مراجعة الطبيب. الشريك ممكن يحتاج علاج لو فيه أعراض.',
+   src:'SmPC 4.2 — Gyno-Daktarin 20mg/g vaginal cream (miconazole) (HPRA, IE)', url:'https://assets.hpra.ie/products/Human/20780/Licence_PA22612-005-001_23122020093633.pdf'},
+ clotrimazole:{st:/(?:^|[^0-9.])2\s*%(?![0-9])/, age:'12 سنة وأكثر',
+   big:'أبليكيتر واحد (5 جم) في المهبل ليلًا — 3 أيام متتالية',
+   quote:'Aplicar una carga del aplicador intravaginal (5 g aprox.), una vez al día durante 3 días consecutivos.',
+   note:'ملخص عربي: الأبليكيتر بيتحط عميق في المهبل والمريضة نايمة على ضهرها ورجليها مثنيين، قبل النوم. لو الأعراض فضلت بعد العلاج أو رجعت خلال شهرين، لازم مراجعة الطبيب. المرجع إسباني (AEMPS) لنفس التركيبة 2% كريم مهبلي.',
+   src:'Ficha Técnica — Gine-Canestén 20 mg/g crema vaginal (clotrimazol) — AEMPS, España', url:'https://cima.aemps.es/cima/pdfs/es/ft/56825/56825_ft.pdf'}
+};
+function dsVagCreamHtml(row){
+  try{
+    const act=String((row&&row.active)||'').toLowerCase();
+    if(!act || act.indexOf('+')>=0) return '';
+    const nm=String((row&&row.en)||'')+' '+String((row&&row.ar)||'')+' '+String((row&&row.form)||'');
+    if(!/vag|vaginal|مهبل/i.test(nm)) return '';
+    if(!/كريم|cream/i.test(nm)) return '';
+    let key=null;
+    for(const k of Object.keys(window.DS_VAG_CREAM)){ if(new RegExp('(^|[^a-z])'+k+'([^a-z]|$)').test(act)){ key=k; break; } }
+    if(!key) return '';
+    const C=window.DS_VAG_CREAM[key];
+    const st=String((row&&row.strength)||(row&&row.st)||'').toLowerCase().replace(/\s+/g,'');
+    if(C.st && !C.st.test(st)) return '';
+    return `<div data-dsgeneral="1"><div class="ds-dose-big" style="font-size:17px;">جرعة ${esc(key)} موضعي — كريم مهبلي</div>
+      <div class="ds-dose-big">${esc(C.big)}</div>
+      <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
+      <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
+      <div class="ds-src" style="margin-top:6px;">منقولة حرفيًا من ${esc(C.src)} · <a href="${C.url}" target="_blank" rel="noopener">افتح النشرة</a></div>
+      <div class="ds-ref">${esc(C.note)}</div></div>`;
+  }catch(e){ return ''; }
+}
 function dsTopSingleHtml(row){
   try{
     const act=String(row&&row.active||'').toLowerCase().trim();
@@ -6030,7 +6064,7 @@ function dsSolBandsHtml(row){try{
     <div class="ds-src">منقولة حرفيًا من ${esc(C.src)} · <a href="${C.url}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
 
-function dsResultHtmlInner(row, who){ { try{ const _ds=dsSolBandsHtml(row); if(_ds){ const _rg=dsRouteGate(row,_ds); return _rg||_ds; } }catch(e){} } { try{ const _sd=dsSolidAdultHtml(row); if(_sd && DS.mode==='adult'){ const _rg2=dsRouteGate(row,_sd); return _rg2||_sd; } }catch(e){} } { try{ const _dx=dsDexEyeHtml(row); if(_dx) return _dx; }catch(e){} } { try{ const _om=dsOloMomeNasalHtml(row); if(_om) return _om; }catch(e){} }{ try{ const _tc=dsTopComboHtml(row)||dsTopComboReasonHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _mn=dsMometasoneNasalHtml(row); if(_mn) return _mn; }catch(e){} }{ try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsKetoShampooHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsClotrimazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtmlInner(row, who){ { try{ const _ds=dsSolBandsHtml(row); if(_ds){ const _rg=dsRouteGate(row,_ds); return _rg||_ds; } }catch(e){} } { try{ const _sd=dsSolidAdultHtml(row); if(_sd && DS.mode==='adult'){ const _rg2=dsRouteGate(row,_sd); return _rg2||_sd; } }catch(e){} } { try{ const _dx=dsDexEyeHtml(row); if(_dx) return _dx; }catch(e){} } { try{ const _om=dsOloMomeNasalHtml(row); if(_om) return _om; }catch(e){} }{ try{ const _tc=dsTopComboHtml(row)||dsTopComboReasonHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _mn=dsMometasoneNasalHtml(row); if(_mn) return _mn; }catch(e){} }{ try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } { try{ const _vg=dsVagCreamHtml(row); if(_vg) return _vg; }catch(e){} } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsKetoShampooHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsClotrimazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
