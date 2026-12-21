@@ -377,6 +377,21 @@ function dsLiquids(active){
   }
   return out;
 }
+// ===== بعد رسم الكارت: نزّل الصفحة ليه (قرار سعيد 06:33 — الموبايل الكارت تحت النتائج) =====
+function dsScrollToCard(){
+  try{
+    setTimeout(function(){
+      try{
+        const el=document.getElementById('dsResult');
+        if(!el) return;
+        const h=document.querySelector('header.top')||document.querySelector('header');
+        const off=(h?h.offsetHeight:0)+10;
+        const top=el.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-off;
+        window.scrollTo({top:(top>0?top:0), behavior:'smooth'});
+      }catch(e){}
+    }, 80);
+  }catch(e){}
+}
 function dsRender(){
   const root=document.getElementById('tabContent'); if(!root) return;
   const row=DS.row;
@@ -426,6 +441,7 @@ function dsRender(){
   const a=root.querySelector('#dsAge'); if(a) a.oninput=()=>{ DS.age=a.value; dsUpdate(); };
   const au=root.querySelector('#dsAgeUnit'); if(au) au.onchange=()=>{ DS.ageUnit=au.value; dsUpdate(); };
   dsWireProd();
+  if(DS.row) dsScrollToCard();
 }
 function dsRenderList(){
   const box=document.getElementById('dsList'); if(!box) return;
@@ -1028,6 +1044,7 @@ window.dsOpenRow=function(i){
     try{ if(dsIsTopicalForm(obj)) DS.mode='adult'; else if(!DS.mode) DS.mode='child'; }catch(e){ if(!DS.mode) DS.mode='child'; }
     window.DG_DOSE_VIEW=true;
     if(typeof renderActiveTab==='function') renderActiveTab();
+    dsScrollToCard();
     return true;
   }catch(e){ return false; }
 };
