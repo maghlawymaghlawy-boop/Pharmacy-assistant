@@ -5743,6 +5743,14 @@ window.DS_SOL_BANDS={
     src:'Ambroxol hydrochloride syrup — SmPC 4.2 (Thai FDA)',
     url:'https://drug.fda.moph.go.th/media.php?id=809651334000287744&name=SMPC_Ambroxol_Syrup.pdf'
   },
+  ambroxol7:{
+    conc:'7.5 مجم/مل (نقط فموية)', mgml:7.5, unit:'drops', requireOral:true,
+    rows:[['١–٢ سنة','15 نقطة (1 مل = 7.5 مجم) مرتين يوميًا (محسوب من 1 مل = 15 نقطة)'],['٢–٦ سنين','15 نقطة (1 مل = 7.5 مجم) 3 مرات يوميًا (محسوب)'],['٦–١٢ سنة','30 نقطة (2 مل = 15 مجم) 2–3 مرات يوميًا (محسوب)'],['١٢ سنة وأكثر','راجع تاب الكبار']],
+    adultRows:[['كبار و١٢ سنة وأكثر','60 نقطة (4 مل = 30 مجم) 3 مرات يوميًا أول 2–3 أيام (محسوب)'],['بعد كده','60 نقطة (4 مل = 30 مجم) مرتين يوميًا (محسوب)'],['لو محتاج جرعة أعلى','120 نقطة (8 مل = 60 مجم) مرتين يوميًا (محسوب)'],['مدة الاستخدام','مش أكتر من 4–5 أيام من غير استشارة الطبيب'],['طريقة الاستخدام','يُؤخذ مع الأكل — 1 مل = 15 نقطة']],
+    quote:'Un ml picături orale, soluţie conţine clorhidrat de ambroxol 7,5 mg. Un ml = 15 picături. Sunt recomandate următoarele doze de Ambroxol AL 7,5 mg/ml picături orale, soluţie: Copii cu vârsta cuprinsă între 6 – 12 ani: doza recomandată este de 15 mg clorhidrat de ambroxol (2 ml picături orale, soluţie) de 2 –3 ori pe zi, în funcţie de gravitatea afecţiunii. Copii cu vârsta cuprinsă între 2 – 6 ani: doza recomandată este de 7,5 mg clorhidrat de ambroxol (un ml picături orale, soluţie) de 3 ori pe zi. Copii cu vârsta cuprinsă între 1 – 2 ani: doza recomandată este de 7,5 mg clorhidrat de ambroxol (un ml picături orale, soluţie) de 2 ori pe zi. Adulţi şi adolescenţi: doza recomandată este de 30 mg clorhidrat de ambroxol (4 ml picături orale, soluţie) de 3 ori pe zi în primele 2-3 zile, ulterior 30 mg clorhidrat de ambroxol (4 ml picături orale, soluţie) de 2 ori pe zi. Pentru adulţi, la nevoie dozele pot fi crescute până la 60 mg clorhidrat de ambroxol (8 ml picături orale, soluţie) de 2 ori pe zi. Mod de administrare Ambroxol AL 7,5 mg/ml picături orale, soluţie trebuie administrat în timpul meselor. Ambroxol AL 7,5 mg/ml picături orale, soluţie nu trebuie utilizat mai mult de 4 - 5 zile fără recomandarea medicului.',
+    src:'Ambroxol AL 7,5 mg/ml picături orale, soluţie — Rezumatul caracteristicilor produsului 4.2 (ANM, RO)',
+    url:'https://www.anm.ro/_/_RCP/rcp_1906_09.09.09.pdf'
+  },
   bromhexine:{
     conc:'0.8 مجم/مل (4 مجم/5 مل)', mgml:0.8,
     rows:[['٢–٥ سنين','5 مل (4 مجم) مرتين يوميًا'],['أكبر من ٥ لـ١٢ سنة','5 مل (4 مجم) 4 مرات يوميًا'],['١٢ سنة وأكثر','راجع تاب الكبار']],
