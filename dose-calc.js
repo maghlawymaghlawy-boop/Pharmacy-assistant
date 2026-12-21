@@ -2071,6 +2071,43 @@ try{
       } }
     };
   }
+  // إيتوبرايد + دياسيرين + مولنوبيرافير — نشرات تنظيمية: جرعات الكبار بالنص
+  if(!window.BNF_DOSE['itopride']){
+    window.BNF_DOSE['itopride']={
+      en:'Itopride',
+      unit:{ adult:{
+        age:'كبار',
+        text:'قرص واحد 3 مرات يوميًا قبل الأكل (150 مجم إيتوبرايد في اليوم) · أقصى جرعة يومية 150 مجم · مدة العلاج لحد 8 أسابيع',
+        quote:'The recommended dose for adults is 1 tablet 3 times a day before meal, corresponding to 150 mg of itopride daily. The maximum daily dose is 150 mg of itopride.',
+        src:'SmPC — REFLAD 50 mg film-coated tablets (HPRA, Ireland)',
+        url:'https://assets.hpra.ie/products/Human/36924/Licence_PA2179-003-001_08052026111322.pdf'
+      } }
+    };
+  }
+  if(!window.BNF_DOSE['diacerein']){
+    window.BNF_DOSE['diacerein']={
+      en:'Diacerein',
+      unit:{ adult:{
+        age:'كبار (فوق 15 سنة)',
+        text:'كبسولتين يوميًا — واحدة صباحًا وواحدة مساءً، مع الأكل · في القصور الكلوي الشديد (كرياتينين أقل من 30 مل/دقيقة) تُخفَّض الجرعة اليومية للنصف',
+        quote:'La posologie recommandée est de 2 gélules par jour, réparties en 1 prise le matin et 1 prise le soir.',
+        src:'RCP — DIACEREINE TEVA 50 mg gélule (ANSM, France)',
+        url:'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0240382.htm'
+      } }
+    };
+  }
+  if(!window.BNF_DOSE['molnupiravir']){
+    window.BNF_DOSE['molnupiravir']={
+      en:'Molnupiravir',
+      unit:{ adult:{
+        age:'كبار',
+        text:'800 مجم (4 كبسولات 200 مجم) كل 12 ساعة لمدة 5 أيام · يبدأ العلاج خلال 5 أيام من ظهور الأعراض',
+        quote:'The recommended dose of Lagevrio is 800 mg (four 200 mg capsules) taken orally every 12 hours for 5 days.',
+        src:'SmPC — Lagevrio 200 mg hard capsules (emc, UK)',
+        url:'https://www.medicines.org.uk/emc/product/13044/smpc'
+      } }
+    };
+  }
   // أزاثيوبرين + ترانيكساميك — SmPC إنجليزي (emc): جرعات الكبار بالنص
   if(!window.BNF_DOSE['azathioprine']){
     window.BNF_DOSE['azathioprine']={
