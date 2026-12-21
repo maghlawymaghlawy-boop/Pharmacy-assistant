@@ -5074,6 +5074,21 @@ window.DS_TOP_COMBO={
     compQuote:'Each 100g of ointment contains: Hydrocortisone acetate 0.25g',
     src:'Anusol HC Ointment — SmPC 4.2 (emc)',
     url:'https://www.medicines.org.uk/emc/product/1719/smpc'
+  },
+  'hydrocortisone|pramoxine':{
+    label:'هيدروكورتيزون أسيتات 1% + براموكسين هيدروكلوريد 1%',
+    comp:'هيدروكورتيزون أسيتات 1% + براموكسين هيدروكلوريد 1%',
+    salt:'هيدروكورتيزون أسيتات',
+    use:'طبقة رقيقة على المكان المصاب من 3 لـ4 مرات يوميًا حسب شدة الحالة',
+    maxDur:'مفيش مدة قصوى محددة في الملصق — الاستخدام المطول أو على مساحات كبيرة بيزود الامتصاص',
+    potency:'خفيف (mild)',
+    why:'كورتيزون خفيف + مخدّر موضعي — للحكة والألم المصحوبين بالالتهاب الجلدي.',
+    quote:'Topical corticosteroids are generally applied to the affected area as a thin film three to four times daily depending on the severity of the condition.',
+    quote2:'Topically applied corticosteroids can be absorbed in sufficient amounts to produce systemic effects.',
+    potencyQuote:'Pramosone Cream 1% is a topical preparation containing hydrocortisone acetate 1% w/w and pramoxine hydrochloride 1% w/w.',
+    compQuote:'Pramosone Cream 1% is a topical preparation containing hydrocortisone acetate 1% w/w and pramoxine hydrochloride 1% w/w.',
+    src:'Pramosone Cream — Prescribing Information, Dosage and Administration (DailyMed, US)',
+    url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6a9fb75b-a2f7-4eca-8dce-d7eb5c122476'
   }
 };
 function dsTopComboKey(row){
