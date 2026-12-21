@@ -5323,21 +5323,29 @@ function dsDexEyeHtml(row){try{
 // ===== كروت الشراب بفئات سنية — نشرة المحلول الفموي لكل مادة =====
 window.DS_SOL_BANDS={
   desloratadine:{
-    conc:'0.5 مجم/مل',
+    conc:'0.5 مجم/مل', mgml:0.5,
     rows:[['١–٥ سنين','2.5 مل (1.25 مجم) مرة يوميًا'],['٦–١١ سنة','5 مل (2.5 مجم) مرة يوميًا'],['١٢ سنة وأكثر','راجع تاب الكبار']],
     quote:'Children 1 through 5 years of age: 2.5 ml (1.25 mg) Deslor oral solution once a day. Children 6 through 11 years of age: 5 ml (2.5 mg) Deslor oral solution once a day. The recommended dose of Deslor is 10 ml (5 mg) oral solution once a day. The safety and efficacy of Deslor 0.5 mg/ml oral solution in children below the age of 1 year have not been established.',
     src:'Deslor 0.5 mg/ml oral solution — SmPC 4.2 (HPRA, IE)',
     url:'https://assets.hpra.ie/products/Human/20341/Licence_PA0711-202-002_10122024145040.pdf'
   },
+  ketotifen:{
+    conc:'0.2 مجم/مل (1 مجم/5 مل)', mgml:0.2,
+    rows:[['٢–٣ سنين','0.25 مل لكل كجم مرتين يوميًا (محسوب)'],['أكبر من ٣ سنين','5 مل (1 مجم) مرتين يوميًا'],['كبار','5 مل (1 مجم) مرتين يوميًا — تزيد لـ10 مل (2 مجم) مرتين يوميًا']],
+    quote:'Children aged 2 to 3 years: 0.05mg (=0.25 ml Zaditen Oral Solution 1mg/5ml) per kilogram body weight twice daily (morning and evening). Pediatrics over 3 years of age and adolescents: 1 mg twice daily with food. Adults: 1 mg twice daily with food. If necessary the dose may be increased to 2 mg twice daily.',
+    src:'Zaditen 1 mg/5 ml oral solution — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf'
+  },
 };
 function dsSolBandsHtml(row){try{
   const a=String(row&&row.active||'').toLowerCase();
   const nm=String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+String(row&&row.ar||'');
-  if(!/شراب|محلول|نقط|syrup|solution|drops/i.test(nm)) return '';
+  if(!/شراب|محلول|نقط|syrup|syp|solution|drops/i.test(nm)) return '';
   let C=null, sub='';
   for(const k of Object.keys(window.DS_SOL_BANDS)){ if(new RegExp('(^|[^a-z])'+k+'([^a-z]|$)').test(a)){ C=window.DS_SOL_BANDS[k]; sub=k; break; } }
   if(!C) return '';
   if(/قطرة عين|نقط عين|eye|ophth|أذن|اذن|أنف|انف/i.test(nm)) return '';
+  try{ if(C.mgml){ let m=String(dsConcKey(row)||'').match(/^mgml:([0-9.]+)$/); if(!m){ const raw=(String((row&&(row.strength||row.st))||'')+' '+String((row&&row.en)||'')).toLowerCase().replace(/\s+/g,''); const m2=raw.match(/(\d+(?:[.,]\d+)?)mg\/ml/); if(m2) m=[null,m2[1]]; } if(!m) return ''; const v=parseFloat(String(m[1]).replace(',','.')); if(!isFinite(v)||Math.abs(v-C.mgml)>0.0001) return ''; } }catch(e){}
   const rows=C.rows.map(r=>`<div class="dg-kv"><span>${esc(r[0])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(r[1])}</b></div>`).join('');
   return `<div class="ds-dose-big" style="font-size:17px;">${esc(sub)} ${esc(C.conc)} — شراب</div>
     ${rows}
