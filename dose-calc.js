@@ -4445,6 +4445,11 @@ function dsIbuRetardHtml(row){try{
 }catch(e){return '';}}
 
 const DS_TOP_SINGLE={
+ 'calcipotriol':{st:/(?:^|[^0-9.])0\.005(?![0-9])/, form:/كريم/i, big:'دهان على المنطقة المصابة — مرة أو مرتين يوميًا (أقصى 100 جم في الأسبوع)',
+   quote:'Adults: The cream should be applied to the affected area once to twice daily. Twice daily application of the cream is often preferred initially. Application of the cream can be reduced to once daily when appropriate. Maximum weekly dose shouldnot exceed 100g.',
+   note:'فوق 12 سنة: مرتين يوميًا وأقصى 75 جم/أسبوع · 6–12 سنة: أقصى 50 جم/أسبوع. متستخدمهوش على الوش.',
+   age:'كبار وأطفال من 6 سنين',
+   src:'SmPC — Dovonex Cream (calcipotriol 50 micrograms/g) (HPRA, IE)', url:'https://assets.hpra.ie/products/Human/13987/Licence_PA0046-061-002_15112019110825.pdf'},
  'tretinoin':{st:/(?:^|[^0-9.])0\.025(?![0-9])/, form:/كريم/i, big:'طبقة خفيفة على مناطق حب الشباب — مرة أو مرتين يوميًا',
    quote:'Tretinoin 0.025%should be applied once or twice daily to the area of the skin where acne lesions occur. Before application of Tretinoin 0.025%, areas to be treated should be cleansed thoroughly with water and a mild, non-medicated soap. The treated area should be washed no more than twice a day. After washing, the skin should be dried gently and completely without rubbing it. Areas of the skin being treated should be allowed to dry for at least 20 to 30 minutes before application of Tretinoin 0.025%. Only apply sufficient to cover the affected areas lightly, using a gauze swab, cotton wool or the tips of clean fingers.',
    note:'اغسل المنطقة بصابون لطيف وجففها بلطف وسيبها تجف 20–30 دقيقة قبل الدهان. الوش بيتغسل مرتين في اليوم كحد أقصى.',
@@ -4485,7 +4490,7 @@ const DS_TOP_SINGLE={
    quote:'Differin Gel should be applied to the acne affected areas once a day before retiring and after washing. A thin film of gel should be applied, with the fingertips, avoiding the eyes and lips.',
    note:'اغسل الوجه قبل الدهان وجففه. تجنّب العين والشفايف. ماتدرسش تحت 12 سنة.', age:'12 سنة وفوق',
    src:'SmPC — Differin 0.1% w/w Gel (emc, UK)', url:'https://www.medicines.org.uk/emc/product/921/smpc'},
- 'fusidic acid':{st:/(?:^|[^0-9.,])2\s*%(?![0-9])/, form:/كريم|مرهم/i, big:'دهان لطيف — 3 أو 4 مرات يوميًا',
+ 'fusidic acid':{st:/(?:^|[^0-9.,])2\s*%(?![0-9])/, form:/كريم|مرهم/i, forms:[{form:/نقط|قطرة|eye/i, st:/(?:^|[^0-9.])1(?![0-9])/, big:'قطرة واحدة في العين — مرتين يوميًا', quote:'For all ages: One Fusidic acid eye drop to be instilled into the eye twice daily. Treatment should be continued for at least 48 hours after the eye returns to normal.', note:'كمّل العلاج 48 ساعة على الأقل بعد ما العين ترجع طبيعية. للعين بس.', age:'كل الأعمار', src:'SmPC — Fucithalmic 1% w/w Viscous Eye Drops (emc, UK)', url:'https://www.medicines.org.uk/emc/product/15370/smpc'}], big:'دهان لطيف — 3 أو 4 مرات يوميًا',
    quote:'Uncovered lesions - apply gently three or four times daily. Covered lesions - less frequent applications may be adequate.',
    note:'الجروح المغطاة: تكرار أقل قد يكون كافيًا.', age:'كبار وأطفال',
    src:'SmPC — Fucidin 20 mg/g Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/5510/smpc'},
@@ -4576,14 +4581,15 @@ function dsTopSingleHtml(row){
     const f=String(row.form||'')+' '+String(row.en||'');
     if(C0.notName && C0.notName.test(String(row.en||'')+' '+String(row.ar||''))) return null;
     const st=String(row.strength||row.st||'').toLowerCase().replace(/\s+/g,'');
-    if(C0.st && !C0.st.test(st)) return null;
     let C=C0;
     if(Array.isArray(C0.forms)){
       const v=C0.forms.find(x=>x.form && x.form.test(f));
-      if(v){ if(v.st && !v.st.test(st)) return null; C=v; }
+      if(v){ C=v; }
       else if(C0.form && C0.form.test(f)){ C=C0; }
       else return null;
     } else if(!C0.form.test(f)) return null;
+    const stRe=C.st||C0.st;
+    if(stRe && !stRe.test(st)) return null;
     return `<!--DSTOP--><div class="ds-dose-big" style="font-size:17px;">جرعة ${esc(key)} موضعي — ${esc(row.form||'')}</div>
       <div class="ds-dose-big">${esc(C.big)}</div>
       <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div>
