@@ -384,8 +384,10 @@ function dsScrollToCard(){
       try{
         const el=document.getElementById('dsResult');
         if(!el) return;
-        const h=document.querySelector('header.top')||document.querySelector('header');
-        const off=(h?h.offsetHeight:0)+10;
+        let off=10;
+        document.querySelectorAll('header.top, header, .dg-seg').forEach(function(e){
+          try{ const cs=getComputedStyle(e); if(cs.position==='sticky'||cs.position==='fixed') off+=e.offsetHeight; }catch(x){}
+        });
         const top=el.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-off;
         window.scrollTo({top:(top>0?top:0), behavior:'smooth'});
       }catch(e){}
