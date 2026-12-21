@@ -4780,6 +4780,15 @@ function dsUnitEquivNote(row, h){
   }catch(e){ return ''; }
 }
 // بوابة المسار: صنف فموي/موضعي ونص الاقتباس بيقول إن الجرعة بالحقن ⇒ تحت المراجعة
+function dsStripInjQuotes(row, h){
+  try{
+    if(!h) return h;
+    const f=String(row&&row.form||'')+' '+String(row&&row.en||'');
+    if(/فيال|أمبول|امبول|vial|ampoule|inject|حقن|i\.v|i\.m|infusion/i.test(f)) return h;
+    const BAD=/(intramuscular|intravenous|subcutaneous|for injection|injectable|infusion|\bIV\b|\bIM\b|i\.v\.|i\.m\.)/;
+    return String(h).replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g, m=> BAD.test(m.replace(/<[^>]+>/g,' ')) ? '' : m);
+  }catch(e){ return h; }
+}
 function dsRouteGate(row, h){
   try{
     const fam=dsFamOf(row);
@@ -4847,6 +4856,7 @@ function dsResultHtml(row, who){
     });
   }catch(e){}
   try{ if(_h){ const rg=dsRouteGate(row,_h); if(rg) return rg; } }catch(e){}
+  try{ _h=dsStripInjQuotes(row,_h); }catch(e){}
   if(_h && String(_h).indexOf('data-dsgeneral')<0 && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
   try{
     const _cc=dsComboConcFor(row);
