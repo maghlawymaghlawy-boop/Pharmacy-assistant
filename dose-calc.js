@@ -5350,6 +5350,20 @@ window.DS_SOLID_ADULT={
     src:'Arcoxia 90 mg film-coated tablets — SmPC 4.2 (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/10617/smpc'
   },
+  nifuroxazide:{
+    mg:[200],
+    rows:[['كبار فقط','4 كبسولات (800 مجم) يوميًا على 2–4 جرعات'],['مدة العلاج','7 أيام كحد أقصى'],['أقل من ١٨ سنة','ممنوع — الدواء ده للكبار بس']],
+    quote:"RESERVE A L'ADULTE. Adulte: 4 gélules (800 mg) par jour en 2 à 4 prises. La durée du traitement est limitée à 7 jours. Population pédiatrique : NIFUROXAZIDE TEVA est contre-indiqué dans la population pédiatrique.",
+    src:'NIFUROXAZIDE TEVA 200 mg, gélule — RCP (ANSM, FR)',
+    url:'https://justelesrcp.olicorne.org/rcp/62554490-nifuroxazide-teva-200-mg-gelule'
+  },
+  racecadotril:{
+    mg:[100],
+    rows:[['أول جرعة','كبسولة واحدة فورًا'],['بعد كده','كبسولة 3 مرات يوميًا قبل الأكل'],['مدة العلاج','لحد ما يبقى فيه براز طبيعي مرتين — وبحد أقصى 7 أيام']],
+    quote:'For adults only: One capsule initially regardless of the time of day. Then, one capsule three times daily preferably before the main meals. Treatment should be continued until two normal stools are recorded. Treatment should not exceed 7 days.',
+    src:'Racecadotril 100 mg hard capsules — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/29267/Licence_PA1714-001-001_16052025163706.pdf'
+  },
   omeprazole:{
     inj:true, route:'وريد',
     rows:[['البديل عن العلاج بالفم','40 مجم وريد مرة يوميًا'],['متلازمة زولينجر-إليسون','جرعة أولى 60 مجم وريد يوميًا'],['لو الجرعة أكثر من 60 مجم يوميًا','تتقسم على مرتين يوميًا'],['طريقة الإعطاء','تسريب وريدى على 20–30 دقيقة']],
@@ -5409,6 +5423,22 @@ window.DS_SOL_BANDS={
     quote:'Children 1 through 5 years of age: 2.5 ml (1.25 mg) Deslor oral solution once a day. Children 6 through 11 years of age: 5 ml (2.5 mg) Deslor oral solution once a day. The recommended dose of Deslor is 10 ml (5 mg) oral solution once a day. The safety and efficacy of Deslor 0.5 mg/ml oral solution in children below the age of 1 year have not been established.',
     src:'Deslor 0.5 mg/ml oral solution — SmPC 4.2 (HPRA, IE)',
     url:'https://assets.hpra.ie/products/Human/20341/Licence_PA0711-202-002_10122024145040.pdf'
+  },
+  metoclopramide:{
+    conc:'2 مجم/مل (10 مجم/5 مل)', mgml:2, requireOral:true, suspOK:true,
+    rows:[['١–٣ سنين (١٠–١٤ كجم)','0.5 مل (1 مجم) حتى 3 مرات يوميًا (محسوب)'],['٣–٥ سنين (١٥–١٩ كجم)','1 مل (2 مجم) حتى 3 مرات يوميًا (محسوب)'],['٥–٩ سنين (٢٠–٢٩ كجم)','1.25 مل (2.5 مجم) حتى 3 مرات يوميًا (محسوب)'],['٩–١٨ سنة (٣٠–٦٠ كجم)','2.5 مل (5 مجم) حتى 3 مرات يوميًا (محسوب)'],['١٥–١٨ سنة (أكثر من ٦٠ كجم)','5 مل (10 مجم) حتى 3 مرات يوميًا (محسوب)']],
+    adultRows:[['كبار','10 مجم (5 مل) حتى 3 مرات يوميًا'],['أقصى جرعة يومية','30 مجم (15 مل) أو 0.5 مجم/كجم'],['مدة العلاج','5 أيام كحد أقصى']],
+    quote:'Adult population: The recommended single dose is 10 mg, repeated up to three times daily. The maximum recommended daily dose is 30 mg or 0.5mg/kg body weight. The maximum recommended treatment duration is 5 days. Dosing table: 1-3 years 10-14 kg 1 mg up to 3 times daily; 3-5 years 15-19 kg 2 mg up to 3 times daily; 5-9 years 20-29 kg 2.5 mg up to 3 times daily; 9-18 years 30-60 kg 5 mg up to 3 times daily; 15-18 years over 60 kg 10 mg up to 3 times daily.',
+    src:'Metoclopramide hydrochloride 5mg/5ml Oral Solution — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/2471/smpc'
+  },
+  metoclopramide1:{
+    conc:'1 مجم/مل (5 مجم/5 مل)', mgml:1, requireOral:true, suspOK:true,
+    rows:[['١–٣ سنين (١٠–١٤ كجم)','1 مل (1 مجم) حتى 3 مرات يوميًا (محسوب)'],['٣–٥ سنين (١٥–١٩ كجم)','2 مل (2 مجم) حتى 3 مرات يوميًا (محسوب)'],['٥–٩ سنين (٢٠–٢٩ كجم)','2.5 مل (2.5 مجم) حتى 3 مرات يوميًا (محسوب)'],['٩–١٨ سنة (٣٠–٦٠ كجم)','5 مل (5 مجم) حتى 3 مرات يوميًا (محسوب)'],['١٥–١٨ سنة (أكثر من ٦٠ كجم)','10 مل (10 مجم) حتى 3 مرات يوميًا (محسوب)']],
+    adultRows:[['كبار','10 مجم (10 مل) حتى 3 مرات يوميًا'],['أقصى جرعة يومية','30 مجم (30 مل) أو 0.5 مجم/كجم'],['مدة العلاج','5 أيام كحد أقصى']],
+    quote:'Adult population: The recommended single dose is 10 mg, repeated up to three times daily. The maximum recommended daily dose is 30 mg or 0.5mg/kg body weight. The maximum recommended treatment duration is 5 days. Dosing table: 1-3 years 10-14 kg 1 mg up to 3 times daily; 3-5 years 15-19 kg 2 mg up to 3 times daily; 5-9 years 20-29 kg 2.5 mg up to 3 times daily; 9-18 years 30-60 kg 5 mg up to 3 times daily; 15-18 years over 60 kg 10 mg up to 3 times daily.',
+    src:'Metoclopramide hydrochloride 5mg/5ml Oral Solution — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/2471/smpc'
   },
   domperidone:{
     conc:'1 مجم/مل', mgml:1, requireOral:true, suspOK:true,
