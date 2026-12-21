@@ -5449,6 +5449,30 @@ window.DS_SOL_BANDS={
     src:'Ambroxol hydrochloride syrup — SmPC 4.2 (Thai FDA)',
     url:'https://drug.fda.moph.go.th/media.php?id=809651334000287744&name=SMPC_Ambroxol_Syrup.pdf'
   },
+  bromhexine:{
+    conc:'0.8 مجم/مل (4 مجم/5 مل)', mgml:0.8,
+    rows:[['٢–٥ سنين','5 مل (4 مجم) مرتين يوميًا'],['أكبر من ٥ لـ١٢ سنة','5 مل (4 مجم) 4 مرات يوميًا'],['١٢ سنة وأكثر','راجع تاب الكبار']],
+    adultRows:[['كبار وأكبر من ١٢ سنة','10 مل (8 مجم) 3 مرات يوميًا'],['أقصى جرعة يومية','15 مل (12 مجم) 4 مرات يوميًا']],
+    quote:'Adults and children over 12 years: 10 ml (8 mg) three times daily; maximum daily dose 15 ml (12 mg) four times daily. Children over 5 to ≤ 12 years: 5 ml (4 mg) four times daily. Children 2 to ≤ 5 years: 5 ml (4 mg) twice daily.',
+    src:'Bisolvon Oral Solution (bromhexine 4 mg/5 ml) — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/18183/Licence_PA23180-015-001_15112023155448.pdf'
+  },
+  carbocisteine:{
+    conc:'50 مجم/مل (250 مجم/5 مل)', mgml:50,
+    rows:[['٢–٥ سنين','1.25–2.5 مل 4 مرات يوميًا'],['٦–١٢ سنة','5 مل 3 مرات يوميًا'],['أقل من سنتين','ممنوع'],['١٢ سنة وأكثر','راجع تاب الكبار']],
+    adultRows:[['كبار','15 مل 3 مرات يوميًا'],['بعد التحسن','10 مل 3 مرات يوميًا']],
+    quote:'Adults: Dosage is based upon an initial daily dosage of 2250 mg carbocisteine in divided doses, reducing to 1500 mg daily in divided doses when a satisfactory response is obtained e.g. for normal syrup 15 ml 3 times a day reducing to 10 ml 3 times a day. Paediatric population: 2 - 5 years: 1.25 - 2.5ml, four times a day. 6 - 12 years: 5 ml, three times a day. Carbocisteine is contraindicated in children aged less than 2 years.',
+    src:'Carbocisteine 250 mg/5 ml syrup — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/30468/Licence_PA23153-001-001_27092022111757.pdf'
+  },
+  levodropropizine:{
+    conc:'6 مجم/مل (شراب)', mgml:6,
+    rows:[['١٠–١٥ كجم','2.5 مل 3 مرات يوميًا'],['١٦–٢٠ كجم','3 مل 3 مرات يوميًا'],['٢١–٣٠ كجم','5 مل 3 مرات يوميًا'],['٣١–٤٥ كجم','7.5 مل 3 مرات يوميًا'],['أكثر من ٤٥ كجم','راجع تاب الكبار']],
+    adultRows:[['كبار وأكثر من ٤٥ كجم','10 مل كل 6–8 ساعات — أقصى 3 مرات يوميًا']],
+    quote:'JARABE: Adultos: 10 ml cada 6-8 horas. No administrar más 3 veces al día. Población pediátrica y adolescentes: Niños de 2 -6 años, solo bajo control médico. La dosis se calcula en función del peso del paciente administrando 1 mg por kg/toma, cada 6-8 horas. No más de 3 tomas en 24 horas. kg ml 3 veces al día 10-15 2,5 16-20 3 21-30 5 Adolescentes 31- 45 7,5 Más de 45 10',
+    src:'Levodropropizina Jarabe 6 mg/ml — Ficha técnica 4.2 (AEMPS, ES)',
+    url:'https://cima.aemps.es/cima/pdfs/es/ft/60116/60116_ft.pdf'
+  },
 };
 function dsSolBandsHtml(row){try{
   const a=String(row&&row.active||'').toLowerCase();
