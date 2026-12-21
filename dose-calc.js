@@ -1500,8 +1500,8 @@ function dsMontelukastLeaflet(row){
     quote="Child 6 months\u20135 years: 4 mg once daily, dose to be taken in the evening.";
     note=`<div class="ds-hint">نشرة الصنف المصرية بتقول 5 مجم لأقراص المضغ لـ2–5 سنين؛ BNFc بيقول 4 مجم للجرانول — فرق بين المرجعين.</div>`;
   } else if(ageY>=2){
-    if(Math.abs(have-10)<0.01 && ageY>=6){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">½</span> قرص 10 مجم (= 5 مجم) · مرة يوميًا مساءً</div>`; }
-    else if(Math.abs(have-10)<0.01){ body=`<div class="ds-dose-big" style="font-size:16px;">استخدم قرص مضغ 5 مجم مرة يوميًا مساءً</div><div class="ds-hint">½ قرص 10 مجم مش مذكور في النشرة للفئة دي.</div>`; }
+    if(Math.abs(have-10)<0.01 && ageY>=6){ body=`<div class="ds-ml" style="margin-top:4px;">نصف قرص 10 مجم (= 5 مجم) · مرة يوميًا مساءً</div>`; }
+    else if(Math.abs(have-10)<0.01){ body=`<div class="ds-dose-big" style="font-size:16px;">استخدم قرص مضغ 5 مجم مرة يوميًا مساءً</div><div class="ds-hint">نصف قرص 10 مجم مش مذكور في النشرة للفئة دي.</div>`; }
     else if(Math.abs(have-5)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص مضغ 5 مجم · مرة يوميًا مساءً</div>`; }
     else { body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> كيس ${esc(String(have))} مجم · مرة يوميًا مساءً</div>`; }
     quote=(ageY>=6)? L2 : L3;
@@ -1572,7 +1572,7 @@ function dsLevoCetHtml(row){
     body=`<div class="ds-dose-big" style="font-size:16px;">${mg} مجم · مرة يوميًا مساءً</div><div class="ds-hint">التركيز مش مسجل للصنف ده — راجع العلبة.</div>`;
   } else {
     body=(mg===5)? `<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص 5 مجم · مرة يوميًا مساءً</div>`
-                  : `<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">½</span> قرص 5 مجم (= 2.5 مجم) · مرة يوميًا مساءً</div>`;
+                  : `<div class="ds-ml" style="margin-top:4px;">نصف قرص 5 مجم (= 2.5 مجم) · مرة يوميًا مساءً</div>`;
   }
   const quote=(ageY>=12)? "Directions adults and children 12-64 years of age take 1 tablet (5 mg) once daily in the evening do not take more than 1 tablet (5 mg) in 24 hours."
                        : "children 6-11 years of age take 1/2 tablet (2.5 mg) once daily in the evening do not take more than 1/2 tablet (2.5 mg) in 24 hours.";
@@ -2043,7 +2043,7 @@ window.DS_TOP_ANTIFUNGAL={
     url:'https://www.medicines.org.uk/emc/product/102509/smpc',
     big:'يُدهن على المنطقة المصابة 2–3 مرات يوميًا',
     cap:'العلاج يستمر أسبوعين على الأقل للكانديدا وشهر للفطريات الجلدية',
-    extra:'طبقة رقيقة وتُفرك بلطف · شريط ½ سم يكفي مساحة كف اليد · لو القدمين تُغسل وتُجفف جيدًا بين الصوابع الأول.',
+    extra:'طبقة رقيقة وتُفرك بلطف · شريط نصف سم يكفي مساحة كف اليد · لو القدمين تُغسل وتُجفف جيدًا بين الصوابع الأول.',
     quote:'The cream should be applied thinly and evenly to the affected area 2 – 3 times daily and rubbed in gently. A strip of cream (½ cm long) is enough to treat an area of about the size of the hand. Treatment should be continued for at least one month for dermatophyte infections, or for at least two weeks for candidal infections. There is no separate dosage schedule for the young or elderly.'
   },
   miconazole:{
@@ -4379,10 +4379,6 @@ const DS_TOP_SINGLE={
    quote:'A thin film of Elocon Cream should be applied to the affected areas of skin once daily.',
    note:'الوجه والأطفال: أقل كمية متوافقة مع الفعالية ومدة لا تزيد عن 5 أيام. مش موصى بيه تحت سنتين (الفعالية والأمان ماتثبتوش).', age:'كبار وأطفال فوق سنتين',
    src:'SmPC — Elocon 0.1% w/w Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/78/smpc'},
- 'betamethasone':{st:/0\.1/, form:/كريم|مرهم/i, big:'طبقة رقيقة مع فرك لطيف — مرة أو مرتين يوميًا حتى التحسن',
-   quote:'Apply thinly and gently rub in using only enough to cover the entire affected area once or twice daily for up to 4 weeks until improvement occurs, then reduce the frequency of application or change the treatment to a less potent preparation.',
-   note:'بعد التحسن قلّل التكرار أو بدّل لنوع أضعف. ممنوع تحت سنة، ومدة الأطفال 5 أيام بحد أقصى.', age:'كبار وأطفال فوق سنة',
-   src:'SmPC — Betamethasone Valerate 0.1% w/w Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/929/smpc'},
  'clobetasol propionate':{st:/0\.05/, form:/كريم|مرهم/i, big:'طبقة رقيقة مع فرك لطيف — مرة أو مرتين يوميًا حتى التحسن',
    quote:'Apply thinly and gently rub in using only enough to cover the entire affected area once or twice a day until improvement occurs (in the more responsive conditions this may be within a few days), then reduce the frequency of application or change the treatment to a less potent preparation.',
    note:'أقوى مجموعة كورتيزون موضعي — الاستخدام المطوّل خطر؛ بعد التحسن بدّل لنوع أضعف.', age:'كبار وأطفال فوق سنة',
@@ -4844,27 +4840,38 @@ function dsTopicalShapeFix(row,html){
       '<div class="ds-ref">ده كارت شكل، مش جرعة فموية.</div>';
   }catch(e){ return ''; }
 }
-// ===== كورتيزون موضعي — betamethasone valerate 0.1% كريم (SmPC emc 102491 + PIL emc 929) =====
+// ===== كورتيزون موضعي — betamethasone valerate 0.1% (كريم emc 102491+929 · مرهم emc 931) =====
 window.DS_ST_TOP={};
 window.DS_ST_TOP['betamethasone']={
  key:'betamethasone',
- label:'بيتاميثازون فاليرات 0.1% كريم',
- formRe:/كريم|cream/i, notFormRe:/مرهم|ointment|قطرة|نقط|lotion|لوشن|جل|gel|بخاخ|spray/i,
+ formRe:/كريم|مرهم|cream|ointment/i,
+ notFormRe:/قطرة|نقط|lotion|لوشن|جل|gel|بخاخ|spray|شامبو/,
  stRe:/0[.,]1\s*%|0[.,]122\s*%|1\s*mg\s*\/?\s*g/i,
  potency:'قوي (potent)',
  potencyQuote:'Betnovate is a potent topical corticosteroid.',
  use:'مرة أو مرتين يوميًا — طبقة رقيقة على المنطقة المصابة وتُدلَّك بلطف',
  useQuote:'You usually apply Betnovate once or twice a day.',
- maxDur:'حتى 4 أسابيع، وبعدها تخفيف التطبيق أو التحويل لكورتيزون أضعف',
- maxDurQuote:'Apply thinly and gently rub in using only enough to cover the entire affected area once or twice daily for up to 4 weeks until improvement occurs, then reduce the frequency of application or change the treatment to a less potent preparation.',
- face:'الوجه: 5 أيام بحد أقصى وبأمر الطبيب بس — جلد الوجه بيرقّ بسرعة',
- faceQuote:'You should only apply the cream to your face if your doctor tells you to. It should not be used for more than 5 days, as the skin on your face thins easily.',
  age:'ممنوع تحت سنة',
- ageQuote:'Do not use it on children under 1 year of age.',
- fu:[['الوجه والرقبة','2½'],['الظهر','7'],['مقدمة الجسم','7'],['ذراع واحدة (من غير اليد)','3'],['اليدين من الجهتين','1'],['رجل واحدة (من غير القدم)','6'],['قدم واحدة','2']],
+ fu:[['الوجه والرقبة','2.5'],['الظهر','7'],['مقدمة الجسم','7'],['ذراع واحدة (من غير اليد)','3'],['اليدين من الجهتين','1'],['رجل واحدة (من غير القدم)','6'],['قدم واحدة','2']],
  fuQuote:'Face and neck: 2 ½ finger tip units. Back: 7 fingertip units. Front: 7 fingertip units. One arm (not including the hand): 3 fingertip units. Both sides of one hand: 1 fingertip unit. One leg (not including the foot): 6 fingertip units. One foot: 2 fingertip units.',
- src1:'SmPC — Betamethasone Valerate 0.1% w/w Cream (emc, UK)',url1:'https://www.medicines.org.uk/emc/product/102491/smpc',
- src2:'نشرة المريض — Betnovate Cream (emc, UK)',url2:'https://www.medicines.org.uk/emc/product/929/pil'
+ cream:{
+  face:'الوجه: 5 أيام بحد أقصى وبأمر الطبيب بس — جلد الوجه بيرقّ بسرعة',
+  faceQuote:'You should only apply the cream to your face if your doctor tells you to. It should not be used for more than 5 days, as the skin on your face thins easily.',
+  maxDur:'حتى 4 أسابيع، وبعدها تخفيف التطبيق أو التحويل لكورتيزون أضعف',
+  maxDurQuote:'Apply thinly and gently rub in using only enough to cover the entire affected area once or twice daily for up to 4 weeks until improvement occurs, then reduce the frequency of application or change the treatment to a less potent preparation.',
+  ageQuote:'Do not use it on children under 1 year of age.',
+  src1:'SmPC — Betamethasone Valerate 0.1% w/w Cream (emc, UK)', url1:'https://www.medicines.org.uk/emc/product/102491/smpc',
+  src2:'نشرة المريض — Betnovate Cream (emc, UK)', url2:'https://www.medicines.org.uk/emc/product/929/pil'
+ },
+ oint:{
+  face:'الوجه والأطفال: 5 أيام بحد أقصى — وممنوع تغطية الوجه أو الطفل بضمادة',
+  faceQuote:'Use on children or on the face should be limited to 5 days.',
+  maxDur:'لو مفيش تحسن في 2–4 أسابيع راجع الطبيب',
+  maxDurQuote:'If your skin problem does not improve in 2 to 4 weeks, talk to your doctor.',
+  ageQuote:'Do not use it on children under 1 year of age.',
+  src1:'نشرة المريض — Betnovate Ointment (emc, UK)', url1:'https://www.medicines.org.uk/emc/product/931/pil',
+  src2:'SmPC — Betamethasone Valerate 0.1% w/w Cream (emc, UK)', url2:'https://www.medicines.org.uk/emc/product/102491/smpc'
+ }
 };
 function dsSteroidTopHtml(row){
   try{
@@ -4874,24 +4881,27 @@ function dsSteroidTopHtml(row){
     let base=act; try{ const b=dsBaseActives(row.active); if(b&&b.length===1) base=String(b[0]).toLowerCase().trim(); }catch(e){}
     if(base.indexOf('betamethasone')<0 && act.indexOf('betamethasone')<0) return '';
     const C=window.DS_ST_TOP['betamethasone'];
-    const f=String(row.form||'')+' '+String(row.en||'');
-    if(!C.formRe.test(f) || C.notFormRe.test(String(row.form||''))) return '';
+    const form=String(row.form||'');
+    const f=form+' '+String(row.en||'');
+    if(!C.formRe.test(f) || C.notFormRe.test(form)) return '';
     const st=String(row.strength||row.st||'').toLowerCase().replace(/\s+/g,'');
     if(!C.stRe.test(st)) return '';
+    const isOint=/مرهم|ointment/i.test(form) || (!/كريم|cream/i.test(form) && /مرهم|ointment/i.test(String(row.en||'')));
+    const P=isOint? C.oint : C.cream;
     const fuRows=C.fu.map(x=>'<div class="dg-kv"><span>'+esc(x[0])+'</span><b dir="ltr" style="unicode-bidi:isolate;">'+esc(x[1])+'</b></div>').join('');
-    return '<div class="ds-dose-big" style="font-size:17px;">كورتيزون موضعي — '+esc(row.form||'كريم')+' · بيتاميثازون فاليرات 0.1%</div>'+
+    return '<div class="ds-dose-big" style="font-size:17px;">كورتيزون موضعي — '+esc(form||'كريم')+' · بيتاميثازون فاليرات 0.1%</div>'+
       '<div class="dg-kv"><span>القوة</span><b>'+esc(C.potency)+'</b></div>'+
       '<div class="ds-dose-big" style="font-size:15px;">'+esc(C.use)+'</div>'+
-      '<div class="dg-kv"><span>أقصى مدة</span><b>'+esc(C.maxDur)+'</b></div>'+
-      '<div class="ds-hint" style="color:#B8443A;font-size:13px;">'+esc(C.face)+'</div>'+
+      '<div class="dg-kv"><span>أقصى مدة</span><b>'+esc(P.maxDur)+'</b></div>'+
+      '<div class="ds-hint" style="color:#B8443A;font-size:13px;">'+esc(P.face)+'</div>'+
       '<div class="dg-kv"><span>السن</span><b>'+esc(C.age)+'</b></div>'+
       '<div class="ds-hint" style="font-size:13px;margin-top:8px;"><b>الكمية — قاعدة الأنامل (للبالغ):</b></div>'+fuRows+
       '<button type="button" class="ds-srcbtn" id="dsSrcBtn">▾ المرجع والنص الأصلي</button>'+
       '<div class="ds-srcblock" id="dsSrcBlock">'+
-      '<div class="ds-quote">'+esc(C.useQuote)+' · '+esc(C.faceQuote)+' · '+esc(C.ageQuote)+'</div>'+
-      '<div class="ds-quote">'+esc(C.maxDurQuote)+'</div>'+
+      '<div class="ds-quote">'+esc(C.useQuote)+' · '+esc(P.faceQuote)+' · '+esc(P.ageQuote)+'</div>'+
+      '<div class="ds-quote">'+esc(P.maxDurQuote)+'</div>'+
       '<div class="ds-quote">'+esc(C.fuQuote)+'</div>'+
-      '<div class="ds-src">منقولة حرفيًا من '+esc(C.src1)+' · <a href="'+C.url1+'" target="_blank" rel="noopener">افتح SmPC</a> · '+esc(C.src2)+' · <a href="'+C.url2+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+      '<div class="ds-src">منقولة حرفيًا من '+esc(P.src1)+' · <a href="'+P.url1+'" target="_blank" rel="noopener">افتح المصدر</a> · '+esc(P.src2)+' · <a href="'+P.url2+'" target="_blank" rel="noopener">افتح المرجع التاني</a></div>'+
       '</div>';
   }catch(e){ return ''; }
 }
