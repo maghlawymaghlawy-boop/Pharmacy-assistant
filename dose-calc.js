@@ -6652,6 +6652,15 @@ function dsChildRdaHtml(row){
   }).join('');
   const quote=D.en.map(r=>r[0]+' '+r[1]).join(' · ');
   const stg=String(row&&row.strength||'').trim();
+  // قرار سعيد 01:57: الصنف السائل من غير تركيز مسجل = تحت المراجعة (مفيش طريقة نحوّل الاحتياج لنقط)
+  {
+   const nm2=String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+stg;
+   const isLiq=/drops|\bdrop\b|نقط|syrup|syr\b|susp|شراب|معلق/i.test(nm2);
+   const hasConc=/\d+(?:[.,]\d+)?\s*(?:mg|mcg|microgram|micrograms|iu|i\.u\.?|units?|gm|gram|grams|g|مجم|ميكروجرام|وحدة|ألف وحدة|الف وحدة|جم)\s*(?:\/|per|لكل|فى|في)\s*(?:\d+(?:[.,]\d+)?\s*)?(?:ml|مل|drop|drops|نقطة|نقط|قطرة)/i.test(nm2);
+   if(isLiq && !hasConc){
+     return dsUnderReviewCard(row,'المرجع ده احتياج يومي مش جرعة، والصنف سائل من غير تركيز مسجل — مفيش طريقة نحوّل الرقم لنقط. راجع النشرة.',null);
+   }
+  }
   return `<!--DSF--><div data-rda="1">
   <div class="ds-dose-big" style="font-size:17px;">${esc(D.ar)} — الاحتياج اليومي للأطفال (RDA)</div>
   <div class="ds-dose-sub">ده احتياج يومي موثّق للأطفال — مش جرعة علاج${stg?` · تركيز المنتج ده: ${esc(stg)}`:''}</div>
