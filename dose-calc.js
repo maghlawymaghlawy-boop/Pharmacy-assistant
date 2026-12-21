@@ -4506,7 +4506,10 @@ function dsQuoteTextClash(row, txt){
       if(/شامبو|صابون|shampoo|soap|غسول|wash/.test(nm0)) fam='topical';
     }
     if(fam==='other') return false;
-    const t=String(txt||'').toLowerCase().replace(/\s+/g,' ');
+    let t=String(txt||'').toLowerCase().replace(/\s+/g,' ');
+    // قرار سعيد 06:56: الشكل من خانة الشكل في الداتا — جمل المنع/التحذير (الوجه/العين) مش دليل على الشكل
+    t=t.replace(/[^.;]*\b(do not use|should not be used|contraindicat|avoid|not to be used)\b[^.;]*[.;]/gi,' ');
+    t=t.replace(/[^.;]*\b(face|eyelid|eyes|ocular|anogenital|ano-genital)\b[^.;]*[.;]/gi,' ');
     if(!t.trim()) return false;
     const devs=dsQuoteDevices(t);
     if(!devs.size) return false;
@@ -4784,7 +4787,7 @@ function dsResultHtml(row, who){
     });
   }catch(e){}
   try{ if(_h && !/تحت المراجعة/.test(_h)){ const rg=dsRouteGate(row,_h); if(rg) return rg; } }catch(e){}
-  if(_h && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
+  if(_h && String(_h).indexOf('data-dsgeneral')<0 && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
   try{
     const _cc=dsComboConcFor(row);
     const _ccHtml=_cc? dsComboConcHtml(row) : '';
@@ -4846,6 +4849,7 @@ function dsTopicalShapeFix(row,html){
 window.DS_ST_TOP={};
 window.DS_ST_TOP['betamethasone']={
  key:'betamethasone',
+ label:'بيتاميثازون فاليرات 0.1%',
  formRe:/كريم|مرهم|cream|ointment/i,
  notFormRe:/قطرة|نقط|lotion|لوشن|جل|gel|بخاخ|spray|شامبو/,
  stRe:/0[.,]1\s*%|0[.,]122\s*%|1\s*mg\s*\/?\s*g/i,
@@ -4875,35 +4879,84 @@ window.DS_ST_TOP['betamethasone']={
   src2:'SmPC — Betamethasone Valerate 0.1% w/w Cream (emc, UK)', url2:'https://www.medicines.org.uk/emc/product/102491/smpc'
  }
 };
+// ===== hydrocortisone 1% كريم/مرهم — SmPC emc 101686 + قوة من جدول NHS =====
+window.DS_ST_TOP['hydrocortisone']={
+ key:'hydrocortisone',
+ label:'هيدروكورتيزون 1%',
+ formRe:/كريم|مرهم|cream|ointment/i,
+ notFormRe:/قطرة|نقط|lotion|لوشن|جل|gel|بخاخ|spray|شامبو|لبوس/,
+ stRe:/(?:^|[^0-9.,])1\s*%(?![0-9])|(?:^|[^0-9.,])10\s*mg\s*\/?\s*g/i,
+ potency:'خفيف (mild)',
+ potencyQuote:'Mild — Hydrocortisone 1% cream/ointment',
+ potencySrc:'جدول قوة الكورتيزون الموضعي — NHS formulary (BNF ch.13)', potencyUrl:'https://www.derbyshiremedicinesmanagement.org.uk/assets/Clinical_Guidelines/Formulary_by_BNF_chapter_prescribing_guidelines/BNF_chapter_13/Chapter_13_Skin.pdf',
+ use:'مرة أو مرتين يوميًا — كمية قليلة على مساحة صغيرة',
+ useQuote:'Use sparingly over a small area once/twice a day for a maximum period of one week.',
+ maxDur:'أسبوع واحد بحد أقصى',
+ face:'ممنوع على الوجه ومنطقة العين',
+ faceQuote:'Use on the eyes and face, Ano-genital region, Broken or infected skin including cold sores, acne and athlete foot.',
+ age:'مش موصى به تحت 10 سنين من غير استشارة طبيب',
+ ageQuote:'This product should not be recommended for use on children under 10 years of age without medical advice.',
+ src1:'SmPC — Hydrocortisone 1% w/w Cream (emc, UK)', url1:'https://www.medicines.org.uk/emc/product/101686/smpc'
+};
+function dsHydroGeneralHtml(row){
+  try{
+    const act=String(row&&row.active||'').toLowerCase();
+    if(act.indexOf('hydrocortisone')<0) return '';
+    if(act.indexOf('+')>=0 || act.indexOf(',')>=0) return '';
+    const form=String(row.form||'');
+    if(!/كريم|مرهم|cream|ointment/i.test(form)) return '';
+    if(/قطرة|نقط|lotion|لوشن|جل|gel|بخاخ|spray|شامبو|لبوس|suppos/i.test(form)) return '';
+    const nm=form+' '+String(row.en||'')+' '+String(row.ar||'');
+    if(/eye|عيني|للعين|قطرة عين|عين/i.test(nm)) return '';
+    const C=window.DS_ST_TOP['hydrocortisone'];
+    return '<div data-dsgeneral="1"><div class="ds-dose-big" style="font-size:17px;">كورتيزون موضعي — '+esc(form)+' · هيدروكورتيزون</div>'+
+      '<div class="dg-kv"><span>القوة</span><b>'+esc(C.potency)+' <a href="'+C.potencyUrl+'" target="_blank" rel="noopener" style="font-size:11px;">(المصدر)</a></b></div>'+
+      '<div class="ds-dose-big" style="font-size:15px;">'+esc(C.use)+'</div>'+
+      '<div class="dg-kv"><span>أقصى مدة</span><b>'+esc(C.maxDur)+'</b></div>'+
+      '<div class="ds-hint" style="color:#B8443A;font-size:13px;">'+esc(C.face)+'</div>'+
+      '<div class="dg-kv"><span>السن</span><b>'+esc(C.age)+'</b></div>'+
+      '<div class="ds-ref">الكتالوج مش مسجّل نسبة التركيز للصنف ده، فالكارت بيقول المادة وطريقة الاستخدام بس — راجع نشرة الصنف للتأكيد.</div>'+
+      '<button type="button" class="ds-srcbtn" id="dsSrcBtn">▾ المرجع والنص الأصلي</button>'+
+      '<div class="ds-srcblock" id="dsSrcBlock">'+
+      '<div class="ds-quote">'+esc(C.useQuote)+' · '+esc(C.faceQuote)+' · '+esc(C.ageQuote)+'</div>'+
+      '<div class="ds-quote">'+esc(C.potencyQuote)+' — '+esc(C.potencySrc||'')+'</div>'+
+      '<div class="ds-src">منقولة حرفيًا من '+esc(C.src1)+' · <a href="'+C.url1+'" target="_blank" rel="noopener">افتح المصدر</a></div>'+
+      '</div></div>';
+  }catch(e){ return ''; }
+}
 function dsSteroidTopHtml(row){
   try{
     if(!row) return '';
     const act=String(row.active||'').toLowerCase();
     if(!act || act.indexOf('+')>=0 || act.indexOf(',')>=0) return '';
     let base=act; try{ const b=dsBaseActives(row.active); if(b&&b.length===1) base=String(b[0]).toLowerCase().trim(); }catch(e){}
-    if(base.indexOf('betamethasone')<0 && act.indexOf('betamethasone')<0) return '';
-    const C=window.DS_ST_TOP['betamethasone'];
+    const _hcEster=/hydrocortisone\s+(butyrate|valerate|propionate|aceponate|pivalate)/.test(act);
+    const _key=(!_hcEster && (base.indexOf('hydrocortisone')>=0||act.indexOf('hydrocortisone')>=0))?'hydrocortisone':((base.indexOf('betamethasone')>=0||act.indexOf('betamethasone')>=0)?'betamethasone':'');
+    if(!_key) return '';
+    const C=window.DS_ST_TOP[_key];
     const form=String(row.form||'');
     const f=form+' '+String(row.en||'');
     if(!C.formRe.test(f) || C.notFormRe.test(form)) return '';
+    if(/eye|عيني|للعين|قطرة|عين/i.test(form+' '+String(row.en||'')+' '+String(row.ar||''))) return '';
     const st=String(row.strength||row.st||'').toLowerCase().replace(/\s+/g,'');
-    if(!C.stRe.test(st)) return '';
+    if(!C.stRe.test(st)) return (_key==='hydrocortisone')? dsHydroGeneralHtml(row) : '';
     const isOint=/مرهم|ointment/i.test(form) || (!/كريم|cream/i.test(form) && /مرهم|ointment/i.test(String(row.en||'')));
-    const P=isOint? C.oint : C.cream;
-    const fuRows=C.fu.map(x=>'<div class="dg-kv"><span>'+esc(x[0])+'</span><b dir="ltr" style="unicode-bidi:isolate;">'+esc(x[1])+'</b></div>').join('');
-    return '<div class="ds-dose-big" style="font-size:17px;">كورتيزون موضعي — '+esc(form||'كريم')+' · بيتاميثازون فاليرات 0.1%</div>'+
-      '<div class="dg-kv"><span>القوة</span><b>'+esc(C.potency)+'</b></div>'+
+    const P=(C.cream||C.oint)? (isOint? C.oint : C.cream) : C;
+    const fuRows=(C.fu||[]).map(x=>'<div class="dg-kv"><span>'+esc(x[0])+'</span><b dir="ltr" style="unicode-bidi:isolate;">'+esc(x[1])+'</b></div>').join('');
+    return '<div class="ds-dose-big" style="font-size:17px;">كورتيزون موضعي — '+esc(form||'كريم')+' · '+esc(C.label||'')+'</div>'+
+      '<div class="dg-kv"><span>القوة</span><b>'+esc(C.potency)+(C.potencyUrl? ' <a href="'+C.potencyUrl+'" target="_blank" rel="noopener" style="font-size:11px;">(المصدر)</a>':'')+'</b></div>'+
       '<div class="ds-dose-big" style="font-size:15px;">'+esc(C.use)+'</div>'+
       '<div class="dg-kv"><span>أقصى مدة</span><b>'+esc(P.maxDur)+'</b></div>'+
       '<div class="ds-hint" style="color:#B8443A;font-size:13px;">'+esc(P.face)+'</div>'+
       '<div class="dg-kv"><span>السن</span><b>'+esc(C.age)+'</b></div>'+
-      '<div class="ds-hint" style="font-size:13px;margin-top:8px;"><b>الكمية — قاعدة الأنامل (للبالغ):</b></div>'+fuRows+
+      (fuRows? '<div class="ds-hint" style="font-size:13px;margin-top:8px;"><b>الكمية — قاعدة الأنامل (للبالغ):</b></div>'+fuRows : '')+
       '<button type="button" class="ds-srcbtn" id="dsSrcBtn">▾ المرجع والنص الأصلي</button>'+
       '<div class="ds-srcblock" id="dsSrcBlock">'+
       '<div class="ds-quote">'+esc(C.useQuote)+' · '+esc(P.faceQuote)+' · '+esc(P.ageQuote)+'</div>'+
-      '<div class="ds-quote">'+esc(P.maxDurQuote)+'</div>'+
-      '<div class="ds-quote">'+esc(C.fuQuote)+'</div>'+
-      '<div class="ds-src">منقولة حرفيًا من '+esc(P.src1)+' · <a href="'+P.url1+'" target="_blank" rel="noopener">افتح المصدر</a> · '+esc(P.src2)+' · <a href="'+P.url2+'" target="_blank" rel="noopener">افتح المرجع التاني</a></div>'+
+      (P.maxDurQuote? '<div class="ds-quote">'+esc(P.maxDurQuote)+'</div>' : '')+
+      (C.fuQuote? '<div class="ds-quote">'+esc(C.fuQuote)+'</div>' : '')+
+      (C.potencyQuote? '<div class="ds-quote">'+esc(C.potencyQuote)+' — '+esc(C.potencySrc||'')+'</div>' : '')+
+      '<div class="ds-src">منقولة حرفيًا من '+esc(P.src1||C.src1)+' · <a href="'+(P.url1||C.url1)+'" target="_blank" rel="noopener">افتح المصدر</a>'+(P.src2? ' · '+esc(P.src2)+' · <a href="'+P.url2+'" target="_blank" rel="noopener">افتح المرجع التاني</a>':'')+'</div>'+
       '</div>';
   }catch(e){ return ''; }
 }
