@@ -5483,6 +5483,13 @@ window.DS_SOLID_ADULT={
     src:'Mucosan 30 mg comprimidos — Ficha Técnica 4.2.1 (AEMPS, ES)',
     url:'https://cima.aemps.es/cima/dochtml/ft/56154/FT_56154.html'
   },
+  ambroxolSR:{
+    key:'ambroxol', mg:[75],
+    rows:[['كبار','كبسولة واحدة ممتدة المفعول (75 مجم) مرة واحدة يوميًا'],['طريقة الاستخدام','تُبلع الكبسولة كاملة مع كمية كافية من ماء أو شاي أو عصير — من غير ما تتكسر'],['لو مفيش تحسن بعد 4–5 أيام','راجع الطبيب']],
+    quote:'The usual dosage is one prolonged-release capsule (equivalent to 75 mg ambroxol hydrochloride/day) once daily. MUCOSOLVAN once-daily prolonged-release capsules can be taken with or without food and should be swallowed whole with sufficient amounts of liquid (e.g., water, tea or fruit juice). You should consult a doctor if your symptoms worsen or if there is no improvement after 4–5 days.',
+    src:'Mucosolvan 24 Hours Capsule 75 mg (ambroxol hydrochloride, prolonged-release) — product information, dosage section (HSA/NDF, Singapore)',
+    url:'https://www.ndf.gov.sg/about-drugs/product-information/sin13373p/'
+  },
   bisacodyl:{
     mg:[5],
     rows:[['كبار','قرص واحد إلى قرصين (5–10 مجم) مرة يوميًا قبل النوم'],['أقل من ١٨ سنة','ممنوع'],['طريقة الاستخدام','يُبلع القرص كامل مع كمية كافية من الماء — يبدأ بأقل جرعة']],
