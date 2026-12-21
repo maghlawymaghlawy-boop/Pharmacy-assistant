@@ -517,12 +517,12 @@ function dsComboKeyOf(active){
 }
 function dsComboFor(active){
   const C=window.COMBO_DOSE||{}; const k=dsComboKeyOf(active);
-  if(C[k]) return C[k];
+  if(C[k]) return dsComboGate(k, C[k]);
   // tolerant: try matching on the two main ingredients in any order
   const list=dsIngredientList(active);
   for(const key in C){
     const parts=key.split('|');
-    if(parts.length===list.length && parts.every(x=>list.indexOf(x)>=0)) return C[key];
+    if(parts.length===list.length && parts.every(x=>list.indexOf(x)>=0)) return dsComboGate(key, C[key]);
   }
   return null;
 }
@@ -544,7 +544,7 @@ function dsComboStrengthBase(combo, row){
   }
   return null;
 }
-window.COMBO_CONC={"amoxicillin|clavulanic acid|457/5": {"label": "Augmentin Duo 400 mg/57 mg/5 ml powder for oral suspension", "comp": "400 مجم أموكسيسيلين + 57 مجم كلافولانيك لكل 5 مل", "src": "SmPC 4.2 (emc, UK)", "url": "https://www.medicines.org.uk/emc/product/10038/smpc", "bands": ["25 مجم/3.6 مجم/كجم/يوم — جرعتين كل 12 ساعة", "45 مجم/6.4 مجم/كجم/يوم — جرعتين كل 12 ساعة", "70 مجم/10 مجم/كجم/يوم — جرعتين كل 12 ساعة"], "w": ["4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0", "11.0", "12.0", "13.0", "14.0", "15.0", "16.0", "17.0", "18.0", "19.0", "20.0", "21.0", "22.0", "23.0", "24.0", "25.0", "26.0", "27.0", "28.0", "29.0", "30.0", "31.0", "32.0", "33.0", "34.0", "35.0", "36.0", "37.0", "38.0", "39.0"], "c1": ["0.6", "0.8", "1.0", "1.2", "1.4", "1.4", "1.6", "1.8", "2.0", "2.0", "2.2", "2.4", "2.6", "2.8", "2.8", "3.0", "3.2", "3.4", "3.4", "3.6", "3.8", "4.0", "4.2", "4.2", "4.4", "4.6", "4.8", "4.8", "5.0", "5.2", "5.4", "5.6", "5.6", "5.8", "6.0", "6.2"], "c2": ["1.2", "1.4", "1.8", "2.0", "2.4", "2.6", "2.8", "3.2", "3.4", "3.8", "4.0", "4.2", "4.6", "4.8", "5.2", "5.4", "5.6", "6.0", "6.2", "6.6", "6.8", "7.0", "7.4", "7.6", "8.0", "8.2", "8.4", "8.8", "9.0", "9.4", "9.6", "9.8", "10.2", "10.4", "10.8", "11.0"], "c3": ["NR", "NR", "NR", "NR", "NR", "NR", "NR", "NR", "5.4", "5.8", "6.2", "6.6", "7.0", "7.4", "8.0", "8.4", "8.8", "9.2", "9.6", "10.2", "10.6", "11.0", "11.4", "11.8", "12.4", "12.8", "13.2", "13.6", "14.0", "14.4", "15.0", "15.4", "15.8", "16.2", "16.6", "17.2"], "max": "للأطفال أقل من 40 كجم: أقصى جرعة يومية من النشرة 1000–2800 مجم أموكسيسيلين / 143–400 مجم كلافولانيك."}, "ezetimibe|simvastatin|10/20": {"label": "INEGY 10 mg/20 mg Tablets", "comp": "10 مجم + 20 مجم (إيزيتيميب/سيمفاستاتين)", "src": "SmPC 4.2 (emc, UK)", "url": "https://www.medicines.org.uk/emc/product/3872/smpc", "adult": {"quote": "The typical dose is 10/20 mg/day or 10/40 mg/day given as a single dose in the evening.", "lines": ["الجرعة المعتادة 10/20 أو 10/40 مجم مرة واحدة يوميًا في المساء.", "المدى من 10/10 لحد 10/80 مجم/يوم — و10/80 للحالات الشديدة عالية الخطورة بس.", "مرضى الشرايين التاجية أو بعد متلازمة تاجية حادة: البداية 10/40 مجم مساءً.", "فرط الكوليسترول الوراثي المتماثل (HoFH): البداية 10/40 مجم مساءً.", "مع amiodarone أو amlodipine أو verapamil أو diltiazem أو elbasvir/grazoprevir أو نياسين ≥1 جم/يوم: أقصى 10/20 مجم/يوم.", "مع lomitapide: أقصى 10/40 مجم/يوم.", "كبار السن: مفيش تعديل في الجرعة.", "الأقراص ماتتقسمش، وتتاخد مع الأكل أو من غيره."]}, "child": {"quote": "The recommended usual starting dose is 10/10 mg once a day in the evening. The recommended dosing range is 10/10 to a maximum of 10/40 mg/day.", "lines": ["المراهقين من 10 سنين: البداية 10/10 مجم مرة واحدة يوميًا في المساء.", "المدى للمراهقين لحد 10/40 مجم/يوم كحد أقصى.", "أقل من 10 سنين: ممنوع/مش موصى به لعدم كفاية البيانات."]}, "replace": true}, "ezetimibe|simvastatin|10/40": {"label": "INEGY 10 mg/40 mg Tablets", "comp": "10 مجم + 40 مجم (إيزيتيميب/سيمفاستاتين)", "src": "SmPC 4.2 (emc, UK)", "url": "https://www.medicines.org.uk/emc/product/10732/smpc", "adult": {"quote": "The typical dose is 10/20 mg/day or 10/40 mg/day given as a single dose in the evening.", "lines": ["الجرعة المعتادة 10/20 أو 10/40 مجم مرة واحدة يوميًا في المساء.", "المدى من 10/10 لحد 10/80 مجم/يوم — و10/80 للحالات الشديدة عالية الخطورة بس.", "مرضى الشرايين التاجية أو بعد متلازمة تاجية حادة: البداية 10/40 مجم مساءً.", "فرط الكوليسترول الوراثي المتماثل (HoFH): البداية 10/40 مجم مساءً.", "مع amiodarone أو amlodipine أو verapamil أو diltiazem أو elbasvir/grazoprevir أو نياسين ≥1 جم/يوم: أقصى 10/20 مجم/يوم.", "مع lomitapide: أقصى 10/40 مجم/يوم.", "كبار السن: مفيش تعديل في الجرعة.", "الأقراص ماتتقسمش، وتتاخد مع الأكل أو من غيره."]}, "child": {"quote": "The recommended usual starting dose is 10/10 mg once a day in the evening. The recommended dosing range is 10/10 to a maximum of 10/40 mg/day.", "lines": ["المراهقين من 10 سنين: البداية 10/10 مجم مرة واحدة يوميًا في المساء.", "المدى للمراهقين لحد 10/40 مجم/يوم كحد أقصى.", "أقل من 10 سنين: ممنوع/مش موصى به لعدم كفاية البيانات."]}, "replace": true}, "metformin hydrochloride|vildagliptin|50/1000": {"label": "Eucreas 50 mg/1000 mg film-coated tablets", "comp": "50 مجم فيلداجليبتين + 1000 مجم ميتفورمين هيدروكلوريد", "src": "SmPC 4.2 (emc, UK)", "url": "https://www.medicines.org.uk/emc/product/11521/smpc", "adult": {"quote": "Eucreas may be initiated at either the 50 mg/850 mg or 50 mg/1000 mg tablet strength twice daily, one tablet in the morning and the other in the evening.", "lines": ["الجرعة المعتادة: قرص 50/1000 مجم مرتين يوميًا (قرص صباحًا وقرص مساءً) — أقصى فيلداجليبتين 100 مجم/يوم.", "لو المريض مش متحكم على الميتفورمين لوحده: فيلداجليبتين 50 مجم مرتين يوميًا + نفس جرعة الميتفورمين اللي بياخدها.", "لو جاي من فيلداجليبتين وميتفورمين أقراص منفصلة: نفس الجرعة اللي كان عليها.", "مع سلفونيل يوريا: ممكن يُحتاج جرعة أقل من السلفونيل يوريا لتقليل خطر نقص السكر.", "مع إنسولين وأقصى جرعة ميتفورمين: فيلداجليبتين 50 مجم مرتين يوميًا + ميتفورمين زي ما هو.", "كبار السن (65 سنة وأكتر): متابعة وظائف الكلى بانتظام.", "الكلى — GFR 60–89: أقصى ميتفورمين 3000 مجم/يوم، ومفيش تعديل للفيلداجليبتين.", "الكلى — GFR 45–59: أقصى ميتفورمين 2000 مجم/يوم، والبداية مش أكتر من نص الجرعة القصوى، وأقصى فيلداجليبتين 50 مجم/يوم.", "الكلى — GFR 30–44: أقصى ميتفورمين 1000 مجم/يوم، والبداية مش أكتر من نص الجرعة القصوى.", "GFR أقل من 30: الميتفورمين ممنوع.", "القصور الكبدي: ممنوع الاستخدام.", "أقل من 18 سنة: مش موصى به."]}, "child": {"quote": "", "lines": ["Eucreas is not recommended for use in children and adolescents (< 18 years).", "أقل من 18 سنة: مش موصى به."]}, "replace": true}, };
+window.COMBO_CONC={"ezetimibe|rosuvastatin|10/20": {"label": "Suvezen 20 mg/10 mg film-coated tablets", "comp": "20 مجم روسوفاستاتين + 10 مجم إيزيتيميب", "src": "SmPC 4.2 (HPRA / medicines.ie)", "url": "https://medicines.ie/medicines/suvezen-20-mg-10-mg-film-coated-tablets~A0003039/document/spc/027240/file", "adult": {"quote": "Patient should use the strength corresponding to their previous treatment. The recommended dose is one Suvezen tablet daily.", "lines": ["قرص واحد يوميًا — بنفس تركيز العلاج اللي المريض كان متحكم عليه (rosuvastatin + ezetimibe منفصلين).", "مش للبداية كعلاج أول — البدء أو تعديل الجرعة يتم بالمكونات المنفصلة.", "مع موانع امتصاص أحماض الصفراء: خد الدواء قبلها بساعتين على الأقل أو بعدها بـ4 ساعات.", "كبار السن فوق 70 سنة: بداية rosuvastatin 5 مجم.", "كلى: بداية rosuvastatin 5 مجم في القصور المتوسط (تصفية الكرياتينين أقل من 60 مل/دقيقة).", "كبد: مش موصى به في القصور المتوسط أو الشديد — ممنوع في مرض كبد نشط."]}, "child": {"quote": "The safety and efficacy of Suvezen in children below the age of 18 years have not yet been established. Currently available data are described in section 4.8, 5.1 and 5.2 but no recommendation on a posology can be made.", "lines": ["أقل من 18 سنة: مفيش توصية بجرعة — السلامة والفاعلية لسه مش متأسسة."]}, "replace": true}, "rosuvastatin|ezetimibe|10/20": {"label": "Suvezen 20 mg/10 mg film-coated tablets", "comp": "20 مجم روسوفاستاتين + 10 مجم إيزيتيميب", "src": "SmPC 4.2 (HPRA / medicines.ie)", "url": "https://medicines.ie/medicines/suvezen-20-mg-10-mg-film-coated-tablets~A0003039/document/spc/027240/file", "adult": {"quote": "Patient should use the strength corresponding to their previous treatment. The recommended dose is one Suvezen tablet daily.", "lines": ["قرص واحد يوميًا — بنفس تركيز العلاج اللي المريض كان متحكم عليه (rosuvastatin + ezetimibe منفصلين).", "مش للبداية كعلاج أول — البدء أو تعديل الجرعة يتم بالمكونات المنفصلة.", "مع موانع امتصاص أحماض الصفراء: خد الدواء قبلها بساعتين على الأقل أو بعدها بـ4 ساعات.", "كبار السن فوق 70 سنة: بداية rosuvastatin 5 مجم.", "كلى: بداية rosuvastatin 5 مجم في القصور المتوسط (تصفية الكرياتينين أقل من 60 مل/دقيقة).", "كبد: مش موصى به في القصور المتوسط أو الشديد — ممنوع في مرض كبد نشط."]}, "child": {"quote": "The safety and efficacy of Suvezen in children below the age of 18 years have not yet been established. Currently available data are described in section 4.8, 5.1 and 5.2 but no recommendation on a posology can be made.", "lines": ["أقل من 18 سنة: مفيش توصية بجرعة — السلامة والفاعلية لسه مش متأسسة."]}, "replace": true}, "ezetimibe|rosuvastatin|10/40": {"label": "Suvezen 40 mg/10 mg film-coated tablets", "comp": "40 مجم روسوفاستاتين + 10 مجم إيزيتيميب", "src": "SmPC 4.2 (HPRA / medicines.ie)", "url": "https://medicines.ie/medicines/suvezen-40-mg-10-mg-film-coated-tablets~A0003040/document/spc/027241/file", "adult": {"quote": "Patient should use the strength corresponding to their previous treatment. The recommended dose is one Suvezen tablet daily.", "lines": ["قرص واحد يوميًا — بنفس تركيز العلاج اللي المريض كان متحكم عليه (rosuvastatin + ezetimibe منفصلين).", "مش للبداية كعلاج أول — البدء أو تعديل الجرعة يتم بالمكونات المنفصلة.", "مع موانع امتصاص أحماض الصفراء: خد الدواء قبلها بساعتين على الأقل أو بعدها بـ4 ساعات.", "كبار السن فوق 70 سنة: بداية rosuvastatin 5 مجم.", "كلى: بداية rosuvastatin 5 مجم في القصور المتوسط (تصفية الكرياتينين أقل من 60 مل/دقيقة).", "كبد: مش موصى به في القصور المتوسط أو الشديد — ممنوع في مرض كبد نشط.", "تركيز 40/10 ممنوع في القصور الكلوي المتوسط.", "القصور الكلوي الشديد: ممنوع لكل التركيزات.", "40/10 ممنوع في المرضى اللي عندهم عوامل خطر للـmyopathy (شوف البند 4.3)."]}, "child": {"quote": "The safety and efficacy of Suvezen in children below the age of 18 years have not yet been established. Currently available data are described in section 4.8, 5.1 and 5.2 but no recommendation on a posology can be made.", "lines": ["أقل من 18 سنة: مفيش توصية بجرعة — السلامة والفاعلية لسه مش متأسسة."]}, "replace": true}, "rosuvastatin|ezetimibe|10/40": {"label": "Suvezen 40 mg/10 mg film-coated tablets", "comp": "40 مجم روسوفاستاتين + 10 مجم إيزيتيميب", "src": "SmPC 4.2 (HPRA / medicines.ie)", "url": "https://medicines.ie/medicines/suvezen-40-mg-10-mg-film-coated-tablets~A0003040/document/spc/027241/file", "adult": {"quote": "Patient should use the strength corresponding to their previous treatment. The recommended dose is one Suvezen tablet daily.", "lines": ["قرص واحد يوميًا — بنفس تركيز العلاج اللي المريض كان متحكم عليه (rosuvastatin + ezetimibe منفصلين).", "مش للبداية كعلاج أول — البدء أو تعديل الجرعة يتم بالمكونات المنفصلة.", "مع موانع امتصاص أحماض الصفراء: خد الدواء قبلها بساعتين على الأقل أو بعدها بـ4 ساعات.", "كبار السن فوق 70 سنة: بداية rosuvastatin 5 مجم.", "كلى: بداية rosuvastatin 5 مجم في القصور المتوسط (تصفية الكرياتينين أقل من 60 مل/دقيقة).", "كبد: مش موصى به في القصور المتوسط أو الشديد — ممنوع في مرض كبد نشط.", "تركيز 40/10 ممنوع في القصور الكلوي المتوسط.", "القصور الكلوي الشديد: ممنوع لكل التركيزات.", "40/10 ممنوع في المرضى اللي عندهم عوامل خطر للـmyopathy (شوف البند 4.3)."]}, "child": {"quote": "The safety and efficacy of Suvezen in children below the age of 18 years have not yet been established. Currently available data are described in section 4.8, 5.1 and 5.2 but no recommendation on a posology can be made.", "lines": ["أقل من 18 سنة: مفيش توصية بجرعة — السلامة والفاعلية لسه مش متأسسة."]}, "replace": true}, "amoxicillin|clavulanic acid|457/5": {"label": "Augmentin Duo 400 mg/57 mg/5 ml powder for oral suspension", "comp": "400 مجم أموكسيسيلين + 57 مجم كلافولانيك لكل 5 مل", "src": "SmPC 4.2 (emc, UK)", "url": "https://www.medicines.org.uk/emc/product/10038/smpc", "bands": ["25 مجم/3.6 مجم/كجم/يوم — جرعتين كل 12 ساعة", "45 مجم/6.4 مجم/كجم/يوم — جرعتين كل 12 ساعة", "70 مجم/10 مجم/كجم/يوم — جرعتين كل 12 ساعة"], "w": ["4.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0", "11.0", "12.0", "13.0", "14.0", "15.0", "16.0", "17.0", "18.0", "19.0", "20.0", "21.0", "22.0", "23.0", "24.0", "25.0", "26.0", "27.0", "28.0", "29.0", "30.0", "31.0", "32.0", "33.0", "34.0", "35.0", "36.0", "37.0", "38.0", "39.0"], "c1": ["0.6", "0.8", "1.0", "1.2", "1.4", "1.4", "1.6", "1.8", "2.0", "2.0", "2.2", "2.4", "2.6", "2.8", "2.8", "3.0", "3.2", "3.4", "3.4", "3.6", "3.8", "4.0", "4.2", "4.2", "4.4", "4.6", "4.8", "4.8", "5.0", "5.2", "5.4", "5.6", "5.6", "5.8", "6.0", "6.2"], "c2": ["1.2", "1.4", "1.8", "2.0", "2.4", "2.6", "2.8", "3.2", "3.4", "3.8", "4.0", "4.2", "4.6", "4.8", "5.2", "5.4", "5.6", "6.0", "6.2", "6.6", "6.8", "7.0", "7.4", "7.6", "8.0", "8.2", "8.4", "8.8", "9.0", "9.4", "9.6", "9.8", "10.2", "10.4", "10.8", "11.0"], "c3": ["NR", "NR", "NR", "NR", "NR", "NR", "NR", "NR", "5.4", "5.8", "6.2", "6.6", "7.0", "7.4", "8.0", "8.4", "8.8", "9.2", "9.6", "10.2", "10.6", "11.0", "11.4", "11.8", "12.4", "12.8", "13.2", "13.6", "14.0", "14.4", "15.0", "15.4", "15.8", "16.2", "16.6", "17.2"], "max": "للأطفال أقل من 40 كجم: أقصى جرعة يومية من النشرة 1000–2800 مجم أموكسيسيلين / 143–400 مجم كلافولانيك."}, "ezetimibe|simvastatin|10/20": {"label": "INEGY 10 mg/20 mg Tablets", "comp": "10 مجم + 20 مجم (إيزيتيميب/سيمفاستاتين)", "src": "SmPC 4.2 (emc, UK)", "url": "https://www.medicines.org.uk/emc/product/3872/smpc", "adult": {"quote": "The typical dose is 10/20 mg/day or 10/40 mg/day given as a single dose in the evening.", "lines": ["الجرعة المعتادة 10/20 أو 10/40 مجم مرة واحدة يوميًا في المساء.", "المدى من 10/10 لحد 10/80 مجم/يوم — و10/80 للحالات الشديدة عالية الخطورة بس.", "مرضى الشرايين التاجية أو بعد متلازمة تاجية حادة: البداية 10/40 مجم مساءً.", "فرط الكوليسترول الوراثي المتماثل (HoFH): البداية 10/40 مجم مساءً.", "مع amiodarone أو amlodipine أو verapamil أو diltiazem أو elbasvir/grazoprevir أو نياسين ≥1 جم/يوم: أقصى 10/20 مجم/يوم.", "مع lomitapide: أقصى 10/40 مجم/يوم.", "كبار السن: مفيش تعديل في الجرعة.", "الأقراص ماتتقسمش، وتتاخد مع الأكل أو من غيره."]}, "child": {"quote": "The recommended usual starting dose is 10/10 mg once a day in the evening. The recommended dosing range is 10/10 to a maximum of 10/40 mg/day.", "lines": ["المراهقين من 10 سنين: البداية 10/10 مجم مرة واحدة يوميًا في المساء.", "المدى للمراهقين لحد 10/40 مجم/يوم كحد أقصى.", "أقل من 10 سنين: ممنوع/مش موصى به لعدم كفاية البيانات."]}, "replace": true}, "ezetimibe|simvastatin|10/40": {"label": "INEGY 10 mg/40 mg Tablets", "comp": "10 مجم + 40 مجم (إيزيتيميب/سيمفاستاتين)", "src": "SmPC 4.2 (emc, UK)", "url": "https://www.medicines.org.uk/emc/product/10732/smpc", "adult": {"quote": "The typical dose is 10/20 mg/day or 10/40 mg/day given as a single dose in the evening.", "lines": ["الجرعة المعتادة 10/20 أو 10/40 مجم مرة واحدة يوميًا في المساء.", "المدى من 10/10 لحد 10/80 مجم/يوم — و10/80 للحالات الشديدة عالية الخطورة بس.", "مرضى الشرايين التاجية أو بعد متلازمة تاجية حادة: البداية 10/40 مجم مساءً.", "فرط الكوليسترول الوراثي المتماثل (HoFH): البداية 10/40 مجم مساءً.", "مع amiodarone أو amlodipine أو verapamil أو diltiazem أو elbasvir/grazoprevir أو نياسين ≥1 جم/يوم: أقصى 10/20 مجم/يوم.", "مع lomitapide: أقصى 10/40 مجم/يوم.", "كبار السن: مفيش تعديل في الجرعة.", "الأقراص ماتتقسمش، وتتاخد مع الأكل أو من غيره."]}, "child": {"quote": "The recommended usual starting dose is 10/10 mg once a day in the evening. The recommended dosing range is 10/10 to a maximum of 10/40 mg/day.", "lines": ["المراهقين من 10 سنين: البداية 10/10 مجم مرة واحدة يوميًا في المساء.", "المدى للمراهقين لحد 10/40 مجم/يوم كحد أقصى.", "أقل من 10 سنين: ممنوع/مش موصى به لعدم كفاية البيانات."]}, "replace": true}, "metformin hydrochloride|vildagliptin|50/1000": {"label": "Eucreas 50 mg/1000 mg film-coated tablets", "comp": "50 مجم فيلداجليبتين + 1000 مجم ميتفورمين هيدروكلوريد", "src": "SmPC 4.2 (emc, UK)", "url": "https://www.medicines.org.uk/emc/product/11521/smpc", "adult": {"quote": "Eucreas may be initiated at either the 50 mg/850 mg or 50 mg/1000 mg tablet strength twice daily, one tablet in the morning and the other in the evening.", "lines": ["الجرعة المعتادة: قرص 50/1000 مجم مرتين يوميًا (قرص صباحًا وقرص مساءً) — أقصى فيلداجليبتين 100 مجم/يوم.", "لو المريض مش متحكم على الميتفورمين لوحده: فيلداجليبتين 50 مجم مرتين يوميًا + نفس جرعة الميتفورمين اللي بياخدها.", "لو جاي من فيلداجليبتين وميتفورمين أقراص منفصلة: نفس الجرعة اللي كان عليها.", "مع سلفونيل يوريا: ممكن يُحتاج جرعة أقل من السلفونيل يوريا لتقليل خطر نقص السكر.", "مع إنسولين وأقصى جرعة ميتفورمين: فيلداجليبتين 50 مجم مرتين يوميًا + ميتفورمين زي ما هو.", "كبار السن (65 سنة وأكتر): متابعة وظائف الكلى بانتظام.", "الكلى — GFR 60–89: أقصى ميتفورمين 3000 مجم/يوم، ومفيش تعديل للفيلداجليبتين.", "الكلى — GFR 45–59: أقصى ميتفورمين 2000 مجم/يوم، والبداية مش أكتر من نص الجرعة القصوى، وأقصى فيلداجليبتين 50 مجم/يوم.", "الكلى — GFR 30–44: أقصى ميتفورمين 1000 مجم/يوم، والبداية مش أكتر من نص الجرعة القصوى.", "GFR أقل من 30: الميتفورمين ممنوع.", "القصور الكبدي: ممنوع الاستخدام.", "أقل من 18 سنة: مش موصى به."]}, "child": {"quote": "", "lines": ["Eucreas is not recommended for use in children and adolescents (< 18 years).", "أقل من 18 سنة: مش موصى به."]}, "replace": true}, };
 // كارت تركيز محدد: جدول بالمللي مرتبط بتركيبة واحدة بس (قرار سعيد 21 ديسمبر 01:13)
 function dsConcKey(row){
   const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/mg/g,'').replace(/ml/g,'').replace(/\s+/g,'');
@@ -557,18 +557,93 @@ function dsConcKey(row){
   if(m) return m[1]+'/5';
   return st;
 }
+// ===== فحص أسماء المواد: كل مدخل لازم يسجّل المواد اللي في نشرة المصدر =====
+// VERIFIED_COMBO_ACTIVES: مفاتيح اتأكدنا إن نشرة المصدر بتسمّي كل موادها بالحرف.
+window.VERIFIED_COMBO_ACTIVES = window.VERIFIED_COMBO_ACTIVES || {
+  "amoxicillin|clavulanic acid": 1,
+  "ezetimibe|simvastatin": 1,
+  "metformin hydrochloride|vildagliptin": 1,
+  "ezetimibe|rosuvastatin": 1,
+  "rosuvastatin|ezetimibe": 1
+};
+function dsActivesOfKey(key){
+  const parts=String(key||'').split('|');
+  if(parts.length<2) return [];
+  // صيغة مجموعات: "مادة1+مادة2|تركيز|شكل"
+  if(parts[0].indexOf('+')>=0) return parts[0].split('+').map(x=>x.trim()).filter(Boolean);
+  // صيغة COMBO_CONC: "مادة1|مادة2|تركيز"
+  return parts.slice(0,-1).map(x=>x.trim()).filter(Boolean);
+}
+function dsActivesKey(list){ return (list||[]).slice().sort().join('|'); }
+window.DS_COMBO_GROUPS=window.DS_COMBO_GROUPS||{};
+function dsComboGroupKeyOf(obj){
+  for(const k in window.DS_COMBO_GROUPS){ if(window.DS_COMBO_GROUPS[k]===obj) return k; }
+  return '';
+}
+function dsComboGate(key, obj){
+  try{
+    if(!obj) return obj;
+    const gk=dsComboGroupKeyOf(obj)||key;
+    const acts=dsActivesOfKey(gk);
+    if(!acts.length || !dsComboVerified(gk, obj)){
+      return {__blocked:true, why:'المصدر مش مسجّل أسماء المواد الفعالة بالحرف — مفيش كارت لحد ما نراجع النشرة.'};
+    }
+    return obj;
+  }catch(e){ return obj; }
+}
+function dsComboTextOf(obj){
+  if(!obj||typeof obj!=='object') return '';
+  const f=['label','comp','ref','src','url','title','extra','cap','quote','quote2','quote3','kidQuote','note'];
+  let t='';
+  for(const k of f){ if(typeof obj[k]==='string') t+=' '+obj[k]; }
+  if(Array.isArray(obj.lines)) t+=' '+obj.lines.map(x=>String(x)).join(' ');
+  if(obj.adult){ t+=' '+String(obj.adult.quote||'')+' '+(obj.adult.lines||[]).join(' '); }
+  if(obj.child){ t+=' '+String(obj.child.quote||'')+' '+(obj.child.lines||[]).join(' '); }
+  return t.toLowerCase();
+}
+function dsBaseWord(w){
+  return String(w||'').toLowerCase()
+    .replace(/\b(hydrochloride|fumarate|cilexetil|calcium|sodium|potassium|maleate|tartrate|succinate|dihydrate|monohydrate|besylate|mesylate)\b/g,'')
+    .replace(/\s+/g,' ').trim();
+}
+function dsComboVerified(key, obj){
+  const acts=dsActivesOfKey(key);
+  if(!acts.length) return false;
+  const k=dsActivesKey(acts);
+  const V=window.VERIFIED_COMBO_ACTIVES||{};
+  if(V[k]||V[key]) return true;
+  // فحص آلي: نص المدخل نفسه لازم يسمّي كل مادة بالحرف
+  const t=dsComboTextOf(obj);
+  if(!t) return false;
+  return acts.every(a=>{
+    const full=String(a).toLowerCase(), base=dsBaseWord(a);
+    return t.indexOf(full)>=0 || (base && t.indexOf(base)>=0);
+  });
+}
 function dsComboConcFor(row){
   const C=window.COMBO_CONC||{};
   const k=dsComboKeyOf(row&&row.active);
   if(!k) return null;
   const st=dsConcKey(row);
-  for(const key in C){ const parts=key.split('|'); const s2=parts.pop(); if(parts.join('|')===k && s2===st) return C[key]; }
+  for(const key in C){
+    const parts=key.split('|'); const s2=parts.pop();
+    if(parts.join('|')!==k || s2!==st) continue;
+    // كل المواد لازم تكون مسجّلة ومتأكد إن نشرة المصدر بتسمّيها — مش التركيز لوحده
+    const acts=dsActivesOfKey(key);
+    const itemActs=dsIngredientList(row&&row.active).slice().sort();
+    const same=acts.length===itemActs.length && acts.slice().sort().every((x,idx)=>x===itemActs[idx]);
+    if(!acts.length || !same || !dsComboVerified(key, C[key])){
+      return {__blocked:true, why:'المصدر مش مسجّل أسماء المواد الفعالة بالحرف — مفيش كارت لحد ما نراجع النشرة.', acts:acts, itemActs:itemActs};
+    }
+    return C[key];
+  }
   return null;
 }
 function dsComboConcHtml(row){
   try{
     const d=dsComboConcFor(row);
     if(!d) return '';
+    if(d.__blocked) return dsUnderReviewCard(row, d.why, null);
     if(d.table && DS.mode!=='child') return '';   // جدول الوزن←مل جدول أطفال — مكانه تاب الطفل
 
     const blk=(DS.mode==='child'? d.child : d.adult) || (d.lines? {quote:d.quote, lines:d.lines} : null);
@@ -606,6 +681,7 @@ const DS_VERIFIED_COMBO = new Set((()=>{ const C=window.COMBO_DOSE||{}; return O
 function dsComboHtml(row){
   const combo=dsComboFor(row.active);
   if(!combo) return null;
+  if(combo.__blocked) return dsUnderReviewCard(row, combo.why, null);
   if(!DS_VERIFIED_COMBO.has(dsComboKeyOf(row.active))){
     return `<div class="ds-dose-big" style="font-size:15px;">منتج مركّب — نص المرجع</div>
       <div class="ds-quote" style="margin-top:6px;">${esc(String(combo.child&&combo.child.dose||'').slice(0,500))}</div>
