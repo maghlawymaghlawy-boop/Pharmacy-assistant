@@ -4593,7 +4593,10 @@ function dsStrengthGapNote(row, h){
     if(!m) return '';
     let unitMg=1; let v=parseFloat(String(m[1]).replace(',','.'));
     const u=m[2];
-    if(u==='mcg'||u==='\u00b5g'||u==='ميكروجرام'){ unitMg=0.001; }
+    // قرار سعيد 02:38: السطر لحالة فرق الوحدة بس — الصنف بالميكروجرام والمرجع بالمجم.
+    // تصعيد الجرعة بنفس الوحدة (10 مجم قرص والمرجع 50 مجم) مش تناقض ومش محتاج سطر.
+    if(!(u==='mcg'||u==='\u00b5g'||u==='ميكروجرام')) return '';
+    unitMg=0.001;
     const itemMg=v*unitMg;
     if(!itemMg) return '';
     const txt=String(h).replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
