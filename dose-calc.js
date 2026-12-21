@@ -5350,6 +5350,13 @@ window.DS_SOLID_ADULT={
     src:'Arcoxia 90 mg film-coated tablets — SmPC 4.2 (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/10617/smpc'
   },
+  ondansetron:{
+    inj:true, route:'عضل/وريد',
+    rows:[['قبل الكيماوي/الإشعاع','8 مجم (4 مل) وريد أو عضل'],['كيماوي عالي الإحداث','أقصى جرعة أولى 16 مجم (8 مل) تسريب وريدى على 15 دقيقة على الأقل'],['ممنوع','أي جرعة واحدة أكبر من 16 مجم']],
+    quote:'Adults Chemotherapy and radiotherapy induced nausea and vomiting: The recommended dose is 8 mg ondansetron intravenously (IV) or intramuscularly (IM) immediately before chemotherapy or radiotherapy. In highly emetogenic chemotherapy, a maximum initial dose of 16 mg can be administered as an intravenous infusion over not less than 15 minutes. A single dose greater than 16 mg must not be given due to dose dependent increase of the risk of QT prolongation.',
+    src:'Ondansetron 2 mg/ml solution for injection/infusion — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/13193/smpc'
+  },
   bromhexine:{
     mg:[8],
     rows:[['كبار وأكبر من ١٢ سنة','قرص واحد (8 مجم) 3 مرات يوميًا']],
@@ -5361,8 +5368,9 @@ window.DS_SOLID_ADULT={
 function dsSolidAdultHtml(row){try{
   const a=String(row&&row.active||'').toLowerCase();
   const nm=String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+String(row&&row.ar||'');
-  if(!/أقراص|اقراص|كبسول|أكياس|اكياس|tab|caps|sachet|eff/i.test(nm)) return '';
-  if(/شراب|syrup|محلول|solution|نقط|drops|حقن|أمبول|امبول|فيال|vial|amp/i.test(nm)) return '';
+  const _isInj=/أمبول|امبول|فيال|vial|\bamps?\b|injection|حقن/i.test(nm)||/أمبول|امبول|فيال|inject/i.test(String(row.form||row.shape||row.f||''));
+  if(!_isInj && !/أقراص|اقراص|كبسول|أكياس|اكياس|tab|caps|sachet|eff/i.test(nm)) return '';
+  if(!_isInj && /شراب|syrup|محلول|solution|نقط|drops|حقن|أمبول|امبول|فيال|vial|amp/i.test(nm)) return '';
   if(/[+&]|,|\sو\s/.test(a)) return '';
   const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
   const m=st.match(/(\d+(?:[.,]\d+)?)mg/);
@@ -5371,13 +5379,16 @@ function dsSolidAdultHtml(row){try{
   for(const k of Object.keys(window.DS_SOLID_ADULT)){
     if(!new RegExp('(^|[^a-z])'+k+'([^a-z]|$)').test(a)) continue;
     const cand=window.DS_SOLID_ADULT[k];
+    if(cand.inj){ if(!_isInj) continue; C=cand; break; }
+    if(_isInj) continue;
     if(cand.mg && mg!=null && cand.mg.indexOf(mg)<0) continue;
     if(cand.mg && mg==null) continue;
     C=cand; break;
   }
   if(!C) return '';
   const rows=C.rows.map(r=>`<div class="dg-kv"><span>${esc(r[0])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(r[1])}</b></div>`).join('');
-  return `<div class="ds-dose-big" data-dssolid="1" style="font-size:17px;">${esc(String(row.active||''))} ${esc(String(row.strength||row.st||''))} — جرعة الكبار</div>
+  return `<div class="ds-dose-big" data-dssolid="1" style="font-size:17px;">${esc(String(row.active||''))} ${esc(String(row.strength||row.st||''))} — جرعة الكبار${C.inj?' (حقن)':''}</div>
+    ${C.route? `<div class="dg-kv"><span>المسار</span><b>${esc(C.route)}</b></div>`:''}
     ${rows}
     <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
     <div class="ds-src">منقولة حرفيًا من ${esc(C.src)} · <a href="${C.url}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
@@ -5527,6 +5538,7 @@ function dsSolBandsHtml(row){try{
   if(/قطرة عين|نقط عين|eye|ophth|أذن|اذن/i.test(nm)) return '';
   if(C.nasal && !_nasal) return '';
   if(!C.nasal && _nasal) return '';
+  if(C.requireOral && !/oral|فموي|شراب|syrup/i.test(nm)) return '';
 
   const _rowsSrc = (DS.mode==='adult' && C.adultRows) ? C.adultRows : C.rows;
   const rows=_rowsSrc.map(r=>`<div class="dg-kv"><span>${esc(r[0])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(r[1])}</b></div>`).join('');
