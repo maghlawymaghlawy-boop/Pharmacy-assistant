@@ -5191,7 +5191,49 @@ function dsTopComboHtml(row){
   }catch(e){ return ''; }
 }
 
-function dsResultHtmlInner(row, who){ { try{ const _tc=dsTopComboHtml(row)||dsTopComboReasonHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+
+// ===== ديكساميثازون للعين (قطرة/مرهم) — Maxidex 0.1% + Tobradex =====
+window.DS_DEX_EYE={
+  warn:'كورتيزون للعين — ممنوع من غير إشراف طبيب عيون، والضغط على العين لازم يتقاس لو الاستخدام طال.',
+  alone:{src:'MAXIDEX 0.1% w/v eye drops — SmPC 4.2 (emc)', url:'https://www.medicines.org.uk/emc/product/840/smpc',
+    compQuote:'MAXIDEX 0.1% w/v, eye drops, suspension — Dexamethasone 0.1% w/v',
+    rows:[
+      {k:'التهاب شديد', q:'Severe inflammations require one to two drops instilled into the eye every thirty to sixty minutes until a satisfactory response occurs.'},
+      {k:'بعد التحسن', q:'When a favourable response has been observed reduce the dosage towards one drop every four hours.'},
+      {k:'المدة والسن', q:'Topical corticosteroids should not be used for longer than one week except under ophthalmic supervision, with regular checks of intraocular pressure. There is no evidence of safety in use in children under two years of age.'},
+      {k:'ممنوع في', q:'Vaccinia, varicella, or other viral diseases of cornea and conjunctiva (except herpes zoster keratitis) • Herpes simplex keratitis • Fungal diseases of ocular structures or untreated parasitic eye infections • Mycobacterial ocular infections • Acute, untreated bacterial infections'}
+    ]},
+  tobra:{src:'Tobrasone/Tobradex 3mg/ml/1mg/ml eye drops — SmPC 4.2 (emc)', url:'https://www.medicines.org.uk/emc/product/1324/smpc',
+    compQuote:'Each ml contains: tobramycin 3 mg, dexamethasone 1 mg',
+    rows:[
+      {k:'الكبار (والأطفال 2 سنة وأكثر بنفس الجرعة)', q:'One drop instilled into the conjunctival sac(s) every 4 to 6 hours while the patient is awake. During the initial 24 to 48 hours, the dosage may be increased to one drop every two hours while the patient is awake. Dosing should continue for 14 days not to exceed a maximum of 24 days. Frequency should be decreased gradually as warranted by improvement in clinical signs.'},
+      {k:'قبل الاستخدام', q:'Shake the bottle well before use.'}
+    ]}
+};
+function dsDexEyeHtml(row){try{
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/(^|[^a-z])dexamethasone([^a-z]|$)/.test(a)) return '';
+  const nm=String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+String(row&&row.form||'');
+  if(!/eye|ophth|عين|قطرة عين|نقط عين|مرهم عين/i.test(nm)) return '';
+  if(/\botic\b|قطرة أذن|نقط أذن|للأذن|للاذن/i.test(nm) && !/eye|ophth|عين/i.test(nm)) return '';
+  const form=String(row&&row.form||'');
+  if(/أمبول|امبول|فيال|vial|amp|أقراص|اقراص|tablet|كبسول|cap|شراب|syrup|lotion|لوشن|كريم|cream/i.test(form)) return '';
+  const C=window.DS_DEX_EYE;
+  const toks=a.split(/[+,]/).map(x=>x.trim()).filter(Boolean);
+  let sub=null;
+  if(toks.length===1) sub=C.alone;
+  else if(toks.length===2 && toks.some(x=>/tobramycin/.test(x))) sub=C.tobra;
+  if(!sub) return '';
+  const rows=sub.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
+    <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
+    <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
+  return `<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;">⚠ ${esc(C.warn)}</div>
+    <div class="ds-dose-big" style="font-size:17px;margin-top:8px;">${esc(form||'قطرة عين')} — ديكساميثازون</div>
+    <div class="ds-quote" style="margin-top:6px;">${esc(sub.compQuote)}</div>${rows}
+    <div class="ds-src">منقولة حرفيًا من ${esc(sub.src)} · <a href="${esc(sub.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtmlInner(row, who){ { try{ const _dx=dsDexEyeHtml(row); if(_dx) return _dx; }catch(e){} } { try{ const _tc=dsTopComboHtml(row)||dsTopComboReasonHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
