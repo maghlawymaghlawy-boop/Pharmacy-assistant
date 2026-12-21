@@ -2071,6 +2071,47 @@ try{
       } }
     };
   }
+  // تيمونيوم + ميبيندازول + ألبيندازول — نشرات تنظيمية: جرعات الكبار بالنص
+  if(!window.BNF_DOSE['tiemonium methylsulphate']){
+    window.BNF_DOSE['tiemonium methylsulphate']={
+      en:'Tiemonium methylsulphate',
+      onlySt:'50mg',
+      onlyForm:'أقراص',
+      unit:{ adult:{
+        age:'كبار',
+        text:'2 إلى 6 أقراص يوميًا (قرص 50 مجم) — حسب شدة المغص · ممكن يُضاف لبوس 1–2 في اليوم لو الطبيب طلب',
+        quote:'Chez l’adulte la posologie usuelle est de 2 à 6 comprimés par jour.',
+        src:'RCP — VISCERALGINE 50 mg comprimé pelliculé (ANSM, France)',
+        url:'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0202391.htm'
+      } }
+    };
+  }
+  if(!window.BNF_DOSE['mebendazole']){
+    window.BNF_DOSE['mebendazole']={
+      en:'Mebendazole',
+      onlySt:'100mg/5ml',
+      unit:{ adult:{
+        age:'كبار وأطفال فوق سنتين',
+        text:'الدودة الدبوسية: 5 مل مرة واحدة، ويُستحسن تكرار الجرعة بعد أسبوعين · الديدان الأخرى (أسكاريس/سوطية/خطافية/مختلطة): 5 مل مرتين يوميًا لمدة 3 أيام',
+        quote:'Enterobiasis: 1 x 5 ml (1 dosing cup). It is highly recommended that a second dose is taken after 2 weeks, if reinfection is suspected. Ascariasis, trichuriasis, ancylostomiasis, necatoriasis and mixed infections: 1 x 5 ml (1 dosing cup) bd for three days.',
+        src:'SmPC — Vermox 100 mg/5 ml oral suspension (emc, UK)',
+        url:'https://www.medicines.org.uk/emc/product/976/smpc'
+      } }
+    };
+  }
+  if(!window.BNF_DOSE['albendazole']){
+    window.BNF_DOSE['albendazole']={
+      en:'Albendazole',
+      onlySt:'200mg/5ml',
+      unit:{ adult:{
+        age:'كبار وأطفال فوق سنتين',
+        text:'10 مل من المعلق 4% (200 مجم/5 مل) جرعة واحدة — في الديدان المعوية، وأطفال فوق سنتين بنفس الجرعة',
+        quote:'10 mL 4% or 20 mL 2% suspension',
+        src:'SmPC — ZENTEL 200 mg/5 ml oral suspension (EFDA, Ethiopia)',
+        url:'https://www.efda.gov.et/wp-content/uploads/2023/12/Albendazole-4-wv-suspension_-Zentel_ASPEN-BAD-OLDESLOE-GMBH.pdf'
+      } }
+    };
+  }
   // إيثامسيلات (Etamsylate) — RCP فرنسي (ANSM): 3 أقراص 500 مجم يوميًا
   if(!window.BNF_DOSE['ethamsylate']){
     window.BNF_DOSE['ethamsylate']={
@@ -6535,7 +6576,8 @@ function dsResultHtmlRaw(row, who){
     const _ivHas=(()=>{ try{ if(dsAdultFor(row.active)) return true; }catch(e){} const r=String(row.active||'').toLowerCase().trim(); const bases=[r].concat(dsBaseActives(row.active).map(b=>DS_SYN[b]||b)); for(const V of [window.IV_DOSE||{}, window.FDA_DOSE||{}, window.ADULT_DOSE||{}, window.ADULT_LABELS||{}]){ for(const k of bases){ if(V[k]) return true; } } return false; })();
     const _buSkip = _ivHas && dsIsInjectForm(row);
     const _buStOk = !(_bu && _bu.onlySt) || String(row.st||row.strength||'').indexOf(_bu.onlySt)>=0;
-    if(_bu && _buStOk && dsIngredientList(row.active).length<=1 && !_buSkip){
+    const _buFormOk = !(_bu && _bu.onlyForm) || String(row.form||'').indexOf(_bu.onlyForm)>=0;
+    if(_bu && _buStOk && _buFormOk && dsIngredientList(row.active).length<=1 && !_buSkip){
       if(dsIsInjectForm(row)){
         return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${DS.mode==='adult'?'الكبار':'الأطفال'} — ${esc(row.activeRaw||row.active||'')}</div>
           <div class="empty-state">مفيش جرعة حقن/وريد للمادة دي في المرجع — الجرعة اللي عندنا فموية.</div>
