@@ -4827,7 +4827,59 @@ function dsTopicalShapeFix(row,html){
       '<div class="ds-ref">ده كارت شكل، مش جرعة فموية.</div>';
   }catch(e){ return ''; }
 }
-function dsResultHtmlInner(row, who){ { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+// ===== كورتيزون موضعي — betamethasone valerate 0.1% كريم (SmPC emc 102491 + PIL emc 929) =====
+window.DS_ST_TOP={};
+window.DS_ST_TOP['betamethasone']={
+ key:'betamethasone',
+ label:'بيتاميثازون فاليرات 0.1% كريم',
+ formRe:/كريم|cream/i, notFormRe:/مرهم|ointment|قطرة|نقط|lotion|لوشن|جل|gel|بخاخ|spray/i,
+ stRe:/0[.,]1\s*%|0[.,]122\s*%|1\s*mg\s*\/?\s*g/i,
+ potency:'قوي (potent)',
+ potencyQuote:'Betnovate is a potent topical corticosteroid.',
+ use:'مرة أو مرتين يوميًا — طبقة رقيقة على المنطقة المصابة وتُدلَّك بلطف',
+ useQuote:'You usually apply Betnovate once or twice a day.',
+ maxDur:'حتى 4 أسابيع، وبعدها تخفيف التطبيق أو التحويل لكورتيزون أضعف',
+ maxDurQuote:'Apply thinly and gently rub in using only enough to cover the entire affected area once or twice daily for up to 4 weeks until improvement occurs, then reduce the frequency of application or change the treatment to a less potent preparation.',
+ face:'الوجه: 5 أيام بحد أقصى وبأمر الطبيب بس — جلد الوجه بيرقّ بسرعة',
+ faceQuote:'You should only apply the cream to your face if your doctor tells you to. It should not be used for more than 5 days, as the skin on your face thins easily.',
+ age:'ممنوع تحت سنة',
+ ageQuote:'Do not use it on children under 1 year of age.',
+ fu:[['الوجه والرقبة','2½'],['الظهر','7'],['مقدمة الجسم','7'],['ذراع واحدة (من غير اليد)','3'],['اليدين من الجهتين','1'],['رجل واحدة (من غير القدم)','6'],['قدم واحدة','2']],
+ fuQuote:'Face and neck: 2 ½ finger tip units. Back: 7 fingertip units. Front: 7 fingertip units. One arm (not including the hand): 3 fingertip units. Both sides of one hand: 1 fingertip unit. One leg (not including the foot): 6 fingertip units. One foot: 2 fingertip units.',
+ src1:'SmPC — Betamethasone Valerate 0.1% w/w Cream (emc, UK)',url1:'https://www.medicines.org.uk/emc/product/102491/smpc',
+ src2:'نشرة المريض — Betnovate Cream (emc, UK)',url2:'https://www.medicines.org.uk/emc/product/929/pil'
+};
+function dsSteroidTopHtml(row){
+  try{
+    if(!row) return '';
+    const act=String(row.active||'').toLowerCase();
+    if(!act || act.indexOf('+')>=0 || act.indexOf(',')>=0) return '';
+    let base=act; try{ const b=dsBaseActives(row.active); if(b&&b.length===1) base=String(b[0]).toLowerCase().trim(); }catch(e){}
+    if(base.indexOf('betamethasone')<0 && act.indexOf('betamethasone')<0) return '';
+    const C=window.DS_ST_TOP['betamethasone'];
+    const f=String(row.form||'')+' '+String(row.en||'');
+    if(!C.formRe.test(f) || C.notFormRe.test(String(row.form||''))) return '';
+    const st=String(row.strength||row.st||'').toLowerCase().replace(/\s+/g,'');
+    if(!C.stRe.test(st)) return '';
+    const fuRows=C.fu.map(x=>'<div class="dg-kv"><span>'+esc(x[0])+'</span><b dir="ltr" style="unicode-bidi:isolate;">'+esc(x[1])+'</b></div>').join('');
+    return '<div class="ds-dose-big" style="font-size:17px;">كورتيزون موضعي — '+esc(row.form||'كريم')+' · بيتاميثازون فاليرات 0.1%</div>'+
+      '<div class="dg-kv"><span>القوة</span><b>'+esc(C.potency)+'</b></div>'+
+      '<div class="ds-dose-big" style="font-size:15px;">'+esc(C.use)+'</div>'+
+      '<div class="dg-kv"><span>أقصى مدة</span><b>'+esc(C.maxDur)+'</b></div>'+
+      '<div class="ds-hint" style="color:#B8443A;font-size:13px;">'+esc(C.face)+'</div>'+
+      '<div class="dg-kv"><span>السن</span><b>'+esc(C.age)+'</b></div>'+
+      '<div class="ds-hint" style="font-size:13px;margin-top:8px;"><b>الكمية — قاعدة الأنامل (للبالغ):</b></div>'+fuRows+
+      '<button type="button" class="ds-srcbtn" id="dsSrcBtn">▾ المرجع والنص الأصلي</button>'+
+      '<div class="ds-srcblock" id="dsSrcBlock">'+
+      '<div class="ds-quote">'+esc(C.useQuote)+' · '+esc(C.faceQuote)+' · '+esc(C.ageQuote)+'</div>'+
+      '<div class="ds-quote">'+esc(C.maxDurQuote)+'</div>'+
+      '<div class="ds-quote">'+esc(C.fuQuote)+'</div>'+
+      '<div class="ds-src">منقولة حرفيًا من '+esc(C.src1)+' · <a href="'+C.url1+'" target="_blank" rel="noopener">افتح SmPC</a> · '+esc(C.src2)+' · <a href="'+C.url2+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+      '</div>';
+  }catch(e){ return ''; }
+}
+
+function dsResultHtmlInner(row, who){ { try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
