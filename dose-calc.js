@@ -5504,6 +5504,20 @@ window.DS_SOLID_ADULT={
     src:'Dulcolax Twelve Plus 10 mg Suppositories — SmPC 4.2 (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/11240/smpc'
   },
+  diclofenacPot50:{
+    key:'diclofenac', needSach:true, mg:[50],
+    rows:[['كبار','الجرعة الأولية 100–150 مجم في اليوم مقسّمة على 3 جرعات — والحالات الأخف 50–100 مجم في اليوم'],['دورة شهرية مؤلمة','50–150 مجم في اليوم، تبدأ بـ50–100 وتزيد لحد 200 مجم كحد أقصى'],['الصداع النصفي','كيس واحد 50 مجم أول ما تبدأ الأعراض'],['طريقة الاستخدام','يُذاب الكيس في كوباية ماء عادي (مش غازي) ويتقلّب ويُشرب — يُفضل قبل الأكل'],['مبدأ عام','أقل جرعة فعّالة لأقصر مدة']],
+    quote:'Undesirable effects may be minimised by using the lowest effective dose for the shortest duration necessary to control symptoms (see section 4.4). The contents of the sachet should be dissolved with stirring in a glass of natural (non-carbonated) water. The solution may remain slightly opalescent, but this should not influence the efficacy of the preparation. The solution should be swallowed preferably before meals. Adults The recommended initial daily dosage is 100-150mg. In milder cases, 50-100mg daily are usually sufficient. The daily dosage should generally be divided up to 3 doses. In primary dysmenorrhoea the daily dosage should be individually adjusted and is generally 50-150mg. Initially a dose of 50-100mg should be given and, if necessary, raised in the course of several menstrual cycles up to a maximum of 200 mg/day. Treatment should be started upon appearance of the first symptoms and, depending on the symptomatology, continued for a few days. In migraine an initial dose of 50mg should be taken at the first signs of an impending attack.',
+    src:'Voltfast Sachets 50mg Powder for Oral Solution (diclofenac potassium) — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/22676/Licence_PA2308-001-001_12062020145121.pdf'
+  },
+  ketoprofenSupp:{
+    key:'ketoprofen', needSupp:true, route:'شرجي', mg:[100],
+    rows:[['كبار و١٥ سنة وأكثر','لبوسة واحدة إلى لبوسة (100–200 مجم) في اليوم'],['نوبة حادة قصيرة','لبوسة 100 مجم مرتين في اليوم (200 مجم)'],['أقصى جرعة يومية','200 مجم'],['طريقة الاستخدام','تُدخل في فتحة الشرج — والمدة تكون أقصر ما يمكن'],['قصور كلوي وكبار السن','ابدأ بجرعة أقل وعدّل حسب الحالة']],
+    quote:"Pour atténuer les symptômes, la dose efficace la plus faible devra être utilisée pendant la durée la plus courte possible (voir rubrique 4.4). La dose maximale journalière est de 200 mg par jour. Le rapport bénéfice / risque doit être attentivement évalué avant de commencer un traitement à une dose quotidienne de 200 mg et l'utilisation de doses supérieures n'est pas recommandée (voir également rubrique 4.4). · Traitement symptomatique au long cours : 1 à 2 suppositoires à 100 mg, soit 100 à 200 mg par jour, · Traitement symptomatique de courte durée des poussées aiguës : 2 suppositoires à 100 mg par jour, soit 200 mg par jour. Fréquence d'administration La posologie quotidienne est à répartir en 1 à 2 prises par jour. Durée d'administration L'utilisation de la voie rectale doit être la plus courte possible, en raison du risque de toxicité locale surajouté aux risques par voie orale.",
+    src:'PROFENID 100 mg, suppositoire (kétoprofène) — RCP 4.2 (ANSM, FR)',
+    url:'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0424522.htm'
+  },
   aceclofenac:{
     mg:[100],
     rows:[['كبار','قرص واحد (100 مجم) صباحًا وقرص مساءً — يعني 200 مجم في اليوم'],['أقل من ١٨ سنة','مش منصوح بيه — مفيش بيانات'],['قصور كبدي','ابدأ بـ100 مجم في اليوم'],['طريقة الاستخدام','يُبلع القرص كامل مع كمية كافية من سائل — يُفضل مع الأكل أو بعده'],['مبدأ عام','أقل جرعة فعّالة لأقصر مدة']],
@@ -5631,6 +5645,7 @@ function dsSolidAdultHtml(row){try{
     if(cand.needSupp && !_isSupp) continue;
     if(!cand.needSupp && _isSupp) continue;
     if(cand.needTab && _isSach) continue;
+    if(cand.needSach && !_isSach) continue;
     if(cand.inj){ if(!_isInj) continue; C=cand; break; }
     if(_isInj) continue;
     if(cand.mg && mg!=null && cand.mg.indexOf(mg)<0) continue;
