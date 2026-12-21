@@ -5539,6 +5539,13 @@ window.DS_SOLID_ADULT={
     src:'Melox 10 mg/ml solution for injection (meloxicam) — SmPC 4.2 (MPA, SE)',
     url:'https://docetp.mpa.se/LMF/Melox%20solution%20for%20injection%20ENG%20SmPC_09001bee807a4a43.pdf'
   },
+  methylpredSucc:{
+    key:'methylprednisolone', inj:true, route:'عضل/وريد', mg:[500,1000],
+    rows:[['كبار','الجرعة بتتحدد حسب الحالة — الجرعة الأولية من 10 لـ500 مجم'],['رفض الطعم','لحد 1 جم في اليوم — ومحدودة بـ48–72 ساعة'],['الربو الحاد','40 مجم وريد وتتكرر حسب الاستجابة'],['طريقة الإعطاء','وريد أو عضل — لحد 250 مجم وريد على 5 دقايق على الأقل، والجرعات العالية على 30 دقيقة على الأقل'],['التوقيف','بالتدريج مش مرة واحدة']],
+    quote:'This medicine may be administered intravenously or intramuscularly, the preferred method for emergency use being intravenous injection given over a suitable time interval. When administering methylprednisolone in high doses intravenously it should be given over a period of at least 30 minutes. Doses up to 250 mg should be given intravenously over a period of at least five minutes. Dosage requirements are variable and must be individualized on the basis of the disease under treatment, its severity and the response of the patient over the entire duration of treatment. Adults: Dosage should be varied according to the severity of the condition, initial dosage will vary from 10 to 500 mg. In the treatment of graft rejection reactions following transplantation, a dose of up to 1 g/day may be required. Treatment at these doses should be limited to a 48-72 hour period until the patient condition has stabilised, as prolonged high dose corticosteroid therapy can cause serious corticosteroid induced side-effects. In patients with status asthmaticus methylprednisolone may be given at a dose of 40 mg intravenously, repeated as dictated by patient response.',
+    src:'Solu-Medrone 40 mg powder for solution for injection (methylprednisolone sodium succinate) — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/1550/smpc'
+  },
   aceclofenac:{
     mg:[100],
     rows:[['كبار','قرص واحد (100 مجم) صباحًا وقرص مساءً — يعني 200 مجم في اليوم'],['أقل من ١٨ سنة','مش منصوح بيه — مفيش بيانات'],['قصور كبدي','ابدأ بـ100 مجم في اليوم'],['طريقة الاستخدام','يُبلع القرص كامل مع كمية كافية من سائل — يُفضل مع الأكل أو بعده'],['مبدأ عام','أقل جرعة فعّالة لأقصر مدة']],
@@ -5656,7 +5663,8 @@ function dsSolidAdultHtml(row){try{
   if(/[+&]|,|\sو\s/.test(a)) return '';
   const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
   const m=st.match(/(\d+(?:[.,]\d+)?)mg/);
-  const mg=m? parseFloat(m[1].replace(',','.')) : null;
+  let mg=m? parseFloat(m[1].replace(',','.')) : null;
+  if(mg==null){ const g2=st.match(/(\d+(?:[.,]\d+)?)(?:gm|g)(?![a-z])/); if(g2) mg=parseFloat(g2[1].replace(',','.'))*1000; }
   let C=null;
   for(const k of Object.keys(window.DS_SOLID_ADULT)){
     const cand0=window.DS_SOLID_ADULT[k];
