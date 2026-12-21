@@ -5573,7 +5573,10 @@ function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[
   c.active=String(row.active==null?'':row.active).toLowerCase().replace(/\s+/g,' ').trim();
   c.en=String(row.en==null?'':row.en).replace(/\s+/g,' ').trim();
   c.form=String(row.form==null?'':row.form).replace(/\s+/g,' ').trim();
-  try{ var _ff=dsFormFixName(c.en); if(_ff && _ff!==(window.DS_FORM_FAM[c.form]||c.form)){ c.form=_ff; c.__formFixed=true; } }catch(e){}
+  try{ var _ff=dsFormFixName(c.en); var _rf=c.form;
+    // محلول من الاسم مايغلبش شكل سايل مسجّل بالفعل (شراب/معلق/قطرة/أكياس/أمبول/فيال)
+    if(_ff==='محلول' && ['شراب','معلق','قطرة','نقط','أكياس','أمبول','أمبولات','فيال'].indexOf(_rf)>=0){ _ff=''; }
+    if(_ff && _ff!==(window.DS_FORM_FAM[c.form]||c.form)){ c.form=_ff; c.__formFixed=true; } }catch(e){}
   c.strength=String(row.strength==null?'':row.strength).replace(/\s+/g,' ').trim();
   try{ const _fx=(window.DS_ST_FIX||{})[String(c.en||'').toLowerCase().trim()]; if(_fx) c.strength=_fx; }catch(e){}
   try{ const D=dsDupMap(); const key=dsDupKeyOf(c.en,c.form,c.strength);
