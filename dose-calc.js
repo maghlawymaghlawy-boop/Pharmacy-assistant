@@ -2131,6 +2131,21 @@ try{
       } }
     };
   }
+  // ألفاكالسيدول نقط فموية — SmPC One-Alpha drops (emc): تحويل الميكروجرام للمل من تركيز النقط
+  if(!window.BNF_DOSE['alfacalcidol']){
+    window.BNF_DOSE['alfacalcidol']={
+      en:'Alfacalcidol',
+      forms:{
+        'نقط':{ onlySt:'2mcg',
+          age:'كبار وأطفال فوق 20 كجم',
+          text:'1 ميكروجرام يوميًا = 0.5 مل من النقط (التركيز 2 ميكروجرام/مل) — محسوب · المسنين: 0.5 ميكروجرام = 0.25 مل · الجرعة بتتعدل بعد كده حسب الكالسيوم',
+          quote:'Initial dose for all indications: Adults and children over 20 kg bodyweight: 1 microgram/day. Elderly: 0.5 microgram/day.',
+          src:'SmPC — One-Alpha 2 micrograms/ml oral drops (emc, UK)',
+          url:'https://www.medicines.org.uk/emc/product/3843/smpc'
+        }
+      }
+    };
+  }
   // إيثامسيلات (Etamsylate) — RCP فرنسي (ANSM): 3 أقراص 500 مجم يوميًا
   if(!window.BNF_DOSE['ethamsylate']){
     window.BNF_DOSE['ethamsylate']={
@@ -2232,7 +2247,13 @@ try{
           src:'SmPC — Ampicillin Capsules (NAFDAC, NG)',
           url:'https://www.nafdac.gov.ng/wp-content/uploads/Files/SMPC/DEC_21/AMPICIILLIN-CAPSULES.pdf'
         } },
-        'معلق':[ { onlySt:'125mg/5ml',
+        'معلق':[ { onlySt:'250mg/5ml',
+          age:'كبار وأطفال فوق 20 كجم',
+          text:'أذن/أنف/حلق: 1000 مجم يوميًا مقسمة · شعبي: 1000–4000 مجم يوميًا مقسمة · التهاب رئوي: 2000 مجم يوميًا · مسالك بولية: 1500 مجم يوميًا · هضمي: 1500–3000 مجم يوميًا — تُؤخذ قبل الأكل بنصف إلى ساعة',
+          quote:'Adults and Children over 20 kg b.w. ENT infections 1000 mg daily in divided doses Bronchitis 1000 mg - 4000 mg daily in divided doses Pneumonia 2000 mg daily in divided doses Urinary tract infection 1500 mg daily in divided doses Gastrointestinal infections 1500 mg - 3000 mg daily in divided doses',
+          src:'SmPC — Ampicillin Syrup BP 250 mg/5 ml (HPRA, Ireland)',
+          url:'https://assets.hpra.ie/products/Human/17803/LicenseSPC_PA0493-003-002_16112005153006.pdf'
+        }, { onlySt:'125mg/5ml',
           age:'كبار',
           text:'الجرعة المعتادة 250 مجم كل 6 ساعات · أذن/أنف/حلق: 250 مجم 4 مرات يوميًا · التهاب رئوي: 500 مجم 4 مرات يوميًا · مسالك بولية: 500 مجم 3 مرات يوميًا — تُؤخذ قبل الأكل بنصف إلى ساعة',
           quote:'Ear, nose and throat infections: 250 mg four times a day Bronchitis: Routine therapy: 250 mg four times daily High dose therapy: 1 g four times daily Pneumonia: 500 mg four times daily Urinary tract infections: 500 mg three times daily',
@@ -5089,6 +5110,24 @@ function dsInjMassNote(row, h){
     return '<div class="ds-ref" style="margin-top:8px;">الجرعة دي منقولة من نشرة تركيز تاني لنفس المادة — الفرق في تركيز الفيال مش بيغيّر الجرعة لأنها بالكتلة.</div>';
   }catch(e){ return ''; }
 }
+// ألفاكالسيدول نقط فموية 2 ميكروجرام/مل — SmPC One-Alpha drops (emc 3843): الرقم + تحويل المل
+function dsAlfacalcidolDropsHtml(row){
+  try{
+    const a=String((row&&row.active)||'').toLowerCase();
+    if(a.indexOf('alfacalcidol')<0) return '';
+    const f=String((row&&row.form)||'')+' '+String((row&&row.en)||'');
+    if(!/نقط|قطرة|drops/i.test(f)) return '';
+    const st=String((row&&(row.st||row.strength))||'').toLowerCase();
+    if(st.indexOf('2mcg')<0) return '';
+    const _m=(DS.mode==='adult');
+    return `<div class="ds-dose-big" style="font-size:17px;">جرعة ${_m?'الكبار':'الأطفال'} — Alfacalcidol</div>
+      <div class="dg-kv"><span>الفئة</span><b>${_m?'كبار وأطفال فوق 20 كجم':'أطفال أقل من 20 كجم'}</b></div>
+      <div class="ds-hint" style="margin-top:8px;font-weight:700;">ملخص عربي: ${_m?'1 ميكروجرام يوميًا = 0.5 مل من النقط (2 ميكروجرام/مل) — محسوب · المسنين 0.5 ميكروجرام = 0.25 مل':'0.05 ميكروجرام/كجم/يوم = 0.025 مل/كجم (2 ميكروجرام/مل) — محسوب'}</div>
+      <div class="ds-src" style="margin-top:8px;">الجرعة منقولة حرفيًا من SmPC — One-Alpha 2 micrograms/ml oral drops (emc, UK) · <a href="https://www.medicines.org.uk/emc/product/3843/smpc" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>
+      <div class="ds-quote">${esc('Initial dose for all indications: Adults and children over 20 kg bodyweight: 1 microgram/day. Elderly: 0.5 microgram/day. Children under 20 kg bodyweight: 0.05 microgram/kg/day.')}</div>
+      <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة · التحويل للمل محسوب من تركيز النقط</span></div>`;
+  }catch(e){ return ''; }
+}
 // بوابة دائمة (21 ديسمبر): الكارت مايستشهدش بنشرة شكل مختلف عن شكل الصنف — كلمة بكلمة
 const DS_FORM_OPP={
   'أقراص':/capsul|suppositor|suspension|syrup|sirop|ampoule|vial|injection|infusion|cream|ointment|sachet|granule/i,
@@ -5099,7 +5138,8 @@ const DS_FORM_OPP={
   'فيال':/tablet|comprim|capsul|suspension|syrup|sirop|cream|ointment|suppositor|sachet/i,
   'لبوس':/tablet|comprim|capsul|suspension|syrup|sirop|ampoule|vial|cream|ointment/i,
   'تحاميل':/tablet|comprim|capsul|suspension|syrup|sirop|ampoule|vial|cream|ointment/i,
-  'أكياس':/tablet|comprim|capsul|suppositor|ampoule|vial|cream|ointment/i
+  'أكياس':/tablet|comprim|capsul|suppositor|ampoule|vial|cream|ointment/i,
+  'نقط':/tablet|comprim|capsul|suppositor|syrup|sirop|cream|ointment|sachet|granule/i
 };
 function dsFormWordClash(row, h){
   try{
@@ -6571,6 +6611,7 @@ function dsResultHtmlRaw(row, who){
   try{ if(dsIsAcetylcys200Sachet(row)){ const _ac=dsAcetylcys200Html(row); if(_ac) return _ac; } }catch(e){}
   // أسيتيل سيستايين 600 مجم فموي (فوار/أكياس/كبسولات) — NACSYS SmPC 4.2
   try{ const _a6=dsAcetylcys600Html(row); if(_a6) return _a6; }catch(e){}
+  try{ const _afd=dsAlfacalcidolDropsHtml(row); if(_afd) return _afd; }catch(e){}
   try{ const _ah=dsAhHtml(row); if(_ah) return _ah; }catch(e){}
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _h=dsMontelukastLeaflet(row); if(_h) return _h; } }catch(e){}
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('levocetirizine')>=0){ const _h=dsLevoCetHtml(row); if(_h) return _h; } }catch(e){}
