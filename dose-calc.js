@@ -5396,6 +5396,13 @@ window.DS_SOLID_ADULT={
     src:'Racecadotril 100 mg hard capsules — SmPC 4.2 (HPRA, IE)',
     url:'https://assets.hpra.ie/products/Human/29267/Licence_PA1714-001-001_16052025163706.pdf'
   },
+  hydrocortisone:{
+    inj:true, route:'وريد/عضل',
+    rows:[['الجرعة','100–500 مجم حسب شدة الحالة'],['طريقة الحقن','وريد ببطء على 1–10 دقائق (الطريقة المفضلة في الطوارئ) — أو تسريب وريدى أو عضل'],['التكرار','كل 2 أو 4 أو 6 ساعات حسب الاستجابة']],
+    quote:'Solu-Cortef may be administered by intravenous injection, by intravenous infusion, or by intramuscular injection, the preferred method for initial emergency use being intravenous injection. Dosage usually ranges from 100 mg to 500 mg depending on the severity of the condition, administered by intravenous injection over a period of one to ten minutes. This dose may be repeated at intervals of 2, 4 or 6 hours as indicated by the patient\'s response and clinical condition.',
+    src:'Solu-Cortef 100 mg powder for solution for injection — SmPC 4.2 (HPRA, IE)',
+    url:'https://assets.hpra.ie/products/Human/21951/Licence_PA0822-137-001_21082026101804.pdf'
+  },
   omeprazole:{
     inj:true, route:'وريد',
     rows:[['البديل عن العلاج بالفم','40 مجم وريد مرة يوميًا'],['متلازمة زولينجر-إليسون','جرعة أولى 60 مجم وريد يوميًا'],['لو الجرعة أكثر من 60 مجم يوميًا','تتقسم على مرتين يوميًا'],['طريقة الإعطاء','تسريب وريدى على 20–30 دقيقة']],
