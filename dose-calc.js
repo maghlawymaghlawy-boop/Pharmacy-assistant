@@ -4846,7 +4846,7 @@ function dsResultHtml(row, who){
       seen[k]=1; return m;
     });
   }catch(e){}
-  try{ if(_h && !/تحت المراجعة/.test(_h)){ const rg=dsRouteGate(row,_h); if(rg) return rg; } }catch(e){}
+  try{ if(_h){ const rg=dsRouteGate(row,_h); if(rg) return rg; } }catch(e){}
   if(_h && String(_h).indexOf('data-dsgeneral')<0 && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
   try{
     const _cc=dsComboConcFor(row);
@@ -5357,7 +5357,6 @@ function dsUnderReviewCard(row, why, quote){
   const chip='<span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">تحت المراجعة</span>';
   return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">${chip}<span style="font-size:13px;font-weight:800;color:var(--primary-dark);">مش جرعة معتمدة للشكل ده</span></div>
     <div class="empty-state">${esc(why)}</div>
-    ${quote? `<div class="ds-quote">${esc(String(quote).slice(0,600))}</div>`:''}
     <div class="ds-ref">مفيش رقم بيتعرض لحد ما نراجع المصدر — راجع النشرة.</div>`;
 }
 // وحدة مستحيلة في المرجع (زي g/kg لمادة بتتاخد بالمجم) — نسيب النص وننبّه
