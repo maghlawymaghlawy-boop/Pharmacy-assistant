@@ -4871,7 +4871,7 @@ function dsResultHtml(row, who){
   }catch(e){}
   try{ if(_h){ const rg=dsRouteGate(row,_h); if(rg) return rg; } }catch(e){}
   try{ _h=dsStripInjQuotes(row,_h); }catch(e){}
-  if(_h && String(_h).indexOf('data-dsgeneral')<0 && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
+  if(_h && String(_h).indexOf('data-dsgeneral')<0 && String(_h).indexOf('data-dsband')<0 && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
   try{
     const _cc=dsComboConcFor(row);
     const _ccHtml=_cc? dsComboConcHtml(row) : '';
@@ -5371,6 +5371,20 @@ window.DS_SOL_BANDS={
     src:'Bilastine 2.5 mg/ml oral solution — SmPC 4.2 (HPRA, IE)',
     url:'https://assets.hpra.ie/products/Human/22436/Licence_PA0865-018-003_28102026124557.pdf'
   },
+  loratadine:{
+    conc:'1 مجم/مل (5 مجم/5 مل)', mgml:1,
+    rows:[['٢–١٢ سنة (وزن 30 كجم أو أقل)','5 مل (5 مجم) مرة يوميًا'],['٢–١٢ سنة (وزن أكتر من 30 كجم)','10 مل (10 مجم) مرة يوميًا'],['١٢ سنة وأكثر','راجع تاب الكبار']],
+    quote:'Children 2 to 12 years of age are dosed by weight: Body weight more than 30kg: 10ml (10mg) of the syrup once daily; Body weight 30kg or less: 5ml (5mg) of the syrup once daily. Efficacy and safety of Loratadine 5mg/5ml Syrup in children under 2 years of age has not been established. Adults and children over 12 years of age: 10ml (10mg) of the syrup once daily.',
+    src:'Loratadine 5 mg/5 ml syrup — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/4567/smpc'
+  },
+  cetirizine2:{
+    conc:'1 مجم/مل (محلول فموي)', mgml:1,
+    rows:[['٢–٦ سنين','2.5 مل (2.5 مجم) مرتين يوميًا'],['٦–١٢ سنة','5 مل (5 مجم) مرتين يوميًا'],['١٢ سنة وأكثر','راجع تاب الكبار']],
+    quote:'Children aged from 2 to 6 years: 2.5 mg twice daily (2.5 ml oral solution twice daily (a half spoon twice daily)). Children aged from 6 to 12 years: 5 mg twice daily (5 ml oral solution twice daily (a full spoon twice daily). Adolescents over 12 years of age: 10 mg once daily (10 ml oral solution (2 full spoons)).',
+    src:'Cetirizine 1 mg/ml oral solution — SmPC 4.2 (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/6752/smpc'
+  },
 };
 function dsSolBandsHtml(row){try{
   const a=String(row&&row.active||'').toLowerCase();
@@ -5378,12 +5392,30 @@ function dsSolBandsHtml(row){try{
   if(!/شراب|محلول|نقط|syrup|syp|solution|drops/i.test(nm)) return '';
   if(/[+&]|,|\sو\s/.test(a)) return '';
   let C=null, sub='';
-  for(const k of Object.keys(window.DS_SOL_BANDS)){ if(new RegExp('(^|[^a-z])'+k+'([^a-z]|$)').test(a)){ C=window.DS_SOL_BANDS[k]; sub=k; break; } }
+  // تركيز الصنف (مجم/مل) — بنقارن بيه عشان نختار النسخة الصح من النشرة
+  let itemMg=null;
+  try{
+    const kk=String(dsConcKey(row)||'').match(/^mgml:([0-9.]+)$/);
+    if(kk) itemMg=parseFloat(kk[1]);
+    else {
+      const raw=(String((row&&(row.strength||row.st))||'')+' '+String((row&&row.en)||'')).toLowerCase().replace(/\s+/g,'');
+      const m2=raw.match(/(\d+(?:[.,]\d+)?)mg\/ml/);
+      if(m2) itemMg=parseFloat(m2[1].replace(',','.'));
+      else { const pc=raw.match(/(\d+(?:[.,]\d+)?)%/); if(pc) itemMg=parseFloat(pc[1].replace(',','.'))*10; }   // 1% = 10 مجم/مل
+    }
+  }catch(e){}
+  for(const k of Object.keys(window.DS_SOL_BANDS)){
+    const base=k.replace(/[0-9]+$/,'');
+    if(!new RegExp('(^|[^a-z])'+base+'([^a-z]|$)').test(a)) continue;
+    const cand=window.DS_SOL_BANDS[k];
+    if(cand.mgml && itemMg!=null && Math.abs(cand.mgml-itemMg)>0.0001) continue;   // نسخة تانية من نفس المادة بتركيز مختلف
+    C=cand; sub=base; break;
+  }
   if(!C) return '';
   if(/قطرة عين|نقط عين|eye|ophth|أذن|اذن|أنف|انف/i.test(nm)) return '';
-  try{ if(C.mgml){ let m=String(dsConcKey(row)||'').match(/^mgml:([0-9.]+)$/); if(!m){ const raw=(String((row&&(row.strength||row.st))||'')+' '+String((row&&row.en)||'')).toLowerCase().replace(/\s+/g,''); const m2=raw.match(/(\d+(?:[.,]\d+)?)mg\/ml/); if(m2) m=[null,m2[1]]; } if(!m) return ''; const v=parseFloat(String(m[1]).replace(',','.')); if(!isFinite(v)||Math.abs(v-C.mgml)>0.0001) return ''; } }catch(e){}
+
   const rows=C.rows.map(r=>`<div class="dg-kv"><span>${esc(r[0])}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(r[1])}</b></div>`).join('');
-  return `<div class="ds-dose-big" style="font-size:17px;">${esc(sub)} ${esc(C.conc)} — ${C.unit==='drops'?'نقط':'شراب'}</div>
+  return `<div class="ds-dose-big" data-dsband="1" style="font-size:17px;">${esc(sub)} ${esc(C.conc)} — ${C.unit==='drops'?'نقط':'شراب'}</div>
     ${rows}
     <div class="ds-hint" style="font-size:13px;margin-top:6px;">${C.unit==='drops'?'الجرعة بعدد النقط — راجع تركيز العلبة قبل القياس.':'الجرعة بالمل من المحلول — راجع تركيز العلبة قبل القياس.'}</div>
     <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
