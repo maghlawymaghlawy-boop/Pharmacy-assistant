@@ -7549,6 +7549,14 @@ function dsTerbinafineHtml(row){try{
   <div class="ds-src">${esc(T.tab.src)} · <a href="${esc(T.tab.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
   <div class="ds-hint" style="margin-top:6px;">${esc('بيتاخد مع الأكل أو من غيره. لازم تحاليل كبد قبل العلاج لو فيه تاريخ كبدي. مش منصوح بيه للأطفال تحت 18 سنة.')}</div>`;
  }
+ if(/spray|بخاخ/.test(all)&&/1\s*%|١\s*%/.test(all)){
+  return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">تيربينافين بخاخ 1% (كبار 16 سنة وأكثر) — فطريات الجلد</div>
+  <div class="ds-dose-big">بخة مرة واحدة يوميًا لمدة أسبوع</div>
+  <div class="ds-dose-sub">قدم الرياضي (بين الصوابع) وفطريات الأربية: مرة يوميًا لمدة أسبوع<br>لو مفيش تحسّن بعد أسبوعين، التشخيص يتُراجع</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc('Adults: Lamisil AT 1% Spray is applied once daily, for one week. Duration and frequency of treatment: Interdigital type tinea pedis, and tinea cruris: Once a day for one week. Relief of clinical symptoms usually occurs within a few days. Irregular use or premature discontinuation of treatment carries the risk of recurrence. If there are no signs of improvement after two weeks, a physician should be consulted.')}</div>
+  <div class="ds-src">SmPC — Lamisil AT 1% Spray (emc, UK) · <a href="https://www.medicines.org.uk/emc/product/6324/smpc" target="_blank" rel="noopener">افتح المصدر</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('يتجنب ملامسة العين. مش للأطفال أقل من 16 سنة.')}</div>`;
+ }
  if(/cream|كريم/.test(all)&&/1\s*%|١\s*%/.test(all)){
   return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">تيربينافين كريم 1% (كبار وأكبر من 12 سنة) — فطريات الجلد</div>
   <div class="ds-dose-big">مرة أو مرتين في اليوم على المكان المصاب — والمدة حسب النوع (شوف تحت)</div>
