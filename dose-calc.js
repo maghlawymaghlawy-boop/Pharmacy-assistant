@@ -5511,6 +5511,27 @@ window.DS_SOLID_ADULT={
     src:'Racecadotril 100 mg hard capsules — SmPC 4.2 (HPRA, IE)',
     url:'https://assets.hpra.ie/products/Human/29267/Licence_PA1714-001-001_16052025163706.pdf'
   },
+  tenoxicam:{
+    mg:[20],
+    rows:[['كبار','قرص واحد 20 مجم مرة واحدة يوميًا — في نفس الوقت كل يوم'],['طريقة الاستخدام','مع كمية كافية من الماء'],['ممنوع زيادة الجرعة','الجرعات الأعلى مش بتدي فايدة أكبر وبترفع خطر الأعراض الجانبية']],
+    quote:'Adults: A single daily dose of 20mg Tenoxicam should be taken at the same time each day. Tenoxicam Tablets are for oral administration with water or other fluid. Higher doses should be avoided as they do not usually achieve significantly greater therapeutic effect but may be associated with a higher risk of adverse effects. Undesirable effects may be minimised by using the lowest effective dose for the shortest duration necessary to control symptoms.',
+    src:'Tenoxicam 20 mg Tablets — SmPC 4.2 (Thai FDA)',
+    url:'https://drug.fda.moph.go.th/media.php?id=810466026549551104&name=SMPC_Tenoxicam_Tablets.pdf'
+  },
+  gemifloxacin:{
+    mg:[320],
+    rows:[['كبار','قرص واحد 320 مجم مرة يوميًا'],['تفاقم التهاب الشعب المزمن','5 أيام'],['التهاب الجيوب الأنفية الحاد','5 أيام'],['الالتهاب الرئوي المكتسب من المجتمع','7 أيام']],
+    quote:'Safgem can be taken with or without food and should be swallowed with a liberal amount of liquid. The recommended dose of Safgem is 320 mg daily, according to the following table: Acute bacterial exacerbations of chronic bronchitis - One 320 mg tablet daily, 5 days. Acute sinusitis - One 320 mg tablet daily, 5 days. Community-acquired pneumonia - One 320 mg tablet daily, 7 days.',
+    src:'Gemifloxacin 320 mg film-coated tablets — SmPC 4.2 (NAFDAC, NG)',
+    url:'https://admin.greenbook.nafdac.gov.ng/uploadImage/smpc_files/2023/08/27/202308278756877c-4459-5301-bdb6-14429da48935.pdf'
+  },
+  cefoperazone:{
+    inj:true, route:'وريد/عضل',
+    rows:[['كبار وأكبر من ١٢ سنة','2–4 جم كل 12 ساعة — وريد أو عضل'],['الجرعة اليومية المعتادة','2–4 جم في اليوم مقسّمة على جرعات متساوية كل 12 ساعة'],['عدوى شديدة','ممكن تزيد الجرعة وتقصّر الفاصل: 12 جم/يوم على 3 جرعات كل 8 ساعات، ولحد 16 جم/يوم'],['أطفال','الجرعة بالوزن (مجم/كجم) — راجع النشرة']],
+    quote:'Adults and adolescents (>12 years): 2-4 g administered every 12 hours through the i.v. or i.m route. In severe infections, the dose may be increased and the dosing interval shortened. Administration of a daily dose of 12 g divided into equal doses every 8 hours and administration of a daily dose of up to 16 g divided equally into 2, 3 or 4 doses. Cefoperazone usual dose for adults is 2-4 grams per day divided into equal doses, administrated at 12 hours intervals.',
+    src:'Medocef (cefoperazone) powder for solution for injection — SmPC 4.2',
+    url:'https://www.rxreasoner.com/monographs/medocef/usage'
+  },
   hydrocortisone:{
     inj:true, route:'وريد/عضل',
     rows:[['الجرعة','100–500 مجم حسب شدة الحالة'],['طريقة الحقن','وريد ببطء على 1–10 دقائق (الطريقة المفضلة في الطوارئ) — أو تسريب وريدى أو عضل'],['التكرار','كل 2 أو 4 أو 6 ساعات حسب الاستجابة']],
