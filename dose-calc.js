@@ -5427,6 +5427,13 @@ window.DS_SOLID_ADULT={
     src:'Arcoxia 90 mg film-coated tablets — SmPC 4.2 (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/10617/smpc'
   },
+  ambroxol:{
+    mg:[30],
+    rows:[['كبار','قرص واحد (30 مجم) 3 مرات يوميًا (كل 8 ساعات) — أقصى 90 مجم في اليوم'],['لو محتاج جرعة أعلى','قرصين (60 مجم) مرتين يوميًا (كل 12 ساعة) — أقصى 120 مجم في اليوم'],['أطفال','المستحضر ده للكبار بس — ممنوع للأطفال']],
+    quote:'Adultos: 1 comprimido (30 mg de ambroxol hidrocloruro), 3 veces al día (cada 8 horas), lo que significa un máximo diario de 90 mg de ambroxol hidrocloruro. El efecto terapéutico puede potenciarse con la administración de 2 comprimidos (60 mg de ambroxol hidrocloruro), 2 veces al día (cada 12 horas), lo que significa un máximo diario de 120 mg de ambroxol hidrocloruro. Niños: Este medicamento está indicado sólo para adultos. Los niños no lo pueden tomar.',
+    src:'Mucosan 30 mg comprimidos — Ficha Técnica 4.2.1 (AEMPS, ES)',
+    url:'https://cima.aemps.es/cima/dochtml/ft/56154/FT_56154.html'
+  },
   bisacodyl:{
     mg:[5],
     rows:[['كبار','قرص واحد إلى قرصين (5–10 مجم) مرة يوميًا قبل النوم'],['أقل من ١٨ سنة','ممنوع'],['طريقة الاستخدام','يُبلع القرص كامل مع كمية كافية من الماء — يبدأ بأقل جرعة']],
