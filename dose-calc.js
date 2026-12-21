@@ -4445,12 +4445,12 @@ function dsIbuRetardHtml(row){try{
 }catch(e){return '';}}
 
 const DS_TOP_SINGLE={
- 'calcipotriol':{st:/(?:^|[^0-9.])0\.005(?![0-9])/, form:/كريم/i, big:'دهان على المنطقة المصابة — مرة أو مرتين يوميًا (أقصى 100 جم في الأسبوع)',
+ 'calcipotriol':{st:/(?:^|[^0-9.])0\.005(?![0-9])/, form:/كريم/i, forms:[{form:/مرهم/i, big:'دهان على المنطقة المصابة — مرة أو مرتين يوميًا (أقصى 100 جم في الأسبوع)', quote:'Adults: The ointment should be applied to the affected area once to twice daily. Twice daily application of the ointment is often preferred initially. Application of the ointment can be reduced to once daily when appropriate. Maximum weekly dose should not exceed 100g.', note:'نفس الجرعة للكريم والمرهم — وفوق 12 سنة أقصى 75 جم/أسبوع و6–12 سنة أقصى 50 جم/أسبوع.', age:'كبار وأطفال من 6 سنين', src:'SmPC — Dovonex 50 microgram/g Ointment (calcipotriol) (HPRA, IE)', url:'https://assets.hpra.ie/products/Human/13986/Licence_PA0046-061-001_25052020131723.pdf'}], big:'دهان على المنطقة المصابة — مرة أو مرتين يوميًا (أقصى 100 جم في الأسبوع)',
    quote:'Adults: The cream should be applied to the affected area once to twice daily. Twice daily application of the cream is often preferred initially. Application of the cream can be reduced to once daily when appropriate. Maximum weekly dose shouldnot exceed 100g.',
    note:'فوق 12 سنة: مرتين يوميًا وأقصى 75 جم/أسبوع · 6–12 سنة: أقصى 50 جم/أسبوع. متستخدمهوش على الوش.',
    age:'كبار وأطفال من 6 سنين',
    src:'SmPC — Dovonex Cream (calcipotriol 50 micrograms/g) (HPRA, IE)', url:'https://assets.hpra.ie/products/Human/13987/Licence_PA0046-061-002_15112019110825.pdf'},
- 'tretinoin':{st:/(?:^|[^0-9.])0\.025(?![0-9])/, form:/كريم/i, big:'طبقة خفيفة على مناطق حب الشباب — مرة أو مرتين يوميًا',
+ 'tretinoin':{st:/(?:^|[^0-9.])0\.025(?![0-9])/, form:/كريم/i, forms:[{form:/كريم/i, st:/(?:^|[^0-9.])0\.05(?![0-9])/, big:'طبقة خفيفة على مناطق حب الشباب — مرة أو مرتين يوميًا', quote:'Adults Acretin 0.05% w/w Cream should be applied once or twice daily to the area of skin where acne lesions occur. Only apply sufficient to cover the affected areas lightly, using a gauze swab, cotton wool or the tips of clean fingers. Avoid over-saturation to the extent that excess medication could run into the eyes, angles of the nose or other areas where treatment is not intended. Patience is needed in this treatment, since the therapeutic effects will not usually be observed until after 6-8 weeks of treatment. The skin should be thoroughly washed before application of Acretin.', note:'اغسل الوش كويس قبل الدهان. التأثير بيبان بعد 6–8 أسابيع. لو حصل احمرار شديد أو تقشير وقّف كام يوم.', age:'كبار', src:'SmPC — Acretin 0.05% w/w Cream (tretinoin) (NAFDAC, NG)', url:'https://admin.greenbook.nafdac.gov.ng/uploadImage/smpc_files/2023/08/22/20230822df544322-8e7f-539f-b1f2-81cb2d740db0.pdf'}], big:'طبقة خفيفة على مناطق حب الشباب — مرة أو مرتين يوميًا',
    quote:'Tretinoin 0.025%should be applied once or twice daily to the area of the skin where acne lesions occur. Before application of Tretinoin 0.025%, areas to be treated should be cleansed thoroughly with water and a mild, non-medicated soap. The treated area should be washed no more than twice a day. After washing, the skin should be dried gently and completely without rubbing it. Areas of the skin being treated should be allowed to dry for at least 20 to 30 minutes before application of Tretinoin 0.025%. Only apply sufficient to cover the affected areas lightly, using a gauze swab, cotton wool or the tips of clean fingers.',
    note:'اغسل المنطقة بصابون لطيف وجففها بلطف وسيبها تجف 20–30 دقيقة قبل الدهان. الوش بيتغسل مرتين في اليوم كحد أقصى.',
    age:'كبار',
@@ -4583,7 +4583,7 @@ function dsTopSingleHtml(row){
     const st=String(row.strength||row.st||'').toLowerCase().replace(/\s+/g,'');
     let C=C0;
     if(Array.isArray(C0.forms)){
-      const v=C0.forms.find(x=>x.form && x.form.test(f));
+      const v=C0.forms.find(x=>x.form && x.form.test(f) && (!x.st || x.st.test(st)));
       if(v){ C=v; }
       else if(C0.form && C0.form.test(f)){ C=C0; }
       else return null;
