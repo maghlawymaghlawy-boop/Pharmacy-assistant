@@ -2060,13 +2060,22 @@ try{
   if(!window.BNF_DOSE['esomeprazole']){
     window.BNF_DOSE['esomeprazole']={
       en:'Esomeprazole',
-      unit:{ adult:{
-        age:'كبار',
-        text:'التهاب المريء الارتجاعي التآكلي: 40 مجم مرة واحدة يوميًا لمدة 4 أسابيع — ولو ما شفيش أو الأعراض مستمرة: 4 أسابيع كمان',
-        quote:'Treatment of erosive reflux esophagitis: 40 mg once daily for 4 weeks. An additional 4 weeks treatment is recommended for patients in whom esophagitis has not healed or who have persistent symptoms.',
-        src:'SmPC — Nexium 40 mg gastro-resistant tablets (esomeprazole, emc UK)',
-        url:'https://www.medicines.org.uk/emc/product/4658/smpc'
-      } }
+      forms:{
+        'كبسولات':[
+          { onlySt:'40mg',
+            age:'كبار',
+            text:'التهاب المريء الارتجاعي التآكلي: 40 مجم (كبسولة واحدة) مرة واحدة يوميًا لمدة 4 أسابيع — ولو ما شفيش أو الأعراض مستمرة: 4 أسابيع كمان',
+            quote:'treatment of erosive reflux esophagitis — 40 mg once daily for 4 weeks. An additional 4 weeks treatment is recommended for patients in whom esophagitis has not healed or who have persistent symptoms.',
+            src:'SmPC — Esomeprazole 40 mg gastro-resistant capsules, hard (emc, UK)',
+            url:'https://www.medicines.org.uk/emc/product/15052/smpc' },
+          { onlySt:'20mg',
+            age:'كبار',
+            text:'الوقاية من انتكاس التهاب المريء بعد الشفاء: 20 مجم (كبسولة واحدة) مرة واحدة يوميًا · علاج أعراض الارتجاع بدون التهاب: 20 مجم مرة واحدة يوميًا',
+            quote:'long-term management of patients with healed esophagitis to prevent relapse — 20 mg once daily. symptomatic treatment of gastroesophageal reflux disease (GERD) — 20 mg once daily in patients without esophagitis.',
+            src:'SmPC — Esomeprazole 40 mg gastro-resistant capsules, hard (emc, UK)',
+            url:'https://www.medicines.org.uk/emc/product/15052/smpc' }
+        ]
+      }
     };
   }
   if(!window.BNF_DOSE['omeprazole']){
@@ -2215,14 +2224,22 @@ try{
   if(!window.BNF_DOSE['ampicillin']){
     window.BNF_DOSE['ampicillin']={
       en:'Ampicillin',
-      onlyForm:'كبسولات',
-      unit:{ adult:{
-        age:'كبار',
-        text:'أذن/أنف/حلق: 250 مجم 4 مرات يوميًا · شعبي: 250 مجم 4 مرات يوميًا (علاج عالي الجرعة: 1 جم 4 مرات) · التهاب رئوي: 500 مجم 4 مرات يوميًا · مسالك بولية: 500 مجم 3 مرات يوميًا',
-        quote:'Usual adult dosage (including elderly patients): Ear, nose and throat infections: 250mg four times a day. Bronchitis: Routine therapy: 250mg four times a day. High-dosage therapy: 1 g four times a day. Pneumonia: 500 mg four times a day. Urinary tract infections: 500 mg three times a day.',
-        src:'SmPC — Ampicillin Capsules (NAFDAC, NG)',
-        url:'https://www.nafdac.gov.ng/wp-content/uploads/Files/SMPC/DEC_21/AMPICIILLIN-CAPSULES.pdf'
-      } }
+      forms:{
+        'كبسولات':{ adult:{
+          age:'كبار',
+          text:'أذن/أنف/حلق: 250 مجم 4 مرات يوميًا · شعبي: 250 مجم 4 مرات يوميًا (علاج عالي الجرعة: 1 جم 4 مرات) · التهاب رئوي: 500 مجم 4 مرات يوميًا · مسالك بولية: 500 مجم 3 مرات يوميًا',
+          quote:'Usual adult dosage (including elderly patients): Ear, nose and throat infections: 250mg four times a day. Bronchitis: Routine therapy: 250mg four times a day. High-dosage therapy: 1 g four times a day. Pneumonia: 500 mg four times a day. Urinary tract infections: 500 mg three times a day.',
+          src:'SmPC — Ampicillin Capsules (NAFDAC, NG)',
+          url:'https://www.nafdac.gov.ng/wp-content/uploads/Files/SMPC/DEC_21/AMPICIILLIN-CAPSULES.pdf'
+        } },
+        'معلق':[ { onlySt:'125mg/5ml',
+          age:'كبار',
+          text:'الجرعة المعتادة 250 مجم كل 6 ساعات · أذن/أنف/حلق: 250 مجم 4 مرات يوميًا · التهاب رئوي: 500 مجم 4 مرات يوميًا · مسالك بولية: 500 مجم 3 مرات يوميًا — تُؤخذ قبل الأكل بنصف إلى ساعة',
+          quote:'Ear, nose and throat infections: 250 mg four times a day Bronchitis: Routine therapy: 250 mg four times daily High dose therapy: 1 g four times daily Pneumonia: 500 mg four times daily Urinary tract infections: 500 mg three times daily',
+          src:'SmPC — Ampicillin Oral Suspension BP 125 mg/5 ml (HPRA, Ireland)',
+          url:'https://assets.hpra.ie/products/Human/16675/LicenseSPC_PA0298-002-001_15032011152035.pdf'
+        } ]
+      }
     };
   }
   if(!window.IV_DOSE['mannitol']){
@@ -6605,7 +6622,18 @@ function dsResultHtmlRaw(row, who){
     if(_ad && DS.mode!=='adult') return dsAgeDoseHtml(row,_ad);
   }catch(e){}
   try{
-    const _bu=(()=>{ const B=window.BNF_DOSE||{}; const raw=String(row.active||'').toLowerCase().trim(); if(B[raw]&&B[raw].unit) return B[raw]; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].unit) return B[k]; } return null; })();
+    const _bu=(()=>{ const B=window.BNF_DOSE||{}; const raw=String(row.active||'').toLowerCase().trim();
+      let e=null;
+      if(B[raw]&&(B[raw].unit||B[raw].forms)) e=B[raw];
+      if(!e){ for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&(B[k].unit||B[k].forms)){ e=B[k]; break; } } }
+      if(!e) return null;
+      if(e.forms){
+        const arr=e.forms[String(row.form||'').trim()]; if(!arr) return null;
+        const list=Array.isArray(arr)?arr:[arr]; const st=String(row.st||row.strength||'');
+        for(const v of list){ if(!v.onlySt || st.indexOf(v.onlySt)>=0) return {en:e.en, unit:{adult:v}, onlySt:v.onlySt}; }
+        return null;
+      }
+      return e; })();
     const _ivHas=(()=>{ try{ if(dsAdultFor(row.active)) return true; }catch(e){} const r=String(row.active||'').toLowerCase().trim(); const bases=[r].concat(dsBaseActives(row.active).map(b=>DS_SYN[b]||b)); for(const V of [window.IV_DOSE||{}, window.FDA_DOSE||{}, window.ADULT_DOSE||{}, window.ADULT_LABELS||{}]){ for(const k of bases){ if(V[k]) return true; } } return false; })();
     const _buSkip = _ivHas && dsIsInjectForm(row);
     const _buStOk = !(_bu && _bu.onlySt) || String(row.st||row.strength||'').indexOf(_bu.onlySt)>=0;
