@@ -5490,6 +5490,31 @@ function dsVialCountLine(row, h){
     return `<div class="ds-ref" style="margin-top:8px;">عدد الوحدات — الفيال ${esc(vialTxt)} (محسوب من الجرعة ÷ تركيز الفيال): ${esc(parts.join(' · '))}.</div>`;
   }catch(e){ return ''; }
 }
+function dsERWord(txt){
+  try{
+    const t=String(txt||'').toLowerCase();
+    if(/(^|[^a-z0-9])(s\.?\s?r|e\.?\s?r|x\.?\s?r|x\.?\s?l|c\.?\s?r|o\.?\s?d|m\.?\s?r)(\b|\.)/i.test(t)) return true;
+    if(/retard|prolonged|extended|slow release|24\s*h|(^|[^a-z])l\.?a\.?([^a-z]|$)|ممتد|طويل المفعول|معدل الإفراج|معدّل الإفراج|بطيء الإفراج/i.test(t)) return true;
+    return false;
+  }catch(e){ return false; }
+}
+function dsERGate(row, html){
+ try{
+  const h=String(html||'');
+  if(!h) return html;
+  if(h.indexOf('تحت المراجعة')>=0) return html;
+  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.ar||'');
+  const rowER=dsERWord(nm);
+  const srcTxt=(h.match(/<div class="ds-src"[^>]*>[\s\S]*?<\/div>/g)||[]).join(' ').replace(/<[^>]+>/g,' ');
+  if(!rowER && dsERWord(srcTxt)) return dsUnderReviewCard(row,'مصدر الكارت ده لإفراج ممتد (CR/SR/XL/prolonged) والصنف شكله عادي — محتاج نشرة بنفس الشكل. راجع النشرة.',null);
+  if(rowER){
+    const txt=h.replace(/<[^>]+>/g,' ');
+    const IR=/ثلاث مرات|أربع مرات|ثلاث جرعات|أربع جرعات|3 مرات|4 مرات|كل 4 ساعات|كل 6 ساعات|كل 8 ساعات|كل ٤ ساعات|كل ٦ ساعات|كل ٨ ساعات|مقسّمة على (3|4|ثلاث|أربع)|مقسمة على (3|4|ثلاث|أربع)|three times|four times|every 6 hours|every 8 hours|every 4 hours|three times daily|four times daily/i;
+    if(IR.test(txt)) return dsUnderReviewCard(row,'الشكل ممتد (SR/ER/XL) والجرعة المنشورة إفراج فوري (أكتر من جرعتين في اليوم) — محتاج نشرة للإفراج الممتد. راجع النشرة.',null);
+  }
+  return html;
+ }catch(e){ return html; }
+}
 function dsResultHtml(row, who){
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
@@ -5522,6 +5547,7 @@ function dsResultHtml(row, who){
     const oldy=/WHO Model Formulary 2008/i.test(String(_h));
     _h += '<div class="ds-ref">جرعة من المصدر — راجع النشرة للتأكد من الشكل.'+(oldy?' مصدر قديم (2008).':'')+'</div>';
   }
+  try{ _h=dsERGate(row,_h); }catch(e){}
   return _h;
 }
 // ===== مستحضر تجميلي/عناية — كل مواد الصنف تجميلية ومفيش مادة دوائية (قرار سعيد 05:44) =====
