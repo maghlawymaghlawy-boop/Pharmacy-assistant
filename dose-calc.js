@@ -9845,6 +9845,9 @@ window.DS_PREG_WARN={
    qs:['tretinoin'],
    q:'Contraindications: Pregnancy (see section 4.6) — Women planning a pregnancy',
    src:'SmPC — Treclin (tretinoin + clindamycin) 4.3 — emc, UK',url:'https://www.medicines.org.uk/emc/product/5371/smpc'},
+ indomethacin:{t:'تحذير حمل — إندوميتاسين (مضاد التهاب غير ستيرويدي): في أول وتاني تلت مايتاخدش إلا لو ضروري جدًا، وفي التالت فيه خطر على قلب ورئة الجنين (غلق القناة الشريانية قبل موعدها) وكلى الجنين. راجع الطبيب قبل أي استخدام.',
+   q:'During the first and second trimester of pregnancy, indometacin should not be given unless clearly necessary. During the third trimester of pregnancy, all prostaglandin synthesis inhibitors may expose the foetus to: cardiopulmonary toxicity (with premature closure of the ductus arteriosus and pulmonary hypertension); renal dysfunction, which may progress to renal failure with oligo-hydroamniosis',
+   src:'SmPC — Indometacin 100 mg suppositories, section 4.6 (emc, UK)',url:'https://www.medicines.org.uk/emc/product/2946/smpc'},
  phenobarb:{t:'تحذير حمل — فينوباربيتون: يُتجنّب في الحمل (خصوصًا أول وتالت تلت) إلا لو الطبيب شايف إنه ضروري. بيعدي المشيمة وفيه خطر تشوهات أعلى، وممكن يحصل نزيف للطفل بعد الولادة (بيتوقى بفيتامين K للأم قبل الولادة). ممنوع توقف الدواء من نفسك.',
    q:'The use of phenobarbital in pregnancy, especially the first and third trimesters should be avoided unless it is considered to be essential. Phenobarbital can cross the placental barrier and there is an increased risk of teratogenicity. Neonatal bleeding may occur and prophylactic treatment with vitamin K1 for the mother before delivery (as well as for the neonate) is recommended.',
    src:'SmPC — Phenobarbital Tablets BP 30 mg, section 4.6 (UK/MHRA)',url:'https://assets.publishing.service.gov.uk/media/669fbc9049b9c0597fdb02eb/Phenobarbital_Tablets_BP_30mg_Clonmel_SmPC.pdf'},
@@ -9884,6 +9887,7 @@ window.dsPregKey=function(row){
   if(/doxycyclin/.test(a)) return 'doxycycline';
   if(/tetracyclin|minocyclin|lymecyclin|oxytetracyclin/.test(a)) return 'tetracycline';
   if(/phenobarb|primidon/.test(a)) return 'phenobarb';
+  if(/indomethacin|indometacin/.test(a)) return 'indomethacin';
   if(/carbamazepin|phenytoin|fosphenytoin|topiramat/.test(a)) return 'aed2';
   return '';
  }catch(e){ return ''; }
