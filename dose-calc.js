@@ -6918,6 +6918,16 @@ window.DS_TOPRET={
   quote:'Zorac gel is available in two concentrations. To initiate a treatment with Zorac, it is advisable to start with Zorac 0.05% in order to evaluate the skin response and tolerance before progressing to Zorac 0.1% if necessary.\n\nA thin film of the gel should be applied once daily in the evening; care should be taken to apply it only to areas of affected skin, avoiding application to healthy skin or in skin folds. Treatment is limited to 10% body surface area (approximately equivalent to the total skin area of one arm).',
   src:'SmPC 4.2 — Zorac gel 0.1% (tazarotene) · HPRA',
   url:'https://assets.hpra.ie/products/Human/15488/LicenseSPC_PA0148-061-002_15072008022801.pdf'},
+ erytret:{big:'دهن على المكان المصاب مرة واحدة يوميًا، والأفضل قبل النوم',
+  hint:'جل للاستخدام الموضعي بس · النتيجة بتبان بعد 2–3 أسابيع، والتحسن الكامل عادة بعد 8–10 أسابيع · بعد ما الحبوب تتحسن ممكن تقلل عدد المرات',
+  quote:'STIEVAMYCIN® topical gels should be applied to the affected area once a day, preferably before bedtime.',
+  src:'Product Monograph — STIEVAMYCIN Gel (erythromycin + tretinoin) · Health Canada',
+  url:'https://pdf.hres.ca/dpd_pm/00026094.PDF'},
+ triluma:{big:'دهن طبقة رقيقة على مكان الكلف مرة واحدة يوميًا، قبل النوم بنص ساعة على الأقل',
+  hint:'اغسل الوش والرقبة بلطف وجففهم قبل الدهان · غطي البقع المصابة وحواليها نص بوصة من الجلد السليم · ادعك بخفة وبانتظام · استخدم واقي شمس SPF 30 في النهار ولبس واقي وابعد عن الشمس · توقف لما الحالة تتضبط',
+  quote:'Apply a thin film of TRI-LUMA Cream to the effected area once daily, at least 30 minutes before bedtime. Gently wash the face and neck with a mild cleanser. Rinse and pat the skin dry.',
+  src:'Prescribing Information — TRI-LUMA Cream (fluocinolone acetonide + hydroquinone + tretinoin) · FDA',
+  url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a35fa709-5eb5-4429-b38f-f1e0019bf0ee'},
  treg:{big:'دهن طبقة رقيقة مرة واحدة يوميًا قبل النوم على أماكن الحبوب',
   hint:'ابعد عن العين والفم وثنيات الأنف والأغشية المخاطية · مش للفم ولا للعين ولا للاستخدام المهبلي · واقي شمس SPF 15 على الأقل ولبس واقي · ماتستخدمهوش على جلد فيه إكزيما أو حروق شمس · ابتعد عن المستحضرات اللي فيها بنزويل بيروكسيد أو كحول أو مقشرات',
   quote:'Apply a thin layer of Tretinoin Gel once daily, before bedtime, to skin where lesions occur.',
@@ -6948,6 +6958,9 @@ function dsTopRetHtml(row){try{
  const form=String(row&&row.form||'');
  const nm=(String(row&&row.en||'')+' '+form).toLowerCase();
  if(!/كريم|جل|مرهم|لوشن|محلول|سائل/.test(form) && !/cream|gel|lotion|solution|oint/.test(nm)) return '';
+ const _p0=act.split('+').map(x=>x.trim()).filter(Boolean);
+ const _h0=(k)=>_p0.some(x=>x===k);
+ if(_h0('fluocinolone') && _h0('hydroquinone') && _h0('tretinoin')) return (function(C){return `<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">${esc(C.big)}</div><div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div><div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-src">طريقة الاستخدام منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;})(window.DS_TOPRET.triluma);
  if(!/جل|gel/.test(form+' '+nm)) return '';
  const parts=act.split('+').map(x=>x.trim()).filter(Boolean);
  const has=(k)=>parts.some(x=>x===k);
@@ -6955,6 +6968,7 @@ function dsTopRetHtml(row){try{
  if(has('clindamycin') && has('tretinoin')) C=window.DS_TOPRET.treclin;
  else if(parts.length===1 && /tretinoin/.test(act)){ const stt=String((row&&(row.strength||row.st))||''); if(/0[.,]05\s*%/.test(stt)) C=window.DS_TOPRET.treg; else return ''; }
  else if(has('erythromycin') && has('isotretinoin')) C=window.DS_TOPRET.isxcombo;
+ else if(has('erythromycin') && has('tretinoin')) C=window.DS_TOPRET.erytret;
  else if(has('adapalene') && /benzoyl/.test(act)) C=window.DS_TOPRET.epi;
  else if(parts.length===1 && /adapalene/.test(act)){ const stx=String((row&&(row.strength||row.st))||''); if(/0[.,]3\s*%/.test(stx)) return ''; C=window.DS_TOPRET.ada; }
  else if(parts.length===1 && /isotretinoin/.test(act)) C=window.DS_TOPRET.isx;
