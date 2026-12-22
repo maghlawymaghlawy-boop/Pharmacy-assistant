@@ -6913,6 +6913,11 @@ window.DS_TOPRET={
   quote:'A thin film of the gel should be applied once daily in the evening; care should be taken to apply it only to areas of affected skin, avoiding application to healthy skin or in skin folds. Treatment is limited to 10% body surface area (approximately equivalent to the total skin area of one arm).',
   src:'SmPC 4.2 — Zorac 0.05% gel (tazarotene) · HPRA',
   url:'https://assets.hpra.ie/products/Human/15487/LicenseSPC_PA0148-061-001_15072008022813.pdf'},
+ taz01:{big:'دهن طبقة رقيقة مرة واحدة يوميًا في المساء — وابدأ بـ0.05% الأول لو الطبيب ماوصفش 0.1% من الأول',
+  hint:'النشرة بتقول الأفضل تبدأ بـ0.05% لتقييم استجابة الجلد والتحمل، وبعدين 0.1% لو احتجت · على الأماكن المصابة بس، وابعد عن الجلد السليم وثنيات الجلد · العلاج محدود بـ10% من مساحة الجسم (حوالي مساحة دراع واحد)',
+  quote:'Zorac gel is available in two concentrations. To initiate a treatment with Zorac, it is advisable to start with Zorac 0.05% in order to evaluate the skin response and tolerance before progressing to Zorac 0.1% if necessary.\n\nA thin film of the gel should be applied once daily in the evening; care should be taken to apply it only to areas of affected skin, avoiding application to healthy skin or in skin folds. Treatment is limited to 10% body surface area (approximately equivalent to the total skin area of one arm).',
+  src:'SmPC 4.2 — Zorac gel 0.1% (tazarotene) · HPRA',
+  url:'https://assets.hpra.ie/products/Human/15488/LicenseSPC_PA0148-061-002_15072008022801.pdf'},
  epi:{big:'دهن طبقة رقيقة مرة واحدة يوميًا في المساء على بشرة نضيفة وجافة',
   hint:'على كل المنطقة المصابة بالحبوب بالطرف · ابعد عن العين والشفايف · لو حصل تهيّج: مرطّب أو قلّل التكرار (يوم بعد يوم) أو وقّف مؤقتًا · التحسن المبكر عادة من أسبوع لأربعة',
   quote:'Epiduo should be applied to the entire acne affected areas once a day in the evening on a clean and dry skin. A thin film of gel should be applied, with the fingertips, avoiding the eyes and lips (see section 4.4).',
@@ -6941,7 +6946,7 @@ function dsTopRetHtml(row){try{
  else if(has('adapalene') && /benzoyl/.test(act)) C=window.DS_TOPRET.epi;
  else if(parts.length===1 && /adapalene/.test(act)){ const stx=String((row&&(row.strength||row.st))||''); if(/0[.,]3\s*%/.test(stx)) return ''; C=window.DS_TOPRET.ada; }
  else if(parts.length===1 && /isotretinoin/.test(act)) C=window.DS_TOPRET.isx;
- else if(parts.length===1 && /tazarotene/.test(act)) C=window.DS_TOPRET.taz;
+ else if(parts.length===1 && /tazarotene/.test(act)){ const stz=String((row&&(row.strength||row.st))||''); C=/0[.,]1\s*%/.test(stz) ? window.DS_TOPRET.taz01 : window.DS_TOPRET.taz; }
  if(!C) return '';
  return `<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">${esc(C.big)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div>
