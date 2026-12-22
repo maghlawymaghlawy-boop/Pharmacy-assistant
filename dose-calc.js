@@ -5514,6 +5514,10 @@ function dsERGate(row, html){
     const srcER=dsERWord(srcTxt);
     const TWICE=/مرتين يوميًا|مرتين يوميا|كل 12 ساعة|كل ١٢ ساعة|q\.?12\.?h|every 12 hours|every 12 h|12 hourly|b\.?i\.?d\b|twice daily|twice a day|two times daily|2 مرات|مرتين/i;
     if(!srcER && TWICE.test(txt)) return dsUnderReviewCard(row,'الشكل ممتد (SR/ER/XL) والجرعة المنشورة على مصدر إفراج فوري (مرتين في اليوم أو كل ١٢ ساعة) — محتاج نشرة إفراج ممتد مطابقة للشكل. راجع النشرة.',null);
+    if(h.indexOf('ds-src')>=0 && !/ممتد|الإفراج|الافراج|\bXR\b|\bCR\b|\bSR\b|prolonged|extended|retard/i.test(txt)){
+      const note=TWICE.test(txt)? 'الشكل ممتد — الجرعة مرتين في اليوم.' : 'الشكل ممتد (XR/CR) — الجرعة اليومية الكلية.';
+      return html+'<div class="ds-ref">'+esc(note)+'</div>';
+    }
   }
   return html;
  }catch(e){ return html; }
