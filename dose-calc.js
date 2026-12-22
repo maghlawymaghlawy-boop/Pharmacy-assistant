@@ -6921,7 +6921,7 @@ window.DS_TOPRET={
  treg:{big:'دهن طبقة رقيقة مرة واحدة يوميًا قبل النوم على أماكن الحبوب',
   hint:'ابعد عن العين والفم وثنيات الأنف والأغشية المخاطية · مش للفم ولا للعين ولا للاستخدام المهبلي · واقي شمس SPF 15 على الأقل ولبس واقي · ماتستخدمهوش على جلد فيه إكزيما أو حروق شمس · ابتعد عن المستحضرات اللي فيها بنزويل بيروكسيد أو كحول أو مقشرات',
   quote:'Apply a thin layer of Tretinoin Gel once daily, before bedtime, to skin where lesions occur. Keep away from eyes, mouth, nasal creases, and mucous membranes. Tretinoin Gel is not for oral, ophthalmic, or intravaginal use.',
-  src:'Prescribing Information 2 — Tretinoin Gel 0.05% (FDA, Atralin) · DailyMed',
+  src:'Prescribing Information — Tretinoin Gel 0.05% (FDA, Atralin) · DailyMed',
   url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=febda58b-c9ee-4b95-bee7-dca5f2645f98'},
  treclin:{big:'دهن كمية بحجم حبة البسلة على الوش كله مرة واحدة يوميًا وقت النوم',
   hint:'اغسل الوش بصابون لطيف وجففه الأول · حط نقط على الذقن والخدود والأنف والجبهة وافرك بلطف على الوش كله · ميفضلش أكتر من 12 أسبوع متواصل من غير تقييم · لو نسيت جرعة استنى اللي بعدها وماتضاعفهاش · مش مخصص لأقل من 12 سنة',
