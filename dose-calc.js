@@ -9890,16 +9890,19 @@ window.dsPregKey=function(row){
   let h=_p(row,who);
   try{
    const t=String(h||'');
-   if(!t||t.indexOf('ds-preg')>=0) return h;
+   if(t.indexOf('ds-preg')>=0) return h;
    const plain=t.replace(/<[^>]+>/g,' ');
    if(plain.indexOf('مش مستحضر دوائي')>=0||plain.indexOf('مفيش مادة فعالة')>=0) return h;
-   if(t.indexOf('ds-src')<0) return h;   // كارت بلا مصدر أصلاً — السطر مايتحطش عشان مايقلبش تصنيفه
    const k=window.dsPregKey(row); if(!k) return h;
    const W=window.DS_PREG_WARN[k]; if(!W) return h;
+   const hasSrc=t.indexOf('ds-src')>=0;
+   const review=t.indexOf('تحت المراجعة')>=0;
+   const showQ=hasSrc && W.q && (!W.qs || W.qs.some(q=>String(row&&row.active||'').toLowerCase().indexOf(q)>=0));
+   const srcCls=hasSrc?'ds-src':'ds-preg-src';
    const banner=`<div class="ds-preg" style="margin:0 0 8px;padding:8px 10px;border:1px solid #f0c36d;background:#fff8e6;border-radius:10px;">
      <div style="font-size:12.5px;font-weight:800;color:#8a5a00;line-height:1.6;">⚠ ${esc(W.t)}</div>
-     ${(W.q && (!W.qs || W.qs.some(q=>String(row&&row.active||'').toLowerCase().indexOf(q)>=0)))?`<div class="ds-quote" style="margin-top:6px;font-size:11px;">${esc(W.q)}</div>`:''}
-     <div class="ds-src" style="margin-top:4px;">${esc(W.src)} · <a href="${esc(W.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+     ${showQ?`<div class="ds-quote" style="margin-top:6px;font-size:11px;">${esc(W.q)}</div>`:''}
+     <div class="${srcCls}" style="margin-top:4px;">${esc(W.src)} · <a href="${esc(W.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
    </div>`;
    return banner+t;
   }catch(e){ return h; }
