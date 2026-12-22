@@ -6672,6 +6672,15 @@ function dsValproSyr50Html(){
   <div class="ds-hint" style="margin-top:4px;">جدول 1 في النشرة: «Initial Doses by Weight (based on 15 mg/kg/day)» — الوزن والجرعة بالمجم وعدد الملاعق منقولين منه، والمليلتر محسوب على التركيز.</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من Product Monograph 4.2 — DEPAKENE oral solution (Health Canada) · <a href="https://www.viatris.ca/-/media/project/common/viatrisca/pdf/brand-and-speciality/depakene-pm-en.pdf" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }
+function dsDivalErHtml(row){
+ const st=String((row&&(row.strength||row.st))||'');
+ const is250=/^250/.test(st.replace(/\s+/g,''));
+ const tabs='القرص 250 مجم أو 500 مجم (كل قرص = نفس قوة حمض الفالبرويك بالظبط)';
+ return `<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">10 – 15 مجم/كجم/يوم كبداية — مرة واحدة في اليوم</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('ملخص عربي: البداية 10–15 مجم/كجم/يوم، والزيادة 5–10 مجم/كجم كل أسبوع لحد الاستجابة · أقصى جرعة 60 مجم/كجم/يوم · القرص بيتاخد مرة واحدة في اليوم ويتسرع كامل — ممنوع يكسره أو يمضغه · '+tabs+' · في حالة الهوس البداية 25 مجم/كجم/يوم · الصداع النصفي: 500 مجم يوميًا أول أسبوع وبعدين 1000 مجم · التحويل من الأقراص العادية بيزيد 8–20%')}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc('Depakote ER (divalproex sodium) extended-release tablets are administered orally, and must be swallowed whole. Patients should initiate therapy at 10 to 15 mg/kg/day. The dosage should be increased by 5 to 10 mg/kg/week to achieve optimal clinical response. Ordinarily, optimal clinical response is achieved at daily doses below 60 mg/kg/day.')}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من Prescribing Information — DEPAKOTE ER (divalproex sodium) extended-release tablets, section 2.2 Epilepsy (FDA/DailyMed) · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0dc024ce-efc8-4690-7cb5-639c728fccac" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}
 function dsValproSyr5764Html(){
  const w=dsWeight();
  const perMl=57.64;
@@ -6721,6 +6730,7 @@ function dsValproHtml(row){try{
  let C=null, liquid=false, conc=0;
  const nmAll=(st+' '+String(row&&row.en||'').toLowerCase());
  const isSR=/\b(s\.?r\b|sr\b|chrono|cr\b|prolonged|extended|xr\b)/.test(nmAll);
+ if(/divalproex/.test(a) && /e\.?\s?r\.?|extended|prolonged|xr/.test(nmAll) && /^(250|500)mg/.test(st)) return dsDivalErHtml(row);
  if(form==='أقراص' && isSR && /^500mg/.test(st)) C=window.DS_VALPRO_SR;
  else if(form==='أقراص' && /^200mg/.test(st)) C=window.DS_VALPRO;
  else if(form==='أقراص' && /^500mg/.test(st)) return '<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">تحت المراجعة</div><div class="ds-hint" style="margin-top:6px;">لسه مش متحققين من جرعة أقراص 500 مجم العادية (مش prolonged-release) — النشرة اللي عندنا للأقراص 200 مجم والـ prolonged-release 500 مجم، ومش بننقل جرعة من شكل مختلف.</div>';
