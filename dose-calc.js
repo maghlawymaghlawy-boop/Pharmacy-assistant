@@ -6672,6 +6672,13 @@ function dsValproSyr50Html(){
   <div class="ds-hint" style="margin-top:4px;">جدول 1 في النشرة: «Initial Doses by Weight (based on 15 mg/kg/day)» — الوزن والجرعة بالمجم وعدد الملاعق منقولين منه، والمليلتر محسوب على التركيز.</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من Product Monograph 4.2 — DEPAKENE oral solution (Health Canada) · <a href="https://www.viatris.ca/-/media/project/common/viatrisca/pdf/brand-and-speciality/depakene-pm-en.pdf" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }
+function dsValproIvHtml(row){
+ const st=String((row&&(row.strength||row.st))||'');
+ return `<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">وريدي: 400 – 800 مجم (لحد 10 مجم/كجم) حقن بطيء 3–5 دقايق، وبعدها تسريب لحد 2500 مجم/يوم</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('ملخص عربي: المسار وريدي فقط · الكبار: حقن وريدي بطيء 3–5 دقايق بجرعة 400–800 مجم حسب الوزن (لحد 10 مجم/كجم)، وبعدها تسريب مستمر أو متكرر بحد أقصى 2500 مجم في اليوم · الأطفال: 20–30 مجم/كجم/يوم وتوصل 40 مجم/كجم/يوم بشرط متابعة مستوى الدواء في الدم · الجرعة بالكتلة مش بحجم الفيال — النشرة فيال 400 مجم وده '+esc(st||'500 مجم/5 مل')+'، فالحساب على تركيز الصنف · يرجع للفم بأسرع ما يمكن')}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc('Other patients may be given a slow intravenous injection over 3 – 5 minutes, usually 400 – 800 mg depending on body weight (up to 10 mg/kg) followed by continuous or repeated infusion up to a maximum of 2500 mg/day. Epilim Injection should be replaced by oral Epilim therapy as soon as practicable.')}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من SmPC — Epilim 400 mg powder and solvent for solution for injection/infusion, section 4.2 (emc, UK) · <a href="https://www.medicines.org.uk/emc/product/1445/smpc" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}
 function dsDivalErHtml(row){
  const st=String((row&&(row.strength||row.st))||'');
  const is250=/^250/.test(st.replace(/\s+/g,''));
@@ -6731,6 +6738,7 @@ function dsValproHtml(row){try{
  const nmAll=(st+' '+String(row&&row.en||'').toLowerCase());
  const isSR=/\b(s\.?r\b|sr\b|chrono|cr\b|prolonged|extended|xr\b)/.test(nmAll);
  if(/divalproex/.test(a) && /e\.?\s?r\.?|extended|prolonged|xr/.test(nmAll) && /^(250|500)mg/.test(st)) return dsDivalErHtml(row);
+ if(/فيال|أمبول|امبول|vial|amp/i.test(form+' '+String(row&&row.en||'')) && /وريد|i\.v|infusion|injection/i.test(String(row&&row.en||'')+form)) return dsValproIvHtml(row);
  if(form==='أقراص' && isSR && /^500mg/.test(st)) C=window.DS_VALPRO_SR;
  else if(form==='أقراص' && /^200mg/.test(st)) C=window.DS_VALPRO;
  else if(form==='أقراص' && /^500mg/.test(st)) return '<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">تحت المراجعة</div><div class="ds-hint" style="margin-top:6px;">لسه مش متحققين من جرعة أقراص 500 مجم العادية (مش prolonged-release) — النشرة اللي عندنا للأقراص 200 مجم والـ prolonged-release 500 مجم، ومش بننقل جرعة من شكل مختلف.</div>';
