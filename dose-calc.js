@@ -6650,7 +6650,7 @@ window.DS_VALPRO_SOL={
   quote:'Adults — Dosage should start at 600 mg daily increasing by 200 mg at three-day intervals until control is achieved. This is generally within the dosage range 1000-2000 mg per day, i.e. 20-30 mg/kg/day body weight. Where adequate control is not achieved within this range the dose may be further increased to 2500 mg per day.'},
  child:{text:'أطفال فوق 20 كجم: ابدأ 400 مجم/يوم بغض النظر عن الوزن وزوّد بالتدريج — عادة 20–30 مجم/كجم يوميًا، وممكن توصل 35 مجم/كجم.',
   quote:'Children over 20 kg: Initial dosage should be 400 mg/day (irrespective of weight) with spaced increases until control is achieved; this is usually within the range 20-30 mg/kg body weight per day. Where adequate control is not achieved within this range the dose may be increased to 35 mg/kg body weight per day.'},
- src:'SmPC 4.2 — Sodium Valproate 200 mg/5 ml Oral Solution (emc, UK)',
+ src:'SmPC 4.2 — Sodium Valproate Oral Solution (emc, UK)',
  url:'https://www.medicines.org.uk/emc/product/14023/smpc'};
 function dsValproHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ');
@@ -6661,7 +6661,7 @@ function dsValproHtml(row){try{
  let C=null, liquid=false, conc=0;
  if(form==='أقراص' && /^200mg/.test(st)) C=window.DS_VALPRO;
  else if(/كبسول|كپسول/.test(form)) C=window.DS_VALPRO_CAPS;
- else if(/شراب|محلول/.test(form)){
+ else if(/شراب|محلول/.test(form) || (/نقط/.test(form) && !/عين|أذن|اذن|أنف|انف|eye|ear|nasal/i.test(String(row&&row.en||'')+form))){
    C=window.DS_VALPRO_SOL; liquid=true;
    const nm=st+' '+String(row&&row.en||'').toLowerCase();
    let m=nm.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)\s*\/\s*(\d+(?:\.\d+)?)\s*(?:ml|مل)/i);
