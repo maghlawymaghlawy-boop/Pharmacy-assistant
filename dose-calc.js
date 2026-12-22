@@ -9325,3 +9325,103 @@ function dsMannitolIvHtml(row){try{
     return h;
   };
 })();
+
+
+// ===== تحذيرات الحمل الإلزامية — سطر تحذير على كارت أي مادة ليها تحذير تنظيمي =====
+window.DS_PREG_WARN={
+ lvl1:{t:'ممنوع في الحمل — برنامج وقاية إلزامي: لازم اختبار حمل ووسيلة منع معتمدة قبل وأثناء العلاج.',src:'MHRA',url:'https://www.gov.uk/guidance/valproate-reproductive-risks'},
+ valproate:{t:'تحذير حمل: فالبروات ممنوع في البنات والنساء القادرات على الإنجاب إلا بشروط برنامج الوقاية من الحمل (اختبار حمل ووسيلة منع معتمدة). خطر التشوهات الخلقية حوالي 1 من كل 9، واضطرابات النمو العصبي في 3–4 من كل 10. راجع/راجعي الطبيب المختص فورًا — متوقفيش الدواء من نفسك.',
+   q:'Valproate must not be prescribed to any woman or girl able to have children unless the conditions of the Pregnancy Prevention Programme (PPP) are followed.',
+   src:'MHRA — Valproate: reproductive risks (gov.uk)',url:'https://www.gov.uk/guidance/valproate-reproductive-risks'},
+ arb:{t:'أوقف فورًا عند اكتشاف الحمل — خطر على كلى الجنين. ولو فيه خطة حمل، لازم التحويل لدواء تاني آمن في الحمل قبل الحمل.',
+   q:'On diagnosis of pregnancy, treatment with an ACE inhibitor or angiotensin II receptor antagonist should be stopped as soon as possible, and, if appropriate, alternative treatment should be started',
+   src:'MHRA — ACE inhibitors and ARBs: not for use in pregnancy',url:'https://www.gov.uk/drug-safety-update/ace-inhibitors-and-angiotensin-ii-receptor-antagonists-not-for-use-in-pregnancy'},
+ ace:{t:'أوقف فورًا عند اكتشاف الحمل — خطر على كلى الجنين. ولو فيه خطة حمل، لازم التحويل لدواء تاني آمن في الحمل قبل الحمل.',
+   q:'On diagnosis of pregnancy, treatment with an ACE inhibitor or angiotensin II receptor antagonist should be stopped as soon as possible, and, if appropriate, alternative treatment should be started',
+   src:'MHRA — ACE inhibitors and ARBs: not for use in pregnancy',url:'https://www.gov.uk/drug-safety-update/ace-inhibitors-and-angiotensin-ii-receptor-antagonists-not-for-use-in-pregnancy'},
+ statin:{t:'يُوقف عند اكتشاف الحمل — راجع الطبيب. (الستاتينات مش ممنوعة في الحمل، لكن بتتوقف عند اكتشافه.)',
+   q:'We are asking for removal of the contraindication for use of statins in pregnancy.',
+   src:'FDA — statins: removal of the strongest warning against use in pregnancy (2021)',url:'https://www.fda.gov/drugs/drug-safety-and-availability/fda-requests-removal-strongest-warning-against-using-cholesterol-lowering-statins-during-pregnancy'},
+ thalidomide:{t:'ممنوع في الحمل — برنامج وقاية إلزامي (اختبار حمل ووسيلة منع معتمدة). مادة شديدة التشوه للجنين.',
+   q:'THALOMID is contraindicated in females who are pregnant. THALOMID is a powerful human teratogen, inducing a high frequency of severe and life-threatening birth defects, even after a single dose',
+   src:'DailyMed/FDA — THALOMID (thalidomide) label 4.1',url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2eda833b-1357-4ed4-a093-194524fcb061'},
+ lenalidomide:{t:'ممنوع في الحمل — برنامج وقاية إلزامي (اختبار حمل ووسيلة منع معتمدة). مادة شديدة التشوه للجنين.',
+   q:'Lenalidomide capsules can cause fetal harm when administered to a pregnant female… lenalidomide is contraindicated in females who are pregnant',
+   src:'DailyMed/FDA — lenalidomide label 4.1',url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dffe719b-4f61-47e2-b71c-673322d487f5'},
+ mycophenolate:{t:'ممنوع في الحمل — برنامج وقاية إلزامي (اختبار حمل ووسيلة منع معتمدة) للرجال والنساء.',
+   src:'MHRA — mycophenolate: new pregnancy prevention advice',url:'https://www.gov.uk/drug-safety-update/mycophenolate-mofetil-mycophenolic-acid-new-pregnancy-prevention-advice-for-women-and-men'},
+ ribavirin:{t:'ممنوع في الحمل — برنامج وقاية إلزامي (اختبار حمل ووسيلة منع معتمدة). مادة شديدة التشوه للجنين.',
+   q:'Significant teratogenic and embryocidal effects have been demonstrated in all animal species exposed to ribavirin',
+   src:'DailyMed/FDA — ribavirin label (boxed warning)',url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35f99f76-f2ef-4a81-91ff-285419664be3'},
+ misoprostol:{t:'ممنوع في الحمل — بيعمل انقباضات في الرحم. مينفعش للست الحامل إلا في بروتوكول طبي متخصص.',
+   src:'MHRA/SmPC — misoprostol (section 4.3)',url:'https://www.medicines.org.uk/emc/search?q=misoprostol'},
+ warfarin:{t:'يُتجنّب في الحمل — بيسبب تشوهات معروفة (warfarin embryopathy) ونزيف للجنين. لازم خطة بديلة قبل الحمل — راجع الطبيب.',
+   q:'Warfarin sodium exposure during pregnancy causes a recognized pattern of major congenital malformations (warfarin embryopathy and fetotoxicity), fatal fetal hemorrhage, and an increased risk of spontaneous abortion and fetal mortality',
+   src:'DailyMed/FDA — warfarin label 5',url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=694e258d-86bd-440c-870b-a7d27fb1c467'},
+ danazol:{t:'ممنوع في الحمل — مادة أندروجينية بتشوّه الأعضاء التناسلية للجنين. لازم وسيلة منع غير هرمونية أثناء العلاج.',
+   q:'Use of danazol in pregnancy is contraindicated… a non-hormonal method of contraception should be used during therapy',
+   src:'DailyMed/FDA — danazol label',url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=55ad6325-16f6-4f0c-a1dc-734847052d0b'},
+ ulipristal:{t:'ممنوع في الحمل — الدوا ده لمنع الحمل الطارئ، مش لإنهاء حمل قائم.',
+   q:'Known or suspected pregnancy',
+   src:'DailyMed/FDA — ulipristal (ella) label 4',url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5f09468-7ac8-40ba-a85b-758a32f586c3'},
+ tetracycline:{t:'يُتجنّب في الحمل — بيلوّن أسنان الجنين وبيأثر على نمو العظام. راجع الطبيب.',
+   src:'SmPC — tetracyclines (section 4.6)',url:'https://www.medicines.org.uk/emc/search?q=doxycycline'},
+ retinoid_top:{t:'يُتجنّب في الحمل — ريتينويد موضعي. راجع الطبيب قبل الاستخدام في الحمل.',
+   src:'SmPC — topical retinoids (section 4.6)',url:'https://www.medicines.org.uk/emc/search?q=tretinoin'},
+ aed2:{t:'يُتجنّب في الحمل لو فيه بديل — ممنوع توقف الدواء من نفسك، لازم تتكلم مع طبيبك الأول. خطر تشوهات الجنين.',
+   q:'Do not stop taking antiepileptic drugs without discussing it with your doctor',
+   src:'MHRA — antiepileptic drugs in pregnancy',url:'https://www.gov.uk/drug-safety-update/antiepileptic-drugs-in-pregnancy-updated-advice-following-comprehensive-safety-review'},
+ ari5:{t:'يُتجنّب في الحمل — ممنوع للستات الحامل أو اللي ممكن تحمل، والست الحامل ماتلمسش الأقراص المكسورة.',
+   q:'Females who are or may potentially be pregnant… Females should not handle crushed or broken finasteride tablets when they are pregnant',
+   src:'DailyMed/FDA — finasteride label 4',url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=61e6cbb8-ddd2-4e07-b182-6348f216858b'},
+ lithium:{t:'يُتجنّب في الحمل — خطر تشوهات القلب. لازم متابعة مستوى الليثيوم مع الطبيب.',
+   src:'SmPC — lithium (section 4.6)',url:'https://www.medicines.org.uk/emc/search?q=lithium'},
+ isotretinoin:{t:'ممنوع في الحمل — برنامج وقاية إلزامي (اختبار حمل ووسيلة منع معتمدة). مادة شديدة التشوه للجنين.',
+   src:'SmPC — isotretinoin (section 4.3/4.6)',url:'https://www.medicines.org.uk/emc/product/10555/smpc'}
+};
+window.dsPregKey=function(row){
+ try{
+  const a=String(row&&row.active||'').toLowerCase().replace(/sulph/g,'sulf');
+  const f=String(row&&row.form||'')+' '+String(row&&row.en||'');
+  const topical=/كريم|مرهم|جل|دهان|لوشن|موضعي|قطرة|cream|ointment|gel|lotion|topical/i.test(f);
+  if(/valproat|valproic/.test(a)) return 'valproate';
+  if(/thalidomide|lenalidomide|pomalidomide/.test(a)) return /lenalidomide|pomalidomide/.test(a)?'lenalidomide':'thalidomide';
+  if(/mycophenolat/.test(a)) return 'mycophenolate';
+  if(/ribavirin/.test(a)) return 'ribavirin';
+  if(/misoprostol/.test(a)) return 'misoprostol';
+  if(/warfarin/.test(a)) return 'warfarin';
+  if(/danazol/.test(a)) return 'danazol';
+  if(/ulipristal/.test(a)) return 'ulipristal';
+  if(/isotretinoin|acitretin|etretinat/.test(a)) return topical?'retinoid_top':'isotretinoin';
+  if(/tretinoin|adapalen|tazaroten|retinaldehyde/.test(a)) return 'retinoid_top';
+  if(/finasterid|dutasterid/.test(a)) return 'ari5';
+  if(/lithium/.test(a)) return 'lithium';
+  if(/sartan/.test(a)) return 'arb';
+  if(/\b[a-z]{3,}pril\b/.test(a)) return 'ace';
+  if(/statin/.test(a)&&!/nystatin/.test(a)) return 'statin';
+  if(/tetracyclin|doxycyclin|minocyclin|lymecyclin|oxytetracyclin/.test(a)) return 'tetracycline';
+  if(/carbamazepin|phenytoin|fosphenytoin|topiramat|phenobarb|primidon/.test(a)) return 'aed2';
+  return '';
+ }catch(e){ return ''; }
+};
+(function(){
+ const _p=dsResultHtml;
+ dsResultHtml=function(row,who){
+  let h=_p(row,who);
+  try{
+   const t=String(h||'');
+   if(!t||t.indexOf('ds-preg')>=0) return h;
+   const plain=t.replace(/<[^>]+>/g,' ');
+   if(plain.indexOf('مش مستحضر دوائي')>=0||plain.indexOf('مفيش مادة فعالة')>=0) return h;
+   if(t.indexOf('ds-src')<0) return h;   // كارت بلا مصدر أصلاً — السطر مايتحطش عشان مايقلبش تصنيفه
+   const k=window.dsPregKey(row); if(!k) return h;
+   const W=window.DS_PREG_WARN[k]; if(!W) return h;
+   const banner=`<div class="ds-preg" style="margin:0 0 8px;padding:8px 10px;border:1px solid #f0c36d;background:#fff8e6;border-radius:10px;">
+     <div style="font-size:12.5px;font-weight:800;color:#8a5a00;line-height:1.6;">⚠ ${esc(W.t)}</div>
+     ${W.q?`<div class="ds-quote" style="margin-top:6px;font-size:11px;">${esc(W.q)}</div>`:''}
+     <div class="ds-src" style="margin-top:4px;">${esc(W.src)} · <a href="${esc(W.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
+   </div>`;
+   return banner+t;
+  }catch(e){ return h; }
+ };
+})();
