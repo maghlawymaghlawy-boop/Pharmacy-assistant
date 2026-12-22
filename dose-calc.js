@@ -7003,10 +7003,11 @@ window.DS_ENALAPRIL={
 // ===== سيلازابريل (أقراص) — ضغط الدم — SmPC Vascace 2.5 mg 4.2 (HPRA, IE) =====
 window.DS_CILAZAPRIL={
  adult:{big:'1 مجم مرة يوميًا كبداية — المدى المعتاد 2.5–5 مجم مرة يوميًا',
-  sub:'الجرعة الابتدائية 1 مجم/يوم، والتعديل حسب استجابة الضغط · المدى المعتاد 2.5–5 مجم مرة يوميًا · نشاط عالي للرينين/نقص ملح أو سوائل/هبوط قلبي: بداية 0.5 مجم تحت إشراف طبي · كبار السن: بداية 0.5–1 مجم · قصور كلى: جرعة أقل حسب الكرياتينين · تليف كبدي بدون استسقاء: ما يزيدش عن 0.5 مجم/يوم',
+  sub:'الجرعة الابتدائية 1 مجم/يوم، والتعديل حسب استجابة الضغط · المدى المعتاد 2.5–5 مجم مرة يوميًا · أقصى جرعة 5 مجم/يوم · نشاط عالي للرينين/نقص ملح أو سوائل/هبوط قلبي: بداية 0.5 مجم تحت إشراف طبي · كبار السن: بداية 0.5–1 مجم · قصور كلى: جرعة أقل حسب الكرياتينين · تليف كبدي بدون استسقاء: ما يزيدش عن 0.5 مجم/يوم',
   q:'Hypertension The initial dose is 1 mg/day. Blood pressure should be assessed, and dosage adjusted individually in accordance with the blood pressure response. The usual dose range of Vascace is 2.5 to 5.0 mg once daily.',
   q2:'A lower starting dose of 0.5 mg once daily is recommended in such patients and the initiation of treatment should take place under medical supervision.',
   q3:'Older people with hypertension: Treatment with Vascace should be initiated with a dose between 0.5 and 1.0 mg once daily.',
+  q4:'…it may be increased in weekly intervals and according to the clinical status of the patient to 1.0 mg or 2.5 mg. The maximum daily dose for these patients is 5.0 mg.',
   src:'SmPC 4.2 — Vascace 2.5 mg film-coated tablets (cilazapril) — HPRA, IE',
   url:'https://assets.hpra.ie/products/Human/14142/LicenseSPC_PA0050-083-003_11022015144155.pdf'},
  child:{big:'أقل من 18 سنة: مفيش توصية بجرعة',
@@ -7043,7 +7044,7 @@ function dsCilazaprilHtml(row){
   if(!/^cilazapril( monohydrate)?$/.test(a)) return '';
   if(!/أقراص|اقراص|قرص|tablet|tab/i.test(String(row&&row.form||''))) return '';
   const D=(DS.mode==='child')? window.DS_CILAZAPRIL.child : window.DS_CILAZAPRIL.adult;
-  const qs=[D.q,D.q2,D.q3].filter(Boolean).map(x=>`<div class="ds-quote">${esc(x)}</div>`).join('');
+  const qs=[D.q,D.q2,D.q3,D.q4].filter(Boolean).map(x=>`<div class="ds-quote">${esc(x)}</div>`).join('');
   return `<div class="ds-dose-big" style="font-size:18px;margin-top:4px;">${esc(D.big)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(D.sub)}</div>
   ${qs}
