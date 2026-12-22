@@ -1471,7 +1471,22 @@ function dsIsNonDrug(row){
   try{ if(dsIsCosmeticOnly(row)) return true; }catch(e){}
   return false;
 }
+const DS_QUASI_RE=/urea|يوريا|salicylic|ساليسيل|retinol|ريتينول|collagen|كولاجين|ascorbic|vitamin\s?c\b|فيتامين\s?سي|arbutin|niacinamide|nicotinamide|hyaluronic|هيالورون|glycolic|lactic\s?acid|a\.h\.a\b/i;
+function dsQuasiHit(row){
+  const t=String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+String(row&&row.active||'');
+  return DS_QUASI_RE.test(t);
+}
+function dsCosmeticOnlyHtml(row){
+  const _f=String(row&&row.form||'').trim();
+  return `<div class="ds-dose-big" style="font-size:17px;">مستحضر تجميلي — مالوش جرعة دوائية</div>
+    <div style="display:flex;align-items:center;gap:8px;margin:6px 0 8px;">
+      <span style="background:#EEF3F1;color:#1f6b57;font-size:11.5px;font-weight:800;border-radius:12px;padding:3px 10px;">مالوش جرعة دوائية</span>
+    </div>
+    <div class="empty-state">الصنف ده مستحضر تجميلي${_f? ' ('+esc(_f)+')':''} — مالوش جرعة دوائية نحسبها.</div>
+    <div class="ds-ref">مستحضر تجميلي — مالوش جرعة دوائية، راجع النشرة. الكارت ده مش جرعة.</div>`;
+}
 function dsNonDrugHtml(row){
+  if(dsQuasiHit(row)) return dsCosmeticOnlyHtml(row);
   return `<div class="ds-dose-big" style="font-size:17px;">مش مستحضر دوائي</div>
     <div style="display:flex;align-items:center;gap:8px;margin:6px 0 8px;">
       <span style="background:#EEF3F1;color:#1f6b57;font-size:11.5px;font-weight:800;border-radius:12px;padding:3px 10px;">مفيش مادة فعالة مسجلة</span>
@@ -1480,6 +1495,7 @@ function dsNonDrugHtml(row){
     <div class="ds-ref">الشكل المسجل: ${esc(row.form||'غير محدد')} · المادة الفعالة غير محددة في الكتالوج.</div>`;
 }
 function dsNoActiveHtml(row){
+  if(dsQuasiHit(row)) return dsCosmeticOnlyHtml(row);
   const _f=String(row&&row.form||'').trim();
   const _en=String(row&&row.en||'');
   const _sup=/vitamin|فيتامين|omega|أوميجا|اوميجا|iron|حديد|zinc|زنك|calcium|كالسيوم|magnesium|ماغنسيوم|collagen|كولاجين|probiotic|lacto|بروبيوتيك|amino|أمينو|امينو|protein|بروتين|arginine|citrulline|coenzyme|coq\s?10|multivitamin|mineral|معادن|folic|فوليك|biotin|silymarin|glucosamine|chondroitin|spirulina|bee|pollen|antioxidant|lycopene|resveratrol|glutathione|taurine|carnitine|creatine|prebiotic|yeast|خميرة|lutein|inositol|choline|berberine|ashwagandha|maca|garlic|ثوم|honey|عسل|herbs|أعشاب|اعشاب|nad\+|vita\s?d|ginkgo/i;
@@ -7832,7 +7848,7 @@ function dsOddFormGate(row, html){ try{
   if(!/ds-dose-big|ds-quote/.test(H)) return html;
   const nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+String(row&&row.form||'')).toLowerCase();
   const plain=H.replace(/<[^>]+>/g,' ');
-  if(/مش مستحضر دوائي|مفيش مادة فعالة|تحت المراجعة/.test(plain)) return html;
+  if(/مش مستحضر دوائي|مفيش مادة فعالة|مالوش جرعة دوائية|تحت المراجعة/.test(plain)) return html;
   const qs=(H.match(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g)||[]).map(function(q){return q.replace(/<[^>]+>/g,' ');}).join(' ');
   const qtxt=qs.trim()?qs:plain;
   const CATS=[
@@ -8284,7 +8300,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const H=String(h||'');
    if(h && formBlank && !r.__formName && (/ds-dose-big|ds-quote/.test(H)||/\d+(?:\.\d+)?\s*(?:مجم|ميكروجرام|جم|مل|mg|mcg|ml|iu)/i.test(H.replace(/<[^>]+>/g,' ')))){
     const plainTxt=H.replace(/<[^>]+>/g,' ');
-    if(plainTxt.indexOf('تحت المراجعة')<0 && plainTxt.indexOf('مش مستحضر دوائي')<0 && plainTxt.indexOf('مفيش مادة فعالة')<0){
+    if(plainTxt.indexOf('تحت المراجعة')<0 && plainTxt.indexOf('مش مستحضر دوائي')<0 && plainTxt.indexOf('مفيش مادة فعالة')<0 && plainTxt.indexOf('مالوش جرعة دوائية')<0){
      if(/ds-dose-big|ds-quote/.test(H)){
       h='<div class="ds-hint" style="color:#8a6d3b;font-weight:700;">الشكل الصيدلي مش مسجل في الكتالوج — مفيش رقم جرعة معروض، راجع العلبة أو سجّل الشكل.</div>';
      } else {
@@ -9329,7 +9345,7 @@ function dsChildRdaHtml(row){
  window.dsChildGateInfo=function(row,h){
   try{
    const t=stripT(h); if(!t) return {skip:true};
-   if(/^جرعة الأطفال|^جرعة أطفال/.test(t)) return {}; if(/مش مستحضر دوائي|مفيش مادة فعالة مسجّلة|تحت المراجعة|مفيش جرعة/.test(t)) return {skip:true};
+   if(/^جرعة الأطفال|^جرعة أطفال/.test(t)) return {}; if(/مش مستحضر دوائي|مفيش مادة فعالة مسجّلة|مالوش جرعة دوائية|تحت المراجعة|مفيش جرعة/.test(t)) return {skip:true};
    const head=t.slice(0,90);
    if(RDA.test(t.slice(0,80))) return {rda:true};
    if(ADULT.test(head) && !EXC.test(head)) return {adult:true};
@@ -9900,7 +9916,7 @@ window.dsPregKey=function(row){
    const t=String(h||'');
    if(t.indexOf('ds-preg')>=0) return h;
    const plain=t.replace(/<[^>]+>/g,' ');
-   if(plain.indexOf('مش مستحضر دوائي')>=0||plain.indexOf('مفيش مادة فعالة')>=0) return h;
+   if(plain.indexOf('مش مستحضر دوائي')>=0||plain.indexOf('مفيش مادة فعالة')>=0||plain.indexOf('مالوش جرعة دوائية')>=0) return h;
    const k=window.dsPregKey(row); if(!k) return h;
    const W=window.DS_PREG_WARN[k]; if(!W) return h;
    const hasSrc=t.indexOf('ds-src')>=0;
