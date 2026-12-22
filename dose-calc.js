@@ -718,6 +718,19 @@ function dsComboVerified(key, obj){
     return t.indexOf(full)>=0 || (base && t.indexOf(base)>=0);
   });
 }
+// ===== إيزيتيميب + روسوفاستاتين: الأقراص من Suvezen، الكبسولات من Lipocomb =====
+(function(){try{
+ var C=window.COMBO_CONC||{};
+ ['ezetimibe|rosuvastatin|10/20','ezetimibe|rosuvastatin|10/40'].forEach(function(k){
+   var e=C[k]; if(!e||e.byForm) return; C[k]={byForm:{'أقراص':e}};
+ });
+ var lip={label:'Lipocomb 20 mg/10 mg hard capsules',comp:'20 مجم روسوفاستاتين + 10 مجم إيزيتيميب',src:'SmPC 4.2 (HPRA / medicines.ie)',url:'https://medicines.ie/medicines/lipocomb-10-mg-10-mg-hard-capsules~A0000661/document/spc/025495/file?download=1',
+  adult:{quote:'The recommended daily dose is one capsule of the given strength with or without food.',lines:['كبسولة واحدة يوميًا — بنفس تركيز العلاج اللي المريض كان متحكم عليه (rosuvastatin + ezetimibe منفصلين).','مش للبداية كعلاج أول — البدء أو تعديل الجرعة يتم بالمكونات المنفصلة.','مع موانع امتصاص أحماض الصفراء: خد الدواء قبلها بساعتين على الأقل أو بعدها بـ4 ساعات.','كبار السن فوق 70 سنة: بداية rosuvastatin 5 مجم.','كلى: بداية rosuvastatin 5 مجم في القصور المتوسط (تصفية الكرياتينين أقل من 60 مل/دقيقة).','كبد: مش موصى به في القصور المتوسط أو الشديد — ممنوع في مرض كبد نشط.']},
+  child:{quote:'The safety and efficacy of Lipocomb in children below the age of 18 years have not yet been established.',lines:['أقل من 18 سنة: مفيش توصية بجرعة — السلامة والفاعلية لسه مش متأسسة.']},
+  replace:true};
+ var e2=C['ezetimibe|rosuvastatin|10/20'];
+ if(e2&&e2.byForm){ e2.byForm['كبسولات']=lip; }
+}catch(e){}})();
 function dsComboConcFor(row){
   const C=window.COMBO_CONC||{};
   const k=dsComboKeyOf(row&&row.active);
@@ -4415,15 +4428,32 @@ function dsDicloEyeHtml(row){try{
 }catch(e){return '';}}
 
 
-// ===== vitamin C (ascorbic acid) — SmPC Ascorbic Acid 100 mg Tablets (emc, UK) =====
-window.DS_VITC={warn:'الجرعة دي لعلاج النقص — راجع الصف الصح.',
- rows:[
-  {k:'علاج نقص فيتامين C / الإسقربوط (الكبار والأطفال فوق 4 سنين)',q:'Treatment: Not less than 250 mg daily in divided doses.'},
-  {k:'أقصى جرعة يومية (الكبار وفوق 12 سنة)',q:'Maximum daily doses: Adults and children over 12 years, 1000 mg.'},
-  {k:'أقصى جرعة يومية (أطفال 4–11 سنة)',q:'Children 4 \u2013 11 years, 500 mg.'}
- ],
- note:'المسنين زيهم زي الكبار — ونقص فيتامين C عندهم أكتر احتمالًا. ممنوع في فرط الأوكسالات في البول.',
- src:'SmPC — Ascorbic Acid 100 mg Tablets (emc, UK)',url:'https://www.medicines.org.uk/emc/product/102185/smpc'};
+// ===== vitamin C (ascorbic acid) — أقراص فقط، نشرة لكل قوة على حدة =====
+window.DS_VITC_VAR={
+ '100':{warn:'الجرعة دي لعلاج النقص — راجع الصف الصح.',
+  rows:[
+   {k:'علاج نقص فيتامين C / الإسقربوط (الكبار والأطفال فوق 4 سنين)',q:'Treatment: Not less than 250 mg daily in divided doses.'},
+   {k:'أقصى جرعة يومية (الكبار وفوق 12 سنة)',q:'Maximum daily doses: Adults and children over 12 years, 1000 mg.'},
+   {k:'أقصى جرعة يومية (أطفال 4–11 سنة)',q:'Children 4 \u2013 11 years, 500 mg.'}
+  ],
+  note:'المسنين زيهم زي الكبار — ونقص فيتامين C عندهم أكتر احتمالًا. ممنوع في فرط الأوكسالات في البول.',
+  src:'SmPC — Ascorbic Acid 100 mg Tablets (emc, UK)',url:'https://www.medicines.org.uk/emc/product/102185/smpc'},
+ '500':{warn:'الجرعة دي لعلاج النقص — راجع الصف الصح.',
+  rows:[
+   {k:'علاج نقص فيتامين C / الإسقربوط (الكبار والأطفال فوق 4 سنين)',q:'Treatment: Not less than 250 mg daily in divided doses.'},
+   {k:'أقصى جرعة يومية (الكبار وفوق 12 سنة)',q:'Maximum daily doses: Adults and children over 12 years, 1000 mg.'},
+   {k:'أقصى جرعة يومية (أطفال 4–11 سنة)',q:'Children 4 \u2013 11 years, 500 mg.'}
+  ],
+  note:'المسنين زيهم زي الكبار — ونقص فيتامين C عندهم أكتر احتمالًا. ممنوع في فرط الأوكسالات في البول.',
+  src:'SmPC — Ascorbic Acid 500mg Tablets (emc, UK)',url:'https://www.medicines.org.uk/emc/product/101277/smpc'},
+ '1000eff':{warn:'الجرعة دي لعلاج النقص — راجع الصف الصح.',
+  rows:[
+   {k:'الجرعة اليومية للكبار — قرص فوار واحد (1000 مجم)',q:'Adults are given one effervescent tablet (= 1000 mg of ascorbic acid) daily.'},
+   {k:'أقصى جرعة علاجية يومية',q:'The maximum therapeutic dose of 1000 mg (1 tablet/day) should not be exceeded.'}
+  ],
+  note:'القرص فوار — يتذوب في ماء قبل الشرب. ممنوع في فرط الأوكسالات في البول. القصور الكلوي: استخدم مستحضر بجرعة أقل.',
+  src:'SmPC — Dr. Scheffler Vitamin C 1000 mg effervescent tablets (HPRA, IE)',url:'https://assets.hpra.ie/products/Human/23782/LicenseSPC_PA0998-001-001_21102014165041.pdf'}
+};
 function dsVitCHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(a.length>40) return '';
@@ -4432,7 +4462,15 @@ function dsVitCHtml(row){try{
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'');
  if(/inject|ampoul|vial|i\.m|i\.v|أمبول|حقن/i.test(nm)) return '';
  const fam=dsItemFamily(row); if(fam==='inj') return '';
- const C=window.DS_VITC;
+ const form=String(row&&row.form||'');
+ if(form && form!=='أقراص') return '';
+ const st=(String((row&&(row.strength||row.st))||'')+' '+String(row&&row.en||'')).toLowerCase().replace(/\s+/g,'');
+ let key='';
+ if(/500mg/.test(st)) key='500';
+ else if(/1000mg|1gm|1g\b/.test(st)) key=/eff|فوار/.test(nm.toLowerCase())?'1000eff':'';
+ else if(/100mg/.test(st)) key='100';
+ const C=key?window.DS_VITC_VAR[key]:null;
+ if(!C) return '';
  const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
    <div style="font-weight:800;font-size:13px;margin-bottom:6px;">${esc(r.k)}</div>
    <div class="ds-quote" style="margin-top:4px;">${esc(r.q)}</div></div>`).join('');
