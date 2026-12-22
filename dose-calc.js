@@ -6851,8 +6851,8 @@ function dsPhenobarbHtml(row){
  try{
   const a=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
   if(!/^(phenobarbitone|phenobarbital|phenobarbital sodium)$/.test(a)) return '';
-  const f=String(row&&row.form||'');
-  if(!/أقراص|اقراص|قرص|tablet|tab/i.test(f)) return '';
+  const f=String(row&&row.form||'')+' '+String(row&&row.en||'');
+  if(!/أقراص|اقراص|قرص|tablet|tab\b/i.test(f)) return '';
   const D=(DS.mode==='child')? window.DS_PHENOBARB.child : window.DS_PHENOBARB.adult;
   const qs=[D.q,D.q2].filter(Boolean).map(x=>`<div class="ds-quote">${esc(x)}</div>`).join('');
   return `<div class="ds-dose-big" style="font-size:18px;margin-top:4px;">${esc(D.big)}</div>
@@ -6867,8 +6867,8 @@ function dsPhenobarbFormReason(row){
  try{
   const a=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
   if(!/^(phenobarbitone|phenobarbital|phenobarbital sodium)$/.test(a)) return '';
-  const f=String(row&&row.form||'');
-  if(/أقراص|اقراص|قرص|tablet|tab/i.test(f)) return '';
+  const f=String(row&&row.form||'')+' '+String(row&&row.en||'');
+  if(/أقراص|اقراص|قرص|tablet|tab\b/i.test(f)) return '';
   return dsUnderReviewCard(row, 'فينوباربيتون بشكل غير الأقراص ('+ (f||'شكل غير مسجل') +') — الجرعة بتختلف بالشكل والتركيز، ومفيش نشرة مطابقة للشكل ده عندنا. راجع النشرة.', null);
  }catch(e){ return ''; }
 }
