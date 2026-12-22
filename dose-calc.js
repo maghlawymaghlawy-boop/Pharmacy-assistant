@@ -6990,7 +6990,7 @@ window.DS_TOPRET={
  ada:{big:'دهن طبقة رقيقة مرة واحدة يوميًا بالليل بعد الغسيل',
   hint:'على الأماكن المصابة بالحبوب بالطرف · ابعد عن العين والشفايف · خلي المكان ناشف قبل الدهان · المرطبات ومستحضرات التجميل تكون non-comedogenic · التقييم عادة بعد 3 شهور',
   quote:'Differin Gel should be applied to the acne affected areas once a day before retiring and after washing. A thin film of gel should be applied, with the fingertips, avoiding the eyes and lips (see 4.4 Special Warnings and Special Precautions for Use, below). Ensure that the affected areas are dry before application.',
-  src:'SmPC 4.2 — Differin Gel (adapalene) · emc, UK',
+  src:'SmPC — Differin 0.1% w/w Gel (emc, UK)',
   url:'https://www.medicines.org.uk/emc/product/921/smpc'},
  isxcombo:{big:'دهن طبقة رقيقة على كل المنطقة المصابة مرة أو مرتين يوميًا',
   hint:'اغسل بلطف وجفف تمامًا قبل الدهان · ابعد عن العين والشفايف والأغشية المخاطية · اغسل إيديك بعد الدهان · ممكن تحتاج 8 أسابيع · الدراسات ماخلصتش أكتر من 12 أسبوع',
