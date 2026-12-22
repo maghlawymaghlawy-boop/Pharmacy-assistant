@@ -10041,3 +10041,52 @@ window.dsPregKey=function(row){
     window.DS_COMBO_GROUPS['hydrochlorothiazide+valsartan|'+r+'|tab']=CODV;
   });
 })();
+
+// ===== ساكوبيتريل + فالسارتان (Entresto) — أقراص — SmPC 4.2 (emc, UK) =====
+(function(){
+  var ENT={
+    src:'SmPC 4.2 — Entresto (sacubitril + valsartan) film-coated tablets — emc, UK',
+    url:'https://www.medicines.org.uk/emc/product/7752/smpc',
+    title:'قرص مرتين يوميًا — قصور القلب',
+    lines:[
+      ['البداية المعتادة','قرص 49/51 مجم مرتين يوميًا'],
+      ['الوصول للجرعة المستهدفة','الجرعة بتتضاعف بعد 2–4 أسابيع لحد قرص 97/103 مجم مرتين يوميًا حسب التحمل'],
+      ['مريض مش على ACE/ARB أو على جرعة صغيرة منهم','بداية 24/26 مجم مرتين يوميًا وتزويد بطيء (مضاعفة كل 3–4 أسابيع)'],
+      ['ضغط الدم الانقباضي 100–110','يفضَّل البدء بـ24/26 مجم مرتين يوميًا'],
+      ['قبل البدء','مايبدأش لو البوتاسيوم أكثر من 5.4 mmol/l أو الضغط الانقباضي أقل من 100'],
+      ['مع ACE inhibitor','ممنوع مع بعض · ومايبدأش قبل 36 ساعة على الأقل من إيقاف الـACE inhibitor']
+    ],
+    cap:'السقف: قرص 97/103 مجم مرتين يوميًا',
+    extra:'الفالسارتان اللي في Entresto امتصاصه أعلى من الفالسارتان في الأقراص التانية · لو فاتت جرعة، الجرعة اللي بعدها في وقتها',
+    quote:'The recommended starting dose of Entresto is one tablet of 49 mg/51 mg twice daily, except in the situations described below. The dose should be doubled at 2‑4 weeks to the target dose of one tablet of 97 mg/103 mg twice daily, as tolerated by the patient.',
+    quote2:'…a starting dose of 24 mg/26 mg twice daily and slow dose titration (doubling every 3‑4 weeks) are recommended in these patients.',
+    kidTitle:'جرعة الأطفال',
+    kidNote:'النشرة فيها جرعات أطفال بالوزن في جدول، والأقراص مش مناسبة لأقل من 40 كجم — الكارت ده للكبار، راجع النشرة لجرعة الطفل.',
+    kidQuote:'Entresto film-coated tablets are not suitable for children weighing less than 40 kg. Entresto granules are available for these patients.',
+    ref:'منتج مركّب — تركيبة ثابتة (ساكوبيتريل + فالسارتان).'
+  };
+  ['24/26','49/51','97/103'].forEach(function(r){
+    window.DS_COMBO_GROUPS['sacubitril+valsartan|'+r+'|tab']=ENT;
+  });
+})();
+// ===== أملوديبين + فالسارتان 5/80 — SmPC Exforge (EMA) 4.2 =====
+(function(){
+  var EXF80={
+    src:'SmPC 4.2 — Exforge (amlodipine + valsartan) film-coated tablets — EMA, EU',
+    url:'https://www.ema.europa.eu/en/documents/product-information/exforge-epar-product-information_en.pdf',
+    title:'قرص واحد يوميًا',
+    lines:[
+      ['ضغط مش متحكم على أملوديبين 5 أو فالسارتان 80 لوحده','قرص 5/80 مرة واحدة يوميًا'],
+      ['قصور كبدي متوسط بدون ركود صفراوي','أقصى جرعة فالسارتان 80 مجم'],
+      ['كلى','مفيش تعديل في القصور المتوسط أو الخفيف — راقب البوتاسيوم والكرياتينين']
+    ],
+    cap:'السقف: قرص واحد يوميًا',
+    extra:'بيتاخد مع الأكل أو من غيره، مع مية · يُفضّل ضبط جرعة كل مكوّن لوحده قبل التحويل للتركيبة الثابتة',
+    quote:'The recommended dose of Exforge is one tablet per day. Exforge 5 mg/80 mg may be administered in patients whose blood pressure is not adequately controlled with amlodipine 5 mg or valsartan 80 mg alone.',
+    kidTitle:'جرعة الأطفال',
+    kidNote:'مش متأسسة تحت 18 سنة — مفيش بيانات.',
+    kidQuote:'The safety and efficacy of Exforge in children aged below 18 years have not been established. No data are available.',
+    ref:'منتج مركّب — تركيبة ثابتة (أملوديبين + فالسارتان).'
+  };
+  window.DS_COMBO_GROUPS['amlodipine+valsartan|5/80|tab']=EXF80;
+})();
