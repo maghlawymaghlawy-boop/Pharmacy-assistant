@@ -7051,6 +7051,11 @@ function dsKetoOralCard(row){try{
   if(!m) return '';
   const mg=m[1];
   if(mg!=='50' && mg!=='75') return '';
+  if(String(DS.mode)==='child'){
+    return `<div class="ds-dose-big" style="font-size:17px;">غير مناسب لهذا السن</div>
+      <div class="ds-ref">مفيش جرعة أطفال في المصدر — الاستخدام تحت 18 سنة مش مثبت. راجع النشرة.</div>
+      <div class="ds-src">المصدر: ملصق Orudis/Oruvail (ketoprofen) — Safety and effectiveness in pediatric patients below the age of 18 have not been established. · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2007/019816s011lbl.pdf" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+  }
   const q='The recommended starting dose of ketoprofen in otherwise healthy patients is for Orudis 75 mg three times or 50 mg four times a day, or for Oruvail 200 mg administered once a day.';
   const q2='The recommended maximum daily dose of ketoprofen is 300 mg/day for Orudis or 200 mg/day for Oruvail.';
   return `<div class="ds-dose-big" style="font-size:17px;">${esc(mg)} مجم — كيتوبروفين (كبسولات/أقراص)</div>
@@ -7068,6 +7073,11 @@ function dsKetoGelCard(row){try{
   const f=String(row&&row.form||'')+' '+nm;
   if(!/gel|جل|كريم|cream|emulgel/.test(f)) return '';
   if(nm.indexOf('fastum')<0 && !/2\.5\s*%/.test(nm+String(row&&row.st||''))) return '';
+  if(String(DS.mode)==='child'){
+    return `<div class="ds-dose-big" style="font-size:17px;">غير مناسب لهذا السن</div>
+      <div class="ds-ref">مفيش جرعة أطفال في المصدر — الجل ده ممنوع أقل من 15 سنة. راجع النشرة.</div>
+      <div class="ds-src">المصدر: Ketoprofen 2.5% w/w Gel SmPC — Children (under 15 years): Not recommended. · <a href="https://www.medicines.org.uk/emc/product/9276/smpc" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+  }
   const q='Two to four daily applications of approximately 2 to 4 g gel, representing approximately 5 to 10 cm. The usual maximum dose is 15 g per day.';
   const q2='For cutaneous use.';
   return `<div class="ds-dose-big" style="font-size:17px;">جل موضعي — كيتوبروفين 2.5%</div>
