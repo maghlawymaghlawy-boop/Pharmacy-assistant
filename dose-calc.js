@@ -6659,6 +6659,18 @@ window.DS_VALPRO_SR={
   quote:'Children over 20 kg — The recommended starting dose for Epival CR prolonged-release tablets is 300 mg/day with increases at 3-7 day intervals until control is achieved; this is usually within the range 20-30 mg/kg body weight per day. Where adequate control is not achieved within this range, the dose may be increased to 35 mg/kg body weight per day. Children under 20 kg — An alternative formulation of valproate should be used in this group of patients, due to the need for dose titration.'},
  src:'SmPC 4.2 — Epival CR 500 mg prolonged-release tablets (emc, UK)',
  url:'https://www.medicines.org.uk/emc/product/13276/smpc'};
+function dsValproSyr50Html(){
+ const T=[['10 – 24.9 كجم','250','5','1'],['25 – 39.9 كجم','500','10','2'],['40 – 59.9 كجم','750','15','3'],['60 – 74.9 كجم','1000','20','4'],['75 – 89.9 كجم','1250','25','5']];
+ return `<div class="ds-dose-big" style="font-size:18px;margin-top:4px;">15 مجم/كجم/يوم كبداية = 0.3 مل/كجم/يوم</div>
+  <div class="ds-hint" style="margin-top:6px;">أقصى جرعة 60 مجم/كجم/يوم · لو الجرعة اليومية أكتر من 250 مجم تتقسم على جرعتين أو تلاتة · المليلتر محسوب على تركيز 50 مجم/مل (250 مجم/5 مل)</div>
+  <table style="width:100%;margin-top:8px;font-size:12px;border-collapse:collapse;">
+   <tr style="background:#f6f7f9;"><th style="padding:4px;border:1px solid #e5e7eb;">الوزن</th><th style="padding:4px;border:1px solid #e5e7eb;">الجرعة اليومية</th><th style="padding:4px;border:1px solid #e5e7eb;">بالمليلتر (محسوب)</th><th style="padding:4px;border:1px solid #e5e7eb;">ملاعق صغيرة/يوم</th></tr>
+   ${T.map(r=>`<tr><td style="padding:4px;border:1px solid #e5e7eb;">${esc(r[0])}</td><td style="padding:4px;border:1px solid #e5e7eb;">${esc(r[1])} مجم</td><td style="padding:4px;border:1px solid #e5e7eb;">${esc(r[2])} مل</td><td style="padding:4px;border:1px solid #e5e7eb;">${esc(r[3])}</td></tr>`).join('')}
+  </table>
+  <div class="ds-quote" style="margin-top:8px;">${esc('DEPAKENE is administered orally. The recommended initial dosage is 15 mg/kg/day, increasing at one-week intervals by 5 to 10 mg/kg/day until seizures are controlled or side effects preclude further increases. The maximum recommended dosage is 60 mg/kg/day. When the total daily dose exceeds 250 mg, it should be given in a divided regimen (Table 1).')}</div>
+  <div class="ds-hint" style="margin-top:4px;">جدول 1 في النشرة: «Initial Doses by Weight (based on 15 mg/kg/day)» — الوزن والجرعة بالمجم وعدد الملاعق منقولين منه، والمليلتر محسوب على التركيز.</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من Product Monograph 4.2 — DEPAKENE oral solution (Health Canada) · <a href="https://www.viatris.ca/-/media/project/common/viatrisca/pdf/brand-and-speciality/depakene-pm-en.pdf" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}
 function dsValproHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ');
  if(!/valproate|valproic acid/.test(a)) return '';
@@ -6682,6 +6694,7 @@ function dsValproHtml(row){try{
    if(!conc){ m=nm.match(/(\d+(?:\.\d+)?)\s*(?:gm|g|جم)\s*\/\s*100\s*(?:ml|مل)/i); if(m) conc=parseFloat(m[1])*10; }
    if(!conc){ m=nm.match(/(\d+(?:\.\d+)?)\s*%/); if(m) conc=parseFloat(m[1])*10; }
    if(!conc) return '<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">تحت المراجعة</div><div class="ds-hint" style="margin-top:6px;">التركيز مش مكتوب في اسم الصنف بصيغة واضحة (مجم/مل)، فمش بنحوّل الجرعة لمليلتر من غير تركيز مؤكد — راجع النشرة.</div>';
+   if(Math.abs(conc-50)<0.01) return dsValproSyr50Html();
    if(Math.abs(conc-40)>0.01) return '<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">تحت المراجعة</div><div class="ds-hint" style="margin-top:6px;">تركيز الصنف '+esc(String(conc))+' مجم/مل ومفيش عندنا نشرة بنفس التركيز ده، والتحويل لمليلتر لازم يكون على تركيز النشرة نفسها — راجع النشرة.</div>';
  }
  if(!C) return '';
