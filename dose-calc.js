@@ -1120,7 +1120,7 @@ window.dsOpenRow=function(i){
       if(DS.mode==='child'){
         const el=document.getElementById('dsResult');
         const txt=el? String(el.innerText||'') : '';
-        if(/مفيش جرعة أطفال في المصادر|مش متوفرة في المرجع/.test(txt)){
+        if(/لسه مش متحققين من جرعة أطفال|مالوش جرعة أطفال موثقة|مش متوفرة في المرجع/.test(txt)){
           DS.mode='adult';
           if(typeof renderActiveTab==='function') renderActiveTab();
         }
@@ -1273,7 +1273,7 @@ window.dsPrePublish=function(){
   const N=(typeof DG_ROWS!=='undefined'&&DG_ROWS)?DG_ROWS.length:0;
   if(!N) return {ok:false, error:'catalogue-not-loaded', counts:{}, samples:{}};
   const prevNoLog=window.__DS_NOLOG; window.__DS_NOLOG=true; const prevMode=DS.mode;
-  const EMPTY=/مش متوفرة في المرجع|مفيش جرعة للكبار في المصادر|مفيش جرعة أطفال في المصادر|الشكل الصيدلي \([^)]*\) مش فموي/;
+  const EMPTY=/مش متوفرة في المرجع|مفيش جرعة للكبار في المصادر|لسه مش متحققين من جرعة أطفال|مالوش جرعة أطفال موثقة|الشكل الصيدلي \([^)]*\) مش فموي/;
   const REVIEW=/تحت المراجعة/;
   const childMiss=[], adultMiss=[], ivOral=[], formM=[], review=[], eyeOral=[], devMis=[];
   for(let i=0;i<N;i++){
@@ -6610,6 +6610,17 @@ try{
     quote:'The safety and efficacy of zoledronic acid in children aged 1 year to 17 years have not been established. Currently available data are described in section 5.1 but no recommendation on a posology can be made.',
     src:'SmPC 4.2 — Zoledronic acid 4 mg/5 ml concentrate for solution for infusion (emc, UK)',
     url:'https://www.medicines.org.uk/emc/product/2597/smpc'});
+  _ivChild('fosaprepitant',{
+    text:'أطفال 12–17 سنة: 150 مجم وريد على 30 دقيقة · من 2 سنة لأقل من 12: 4 مجم/كجم (بحد أقصى 150 مجم) على 60 دقيقة · من 6 شهور لأقل من سنتين: 5 مجم/كجم (بحد أقصى 150 مجم) على 60 دقيقة. أقل من 6 كجم: مش موصى به.',
+    quote:'Fosaprepitant for Injection | 12 Years to 17 Years | 150 mg intravenously over 30 minutes | 2 Years to less than 12 Years | 4 mg/kg (maximum dose 150 mg) intravenously over 60 minutes | 6 Months to less than 2 Years | 5 mg/kg (maximum dose 150 mg) intravenously over 60 minutes',
+    quote2:'Dosing in pediatric patients less than 6 kg is not recommended',
+    src:'FDA label — Fosaprepitant for Injection, Dosage and Administration, Table 3 (DailyMed)',
+    url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a7d2f44-b578-4d99-a4ff-f267626064d0'});
+  _ivChild('ethamsylate',{
+    text:'الأطفال والرضع — نفس نظام جرعة الكبار لكن بنص الجرعة.',
+    quote:"Population pédiatrique (nourrissons et enfants) même schéma thérapeutique que chez l'adulte en réduisant la posologie de moitié.",
+    src:'RCP 4.2 — DICYNONE 250 mg/2 ml, solution injectable (ANSM, FR)',
+    url:'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0429557.htm'});
   _ivChild('cetrorelix',{
     text:'مفيش استخدام paediatric ليه — النشرة بتقول مفيش استخدام مناسب في الأطفال.',
     quote:'There is no relevant use of Cetrotide in the paediatric population.',
@@ -7114,7 +7125,7 @@ function dsResultHtmlRaw(row, who){
     dsLogMiss(row,'child');
     const _adEx=(()=>{ try{ return dsAdultFor(row.active); }catch(e){ return null; } })();
     if(_adEx) return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.activeRaw||row.active||'')}</div>
-      <div class="empty-state">مفيش جرعة أطفال في المصادر للمادة دي — فيه جرعة كبار.</div>
+      <div class="empty-state">لسه مش متحققين من جرعة أطفال للمادة دي — فيه جرعة كبار.</div>
       <button type="button" class="ds-srcbtn" onclick="try{DS.mode='adult';dsRender();}catch(e){}">اعرض جرعة الكبار ›</button>
       <div class="ds-ref">ممنوع نعرض جرعة الكبار على الأطفال.</div>`;
     return `<div class="empty-state">الجرعة مش متوفرة في المرجع (WHO Model Formulary for Children 2010) للمادة الفعالة: ${esc(row.activeRaw||row.active||'غير محددة')}</div>
@@ -8763,14 +8774,14 @@ function dsChildRdaHtml(row){
  window.dsChildGateInfo=function(row,h){
   try{
    const t=stripT(h); if(!t) return {skip:true};
-   if(/مش مستحضر دوائي|مفيش مادة فعالة مسجّلة|تحت المراجعة|مفيش جرعة/.test(t)) return {skip:true};
+   if(/^جرعة الأطفال|^جرعة أطفال/.test(t)) return {}; if(/مش مستحضر دوائي|مفيش مادة فعالة مسجّلة|تحت المراجعة|مفيش جرعة/.test(t)) return {skip:true};
    const head=t.slice(0,90);
    if(RDA.test(t.slice(0,80))) return {rda:true};
    if(ADULT.test(head) && !EXC.test(head)) return {adult:true};
    return {};
   }catch(e){ return {skip:true}; }
  };
- const ONE=`<div class="ds-hint" style="color:#8a6d3b;font-weight:800;">مفيش جرعة أطفال موثقة للمادة دي في المصادر — راجع النشرة.</div>
+ const ONE=`<div class="ds-hint" style="color:#8a6d3b;font-weight:800;">الكارت ده مالوش جرعة أطفال موثقة عندنا — راجع النشرة.</div>
   <div class="ds-ref">الكارت اللي فيه رقم للكبار مش بيتعرض في تاب الأطفال. حوّل على تاب «كبير» لو محتاج جرعة الكبار.</div>`;
  const RDAW=`<div class="ds-hint" style="color:#b45309;font-weight:800;">الأرقام اللي تحت دي احتياجات يومية للكبار (RDA) — مش جرعة أطفال.</div>`;
  const _prev=dsResultHtml;
