@@ -6672,6 +6672,26 @@ function dsValproSyr50Html(){
   <div class="ds-hint" style="margin-top:4px;">جدول 1 في النشرة: «Initial Doses by Weight (based on 15 mg/kg/day)» — الوزن والجرعة بالمجم وعدد الملاعق منقولين منه، والمليلتر محسوب على التركيز.</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من Product Monograph 4.2 — DEPAKENE oral solution (Health Canada) · <a href="https://www.viatris.ca/-/media/project/common/viatrisca/pdf/brand-and-speciality/depakene-pm-en.pdf" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }
+function dsValproSol200Html(){
+ const w=dsWeight();
+ const perMl=200;
+ const lo=(kg)=>Math.round(kg*20/perMl*10)/10;
+ const hi=(kg)=>Math.round(kg*30/perMl*10)/10;
+ let big='', hint='';
+ if(w&&w.kg){
+   const a=lo(w.kg), b=hi(w.kg);
+   big=`${esc(String(a))} – ${esc(String(b))} مل في اليوم (محسوب)`;
+   hint='ملخص عربي: = '+String(Math.round(w.kg*20))+' – '+String(Math.round(w.kg*30))+' مجم في اليوم على تركيز 200 مجم/مل · '+(w.est?'الوزن مقدّر من العمر':'الوزن اللي كتبته')+' · 20–30 مجم/كجم/يوم للكبار، و30 مجم/كجم/يوم للأطفال · الجرعة اليومية تتقسم على جرعتين للأقل من سنة أو تلاتة للأكبر من سنة، وتتاخد مع الأكل · المحلول يتخفف في شوية سوائل غير غازية قبل الشرب';
+ } else {
+   big='0.1 – 0.15 مل لكل كجم في اليوم (محسوب)';
+   hint='ملخص عربي: 20–30 مجم/كجم/يوم للكبار و30 مجم/كجم/يوم للأطفال، على تركيز 200 مجم/مل · اكتب الوزن في الخانة فوق والكارت يحسب المليلتر · تتقسم على جرعتين للأقل من سنة أو تلاتة للأكبر من سنة، مع الأكل · المحلول يتخفف في شوية سوائل غير غازية قبل الشرب';
+ }
+ const Q='Posologie moyenne par 24 heures : nourrissons et enfants : 30 mg par kg (les formes sirop, solution buvable ou granulés à libération prolongée seront de préférence utilisées) ; adolescents et adultes : 20 à 30 mg par kg (les formes comprimés ou comprimé chrono ou granulés à libération prolongée seront de préférence utilisées). La prescription doit s’effectuer exclusivement en milligrammes. La dose quotidienne est à administrer de préférence au cours des repas : en 2 prises chez les patients de moins de 1 an ; en 3 prises chez les patients de plus de 1 an. La solution sera absorbée après dilution dans un peu de boisson non gazeuse.';
+ return `<div class="ds-dose-big" style="font-size:18px;margin-top:4px;">${esc(big)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(hint)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(Q)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من RCP ANSM — VALPROATE DE SODIUM ARROW 200 mg/mL, solution buvable (rubrique posologie) · <a href="https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0444003.htm" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}
 function dsValproHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ');
  if(!/valproate|valproic acid/.test(a)) return '';
@@ -6696,6 +6716,7 @@ function dsValproHtml(row){try{
    if(!conc){ m=nm.match(/(\d+(?:\.\d+)?)\s*%/); if(m) conc=parseFloat(m[1])*10; }
    if(!conc) return '<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">تحت المراجعة</div><div class="ds-hint" style="margin-top:6px;">التركيز مش مكتوب في اسم الصنف بصيغة واضحة (مجم/مل)، فمش بنحوّل الجرعة لمليلتر من غير تركيز مؤكد — راجع النشرة.</div>';
    if(Math.abs(conc-50)<0.01) return dsValproSyr50Html();
+   if(Math.abs(conc-200)<0.01) return dsValproSol200Html();
    if(Math.abs(conc-40)>0.01) return '<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">تحت المراجعة</div><div class="ds-hint" style="margin-top:6px;">تركيز الصنف '+esc(String(conc))+' مجم/مل ومفيش عندنا نشرة بنفس التركيز ده، والتحويل لمليلتر لازم يكون على تركيز النشرة نفسها — راجع النشرة.</div>';
  }
  if(!C) return '';
