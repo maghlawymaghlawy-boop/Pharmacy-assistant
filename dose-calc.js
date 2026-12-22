@@ -5509,10 +5509,10 @@ function dsERGate(row, html){
   if(!rowER && dsERWord(srcTxt)) return dsUnderReviewCard(row,'مصدر الكارت ده لإفراج ممتد (CR/SR/XL/prolonged) والصنف شكله عادي — محتاج نشرة بنفس الشكل. راجع النشرة.',null);
   if(rowER){
     const txt=h.replace(/<[^>]+>/g,' ');
-    const IR=/ثلاث مرات|أربع مرات|ثلاث جرعات|أربع جرعات|3 مرات|4 مرات|كل 4 ساعات|كل 6 ساعات|كل 8 ساعات|كل ٤ ساعات|كل ٦ ساعات|كل ٨ ساعات|مقسّمة على (3|4|ثلاث|أربع)|مقسمة على (3|4|ثلاث|أربع)|three times|four times|every 6 hours|every 8 hours|every 4 hours|three times daily|four times daily/i;
+    const IR=/ثلاث مرات|أربع مرات|ثلاث جرعات|أربع جرعات|3 مرات|4 مرات|كل 4 ساعات|كل 6 ساعات|كل 8 ساعات|كل ٤ ساعات|كل ٦ ساعات|كل ٨ ساعات|مقسّمة على (3|4|ثلاث|أربع)|مقسمة على (3|4|ثلاث|أربع)|three times|four times|every 6 hours|every 8 hours|every 4 hours|three times daily|four times daily|t\.?i\.?d\b|q\.?8\.?h|q\.?6\.?h/i;
     if(IR.test(txt)) return dsUnderReviewCard(row,'الشكل ممتد (SR/ER/XL) والجرعة المنشورة إفراج فوري (أكتر من جرعتين في اليوم) — محتاج نشرة للإفراج الممتد. راجع النشرة.',null);
     const srcER=dsERWord(srcTxt);
-    const TWICE=/مرتين يوميًا|مرتين يوميا|كل 12 ساعة|كل ١٢ ساعة|q12h|twice daily|twice a day|two times daily|2 مرات|مرتين/i;
+    const TWICE=/مرتين يوميًا|مرتين يوميا|كل 12 ساعة|كل ١٢ ساعة|q\.?12\.?h|every 12 hours|every 12 h|12 hourly|b\.?i\.?d\b|twice daily|twice a day|two times daily|2 مرات|مرتين/i;
     if(!srcER && TWICE.test(txt)) return dsUnderReviewCard(row,'الشكل ممتد (SR/ER/XL) والجرعة المنشورة على مصدر إفراج فوري (مرتين في اليوم أو كل ١٢ ساعة) — محتاج نشرة إفراج ممتد مطابقة للشكل. راجع النشرة.',null);
   }
   return html;
