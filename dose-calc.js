@@ -1183,7 +1183,7 @@ function dsFormAgeIssue(row, ageMonths){
   const liquid=/شراب|معلق|نقط|محلول|قطرة فموية/i.test(f);
   const tablet=/أقراص|اقراص|قرص|كبسول/i.test(f+nm) || /(^|[^a-z])(tab|tabs|tablet|tablets|cap|caps|capsule|capsules)([^a-z]|$)/i.test(f+' '+nm);
   const supp=/لبوس|تحاميل/i.test(f);
-  const er=/(مديد|مغلف|retard|\bsr\b|\bxr\b|\ber\b|f\.c\.|sustained|extended)/i.test(f+' '+nm);
+  const er=/(مديد|retard|\bsr\b|\bs\.r\b|\bxr\b|\bx\.r\b|\ber\b|\be\.r\b|\bcr\b|\bc\.r\b|\bod\b|\bmr\b|\bxl\b|prolonged|l\.a\.|\bla\b|24\s*h|sustained|extended)/i.test(f+' '+nm);
   if(liquid) return null;
   if(supp) return null;
   if(tablet && ageMonths < 72) return er? 'الشكل ده أقراص مديدة الإفراج/مغلفة — مش مناسب للأطفال (راجع النشرة).' : 'أقراص/كبسولات مش مناسبة تحت 6 سنين — استخدم الشكل المناسب لنفس المادة لو متوفر (راجع النشرة).';
@@ -5498,6 +5498,20 @@ function dsERWord(txt){
     return false;
   }catch(e){ return false; }
 }
+function dsEzSimvaCard(row){try{
+  const a=String(row&&row.active||'').toLowerCase();
+  if(!/ezetimibe/.test(a)||!/simvastatin/.test(a)) return '';
+  if(String(DS.mode)!=='child') return '';
+  const url='https://www.medicines.org.uk/emc/product/3872/smpc';
+  const q1='Adolescents ≥ 10 years (pubertal status: boys Tanner Stage II and above and girls who are at least one year post-menarche): The clinical experience in paediatric and adolescent patients (aged 10-17 years old) is limited. The recommended usual starting dose is 10/10 mg once a day in the evening. The recommended dosing range is 10/10 to a maximum of 10/40 mg/day';
+  const q2='Children < 10 years: INEGY is not recommended for use in children below age 10 due to insufficient data on safety and efficacy';
+  return `<div class="ds-dose-big" style="font-size:17px;">إيزيتيميب + سيمفاستاتين — مراهقين</div>
+    <div class="ds-quote" style="margin-top:6px;">${esc(q1)}</div>
+    <div class="ds-quote" style="margin-top:4px;">${esc(q2)}</div>
+    <div class="ds-ref">ملخص عربي: من 10 سنين وأكبر — 10/10 مجم مرة يوميًا بالليل كبداية، والمدى لحد 10/40 مجم/يوم. أقل من 10 سنين: غير مناسب لهذا السن.</div>
+    <div class="ds-src">منقولة حرفيًا من SmPC Inegy (إيزيتيميب/سيمفاستاتين) · <a href="${url}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
 function dsChildAdultOnlyGuard(row, html){
  try{
   if(String(DS.mode)!=='child') return html;
@@ -5505,6 +5519,8 @@ function dsChildAdultOnlyGuard(row, html){
   if(!h || h.indexOf('تحت المراجعة')>=0) return html;
   const t=h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   if(/اكتب السن|اكتب الوزن|أدخل السن|أدخل الوزن/.test(t)) return html;
+  const fm=String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  if(/كريم|مرهم|جل|لوشن|دهان|cream|ointment|gel|lotion|قطرة عين|قطرة أذن|نقط عين|نقط أذن|eye drop|ear drop|ophth|otic|موضعي|topical/i.test(fm)) return html;
   const DOSE=/((مجم|mg|مل|ml|ميكروجرام|mcg|وحدة|iu)[^.]{0,50}(يوميًا|يوميا|مرة|مرات|ساعة|ساعات|daily|every|times))|((يوميًا|يوميا|مرة|مرات|ساعة|ساعات|daily|every|times)[^.]{0,50}(مجم|mg|مل|ml|ميكروجرام|mcg|وحدة|iu))/i;
   if(!DOSE.test(t)) return html;
   if(/سنة|سنوات|سنه|شهر|أشهر|اشهر|كجم|وزن|عمر|year|month|weight|أطفال|اطفال|children|paediatric|pediatric/i.test(t)) return html;
@@ -5571,6 +5587,7 @@ function dsResultHtml(row, who){
     _h += '<div class="ds-ref">جرعة من المصدر — راجع النشرة للتأكد من الشكل.'+(oldy?' مصدر قديم (2008).':'')+'</div>';
   }
   try{ _h=dsERGate(row,_h); }catch(e){}
+  try{ const _ez=dsEzSimvaCard(row); if(_ez) return _ez; }catch(e){}
   try{ _h=dsChildAdultOnlyGuard(row,_h); }catch(e){}
   try{
     const _t=String(_h||'');
