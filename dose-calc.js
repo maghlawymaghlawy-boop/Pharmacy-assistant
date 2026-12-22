@@ -6697,10 +6697,7 @@ function dsValproIvHtml(row){
  const q3='Valproate Sodium Injection should be administered as a 60 minute infusion (but not more than 20 mg/min) with the same frequency as the oral products, although plasma concentration monitoring and dosage adjustments may be necessary.';
  const q4='Use of Valproate Sodium Injection for periods of more than 14 days has not been studied. Patients should be switched to oral valproate products as soon as it is clinically feasible.';
  if(DS.mode==='child'){
-  return `<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">وريدي — من 10 سنين وأكبر بس</div>
-  <div class="ds-hint" style="margin-top:6px;">${esc('ملخص عربي: الملصق بيحدد الجرعة الوريدية لـ«الكبار والأطفال من 10 سنين وأكبر» — أقل من 10 سنين مفيش جرعة وريدية منشورة في الملصق ده. مفيش رقم أطفال بيتعرض هنا.')}</div>
-  <div class="ds-quote" style="margin-top:8px;">${esc(q1+' Adults and Children 10 years of age or older: '+q2)}</div>
-  <div class="ds-src">منقولة حرفيًا من ${esc(srcTxt)} · <a href="${url}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+  return `<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">وريدي — الجرعة في تبويب الكبار، من 10 سنين وأكبر</div>`;
  }
  return `<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">وريدي فقط: 10–15 مجم/كجم/يوم كبداية — تسريب على 60 دقيقة</div>
   <div class="ds-hint" style="margin-top:6px;">${esc('ملخص عربي: المسار وريدي فقط (محلول جاهز للاستخدام، مش بودرة) · الكبار ومن 10 سنين: البداية 10–15 مجم/كجم/يوم، والزيادة 5–10 مجم/كجم/يوم كل أسبوع لحد الاستجابة · أقصى جرعة 60 مجم/كجم/يوم · التسريب على 60 دقيقة وبسرعة ما تزيدش عن 20 مجم/دقيقة · الجرعة بالكتلة مش بحجم الفيال — الصنف '+(st||'500 مجم/5 مل')+' (= 100 مجم/مل) فالحساب على تركيز الصنف · مفيش بيانات بعد 14 يوم وريدي — يرجع للفم بأسرع ما يمكن')}</div>
