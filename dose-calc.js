@@ -6589,6 +6589,34 @@ try{
   if(!window.IV_DOSE['l-carnitine']) window.IV_DOSE['l-carnitine']=_car;
 }catch(e){}
 
+// ===== جرعات الأطفال الموثقة لأدوية الحقن (فحص مصدر لكل واحدة) =====
+try{
+  window.IV_DOSE=window.IV_DOSE||{};
+  function _ivChild(k,obj){ var e=window.IV_DOSE[k]; if(e && !e.child) e.child=obj; }
+  _ivChild('cefepime',{
+    text:'أطفال فوق شهرين وبوزن 40 كجم أو أقل: 50 مجم/كجم كل 12 ساعة — وفي العدوى الأشد كل 8 ساعات. من شهر لشهرين: 30 مجم/كجم كل 12 أو 8 ساعات. فوق 40 كجم: جرعة الكبار.',
+    quote:'Children aged more than 2 months and weighing ≤ 40 kg: 50 mg/kg every 12 hours for 10 days; in more severe infections, 8 hours interval between the intakes should be done.',
+    quote2:'Children aged more than 2 months and weighing ≤ 40 kg: 50 mg/kg every 8 hours for 7 to 10 days.',
+    quote3:'in children from 1 month to 2 months old, a dose of 30 mg/kg every 12 or 8 hours can be considered.',
+    src:'SmPC 4.2 — Renapime 1 g powder for solution for injection/infusion (cefepime, emc UK)',
+    url:'https://www.medicines.org.uk/emc/product/9671/smpc'});
+  _ivChild('granisetron',{
+    text:'أطفال 2 سنة وأكثر: 10–40 ميكروجرام/كجم (بحد أقصى 3 مجم) تسريب وريدي على 5 دقايق قبل الكيماوي — وممكن جرعة إضافية واحدة في 24 ساعة.',
+    quote:'The safety and efficacy of granisetron in children aged 2 years and above has been well established for the prevention and treatment (control) of acute nausea and vomiting associated with chemotherapy. A dose of 10 – 40 µg/kg body weight (up to 3 mg) should be administered as an IV infusion, diluted in 10 - 30 ml infusion fluid and administered over 5 minutes prior to the start of chemotherapy. One additional dose may be administered within a 24 hour-period if required.',
+    src:'SmPC 4.2 — Granisetron 1 mg/ml concentrate for solution for injection or infusion (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/6423/smpc'});
+  _ivChild('zoledronic acid',{
+    text:'الأطفال من سنة لـ17 سنة: مفيش توصية بجرعة — السلامة والفاعلية مش متأسستين (ده نص النشرة نفسه).',
+    quote:'The safety and efficacy of zoledronic acid in children aged 1 year to 17 years have not been established. Currently available data are described in section 5.1 but no recommendation on a posology can be made.',
+    src:'SmPC 4.2 — Zoledronic acid 4 mg/5 ml concentrate for solution for infusion (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/2597/smpc'});
+  _ivChild('cetrorelix',{
+    text:'مفيش استخدام paediatric ليه — النشرة بتقول مفيش استخدام مناسب في الأطفال.',
+    quote:'There is no relevant use of Cetrotide in the paediatric population.',
+    src:'SmPC 4.2 — Cetrotide 0.25 mg powder and solvent for solution for injection (emc, UK)',
+    url:'https://www.medicines.org.uk/emc/product/1605/smpc'});
+}catch(e){}
+
 function dsResultHtmlInner(row, who){ { try{ const _ds=dsSolBandsHtml(row); if(_ds){ const _rg=dsRouteGate(row,_ds); return _rg||_ds; } }catch(e){} } { try{ const _sd=dsSolidAdultHtml(row); if(_sd && DS.mode==='adult'){ const _rg2=dsRouteGate(row,_sd); return _rg2||_sd; } }catch(e){} } { try{ const _dx=dsDexEyeHtml(row); if(_dx) return _dx; }catch(e){} } { try{ const _om=dsOloMomeNasalHtml(row); if(_om) return _om; }catch(e){} }{ try{ const _tc=dsTopComboHtml(row)||dsTopComboReasonHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _mn=dsMometasoneNasalHtml(row); if(_mn) return _mn; }catch(e){} }{ try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } { try{ const _vg=dsVagCreamHtml(row); if(_vg) return _vg; }catch(e){} } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsPovidoneHtml(row)||dsDicloEyeHtml(row)||dsDiclofenacHtml(row)||dsDicloSRCapsHtml(row)||dsUrsoTabsHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsKetoShampooHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsClotrimazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
