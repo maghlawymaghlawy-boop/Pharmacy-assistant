@@ -9814,6 +9814,16 @@ function dsMannitolIvHtml(row){try{
 
 
 // ===== تحذيرات الحمل الإلزامية — سطر تحذير على كارت أي مادة ليها تحذير تنظيمي =====
+// مطابقة المادة بالكامل — مش أي جزء من الاسم. cilastatin/somatostatin مش ستاتينات.
+window.DS_STATINS=['atorvastatin','simvastatin','rosuvastatin','pravastatin','lovastatin','fluvastatin','pitavastatin','cerivastatin','mevastatin'];
+window.DS_SARTANS=['azilsartan','candesartan','eprosartan','irbesartan','losartan','olmesartan','telmisartan','valsartan','fimasartan'];
+window.DS_PRILS=['enalapril','enalaprilat','lisinopril','ramipril','captopril','perindopril','cilazapril','fosinopril','imidapril','quinapril','trandolapril','benazepril','moexipril','zofenopril','spirapril','temocapril','delapril'];
+window.DS_TOPRET_ACTS=['tretinoin','adapalene','adapalen','tazarotene','tazaroten','retinaldehyde','retinal','retinol'];
+window.DS_ACT_WORD=function(a,list){
+  const s=String(a||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean);
+  const set=new Set(list);
+  return s.some(w=>set.has(w));
+};
 window.DS_PREG_WARN={
  lvl1:{t:'ممنوع في الحمل — برنامج وقاية إلزامي: لازم اختبار حمل ووسيلة منع معتمدة قبل وأثناء العلاج.',src:'MHRA',url:'https://www.gov.uk/guidance/valproate-reproductive-risks'},
  valproate:{t:'تحذير حمل: فالبروات ممنوع في البنات والنساء القادرات على الإنجاب إلا بشروط برنامج الوقاية من الحمل (اختبار حمل ووسيلة منع معتمدة). خطر التشوهات الخلقية حوالي 1 من كل 9، واضطرابات النمو العصبي في 3–4 من كل 10. راجع/راجعي الطبيب المختص فورًا — متوقفيش الدواء من نفسك.',
@@ -9863,7 +9873,7 @@ window.DS_PREG_WARN={
    src:'SmPC — Treclin (tretinoin + clindamycin) 4.3 — emc, UK',url:'https://www.medicines.org.uk/emc/product/5371/smpc'},
  indomethacin:{t:'تحذير حمل — إندوميتاسين (مضاد التهاب غير ستيرويدي): في أول وتاني تلت مايتاخدش إلا لو ضروري جدًا، وفي التالت فيه خطر على قلب ورئة الجنين (غلق القناة الشريانية قبل موعدها) وكلى الجنين. راجع الطبيب قبل أي استخدام.',
    q:'During the first and second trimester of pregnancy, indometacin should not be given unless clearly necessary. During the third trimester of pregnancy, all prostaglandin synthesis inhibitors may expose the foetus to: cardiopulmonary toxicity (with premature closure of the ductus arteriosus and pulmonary hypertension); renal dysfunction, which may progress to renal failure with oligo-hydroamniosis',
-   src:'SmPC — Indometacin 100 mg suppositories, section 4.6 (emc, UK)',url:'https://www.medicines.org.uk/emc/product/2946/smpc'},
+   src:'تحذير فئوي لمضادات الالتهاب غير الستيرويدية (NSAIDs) — النص من SmPC إندوميتاسين (لبوس 100 مجم) 4.6 (emc, UK)، مش من نشرة شكل الصنف ده',url:'https://www.medicines.org.uk/emc/product/2946/smpc'},
  phenobarb:{t:'تحذير حمل — فينوباربيتون: يُتجنّب في الحمل (خصوصًا أول وتالت تلت) إلا لو الطبيب شايف إنه ضروري. بيعدي المشيمة وفيه خطر تشوهات أعلى، وممكن يحصل نزيف للطفل بعد الولادة (بيتوقى بفيتامين K للأم قبل الولادة). ممنوع توقف الدواء من نفسك.',
    q:'The use of phenobarbital in pregnancy, especially the first and third trimesters should be avoided unless it is considered to be essential. Phenobarbital can cross the placental barrier and there is an increased risk of teratogenicity. Neonatal bleeding may occur and prophylactic treatment with vitamin K1 for the mother before delivery (as well as for the neonate) is recommended.',
    src:'SmPC — Phenobarbital Tablets BP 30 mg, section 4.6 (UK/MHRA)',url:'https://assets.publishing.service.gov.uk/media/669fbc9049b9c0597fdb02eb/Phenobarbital_Tablets_BP_30mg_Clonmel_SmPC.pdf'},
@@ -9877,6 +9887,10 @@ window.DS_PREG_WARN={
  lithium:{t:'يُتجنّب في الحمل — ممنوع إلا لو الطبيب شايف إنه ضروري، خصوصًا في أول 3 شهور. لازم متابعة مستوى الليثيوم.',
    q:'Lithium therapy should not be used during pregnancy, especially during the first trimester, unless considered essential.',
    src:'SmPC — Lithium carbonate prolonged-release tablets 4.6 — emc, UK',url:'https://www.medicines.org.uk/emc/product/13163/smpc'},
+ acitretin:{t:'ممنوع في الحمل — ريتينويد جهازي: برنامج وقاية إلزامي (اختبار حمل ووسيلة منع معتمدة). مادة شديدة التشوه للجنين.',
+   q:'Retinoids are contraindicated in pregnancy. Acitretin is highly teratogenic.',
+   src:'تحذير فئوي للريتينويدات الجهازية — ممنوع في الحمل. النص من SmPC أيزوتريتينوين 4.3/4.6 (emc, UK) — مش من نشرة Acitretin',
+   url:'https://www.medicines.org.uk/emc/product/10555/smpc'},
  isotretinoin:{t:'ممنوع في الحمل — برنامج وقاية إلزامي (اختبار حمل ووسيلة منع معتمدة). مادة شديدة التشوه للجنين.',
    src:'SmPC — isotretinoin (section 4.3/4.6)',url:'https://www.medicines.org.uk/emc/product/10555/smpc'}
 };
@@ -9893,13 +9907,14 @@ window.dsPregKey=function(row){
   if(/warfarin/.test(a)) return 'warfarin';
   if(/danazol/.test(a)) return 'danazol';
   if(/ulipristal/.test(a)) return 'ulipristal';
-  if(/isotretinoin|acitretin|etretinat/.test(a)) return topical?'retinoid_top':'isotretinoin';
-  if(/tretinoin|adapalen|tazaroten|retinaldehyde/.test(a)) return 'retinoid_top';
+  if(/acitretin/.test(a)) return 'acitretin';
+  if(/isotretinoin|etretinat/.test(a)) return topical?'retinoid_top':'isotretinoin';
+  if(DS_ACT_WORD(a,DS_TOPRET_ACTS)) return 'retinoid_top';
   if(/finasterid|dutasterid/.test(a)) return 'ari5';
   if(/lithium/.test(a)) return 'lithium';
-  if(/sartan/.test(a)) return 'arb';
-  if(/\b[a-z]{3,}pril\b/.test(a)) return 'ace';
-  if(/statin/.test(a)&&!/nystatin/.test(a)) return 'statin';
+  if(DS_ACT_WORD(a,DS_SARTANS)) return 'arb';
+  if(DS_ACT_WORD(a,DS_PRILS)) return 'ace';
+  if(DS_ACT_WORD(a,DS_STATINS)) return 'statin';
   if(/doxycyclin/.test(a)) return 'doxycycline';
   if(/tetracyclin|minocyclin|lymecyclin|oxytetracyclin/.test(a)) return 'tetracycline';
   if(/phenobarb|primidon/.test(a)) return 'phenobarb';
