@@ -10160,3 +10160,26 @@ window.dsPregKey=function(row){
   };
   window.DS_COMBO_GROUPS['amlodipine+valsartan|5/80|tab']=EXF80;
 })();
+
+// ===== أملوديبين + فالسارتان 10/320 — SmPC 4.2 Amlodipine/Valsartan Krka (HPRA, IE) =====
+(function(){
+  var AV320={
+    src:'SmPC 4.2 — Amlodipine/Valsartan Krka 10 mg / 320 mg film-coated tablets — HPRA, IE',
+    url:'https://assets.hpra.ie/products/Human/26743/Licence_PA1347-055-005_26062025121841.pdf',
+    title:'قرص واحد يوميًا',
+    lines:[
+      ['الجرعة','قرص واحد مرة يوميًا'],
+      ['البداية','التركيبة الثابتة مش للبداية كعلاج أول — لازم ضبط جرعة كل مكوّن لوحده الأول'],
+      ['كلى','مفيش تعديل في القصور الخفيف أو المتوسط — راقب البوتاسيوم والكرياتينين في المتوسط'],
+      ['كبد','قصور كبدي شديد: ممنوع']
+    ],
+    cap:'السقف: قرص واحد يوميًا',
+    extra:'ينفع مع الأكل أو من غيره · المريض اللي كان بياخد المكوّنين أقراص منفصلة ينفع يتحول لنفس الجرعة في القرص الواحد',
+    quote:'The recommended dose of Amlodipine/Valsartan Krka is one tablet per day. … The fixed dose combination is not suitable for initial therapy. Individual dose titration with the components (i.e. amlodipine and valsartan) is recommended before changing to the fixed dose combination.',
+    kidTitle:'جرعة الأطفال',
+    kidNote:'مش متأسسة تحت 18 سنة — مفيش بيانات.',
+    kidQuote:'The safety and efficacy of Amlodipine/Valsartan Krka in children and adolescents aged below 18 years have not been established. No data are available.',
+    ref:'منتج مركّب — تركيبة ثابتة (أملوديبين + فالسارتان).'
+  };
+  window.DS_COMBO_GROUPS['amlodipine+valsartan|10/320|tab']=AV320;
+})();
