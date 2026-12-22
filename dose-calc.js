@@ -6920,7 +6920,7 @@ window.DS_TOPRET={
   url:'https://assets.hpra.ie/products/Human/15488/LicenseSPC_PA0148-061-002_15072008022801.pdf'},
  treg:{big:'دهن طبقة رقيقة مرة واحدة يوميًا قبل النوم على أماكن الحبوب',
   hint:'ابعد عن العين والفم وثنيات الأنف والأغشية المخاطية · مش للفم ولا للعين ولا للاستخدام المهبلي · واقي شمس SPF 15 على الأقل ولبس واقي · ماتستخدمهوش على جلد فيه إكزيما أو حروق شمس · ابتعد عن المستحضرات اللي فيها بنزويل بيروكسيد أو كحول أو مقشرات',
-  quote:'Apply a thin layer of Tretinoin Gel once daily, before bedtime, to skin where lesions occur. Keep away from eyes, mouth, nasal creases, and mucous membranes. Tretinoin Gel is not for oral, ophthalmic, or intravaginal use.',
+  quote:'Apply a thin layer of Tretinoin Gel once daily, before bedtime, to skin where lesions occur.',
   src:'Prescribing Information — Tretinoin Gel 0.05% (FDA, Atralin) · DailyMed',
   url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=febda58b-c9ee-4b95-bee7-dca5f2645f98'},
  treclin:{big:'دهن كمية بحجم حبة البسلة على الوش كله مرة واحدة يوميًا وقت النوم',
