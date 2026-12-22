@@ -6918,6 +6918,11 @@ window.DS_TOPRET={
   quote:'Zorac gel is available in two concentrations. To initiate a treatment with Zorac, it is advisable to start with Zorac 0.05% in order to evaluate the skin response and tolerance before progressing to Zorac 0.1% if necessary.\n\nA thin film of the gel should be applied once daily in the evening; care should be taken to apply it only to areas of affected skin, avoiding application to healthy skin or in skin folds. Treatment is limited to 10% body surface area (approximately equivalent to the total skin area of one arm).',
   src:'SmPC 4.2 — Zorac gel 0.1% (tazarotene) · HPRA',
   url:'https://assets.hpra.ie/products/Human/15488/LicenseSPC_PA0148-061-002_15072008022801.pdf'},
+ treg:{big:'دهن طبقة رقيقة مرة واحدة يوميًا قبل النوم على أماكن الحبوب',
+  hint:'ابعد عن العين والفم وثنيات الأنف والأغشية المخاطية · مش للفم ولا للعين ولا للاستخدام المهبلي · واقي شمس SPF 15 على الأقل ولبس واقي · ماتستخدمهوش على جلد فيه إكزيما أو حروق شمس · ابتعد عن المستحضرات اللي فيها بنزويل بيروكسيد أو كحول أو مقشرات',
+  quote:'Apply a thin layer of Tretinoin Gel once daily, before bedtime, to skin where lesions occur. Keep away from eyes, mouth, nasal creases, and mucous membranes. Tretinoin Gel is not for oral, ophthalmic, or intravaginal use.',
+  src:'Prescribing Information 2 — Tretinoin Gel 0.05% (FDA, Atralin) · DailyMed',
+  url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=febda58b-c9ee-4b95-bee7-dca5f2645f98'},
  treclin:{big:'دهن كمية بحجم حبة البسلة على الوش كله مرة واحدة يوميًا وقت النوم',
   hint:'اغسل الوش بصابون لطيف وجففه الأول · حط نقط على الذقن والخدود والأنف والجبهة وافرك بلطف على الوش كله · ميفضلش أكتر من 12 أسبوع متواصل من غير تقييم · لو نسيت جرعة استنى اللي بعدها وماتضاعفهاش · مش مخصص لأقل من 12 سنة',
   quote:'Adults and adolescents (≥ 12 years)\nOnce daily at bedtime the entire face should be washed with mild soap and dried. A pea-sized amount of medication should be squeezed onto one fingertip, dot onto the chin; cheeks, nose, and forehead, then gently rub over the entire face.\n\nTreatment with Treclin should not exceed 12 weeks of continuous use without careful evaluation. It should be noted that therapeutic improvement may not be observed for several weeks after starting treatment.',
@@ -6948,6 +6953,7 @@ function dsTopRetHtml(row){try{
  const has=(k)=>parts.some(x=>x===k);
  let C=null;
  if(has('clindamycin') && has('tretinoin')) C=window.DS_TOPRET.treclin;
+ else if(parts.length===1 && /tretinoin/.test(act)){ const stt=String((row&&(row.strength||row.st))||''); if(/0[.,]05\s*%/.test(stt)) C=window.DS_TOPRET.treg; else return ''; }
  else if(has('erythromycin') && has('isotretinoin')) C=window.DS_TOPRET.isxcombo;
  else if(has('adapalene') && /benzoyl/.test(act)) C=window.DS_TOPRET.epi;
  else if(parts.length===1 && /adapalene/.test(act)){ const stx=String((row&&(row.strength||row.st))||''); if(/0[.,]3\s*%/.test(stx)) return ''; C=window.DS_TOPRET.ada; }
