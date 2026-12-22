@@ -10015,3 +10015,29 @@ window.dsPregKey=function(row){
   }catch(e){ return h; }
  };
 })();
+
+// ===== فالسارتان + هيدروكلوروثيازيد (Co-Diovan) — أقراص — SmPC 4.2 (emc, UK) =====
+(function(){
+  var CODV={
+    src:'SmPC 4.2 — Co-Diovan (valsartan + hydrochlorothiazide) film-coated tablets — emc, UK',
+    url:'https://www.medicines.org.uk/emc/product/5537/smpc',
+    title:'قرص واحد مرة يوميًا',
+    lines:[
+      ['الجرعة المعتادة','قرص واحد مرة يوميًا (80/12.5 مجم) — والتعديل يكون بالتدريج على المكوّنات المنفردة'],
+      ['لو الضغط مش متحكم','ممكن زيادة واحد من المكوّنين لحد أقصى 320 مجم فالسارتان / 25 مجم هيدروكلوروثيازيد'],
+      ['الكلى (GFR)','أقل من 30 مل/دقيقة أو انقطاع البول: ممنوع'],
+      ['الكبد','قصور متوسط بدون ركود صفراوي: الفالسارتان ما يزيدش عن 80 مجم · قصور شديد أو تليف صفراوي ركودي: ممنوع'],
+      ['كبار السن','مفيش تعديل في الجرعة']
+    ],
+    cap:'السقف: 320 مجم فالسارتان / 25 مجم هيدروكلوروثيازيد في اليوم',
+    extra:'بيتاخد مع الأكل أو من غيره، مع مية · التأثير بيظهر خلال أسبوعين وأقصاه 4 أسابيع',
+    quote:'The recommended dose of Co-Diovan 80/12.5mg is one film-coated tablet once daily. Dose titration with the individual components is recommended. … if blood pressure remains uncontrolled, the dose may be increased by increasing either one of the components to a maximum dose of Co-Diovan 320 mg/25 mg.',
+    kidTitle:'جرعة الأطفال',
+    kidNote:'مش موصى به تحت 18 سنة — مفيش بيانات كافية عن السلامة والفاعلية.',
+    kidQuote:'Co-Diovan is not recommended for use in children below the age of 18 years due to a lack of data on safety and efficacy.',
+    ref:'منتج مركّب — تركيبة ثابتة (فالسارتان + هيدروكلوروثيازيد).'
+  };
+  ['80/12.5','160/12.5','160/25','320/12.5','320/25'].forEach(function(r){
+    window.DS_COMBO_GROUPS['hydrochlorothiazide+valsartan|'+r+'|tab']=CODV;
+  });
+})();
