@@ -2131,6 +2131,36 @@ try{
       } }
     };
   }
+  // كيتوبروفين — أقراص 25 مجم (Okitask HPRA) وكبسولات 100/200 مجم مديدة (Tiloket CR)
+  if(!window.BNF_DOSE['ketoprofen']) window.BNF_DOSE['ketoprofen']={en:'Ketoprofen'};
+  if(!window.BNF_DOSE['ketoprofen'].forms){
+    window.BNF_DOSE['ketoprofen'].en='Ketoprofen';
+    window.BNF_DOSE['ketoprofen'].forms={
+      'أقراص':{ onlySt:'25mg',
+        age:'كبار (18 سنة وأكثر)',
+        text:'قرص واحد (25 مجم) جرعة واحدة تتكرر 2–3 مرات يوميًا عند اللزوم · سيب 4 ساعات على الأقل بين الجرعات · أقل جرعة فعّالة لأقصر مدة، وللاستخدام قصير المدى',
+        quote:'Adults aged 18 years and over — 1 tablet as a single dose repeated 2 to 3 times a day as needed. The minimum effective dose should be used for the shortest time necessary to relieve symptoms. Leave at least 4 hours between doses. For short term use only.',
+        src:'SmPC — Okitask 25 mg Film-Coated Tablets (ketoprofen, HPRA IE)',
+        url:'https://assets.hpra.ie/products/Human/29683/Licence_PA23072-001-002_09022021155310.pdf'
+      },
+      'كبسولات':[
+        { onlySt:'100mg',
+          age:'كبار',
+          text:'كبسولة 100 مجم مرة يوميًا مع الأكل · أقصى جرعة يومية 200 مجم · أقل جرعة فعّالة لأقصر مدة',
+          quote:'The maximum daily dose is 200mg. Adults: 100 - 200 mg daily depending on patient weight and on severity of symptoms, to be taken preferably with food.',
+          src:'SmPC — Tiloket CR 100 mg capsules (ketoprofen, prolonged-release)',
+          url:'https://patient-info.co.uk/tiloket-cr-100-mg-capsules-95426/summary-of-medicine-characteristics'
+        },
+        { onlySt:'200mg',
+          age:'كبار',
+          text:'كبسولة 200 مجم مرة يوميًا مع الأكل — أقصى جرعة يومية 200 مجم، ومحاولة إنقاصها بعد ما الأعراض تهدأ',
+          quote:'The maximum daily dose is 200mg. The balance of risks and benefits should be carefully considered before commencing treatment with 200mg daily, and higher doses are not recommended.',
+          src:'SmPC — Tiloket CR 100 mg capsules (ketoprofen, prolonged-release)',
+          url:'https://patient-info.co.uk/tiloket-cr-100-mg-capsules-95426/summary-of-medicine-characteristics'
+        }
+      ]
+    };
+  }
   // ميبيفيرين كبسولات 200 مجم + بيروسيكام أقراص — SmPC إنجليزي (emc): جرعات الكبار بالنص
   if(!window.BNF_DOSE['mebeverine']) window.BNF_DOSE['mebeverine']={en:'Mebeverine'};
   if(!window.BNF_DOSE['mebeverine'].forms){
