@@ -3107,7 +3107,7 @@ function dsComboKey(row){
   const fam=(typeof dsFormFam==='function')? dsFormFam(row) : String(row&&row.form||'');
   return ings+'|'+dsComboRatio(row)+'|'+fam;
 }
-window.DS_ACT_FIX={'co-valsartan 80/12.5 mg /14tab':'valsartan+hydrochlorothiazide'};
+window.DS_ACT_FIX={'co-valsartan 80/12.5 mg /14tab':'valsartan+hydrochlorothiazide','terracortril eye / ear susp. 10 ml':'hydrocortisone+oxytetracycline+polymyxin'};
 window.DS_COMBO_GROUPS={
   // ميتفورمين + فيلداجليبتين 50/1000 — Eucreas 50 mg/1000 mg (emc 11521)
   'metformin+vildagliptin|50/1000|tab':{
@@ -7049,7 +7049,7 @@ function dsOxyEarSuspHtml(row){try{
  const act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ');
  const form=String(row&&row.form||'');
  const nm=String(row&&row.en||'').toLowerCase();
- if(act.indexOf('oxytetracycline')<0 || act.indexOf('polymyxin')<0 || act.indexOf('hydrocortisone')<0) return '';
+ if(act.indexOf('oxytetracycline')<0 || act.indexOf('hydrocortisone')<0) return '';
  if(!/eye|ear|عين|أذن|اذن/.test(nm)) return '';
  if(!/معلق|susp|قطرة|drops/.test(form+' '+nm)) return '';
  if(/مرهم|ointment/.test(form)) return '';
