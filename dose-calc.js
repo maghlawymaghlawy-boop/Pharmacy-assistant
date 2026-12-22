@@ -6918,6 +6918,11 @@ window.DS_TOPRET={
   quote:'Zorac gel is available in two concentrations. To initiate a treatment with Zorac, it is advisable to start with Zorac 0.05% in order to evaluate the skin response and tolerance before progressing to Zorac 0.1% if necessary.\n\nA thin film of the gel should be applied once daily in the evening; care should be taken to apply it only to areas of affected skin, avoiding application to healthy skin or in skin folds. Treatment is limited to 10% body surface area (approximately equivalent to the total skin area of one arm).',
   src:'SmPC 4.2 — Zorac gel 0.1% (tazarotene) · HPRA',
   url:'https://assets.hpra.ie/products/Human/15488/LicenseSPC_PA0148-061-002_15072008022801.pdf'},
+ treclin:{big:'دهن كمية بحجم حبة البسلة على الوش كله مرة واحدة يوميًا وقت النوم',
+  hint:'اغسل الوش بصابون لطيف وجففه الأول · حط نقط على الذقن والخدود والأنف والجبهة وافرك بلطف على الوش كله · ميفضلش أكتر من 12 أسبوع متواصل من غير تقييم · لو نسيت جرعة استنى اللي بعدها وماتضاعفهاش · مش مخصص لأقل من 12 سنة',
+  quote:'Adults and adolescents (≥ 12 years)\nOnce daily at bedtime the entire face should be washed with mild soap and dried. A pea-sized amount of medication should be squeezed onto one fingertip, dot onto the chin; cheeks, nose, and forehead, then gently rub over the entire face.\n\nTreatment with Treclin should not exceed 12 weeks of continuous use without careful evaluation. It should be noted that therapeutic improvement may not be observed for several weeks after starting treatment.',
+  src:'SmPC 4.2 — Treclin Gel (clindamycin + tretinoin) · HPRA',
+  url:'https://assets.hpra.ie/products/Human/30149/Licence_PA23355-034-001_07022025160741.pdf'},
  epi:{big:'دهن طبقة رقيقة مرة واحدة يوميًا في المساء على بشرة نضيفة وجافة',
   hint:'على كل المنطقة المصابة بالحبوب بالطرف · ابعد عن العين والشفايف · لو حصل تهيّج: مرطّب أو قلّل التكرار (يوم بعد يوم) أو وقّف مؤقتًا · التحسن المبكر عادة من أسبوع لأربعة',
   quote:'Epiduo should be applied to the entire acne affected areas once a day in the evening on a clean and dry skin. A thin film of gel should be applied, with the fingertips, avoiding the eyes and lips (see section 4.4).',
@@ -6942,7 +6947,8 @@ function dsTopRetHtml(row){try{
  const parts=act.split('+').map(x=>x.trim()).filter(Boolean);
  const has=(k)=>parts.some(x=>x===k);
  let C=null;
- if(has('erythromycin') && has('isotretinoin')) C=window.DS_TOPRET.isxcombo;
+ if(has('clindamycin') && has('tretinoin')) C=window.DS_TOPRET.treclin;
+ else if(has('erythromycin') && has('isotretinoin')) C=window.DS_TOPRET.isxcombo;
  else if(has('adapalene') && /benzoyl/.test(act)) C=window.DS_TOPRET.epi;
  else if(parts.length===1 && /adapalene/.test(act)){ const stx=String((row&&(row.strength||row.st))||''); if(/0[.,]3\s*%/.test(stx)) return ''; C=window.DS_TOPRET.ada; }
  else if(parts.length===1 && /isotretinoin/.test(act)) C=window.DS_TOPRET.isx;
