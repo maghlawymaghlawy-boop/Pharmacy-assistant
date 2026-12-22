@@ -6563,16 +6563,28 @@ function dsPovidoneHtml(row){try{
 try{
   window.IV_DOSE=window.IV_DOSE||{};
   if(!window.IV_DOSE['human albumin']){
-    window.IV_DOSE['human albumin']={adult:[{onlySt:'20%',
+    window.IV_DOSE['human albumin']={conc:'20',adult:{
       text:'الجرعة بتتحدد حسب وزن المريض وشدة الحالة وحجم الفقد — مفيش رقم ثابت',
       quote:'The concentration of the albumin preparation, dosage and the infusion-rate should be adjusted to the patient´s individual requirements. The dose required depends on the size of the patient, the severity of trauma or illness and on continuing fluid and protein losses.',
       src:'SmPC 4.2 — Albunorm 20% (human albumin 200 g/l) solution for infusion (emc, UK)',
-      url:'https://www.medicines.org.uk/emc/product/421/smpc'}]};
+      url:'https://www.medicines.org.uk/emc/product/421/smpc'},
+      child:{
+      text:'الأطفال (بما فيهم المبتسرين): 0.5–1 جم/كجم — يعني 2.5–12.5 جم — وريد، وممكن جرعة إضافية لو الدورة مش استقرت خلال 15–30 دقيقة. البيانات في الأطفال محدودة جدًا.',
+      quote:'In spite of limited information about the efficacy in pediatric subjects, an intravenous infusion of 2.5 to 12.5 g or 0.5 to 1 g/kg body weight may be given. If adequate response (stabilization of circulation) is not achieved within 15 to 30 minutes, an additional dose may be given.',
+      quote2:'Data on the use of ALBUMIN (HUMAN) 20% in children including premature babies are very limited. The product should be administered to pediatric patients only if needed.',
+      src:'DailyMed — ALBUMIN (HUMAN) 20% solution for infusion (Octapharma), Dosage 2 and 8.4 Pediatric Use',
+      url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=18a9c174-f892-e45f-ca4b-bd5a180c1539'}};
   }
-  var _car={adult:[{text:'50 مجم/كجم وريد ببطء (2–3 دقايق) أو بالتقطير — والجرعات اللي بعدها كل 3–4 ساعات، ومش أقل من كل 6 ساعات',
+  var _car={adult:{
+      text:'50 مجم/كجم وريد ببطء (2–3 دقايق) أو بالتقطير — والجرعات اللي بعدها كل 3–4 ساعات، ومش أقل من كل 6 ساعات',
       quote:'The recommended dose is 50 mg/kg given as a slow 2-3 minute bolus injection or by infusion. Often a loading dose is given in patients with severe metabolic crisis, followed by an equivalent dose over the following 24 hours. It should be administered q3h or q4h, and never less than q6h either by infusion or by intravenous injection.',
       src:'FDA label — CARNITOR (levocarnitine) Injection, Dosage and Administration 2 (NDA 020182)',
-      url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cf801cc4-775e-433d-9d32-e5d9a98981d3'}]};
+      url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cf801cc4-775e-433d-9d32-e5d9a98981d3'},
+      child:{
+      text:'نفس الجرعة بالوزن: 50 مجم/كجم وريد ببطء (2–3 دقايق) أو بالتقطير، وبعدها 50 مجم/كجم على 24 ساعة كل 3–4 ساعات. أعلى جرعة استُخدمت 300 مجم/كجم.',
+      quote:'The recommended dose is 50 mg/kg given as a slow 2-3 minute bolus injection or by infusion. Often a loading dose is given in patients with severe metabolic crisis, followed by an equivalent dose over the following 24 hours. It should be administered q3h or q4h, and never less than q6h either by infusion or by intravenous injection. All subsequent daily doses are recommended to be in the range of 50 mg/kg or as therapy may require. The highest dose administered has been 300 mg/kg.',
+      src:'FDA label — CARNITOR (levocarnitine) Injection, Dosage and Administration 2 (NDA 020182)',
+      url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cf801cc4-775e-433d-9d32-e5d9a98981d3'}};
   if(!window.IV_DOSE['levocarnitine']) window.IV_DOSE['levocarnitine']=_car;
   if(!window.IV_DOSE['l-carnitine']) window.IV_DOSE['l-carnitine']=_car;
 }catch(e){}
@@ -6876,7 +6888,7 @@ function dsResultHtmlRaw(row, who){
       const _e=_ivB[_m];
       if(!_e){
         return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — ${esc(row.activeRaw||row.active||'')}</div>
-          <div class="empty-state">مفيش جرعة أطفال للحقن في المصدر — راجع النشرة.</div>
+          <div class="empty-state">لسه مش متحققين من جرعة الأطفال للحقن — راجع النشرة.</div>
           <div class="ds-ref">ممنوع نعرض جرعة الكبار على الأطفال.</div>`;
       }
       const _u=_e.url||'';
