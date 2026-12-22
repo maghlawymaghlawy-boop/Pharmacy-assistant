@@ -6960,7 +6960,7 @@ function dsTopRetHtml(row){try{
  if(!/كريم|جل|مرهم|لوشن|محلول|سائل/.test(form) && !/cream|gel|lotion|solution|oint/.test(nm)) return '';
  const _p0=act.split('+').map(x=>x.trim()).filter(Boolean);
  const _h0=(k)=>_p0.some(x=>x===k);
- if(_h0('fluocinolone') && _h0('hydroquinone') && _h0('tretinoin')) return (function(C){return `<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">${esc(C.big)}</div><div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div><div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-src">طريقة الاستخدام منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;})(window.DS_TOPRET.triluma);
+ if(_p0.some(x=>/^fluocinolone/.test(x)) && _h0('hydroquinone') && _h0('tretinoin')) return (function(C){return `<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">${esc(C.big)}</div><div class="ds-hint" style="margin-top:6px;">${esc(C.hint)}</div><div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-src">طريقة الاستخدام منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;})(window.DS_TOPRET.triluma);
  if(!/جل|gel/.test(form+' '+nm)) return '';
  const parts=act.split('+').map(x=>x.trim()).filter(Boolean);
  const has=(k)=>parts.some(x=>x===k);
