@@ -5536,7 +5536,7 @@ function dsResultHtml(row, who){
   }catch(e){}
   try{ if(_h){ const rg=dsRouteGate(row,_h); if(rg) return rg; } }catch(e){}
   try{ _h=dsStripInjQuotes(row,_h); }catch(e){}
-  if(_h && String(_h).indexOf('data-dsgeneral')<0 && String(_h).indexOf('data-dsband')<0 && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h) || dsFormWordClash(row,_h))) return dsUnderReviewCard(row,'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
+  if(_h && String(_h).indexOf('data-dsgeneral')<0 && String(_h).indexOf('data-dsband')<0 && (dsQuoteFamClash(row,_h) || dsSrcFormClash(row,_h) || dsFormWordClash(row,_h))) return dsUnderReviewCard(row, dsConcMissing(row)? 'التركيز مش مسجل في الكتالوج — محتاج تركيز الصنف عشان يتطابق مع نشرة. مفيش رقم بيتعرض لحد ما التركيز يتسجل.' : 'الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني غير اللي على العلبة، فالنص مش بيتعرض عشان مايتقريش على الشكل الغلط. راجع النشرة.',null);
   try{
     const _cc=dsComboConcFor(row);
     const _ccHtml=_cc? dsComboConcHtml(row) : '';
