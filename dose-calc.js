@@ -6652,6 +6652,13 @@ window.DS_VALPRO_SOL={
   quote:'Children over 20 kg: Initial dosage should be 400 mg/day (irrespective of weight) with spaced increases until control is achieved; this is usually within the range 20-30 mg/kg body weight per day. Where adequate control is not achieved within this range the dose may be increased to 35 mg/kg body weight per day.'},
  src:'SmPC 4.2 — Sodium Valproate Oral Solution (emc, UK)',
  url:'https://www.medicines.org.uk/emc/product/14023/smpc'};
+window.DS_VALPRO_SR={
+ adult:{text:'كبار: ابدأ 600 مجم يوميًا (5–10 مجم/كجم) وزوّد 5–10 مجم/كجم كل 3–7 أيام لحد ما الحالة تتضبط — عادة 1000–2000 مجم يوميًا (20–30 مجم/كجم)، وممكن توصل 2500 مجم يوميًا.',
+  quote:'Adults — Dosage should start at 600 mg (5-10 mg/kg body weight) daily, followed by gradual increases of 5-10 mg/kg at 3-7 day intervals until control is achieved. This is generally within the dosage range 1000 mg to 2000 mg per day, i.e. 20-30 mg/kg body weight. Where adequate control is not achieved within this range, the dose may be further increased up to 2500 mg per day.'},
+ child:{text:'أطفال فوق 20 كجم: ابدأ 300 مجم/يوم وزوّد كل 3–7 أيام — عادة 20–30 مجم/كجم يوميًا، وممكن توصل 35 مجم/كجم. أقل من 20 كجم: استخدم مستحضر تاني (شراب أو محلول) لأن الجرعة محتاجة معايرة.',
+  quote:'Children over 20 kg — The recommended starting dose for Epival CR prolonged-release tablets is 300 mg/day with increases at 3-7 day intervals until control is achieved; this is usually within the range 20-30 mg/kg body weight per day. Where adequate control is not achieved within this range, the dose may be increased to 35 mg/kg body weight per day. Children under 20 kg — An alternative formulation of valproate should be used in this group of patients, due to the need for dose titration.'},
+ src:'SmPC 4.2 — Epival CR 500 mg prolonged-release tablets (emc, UK)',
+ url:'https://www.medicines.org.uk/emc/product/13276/smpc'};
 function dsValproHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ');
  if(!/valproate|valproic acid/.test(a)) return '';
@@ -6659,7 +6666,11 @@ function dsValproHtml(row){try{
  const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
  const isChild=(DS.mode==='child');
  let C=null, liquid=false, conc=0;
- if(form==='أقراص' && /^200mg/.test(st)) C=window.DS_VALPRO;
+ const nmAll=(st+' '+String(row&&row.en||'').toLowerCase());
+ const isSR=/\b(s\.?r\b|sr\b|chrono|cr\b|prolonged|extended|xr\b)/.test(nmAll);
+ if(form==='أقراص' && isSR && /^500mg/.test(st)) C=window.DS_VALPRO_SR;
+ else if(form==='أقراص' && /^200mg/.test(st)) C=window.DS_VALPRO;
+ else if(form==='أقراص' && /^500mg/.test(st)) return '<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">تحت المراجعة</div><div class="ds-hint" style="margin-top:6px;">لسه مش متحققين من جرعة أقراص 500 مجم العادية (مش prolonged-release) — النشرة اللي عندنا للأقراص 200 مجم والـ prolonged-release 500 مجم، ومش بننقل جرعة من شكل مختلف.</div>';
  else if(/كبسول|كپسول/.test(form)) C=window.DS_VALPRO_CAPS;
  else if(/شراب|محلول/.test(form) || (/نقط/.test(form) && !/عين|أذن|اذن|أنف|انف|eye|ear|nasal/i.test(String(row&&row.en||'')+form))){
    C=window.DS_VALPRO_SOL; liquid=true;
@@ -6667,7 +6678,11 @@ function dsValproHtml(row){try{
    let m=nm.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)\s*\/\s*(\d+(?:\.\d+)?)\s*(?:ml|مل)/i);
    if(m) conc=parseFloat(m[1])/parseFloat(m[2]);
    if(!conc){ m=nm.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)\s*\/\s*ml/i); if(m) conc=parseFloat(m[1]); }
-   if(!conc) return '';
+   if(!conc){ m=nm.match(/(\d+(?:\.\d+)?)\s*(?:gm|g|جم)\s*\/\s*100\s*(?:ml|مل)/i); if(m){ conc=parseFloat(m[1])*10; } }
+   if(!conc){ m=nm.match(/(\d+(?:\.\d+)?)\s*(?:gm|g|جم)\s*\/\s*100\s*(?:ml|مل)/i); if(m) conc=parseFloat(m[1])*10; }
+   if(!conc){ m=nm.match(/(\d+(?:\.\d+)?)\s*%/); if(m) conc=parseFloat(m[1])*10; }
+   if(!conc) return '<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">تحت المراجعة</div><div class="ds-hint" style="margin-top:6px;">التركيز مش مكتوب في اسم الصنف بصيغة واضحة (مجم/مل)، فمش بنحوّل الجرعة لمليلتر من غير تركيز مؤكد — راجع النشرة.</div>';
+   if(Math.abs(conc-40)>0.01) return '<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">تحت المراجعة</div><div class="ds-hint" style="margin-top:6px;">تركيز الصنف '+esc(String(conc))+' مجم/مل ومفيش عندنا نشرة بنفس التركيز ده، والتحويل لمليلتر لازم يكون على تركيز النشرة نفسها — راجع النشرة.</div>';
  }
  if(!C) return '';
  const D=isChild?C.child:C.adult;
