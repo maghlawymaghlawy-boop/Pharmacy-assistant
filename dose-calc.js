@@ -6643,8 +6643,9 @@ function dsValproHtml(row){try{
  const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
  if(!/^200mg/.test(st)) return '';
  const C=window.DS_VALPRO; const isChild=(DS.mode==='child'); const D=isChild?C.child:C.adult;
- return `<div class="ds-dose-big" style="font-size:18px;margin-top:4px;">${esc(D.text.split('—')[0]||D.text)}</div>
-  <div class="ds-hint" style="margin-top:6px;">${esc(D.text)}</div>
+ const _pt=String(D.text).split('—'); const _big=(_pt[0]||D.text).trim(); const _rest=_pt.slice(1).join('—').trim();
+ return `<div class="ds-dose-big" style="font-size:18px;margin-top:4px;">${esc(_big)}</div>
+  ${_rest?`<div class="ds-hint" style="margin-top:6px;">${esc(_rest)}</div>`:''}
   <div class="ds-quote" style="margin-top:8px;">${esc(D.quote)}</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
@@ -7634,6 +7635,68 @@ ${tail}`;
  }catch(e){ return ''; }
 }
 
+// ===== بريجابالين — الصرع (إضافة للعلاج) — أطفال (ملصق FDA) =====
+window.DS_PREGAB_CHILD={
+ q:'The recommended dosages for adults and pediatric patients 1 month of age and older are included in Table 1. Administer the total daily dosage orally in two or three divided doses as indicated in Table 1. In pediatric patients, the recommended dosing regimen is dependent upon body weight. Based on clinical response and tolerability, dosage may be increased, approximately weekly.',
+ rows:[["Age and Body Weight","Recommended Initial Dosage","Recommended Maximum Dosage","Frequency of Administration"],
+  ["Pediatric patients weighing 30 kg or more","2.5 mg/kg/day","10 mg/kg/day (not to exceed 600 mg/day)","2 or 3 divided doses"],
+  ["Pediatric patients weighing less than 30 kg","3.5 mg/kg/day","14 mg/kg/day","1 month to less than 4 years of age: 3 divided doses 4 years of age and older: 2 or 3 divided doses"]],
+ src:'ملصق LYRICA (بريجابالين) كبسولات/محلول — DailyMed / FDA',
+ url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4734e7d-5079-455e-8ff5-8f4539c998a9'};
+function dsPregabalinChildHtml(row){
+ try{
+  if(typeof DS==='undefined'||DS.mode!=='child') return '';
+  const a=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+  if(!/(^|[^a-z])pregabalin([^a-z]|$)/.test(a)) return '';
+  const nm=String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+String(row&&row.form||'');
+  const solid=/كبسول|كپسول|capsul|\bcap\b|caps?\s*\d/i.test(nm);
+  const liquid=/شراب|معلق|محلول فموي|oral\s*sol|syrup|susp/i.test(nm);
+  if(!solid&&!liquid) return '';
+  const C=window.DS_PREGAB_CHILD;
+  const tbl=`<table class="ds-tbl" style="width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;"><tr>${C.rows[0].map(c=>`<th style="border:1px solid #e5e7eb;padding:4px;text-align:start;background:#f8fafc;">${esc(c)}</th>`).join('')}</tr>${C.rows.slice(1).map(r=>`<tr>${r.map(c=>`<td style="border:1px solid #e5e7eb;padding:4px;">${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+  const tail=`<div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>${tbl}
+  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح الملصق</a></div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('النشرة الأوروبية (EMA) بتقول مفيش توصية بجرعة تحت 18 سنة — الكارت ده من ملصق FDA اللي فيه جرعة أطفال بالوزن من عمر شهر.')}</div>`;
+  const head=`<!--DSC--><div class="ds-dose-big" style="font-size:17px;">بريجابالين — الصرع (إضافة للعلاج) — أطفال</div>`;
+  const w=(typeof dsWeight==='function')?dsWeight():null;
+  if(!w||!w.kg||w.est){
+   return `${head}
+  <div class="ds-dose-big">اكتب الوزن — الجرعة بتتحدد بالوزن</div>
+  <div class="ds-dose-sub">${esc('جرعة بريجابالين في الأطفال بتتحسب بالوزن (مجم/كجم)، والسن لوحده مش كفاية. اكتب الوزن بالكيلوجرام في الخانة فوق وهتظهر الجرعة.')}</div>
+  ${tail}`;
+  }
+  const kg=w.kg, hi=(kg>=30), init=(hi?2.5:3.5), mx=(hi?10:14);
+  const r1=(x)=>Math.round(x*10)/10;
+  const iMg=r1(init*kg), mMg=(hi?Math.min(r1(mx*kg),600):r1(mx*kg));
+  let mgm=String(row&&row.strength||'')+' '+String(row&&row.en||'');
+  const mm=mgm.match(/(\d{2,3})\s*(?:mg|مجم)/i); const cap=mm?parseFloat(mm[1]):0;
+  const cnt=(x)=>(cap>0&&Math.abs(x/cap-Math.round(x/cap))<0.001)?` = ${Math.round(x/cap)} ${Math.round(x/cap)>=3?'كبسولات':'كبسولة'} من تركيز ${String(cap)} مجم`:'';
+  const capNote=hi
+    ?'الملصق بيحدد للوزن 30 كجم وأكثر: بداية 2.5 مجم/كجم/يوم وأقصى 10 مجم/كجم/يوم وبسقف «not to exceed 600 mg/day».'
+    :'الملصق بيحدد للوزن أقل من 30 كجم: بداية 3.5 مجم/كجم/يوم وأقصى 14 مجم/كجم/يوم.';
+  if(liquid){
+   let conc=0;
+   const stc=String(row&&row.strength||'')+' '+String(row&&row.en||'');
+   let m1=stc.match(/(\d{2,3})\s*(?:mg|مجم)\s*\/\s*(\d(?:\.\d)?)\s*(?:ml|مل)/i);
+   if(m1) conc=parseFloat(m1[1])/parseFloat(m1[2]);
+   if(!conc){ const m2=stc.match(/(\d{2,3})\s*(?:mg|مجم)\s*\/\s*ml/i); if(m2) conc=parseFloat(m2[1]); }
+   if(!conc) return '';
+   const ml=(x)=>Math.round((x/conc)*100)/100;
+   return `${head}
+  <div class="ds-dose-big">${esc(String(ml(iMg)))} مل في اليوم كبداية (${esc(String(iMg))} مجم)</div>
+  <div class="ds-dose-sub">${esc('مقسمة على جرعتين أو 3 جرعات · تزيد تدريجيًا (تقريبًا كل أسبوع) لحد أقصى '+String(ml(mMg))+' مل في اليوم ('+String(mMg)+' مجم) · المل محسوب على تركيز '+String(conc)+' مجم/مل · محسوب على وزن '+String(kg)+' كجم')}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(capNote)}</div>
+  ${tail}`;
+  }
+  return `${head}
+  <div class="ds-dose-big">${esc(String(iMg))} مجم في اليوم كبداية${esc(cnt(iMg))}</div>
+  <div class="ds-dose-sub">${esc('مقسمة على جرعتين أو 3 جرعات · تزيد تدريجيًا (تقريبًا كل أسبوع) لحد أقصى '+String(mMg)+' مجم/يوم'+cnt(mMg)+' = '+String(mx)+' مجم/كجم/يوم · محسوب على وزن '+String(kg)+' كجم')}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(capNote)}</div>
+  ${tail}`;
+ }catch(e){ return ''; }
+}
+
 // ===== باراسيتامول سائل (شراب/معلق/نقط) — كارت محسوب على تركيز الصنف =====
 window.DS_PARA_LIQ={
  q:'| Child\u0027s Age | How Much | How often (in 24 hours) |\n| 3 – 6 months | One 2.5 mL spoonful (small end) | 4 times |\n| 6 – 24 months | One 5 mL spoonful (large end) | 4 times |\n| 2 – 4 years | One 5.0 mL spoonful (large end) and one 2.5 mL spoonful (small end) | 4 times |\n| 4 – 8 years | Two 5 mL spoonfuls (large end) | 4 times |\n| 8 – 10 years | Three 5 mL spoonfuls (large end) | 4 times |\n| 10 - 12 years | Four 5 mL spoonfuls (large end) | 4 times |\n• Do not give more than 4 doses in any 24 hour period • Leave at least 4 hours between doses • Do not give this medicine to your child for more than 3 days without speaking to your doctor or pharmacist',
@@ -7744,6 +7807,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
   try{ const _ps=dsParaSuppHtml(r); if(_ps) return _ps; }catch(e){}
+  try{ const _pc=dsPregabalinChildHtml(r); if(_pc) return _pc; }catch(e){}
   try{ const _pg=dsPregabalinHtml(r); if(_pg) return _pg; }catch(e){}
   try{ const _pl=dsParaLiquidHtml(r); if(_pl) return _pl; }catch(e){}
   const _core=_dsResultHtmlCore(r,who); let h=(String(_core).indexOf('<!--DSF-->')>=0)?_core:dsOralFormGate(r,_core); h=dsOddFormGate(r,h);
@@ -8810,6 +8874,7 @@ function dsChildRdaHtml(row){
   let h=_prev(row,who);
   try{
    if(DS.mode==='child' && h){
+    if(String(h).indexOf('<!--DSC-->')>=0) return h;
     const g=window.dsChildGateInfo(row,h);
     if(g.adult) return '<!--DSF--><div data-nochild="1">'+ONE+'</div>';
     if(g.rda){ const _r=(typeof dsChildRdaHtml==='function')?dsChildRdaHtml(row):''; if(_r) return _r; return '<!--DSF--><div data-nochild="1">'+ONE+'</div>'; }
