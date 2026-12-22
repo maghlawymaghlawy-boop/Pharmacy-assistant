@@ -6992,7 +6992,16 @@ function dsTopRetHtml(row){try{
  else if(has('erythromycin') && has('isotretinoin')) C=window.DS_TOPRET.isxcombo;
  else if(has('erythromycin') && has('tretinoin')) C=window.DS_TOPRET.erytret;
  else if(has('adapalene') && /benzoyl/.test(act)) C=window.DS_TOPRET.epi;
- else if(parts.length===1 && /adapalene/.test(act)){ const stx=String((row&&(row.strength||row.st))||''); if(/0[.,]3\s*%/.test(stx)) return ''; C=window.DS_TOPRET.ada; }
+ else if(parts.length===1 && /adapalene/.test(act)){
+   const stx=String((row&&(row.strength||row.st))||'');
+   const nmx=stx+' '+String(row&&row.en||'').toLowerCase();
+   const mg1=/1\s*mg\s*\/\s*g/i.test(nmx);
+   const pm=nmx.match(/(\d+(?:[.,]\d+)?)\s*%/);
+   const pv=pm?parseFloat(pm[1].replace(',','.')):null;
+   if(!mg1 && pv!==null && Math.abs(pv-0.1)>0.0001){
+     return '<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">تحت المراجعة</div><div class="ds-hint" style="margin-top:6px;">الكتالوج بيقول تركيز '+esc(String(pv))+'% — والنشرة اللي عندنا أدابالين 0.1% بس. مش بننقل طريقة استخدام تركيز تاني، ومفيش عندنا نشرة بالتركيز ده — راجع النشرة.</div>';
+   }
+   C=window.DS_TOPRET.ada; }
  else if(parts.length===1 && /isotretinoin/.test(act)) C=window.DS_TOPRET.isx;
  else if(parts.length===1 && /tazarotene/.test(act)){ const stz=String((row&&(row.strength||row.st))||''); C=/0[.,]1\s*%/.test(stz) ? window.DS_TOPRET.taz01 : window.DS_TOPRET.taz; }
  if(!C) return '';
