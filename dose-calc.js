@@ -6469,6 +6469,18 @@ function dsDicloSRCapsHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 window.DS_URSO_TAB={
+ '250':{src:'SmPC 4.2 — Cholurso 250 mg film-coated tablets (emc, UK)',url:'https://www.medicines.org.uk/emc/product/101999/smpc',
+  big:'الجرعة بالوزن — 12 إلى 16 مجم/كجم في اليوم',
+  sub:'يعني 3 إلى 7 أقراص 250 مجم يوميًا حسب الوزن',
+  quote:'The daily dose is dependent on body weight and ranges from 3 to 7 film-coated tablets (12-16 mg ursodeoxycholic acid per kg of body weight).',
+  quote2:'During the first 3 months of treatment, Cholurso 250 mg film-coated tablets should be taken at mealtime in divided doses throughout the day. If liver function improves, the total daily dose can be taken once daily in the evening.',
+  note:'الجرعة بتتحسب على الوزن — مش رقم ثابت. أقل من 47 كجم أو اللي مش قادر يبلع أقراص: استخدم مستحضر سائل. أول 3 شهور الجرعة مقسّمة على اليوم.'},
+ '500':{src:'SmPC 4.2 — Ursofalk 500mg film-coated tablets (emc, UK)',url:'https://www.medicines.org.uk/emc/product/2980/smpc',
+  big:'الجرعة بالوزن — 14 ± 2 مجم/كجم في اليوم',
+  sub:'يعني قرص ونص إلى 3 أقراص ونص 500 مجم يوميًا',
+  quote:'The daily dose depends on body weight and ranges from 1\u00bd to 3\u00bd tablets (14 \u00b1 2 mg of UDCA per kg of body weight).',
+  quote2:'For the first 3 months of treatment, Ursofalk tablets should be taken divided over the day. With improvement of the liver values the daily dose may be taken once daily in the evening.',
+  note:'الجرعة بتتحسب على الوزن — مش رقم ثابت. أقل من 47 كجم: الكبسولات والمعلق متاحين. أول 3 شهور مقسّمة على اليوم.'},
  '300':{src:'SmPC 4.2 — Urdox 300mg Film-Coated Tablets (emc, UK)',url:'https://www.medicines.org.uk/emc/product/1504/smpc',
   big:'الجرعة بالوزن — 10 إلى 15 مجم/كجم في اليوم',
   sub:'مقسّمة على جرعتين لأربع جرعات',
@@ -6481,7 +6493,7 @@ function dsUrsoTabsHtml(row){try{
  if(a!=='ursodeoxycholic acid' && a!=='ursodiol') return '';
  if(String(row&&row.form||'')!=='أقراص') return '';
  const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
- let k=''; if(/^300mg/.test(st)) k='300';
+ let k=''; if(/^300mg/.test(st)) k='300'; else if(/^250mg/.test(st)) k='250'; else if(/^500mg/.test(st)) k='500';
  const C=k?window.DS_URSO_TAB[k]:null; if(!C) return '';
  if(DS.mode==='child') return '';
  return `<div class="ds-dose-big" style="font-size:19px;margin-top:4px;">${esc(C.big)}</div><div class="ds-dose-sub">${esc(C.sub)}</div>
