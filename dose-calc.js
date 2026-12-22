@@ -6690,10 +6690,24 @@ function dsValproSyr50Html(){
 }
 function dsValproIvHtml(row){
  const st=String((row&&(row.strength||row.st))||'');
- return `<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">وريدي: 400 – 800 مجم (لحد 10 مجم/كجم) حقن بطيء 3–5 دقايق، وبعدها تسريب لحد 2500 مجم/يوم</div>
-  <div class="ds-hint" style="margin-top:6px;">${esc('ملخص عربي: المسار وريدي فقط · الكبار: حقن وريدي بطيء 3–5 دقايق بجرعة 400–800 مجم حسب الوزن (لحد 10 مجم/كجم)، وبعدها تسريب مستمر أو متكرر بحد أقصى 2500 مجم في اليوم · الأطفال: 20–30 مجم/كجم/يوم وتوصل 40 مجم/كجم/يوم بشرط متابعة مستوى الدواء في الدم · الجرعة بالكتلة مش بحجم الفيال — النشرة فيال 400 مجم وده '+esc(st||'500 مجم/5 مل')+'، فالحساب على تركيز الصنف · يرجع للفم بأسرع ما يمكن')}</div>
-  <div class="ds-quote" style="margin-top:8px;">${esc('Other patients may be given a slow intravenous injection over 3 – 5 minutes, usually 400 – 800 mg depending on body weight (up to 10 mg/kg) followed by continuous or repeated infusion up to a maximum of 2500 mg/day. Epilim Injection should be replaced by oral Epilim therapy as soon as practicable.')}</div>
-  <div class="ds-src">الجرعة منقولة حرفيًا من SmPC — Epilim 400 mg powder and solvent for solution for injection/infusion, section 4.2 (emc, UK) · <a href="https://www.medicines.org.uk/emc/product/1445/smpc" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+ const srcTxt='DailyMed/FDA — Valproate Sodium Injection (محلول جاهز للاستخدام الوريدي)، قسم 2.1';
+ const url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8d5fc1c1-d3c0-497e-971b-6c4dba9a3fad';
+ const q1='Valproate Sodium Injection is intended for intravenous use only.';
+ const q2='Initial dose is 10 to 15 mg/kg/day, increasing at 1 week intervals by 5 to 10 mg/kg/day to achieve optimal clinical response. Maximum recommended dose is 60 mg/kg/day';
+ const q3='Valproate Sodium Injection should be administered as a 60 minute infusion (but not more than 20 mg/min) with the same frequency as the oral products, although plasma concentration monitoring and dosage adjustments may be necessary.';
+ const q4='Use of Valproate Sodium Injection for periods of more than 14 days has not been studied. Patients should be switched to oral valproate products as soon as it is clinically feasible.';
+ if(DS.mode==='child'){
+  return `<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">وريدي — من 10 سنين وأكبر بس</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('ملخص عربي: الملصق بيحدد الجرعة الوريدية لـ«الكبار والأطفال من 10 سنين وأكبر» — أقل من 10 سنين مفيش جرعة وريدية منشورة في الملصق ده. مفيش رقم أطفال بيتعرض هنا.')}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(q1+' Adults and Children 10 years of age or older: '+q2)}</div>
+  <div class="ds-src">منقولة حرفيًا من ${esc(srcTxt)} · <a href="${url}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+ }
+ return `<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">وريدي فقط: 10–15 مجم/كجم/يوم كبداية — تسريب على 60 دقيقة</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('ملخص عربي: المسار وريدي فقط (محلول جاهز للاستخدام، مش بودرة) · الكبار ومن 10 سنين: البداية 10–15 مجم/كجم/يوم، والزيادة 5–10 مجم/كجم/يوم كل أسبوع لحد الاستجابة · أقصى جرعة 60 مجم/كجم/يوم · التسريب على 60 دقيقة وبسرعة ما تزيدش عن 20 مجم/دقيقة · الجرعة بالكتلة مش بحجم الفيال — الصنف '+(st||'500 مجم/5 مل')+' (= 100 مجم/مل) فالحساب على تركيز الصنف · مفيش بيانات بعد 14 يوم وريدي — يرجع للفم بأسرع ما يمكن')}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(q1+' '+q2)}</div>
+  <div class="ds-quote">${esc(q3)}</div>
+  <div class="ds-quote">${esc(q4)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(srcTxt)} · <a href="${url}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }
 function dsDivalErHtml(row){
  const st=String((row&&(row.strength||row.st))||'');
