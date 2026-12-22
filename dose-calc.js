@@ -9560,16 +9560,21 @@ window.DS_PREG_WARN={
  ulipristal:{t:'ممنوع في الحمل — الدوا ده لمنع الحمل الطارئ، مش لإنهاء حمل قائم.',
    q:'Known or suspected pregnancy',
    src:'DailyMed/FDA — ulipristal (ella) label 4',url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5f09468-7ac8-40ba-a85b-758a32f586c3'},
- tetracycline:{t:'ممنوع في الحمل — بيلوّن أسنان الجنين وبيأثر على نمو العظام (SmPC بيمنعه في الحمل).',
+ tetracycline:{t:'ممنوع في الحمل — بيلوّن أسنان الجنين بشكل دائم وبيأثر على نمو العظام. مش بيتستخدم في الحمل إلا لو ضروري جدًا.',
+   q:'The use of drugs of the tetracycline-class during tooth development (last half of pregnancy, infancy and childhood to the age of 8 years) may cause permanent discoloration of the teeth (yellow-gray-brown). Tetracycline drugs should not be used during pregnancy unless absolutely necessary.',
+   src:'ملصق TETRACYCLINE HYDROCHLORIDE CAPSULES (FDA/DailyMed) — Warnings',url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=32a409a0-fea6-411a-8218-c1c7df46d664'},
+ doxycycline:{t:'ممنوع في الحمل — بيلوّن أسنان الجنين وبيأثر على نمو العظام (النشرة بتمنعه في الحمل).',
    q:'Doxycycline is contraindicated in pregnancy. It appears that the risks associated with the use of tetracyclines during pregnancy are predominantly due to effects on teeth and skeletal development.',
    src:'SmPC — Doxycycline 100 mg capsules 4.3 — emc, UK',url:'https://www.medicines.org.uk/emc/product/13082/smpc'},
  retinoid_top:{t:'ممنوع في الحمل — ريتينويد موضعي: النشرة بتمنعه في الحمل وفي الستات اللي بتخطط للحمل.',
+   qs:['tretinoin'],
    q:'Contraindications: Pregnancy (see section 4.6) — Women planning a pregnancy',
    src:'SmPC — Treclin (tretinoin + clindamycin) 4.3 — emc, UK',url:'https://www.medicines.org.uk/emc/product/5371/smpc'},
  aed2:{t:'يُتجنّب في الحمل لو فيه بديل — ممنوع توقف الدواء من نفسك، لازم تتكلم مع طبيبك الأول. خطر تشوهات الجنين.',
    q:'Do not stop taking antiepileptic drugs without discussing it with your doctor',
    src:'MHRA — antiepileptic drugs in pregnancy',url:'https://www.gov.uk/drug-safety-update/antiepileptic-drugs-in-pregnancy-updated-advice-following-comprehensive-safety-review'},
- ari5:{t:'يُتجنّب في الحمل — ممنوع للستات الحامل أو اللي ممكن تحمل، والست الحامل ماتلمسش الأقراص المكسورة.',
+ ari5:{t:'يُتجنّب في الحمل — ممنوع للستات الحامل أو اللي ممكن تحمل، وممنوع تلمس الأقراص المكسورة.',
+   qs:['finasteride'],
    q:'Females who are or may potentially be pregnant… Females should not handle crushed or broken finasteride tablets when they are pregnant',
    src:'DailyMed/FDA — finasteride label 4',url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=61e6cbb8-ddd2-4e07-b182-6348f216858b'},
  lithium:{t:'يُتجنّب في الحمل — ممنوع إلا لو الطبيب شايف إنه ضروري، خصوصًا في أول 3 شهور. لازم متابعة مستوى الليثيوم.',
@@ -9598,7 +9603,8 @@ window.dsPregKey=function(row){
   if(/sartan/.test(a)) return 'arb';
   if(/\b[a-z]{3,}pril\b/.test(a)) return 'ace';
   if(/statin/.test(a)&&!/nystatin/.test(a)) return 'statin';
-  if(/tetracyclin|doxycyclin|minocyclin|lymecyclin|oxytetracyclin/.test(a)) return 'tetracycline';
+  if(/doxycyclin/.test(a)) return 'doxycycline';
+  if(/tetracyclin|minocyclin|lymecyclin|oxytetracyclin/.test(a)) return 'tetracycline';
   if(/carbamazepin|phenytoin|fosphenytoin|topiramat|phenobarb|primidon/.test(a)) return 'aed2';
   return '';
  }catch(e){ return ''; }
@@ -9617,7 +9623,7 @@ window.dsPregKey=function(row){
    const W=window.DS_PREG_WARN[k]; if(!W) return h;
    const banner=`<div class="ds-preg" style="margin:0 0 8px;padding:8px 10px;border:1px solid #f0c36d;background:#fff8e6;border-radius:10px;">
      <div style="font-size:12.5px;font-weight:800;color:#8a5a00;line-height:1.6;">⚠ ${esc(W.t)}</div>
-     ${W.q?`<div class="ds-quote" style="margin-top:6px;font-size:11px;">${esc(W.q)}</div>`:''}
+     ${(W.q && (!W.qs || W.qs.some(q=>String(row&&row.active||'').toLowerCase().indexOf(q)>=0)))?`<div class="ds-quote" style="margin-top:6px;font-size:11px;">${esc(W.q)}</div>`:''}
      <div class="ds-src" style="margin-top:4px;">${esc(W.src)} · <a href="${esc(W.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
    </div>`;
    return banner+t;
