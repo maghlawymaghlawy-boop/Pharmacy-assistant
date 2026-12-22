@@ -6723,7 +6723,7 @@ function dsValproSol200Html(){
 }
 function dsValproHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ');
- if(!/valproate|valproic acid/.test(a)) return '';
+ if(!/valproate|valproic acid|divalproex/.test(a)) return '';
  const form=String(row&&row.form||'');
  const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
  const isChild=(DS.mode==='child');
