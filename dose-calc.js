@@ -5515,6 +5515,7 @@ function dsEzSimvaCard(row){try{
 function dsChildAdultOnlyGuard(row, html){
  try{
   if(String(DS.mode)!=='child') return html;
+  try{ const _ez=dsEzSimvaCard(row); if(_ez) return _ez; }catch(e){}
   const h=String(html||'');
   if(!h || h.indexOf('تحت المراجعة')>=0) return html;
   const t=h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
