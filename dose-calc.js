@@ -3107,7 +3107,23 @@ function dsComboKey(row){
   const fam=(typeof dsFormFam==='function')? dsFormFam(row) : String(row&&row.form||'');
   return ings+'|'+dsComboRatio(row)+'|'+fam;
 }
+window.DS_ACT_FIX={'co-valsartan 80/12.5 mg /14tab':'valsartan+hydrochlorothiazide'};
 window.DS_COMBO_GROUPS={
+  // فالسارتان + هيدروكلوروثيازيد 80/12.5 — Co-Diovan 80/12.5 mg (emc 5537)
+  'valsartan+hydrochlorothiazide|80/12.5|tab':{
+    src:'Co-Diovan 80/12.5 mg Tablets (valsartan + hydrochlorothiazide) — SmPC 4.2 (emc)',
+    url:'https://www.medicines.org.uk/emc/product/5537/smpc',
+    ref:'منتج مركّب — تركيبة ثابتة (فالسارتان + هيدروكلوروثيازيد).',
+    title:'قرص واحد يوميًا',
+    lines:[
+      ['ضغط مش متحكم على فالسارتان أو الهيدروكلوروثيازيد لوحدهم','قرص 80/12.5 مرة واحدة يوميًا — بعد ضبط جرعة كل مكوّن لوحده'],
+      ['لو الضغط لسه مش متحكم','زوّد مكوّن واحد بس في كل خطوة، بحد أقصى 320/25']
+    ],
+    cap:'السقف: 320 مجم فالسارتان / 25 مجم هيدروكلوروثيازيد يوميًا',
+    extra:'ينفع مع الأكل أو من غيره · يُبلع بكوباية مية · التأثير بيبدأ خلال أسبوعين وبيكتمل عادة في 4 أسابيع (وممكن 4–8 أسابيع في بعض المرضى)',
+    quote:'The recommended dose of Co-Diovan 80/12.5mg is one film-coated tablet once daily. Dose titration with the individual components is recommended. In each case, up-titration of individual components to the next dose should be followed in order to reduce the risk of hypotension and other adverse events.',
+    quote2:'Co-Diovan can be taken with or without food and should be administered with water.'
+  },
   // ميتفورمين + فيلداجليبتين 50/1000 — Eucreas 50 mg/1000 mg (emc 11521)
   'metformin+vildagliptin|50/1000|tab':{
     src:'Eucreas 50 mg/1000 mg film-coated tablets (metformin + vildagliptin) — SmPC 4.2 (emc)',
@@ -7840,6 +7856,7 @@ function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[
     if(_ff && _ff!==(window.DS_FORM_FAM[c.form]||c.form)){ c.form=_ff; c.__formFixed=true; } }catch(e){}
   c.strength=String(row.strength==null?'':row.strength).replace(/\s+/g,' ').trim();
   try{ const _fx=(window.DS_ST_FIX||{})[String(c.en||'').toLowerCase().trim()]; if(_fx) c.strength=_fx; }catch(e){}
+  try{ const _ax=(window.DS_ACT_FIX||{})[String(c.en||'').toLowerCase().trim()]; if(_ax) c.active=String(_ax).toLowerCase(); }catch(e){}
   try{ if(!c.strength){ const _dn=dsStrengthFromName(c); if(_dn){ c.strength=_dn; c.__stFromName=true; } } }catch(e){}
   try{ const D=dsDupMap(); const key=dsDupKeyOf(c.en,c.form,c.strength);
     if(D.conflict.has(key)) c.__dupConflict=true;
