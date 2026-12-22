@@ -4464,11 +4464,12 @@ function dsVitCHtml(row){try{
  const fam=dsItemFamily(row); if(fam==='inj') return '';
  const form=String(row&&row.form||'');
  if(form && form!=='أقراص') return '';
- const st=(String((row&&(row.strength||row.st))||'')+' '+String(row&&row.en||'')).toLowerCase().replace(/\s+/g,'');
+ let st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
+ if(!st){ const em=String(row&&row.en||'').toLowerCase().match(/(\d+(?:\.\d+)?)\s*(mg|gm|g|mcg)\b/); st=em?(em[1]+em[2]):''; }
  let key='';
- if(/500mg/.test(st)) key='500';
- else if(/1000mg|1gm|1g\b/.test(st)) key=/eff|فوار/.test(nm.toLowerCase())?'1000eff':'';
- else if(/100mg/.test(st)) key='100';
+ if(/^500mg/.test(st)) key='500';
+ else if(/^(1000mg|1gm|1g)$/.test(st)) key=/eff|فوار/.test(String(row&&row.en||'').toLowerCase())?'1000eff':'';
+ else if(/^100mg/.test(st)) key='100';
  const C=key?window.DS_VITC_VAR[key]:null;
  if(!C) return '';
  const rows=C.rows.map(r=>`<div style="border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;">
@@ -6436,7 +6437,61 @@ function dsSolBandsHtml(row){try{
     <div class="ds-src">منقولة حرفيًا من ${esc(C.src)} · <a href="${C.url}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
 
-function dsResultHtmlInner(row, who){ { try{ const _ds=dsSolBandsHtml(row); if(_ds){ const _rg=dsRouteGate(row,_ds); return _rg||_ds; } }catch(e){} } { try{ const _sd=dsSolidAdultHtml(row); if(_sd && DS.mode==='adult'){ const _rg2=dsRouteGate(row,_sd); return _rg2||_sd; } }catch(e){} } { try{ const _dx=dsDexEyeHtml(row); if(_dx) return _dx; }catch(e){} } { try{ const _om=dsOloMomeNasalHtml(row); if(_om) return _om; }catch(e){} }{ try{ const _tc=dsTopComboHtml(row)||dsTopComboReasonHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _mn=dsMometasoneNasalHtml(row); if(_mn) return _mn; }catch(e){} }{ try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } { try{ const _vg=dsVagCreamHtml(row); if(_vg) return _vg; }catch(e){} } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsKetoShampooHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsClotrimazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+
+// ===== ديكلوفيناك صوديوم كبسولات ممتدة المفعول + يورسوديوكسيكوليك أقراص =====
+window.DS_DICLO_SR={
+ '75':{src:'SmPC 4.2 — Diclomax SR 75 mg modified release capsules (emc, UK)',url:'https://www.medicines.org.uk/emc/product/346/smpc',
+  big:'كبسولة 75 مجم مرة أو مرتين في اليوم',cap:'أقصى جرعة يومية 150 مجم',
+  quote:'Adults: One or two 75mg capsules daily taken whole in single or divided doses preferably with food or after food.',
+  kid:'مش موصى به للأطفال — الاستخدام للكبار بس.',
+  kidQuote:'Children: Not recommended.',
+  note:'أقل جرعة فعّالة لأقصر مدة · تُبلع كاملة من غير مضغ · مع الأكل أو بعده.'},
+ '100':{src:'SmPC 4.2 — Difene 100 mg Dual Release Capsules (HPRA, IE)',url:'https://assets.hpra.ie/products/Human/25709/Licence_PA2256-001-004_05022026111543.pdf',
+  big:'100 مجم في اليوم مقسّمة على جرعات',cap:'ممكن تزيد لـ150 مجم في اليوم',
+  quote:'Adults: The usual daily dose is 100 mg in divided doses. This may be increased to 150 mg daily.',
+  kid:'من 9 سنين وأكثر (بوزن 35 كجم على الأقل): لحد 2 مجم/كجم يوميًا على 3 جرعات.',
+  kidQuote:'Children aged 9 years (min. 35 kg body weight) or over and adolescents should be given up to 2 mg/kg body weight per day in 3 divided doses, depending on the severity of the disorder.',
+  note:'أقل جرعة فعّالة لأقصر مدة · تُبلع كاملة من غير مضغ.'}
+};
+function dsDicloSRCapsHtml(row){try{
+ if(String(row&&row.active||'').toLowerCase().trim()!=='diclofenac sodium') return '';
+ if(String(row&&row.form||'')!=='كبسولات') return '';
+ const nm=String(row&&row.en||'').toLowerCase();
+ if(!/s\.?\s?r\b|retard|prolong|depocaps|dual release|modified|ممتد/.test(nm)) return '';
+ const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
+ let k=''; if(/^75mg/.test(st)) k='75'; else if(/^100mg/.test(st)) k='100';
+ const C=k?window.DS_DICLO_SR[k]:null; if(!C) return '';
+ const isChild=(DS.mode==='child');
+ const head=`<div class="ds-dose-big" style="font-size:20px;margin-top:4px;">${esc(C.big)}</div><div class="ds-dose-sub">${esc(C.cap)}</div>`;
+ const q=isChild?C.kidQuote:C.quote;
+ return `${head}<div class="ds-quote" style="margin-top:8px;">${esc(q)}</div>
+  <div class="ds-hint" style="margin-top:8px;">${esc(isChild?C.kid:C.note)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+window.DS_URSO_TAB={
+ '300':{src:'SmPC 4.2 — Urdox 300mg Film-Coated Tablets (emc, UK)',url:'https://www.medicines.org.uk/emc/product/1504/smpc',
+  big:'الجرعة بالوزن — 10 إلى 15 مجم/كجم في اليوم',
+  sub:'مقسّمة على جرعتين لأربع جرعات',
+  quote:'Adults and Elderly: 10 - 15mg ursodeoxycholic acid (UDCA) per kg per day in two to four divided doses.',
+  quote2:'The usual dose is 6 - 12mg/kg/day either as a single night time dose or in divided doses. This may be increased to 15mg/kg/day in obese patients, if necessary.',
+  note:'الجرعة بتتحسب على وزن المريض — مش رقم ثابت. حصوات المرارة: 6–12 مجم/كجم/يوم، وممكن توصل 15 في مرضى السمنة. تُبلع مع كوباية مياه.'}
+};
+function dsUrsoTabsHtml(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a!=='ursodeoxycholic acid' && a!=='ursodiol') return '';
+ if(String(row&&row.form||'')!=='أقراص') return '';
+ const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
+ let k=''; if(/^300mg/.test(st)) k='300';
+ const C=k?window.DS_URSO_TAB[k]:null; if(!C) return '';
+ if(DS.mode==='child') return '';
+ return `<div class="ds-dose-big" style="font-size:19px;margin-top:4px;">${esc(C.big)}</div><div class="ds-dose-sub">${esc(C.sub)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
+  <div class="ds-quote" style="margin-top:6px;">${esc(C.quote2)}</div>
+  <div class="ds-hint" style="margin-top:8px;">${esc(C.note)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){return '';}}
+
+function dsResultHtmlInner(row, who){ { try{ const _ds=dsSolBandsHtml(row); if(_ds){ const _rg=dsRouteGate(row,_ds); return _rg||_ds; } }catch(e){} } { try{ const _sd=dsSolidAdultHtml(row); if(_sd && DS.mode==='adult'){ const _rg2=dsRouteGate(row,_sd); return _rg2||_sd; } }catch(e){} } { try{ const _dx=dsDexEyeHtml(row); if(_dx) return _dx; }catch(e){} } { try{ const _om=dsOloMomeNasalHtml(row); if(_om) return _om; }catch(e){} }{ try{ const _tc=dsTopComboHtml(row)||dsTopComboReasonHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _mn=dsMometasoneNasalHtml(row); if(_mn) return _mn; }catch(e){} }{ try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } { try{ const _vg=dsVagCreamHtml(row); if(_vg) return _vg; }catch(e){} } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsDiclofenacHtml(row)||dsDicloSRCapsHtml(row)||dsUrsoTabsHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsKetoShampooHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsClotrimazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
