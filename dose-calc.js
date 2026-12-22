@@ -6636,14 +6636,48 @@ window.DS_VALPRO={
   quote:'Children over 20kg — Initial dosage should be 400mg/day (irrespective of weight) with spaced increases until control is achieved; this is usually within the range 20-30mg/kg body weight per day. Where adequate control is not achieved within this range the dose may be increased to 35mg/kg body weight per day.'},
  src:'SmPC 4.2 — Sodium Valproate 200mg Gastro-Resistant Tablets (emc, UK)',
  url:'https://www.medicines.org.uk/emc/product/1496/smpc'};
+window.DS_VALPRO_CAPS={
+ adult:{text:'كبار: ابدأ 600 مجم يوميًا وزوّد حوالي 300 مجم كل 3 أيام لحد ما الحالة تتضبط — عادة 1000–2000 مجم يوميًا (20–30 مجم/كجم)، وممكن توصل 2500 مجم يوميًا.',
+  quote:'Adults — Dosage should start at 600 mg daily, followed by gradual increases (approx. 300 mg) at three day intervals until control is achieved. This is generally within the dosage range 1000 mg to 2000 mg per day, i.e. 20-30 mg/kg body weight. Where adequate control is not achieved within this range, the dose may be further increased up to 2500 mg per day.'},
+ child:{text:'أطفال فوق 20 كجم: ابدأ 400 مجم/يوم بغض النظر عن الوزن وزوّد بالتدريج — عادة 20–30 مجم/كجم يوميًا، وممكن توصل 35 مجم/كجم. أقل من 20 كجم: ابدأ 20 مجم/كجم يوميًا.',
+  quote:'Children over 20kg — Initial dosage is usually not more than 400mg/day (irrespective of weight) with spaced increases until control is achieved; this is usually within the range 20-30mg/kg body weight per day. Where adequate control is not achieved within this range the dose may be increased to 35mg/kg body weight per day. Children under 20kg — Initial dosage should be 20mg/kg of body weight per day'},
+ src:'SmPC 4.2 — Convulex 300 mg Capsules (emc, UK)',
+ url:'https://www.medicines.org.uk/emc/product/13217/smpc'};
+window.DS_VALPRO_SOL={
+ adult:{text:'كبار: ابدأ 600 مجم يوميًا وزوّد 200 مجم كل 3 أيام لحد ما الحالة تتضبط — عادة 1000–2000 مجم يوميًا (20–30 مجم/كجم)، وممكن توصل 2500 مجم يوميًا.',
+  quote:'Adults — Dosage should start at 600 mg daily increasing by 200 mg at three-day intervals until control is achieved. This is generally within the dosage range 1000-2000 mg per day, i.e. 20-30 mg/kg/day body weight. Where adequate control is not achieved within this range the dose may be further increased to 2500 mg per day.'},
+ child:{text:'أطفال فوق 20 كجم: ابدأ 400 مجم/يوم بغض النظر عن الوزن وزوّد بالتدريج — عادة 20–30 مجم/كجم يوميًا، وممكن توصل 35 مجم/كجم.',
+  quote:'Children over 20 kg: Initial dosage should be 400 mg/day (irrespective of weight) with spaced increases until control is achieved; this is usually within the range 20-30 mg/kg body weight per day. Where adequate control is not achieved within this range the dose may be increased to 35 mg/kg body weight per day.'},
+ src:'SmPC 4.2 — Sodium Valproate 200 mg/5 ml Oral Solution (emc, UK)',
+ url:'https://www.medicines.org.uk/emc/product/14023/smpc'};
 function dsValproHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ');
  if(!/valproate|valproic acid/.test(a)) return '';
- if(String(row&&row.form||'')!=='أقراص') return '';
+ const form=String(row&&row.form||'');
  const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
- if(!/^200mg/.test(st)) return '';
- const C=window.DS_VALPRO; const isChild=(DS.mode==='child'); const D=isChild?C.child:C.adult;
+ const isChild=(DS.mode==='child');
+ let C=null, liquid=false, conc=0;
+ if(form==='أقراص' && /^200mg/.test(st)) C=window.DS_VALPRO;
+ else if(/كبسول|كپسول/.test(form)) C=window.DS_VALPRO_CAPS;
+ else if(/شراب|محلول/.test(form)){
+   C=window.DS_VALPRO_SOL; liquid=true;
+   const nm=st+' '+String(row&&row.en||'').toLowerCase();
+   let m=nm.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)\s*\/\s*(\d+(?:\.\d+)?)\s*(?:ml|مل)/i);
+   if(m) conc=parseFloat(m[1])/parseFloat(m[2]);
+   if(!conc){ m=nm.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)\s*\/\s*ml/i); if(m) conc=parseFloat(m[1]); }
+   if(!conc) return '';
+ }
+ if(!C) return '';
+ const D=isChild?C.child:C.adult;
  const _pt=String(D.text).split('—'); const _big=(_pt[0]||D.text).trim(); const _rest=_pt.slice(1).join('—').trim();
+ if(liquid){
+   const ml=(x)=>Math.round((x/conc)*10)/10;
+   const startMg=isChild?400:600;
+   return `<div class="ds-dose-big" style="font-size:18px;margin-top:4px;">${esc(String(ml(startMg)))} مل في اليوم كبداية (${esc(String(startMg))} مجم)</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc('المل محسوب على تركيز '+String(conc)+' مجم/مل · '+(isChild?'الجرعة اليومية 20–30 مجم/كجم وتوصل 35 مجم/كجم':'الجرعة اليومية عادة 1000–2000 مجم وتوصل 2500 مجم')+' — راجع النشرة')}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(D.quote)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+ }
  return `<div class="ds-dose-big" style="font-size:18px;margin-top:4px;">${esc(_big)}</div>
   ${_rest?`<div class="ds-hint" style="margin-top:6px;">${esc(_rest)}</div>`:''}
   <div class="ds-quote" style="margin-top:8px;">${esc(D.quote)}</div>
