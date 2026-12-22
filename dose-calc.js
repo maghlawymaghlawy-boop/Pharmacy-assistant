@@ -7339,6 +7339,20 @@ function dsFormFixName(en){
   return found[0];
 }
 
+// ===== استخراج التركيز من الاسم — بس لما يكون عدد + وحدة صريحة، ومش نفس حجم العبوة =====
+function dsStrengthFromName(row){
+  try{
+    const raw=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
+    if(/\d+(?:[.,]\d+)?(?:mg\/ml|mcg\/ml|mg\/5ml|mg|mcg|µg|ug|gm|g|iu|i\.u|units?|%|meq|mmol)/.test(raw)) return '';
+    const nm=String((row&&row.en)||'').replace(/\.\//g,'%').replace(/\s+/g,' ');
+    const m=nm.match(/(\d+(?:[.,]\d+)?)\s*(mg\/ml|mcg\/ml|mg\/5\s?ml|mg|mcg|µg|ug|gm|g|iu|i\.u|units?|%)/i);
+    if(!m) return '';
+    const tok=(m[1]+m[2]).toLowerCase().replace(/\s+/g,'');
+    if(!/\d/.test(tok)) return '';
+    if(tok===raw) return '';
+    return tok;
+  }catch(e){ return ''; }
+}
 function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[k]=row[k];
   c.activeRaw=String(row.active==null?'':row.active);
   c.active=String(row.active==null?'':row.active).toLowerCase().replace(/\s+/g,' ').trim();
@@ -7350,6 +7364,7 @@ function dsNormRow(row){ if(!row) return row; const c={}; for(const k in row) c[
     if(_ff && _ff!==(window.DS_FORM_FAM[c.form]||c.form)){ c.form=_ff; c.__formFixed=true; } }catch(e){}
   c.strength=String(row.strength==null?'':row.strength).replace(/\s+/g,' ').trim();
   try{ const _fx=(window.DS_ST_FIX||{})[String(c.en||'').toLowerCase().trim()]; if(_fx) c.strength=_fx; }catch(e){}
+  try{ if(!c.strength){ const _dn=dsStrengthFromName(c); if(_dn){ c.strength=_dn; c.__stFromName=true; } } }catch(e){}
   try{ const D=dsDupMap(); const key=dsDupKeyOf(c.en,c.form,c.strength);
     if(D.conflict.has(key)) c.__dupConflict=true;
     else if(D.unify.has(key)) c.active=D.unify.get(key);
