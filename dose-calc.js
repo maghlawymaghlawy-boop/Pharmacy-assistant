@@ -6899,12 +6899,13 @@ function dsKetoOralCard(row){try{
   const nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
   const f=String(row&&row.form||'')+' '+nm;
   if(/gel|جل|كريم|cream|lotion|plaster|لزقة|لاصق|أمبول|امبول|amp|inject|حقن|syrup|شراب|susp|معلق|drops|نقط/.test(f)) return '';
-  if(/\bsr\b|\bxr\b|retard|prolonged|extended|\bla\b|\bl\.a\b|slow release|ممتد/.test(f)) return '';
+  if(/s\.r|\bsr\b|\bxr\b|retard|prolonged|extended|slow release|\bla\b|l\.a\.|ممتد|مؤجل/.test(f)) return '';
   if(!/capsul|كبسول|tablet|أقراص|اقراص|\btab\b|\bcaps?\b/.test(f)) return '';
   const st=(String(row&&row.st||'')+' '+nm).toLowerCase();
-  const m=st.match(/(50|75)\s*(mg|مجم)/);
+  const m=st.match(/(\d+(?:\.\d+)?)\s*(mg|مجم)/);
   if(!m) return '';
   const mg=m[1];
+  if(mg!=='50' && mg!=='75') return '';
   const q='The recommended starting dose of ketoprofen in otherwise healthy patients is for Orudis 75 mg three times or 50 mg four times a day, or for Oruvail 200 mg administered once a day.';
   const q2='The recommended maximum daily dose of ketoprofen is 300 mg/day for Orudis or 200 mg/day for Oruvail.';
   return `<div class="ds-dose-big" style="font-size:17px;">${esc(mg)} مجم — كيتوبروفين (كبسولات/أقراص)</div>
