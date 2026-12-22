@@ -6690,7 +6690,7 @@ function dsValproSyr5764Html(){
  return `<div class="ds-dose-big" style="font-size:18px;margin-top:4px;">${esc(big)}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc(hint)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(Q)}</div>
-  <div class="ds-src">الجرعة منقولة حرفيًا من RCP ANSM — DEPAKINE 57,64 mg/ml, sirop (rubrique posologie) · <a href="https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0224683.htm" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+  <div class="ds-src">الجرعة منقولة حرفيًا من RCP ANSM — DEPAKINE 57.64 mg/ml, sirop (rubrique posologie) · <a href="https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0224683.htm" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }
 function dsValproSol200Html(){
  const w=dsWeight();
