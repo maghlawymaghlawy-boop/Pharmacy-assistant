@@ -5498,6 +5498,22 @@ function dsERWord(txt){
     return false;
   }catch(e){ return false; }
 }
+function dsChildAdultOnlyGuard(row, html){
+ try{
+  if(String(DS.mode)!=='child') return html;
+  const h=String(html||'');
+  if(!h || h.indexOf('تحت المراجعة')>=0) return html;
+  const t=h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  if(/اكتب السن|اكتب الوزن|أدخل السن|أدخل الوزن/.test(t)) return html;
+  const DOSE=/((مجم|mg|مل|ml|ميكروجرام|mcg|وحدة|iu)[^.]{0,50}(يوميًا|يوميا|مرة|مرات|ساعة|ساعات|daily|every|times))|((يوميًا|يوميا|مرة|مرات|ساعة|ساعات|daily|every|times)[^.]{0,50}(مجم|mg|مل|ml|ميكروجرام|mcg|وحدة|iu))/i;
+  if(!DOSE.test(t)) return html;
+  if(/سنة|سنوات|سنه|شهر|أشهر|اشهر|كجم|وزن|عمر|year|month|weight|أطفال|اطفال|children|paediatric|pediatric/i.test(t)) return html;
+  return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">غير مناسب لهذا السن</span></div>
+    <div class="empty-state">مفيش جرعة أطفال في المصدر — الكارت اللي عندنا جرعة كبار بس، ومفيش شرط سني مكتوب في المصدر.</div>
+    <div class="ds-ref">راجع النشرة قبل أي استخدام للأطفال.</div>`;
+ }catch(e){ return html; }
+}
+
 function dsERGate(row, html){
  try{
   const h=String(html||'');
@@ -5555,6 +5571,7 @@ function dsResultHtml(row, who){
     _h += '<div class="ds-ref">جرعة من المصدر — راجع النشرة للتأكد من الشكل.'+(oldy?' مصدر قديم (2008).':'')+'</div>';
   }
   try{ _h=dsERGate(row,_h); }catch(e){}
+  try{ _h=dsChildAdultOnlyGuard(row,_h); }catch(e){}
   try{
     const _t=String(_h||'');
     if(_t.indexOf('الاقتباس اللي عندنا بيتكلم عن شكل أو تركيز تاني')>=0 && dsConcMissing(row)) return dsUnderReviewCard(row,'التركيز مش مسجل في الكتالوج — محتاج تركيز الصنف عشان يتطابق مع نشرة. مفيش رقم بيتعرض لحد ما التركيز يتسجل.',null);
