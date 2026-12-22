@@ -6689,7 +6689,7 @@ window.DS_TRIPLE_ACE={
  big:'قرص واحد يوميًا',
  sub:'قرص واحد مرة واحدة يوميًا، يفضل الصبح وقبل الأكل · التركيبة الثابتة دي مش للبداية — التعديل بيتم بمكونات منفصلة · راجع التركيزات (5/1.25/5 · 5/1.25/10 · 10/2.5/5 · 10/2.5/10) في النشرة',
  q:'One Triplixam film-coated tablet per day as a single dose, preferably to be taken in the morning and before a meal. The fixed dose combination is not suitable for initial therapy. If a change of the posology is required, titration should be done with the individual components.',
- src:'SmPC 4.2 — Triplixam 10 mg/2.5 mg/10 mg film-coated tablets (perindopril arginine + indapamide + amlodipine)',
+ src:'SmPC 4.2 — Triplixam film-coated tablets (perindopril arginine + indapamide + amlodipine)',
  url:'https://products.pharmacyboardkenya.org/uploads/Triplixam%2010_%202.5_10mg.pdf'};
 function dsTripleAceHtml(row){
  try{
