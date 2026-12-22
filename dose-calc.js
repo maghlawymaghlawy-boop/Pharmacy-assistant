@@ -6684,6 +6684,36 @@ function dsValproHtml(row){try{
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){return '';}}
 
+// ===== ACE/ARB مفردة (eprosartan, azilsartan) — أقراص =====
+window.DS_ARB_ACE_SINGLE={
+ eprosartan:{big:'600 مجم مرة يوميًا',
+  sub:'الجرعة الموصى بها 600 مجم مرة واحدة يوميًا · التأثير الكامل بيظهر خلال 2–3 أسابيع · ممكن تتاخد مع أو من غير أكل',
+  q:'The recommended dose is 600 mg eprosartan once daily. Achievement of maximal blood pressure reduction in most patients may take 2 to 3 weeks of treatment.',
+  src:'SmPC 4.2 — Teveten 600 mg Film-coated Tablets (eprosartan) — emc, UK',
+  url:'https://www.medicines.org.uk/emc/product/1346/smpc'},
+ azilsartan:{big:'80 مجم مرة يوميًا',
+  sub:'الجرعة الموصى بها للكبار 80 مجم مرة واحدة يوميًا · لو المريض بياخد مدرات بول بجرعات عالية، ابدأ 40 مجم',
+  q:'The recommended dose in adults is 80 mg taken orally once daily. Consider a starting dose of 40 mg for patients who are treated with high doses of diuretics.',
+  src:'ملصق EDARBI (azilsartan medoxomil) — DailyMed/FDA 2.1',
+  url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dc820a5f-85b2-4fff-b53c-cfa23fe592ed'}
+};
+function dsArbAceSingleHtml(row){
+ try{
+  const a=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+  let k='';
+  if(/^eprosartan( mesylate)?$/.test(a)) k='eprosartan';
+  else if(/^azilsartan( medoxomil)?$/.test(a)) k='azilsartan';
+  if(!k) return '';
+  if(!/أقراص|اقراص|قرص|tablet|tab/i.test(String(row&&row.form||''))) return '';
+  const D=window.DS_ARB_ACE_SINGLE[k];
+  return `<div class="ds-dose-big" style="font-size:18px;margin-top:4px;">${esc(D.big)}</div>
+  <div class="ds-hint" style="margin-top:6px;">${esc(D.sub)}</div>
+  <div class="ds-quote" style="margin-top:8px;">${esc(D.q)}</div>
+  <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(D.src)} · <a href="${esc(D.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+ }catch(e){ return ''; }
+}
+
 // ===== إنالابريل (أقراص) — ضغط الدم — SmPC Innovace 4.2 =====
 window.DS_ENALAPRIL={
  adult:{big:'5–10 مجم مرة يوميًا كبداية (ضغط خفيف)',
@@ -6707,7 +6737,7 @@ function dsEnalaprilHtml(row){
  }catch(e){ return ''; }
 }
 
-function dsResultHtmlInner(row, who){ { try{ const _en=dsEnalaprilHtml(row); if(_en) return _en; }catch(e){} } { try{ const _vp=dsValproHtml(row); if(_vp) return _vp; }catch(e){} } { try{ const _ds=dsSolBandsHtml(row); if(_ds){ const _rg=dsRouteGate(row,_ds); return _rg||_ds; } }catch(e){} } { try{ const _sd=dsSolidAdultHtml(row); if(_sd && DS.mode==='adult'){ const _rg2=dsRouteGate(row,_sd); return _rg2||_sd; } }catch(e){} } { try{ const _dx=dsDexEyeHtml(row); if(_dx) return _dx; }catch(e){} } { try{ const _om=dsOloMomeNasalHtml(row); if(_om) return _om; }catch(e){} }{ try{ const _tc=dsTopComboHtml(row)||dsTopComboReasonHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _mn=dsMometasoneNasalHtml(row); if(_mn) return _mn; }catch(e){} }{ try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } { try{ const _vg=dsVagCreamHtml(row); if(_vg) return _vg; }catch(e){} } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsPovidoneHtml(row)||dsDicloEyeHtml(row)||dsDiclofenacHtml(row)||dsDicloSRCapsHtml(row)||dsUrsoTabsHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsKetoShampooHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsClotrimazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
+function dsResultHtmlInner(row, who){ { try{ const _as=dsArbAceSingleHtml(row); if(_as) return _as; }catch(e){} } { try{ const _en=dsEnalaprilHtml(row); if(_en) return _en; }catch(e){} } { try{ const _vp=dsValproHtml(row); if(_vp) return _vp; }catch(e){} } { try{ const _ds=dsSolBandsHtml(row); if(_ds){ const _rg=dsRouteGate(row,_ds); return _rg||_ds; } }catch(e){} } { try{ const _sd=dsSolidAdultHtml(row); if(_sd && DS.mode==='adult'){ const _rg2=dsRouteGate(row,_sd); return _rg2||_sd; } }catch(e){} } { try{ const _dx=dsDexEyeHtml(row); if(_dx) return _dx; }catch(e){} } { try{ const _om=dsOloMomeNasalHtml(row); if(_om) return _om; }catch(e){} }{ try{ const _tc=dsTopComboHtml(row)||dsTopComboReasonHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _mn=dsMometasoneNasalHtml(row); if(_mn) return _mn; }catch(e){} }{ try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } { try{ const _vg=dsVagCreamHtml(row); if(_vg) return _vg; }catch(e){} } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsPovidoneHtml(row)||dsDicloEyeHtml(row)||dsDiclofenacHtml(row)||dsDicloSRCapsHtml(row)||dsUrsoTabsHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsKetoShampooHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsClotrimazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who)))); try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
   try{
