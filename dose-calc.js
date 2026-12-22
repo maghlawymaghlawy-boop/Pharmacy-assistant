@@ -9845,6 +9845,9 @@ window.DS_PREG_WARN={
    qs:['tretinoin'],
    q:'Contraindications: Pregnancy (see section 4.6) — Women planning a pregnancy',
    src:'SmPC — Treclin (tretinoin + clindamycin) 4.3 — emc, UK',url:'https://www.medicines.org.uk/emc/product/5371/smpc'},
+ phenobarb:{t:'تحذير حمل — فينوباربيتون: يُتجنّب في الحمل (خصوصًا أول وتالت تلت) إلا لو الطبيب شايف إنه ضروري. بيعدي المشيمة وفيه خطر تشوهات أعلى، وممكن يحصل نزيف للطفل بعد الولادة (بيتوقى بفيتامين K للأم قبل الولادة). ممنوع توقف الدواء من نفسك.',
+   q:'The use of phenobarbital in pregnancy, especially the first and third trimesters should be avoided unless it is considered to be essential. Phenobarbital can cross the placental barrier and there is an increased risk of teratogenicity. Neonatal bleeding may occur and prophylactic treatment with vitamin K1 for the mother before delivery (as well as for the neonate) is recommended.',
+   src:'SmPC — Phenobarbital Tablets BP 30 mg, section 4.6 (UK/MHRA)',url:'https://assets.publishing.service.gov.uk/media/669fbc9049b9c0597fdb02eb/Phenobarbital_Tablets_BP_30mg_Clonmel_SmPC.pdf'},
  aed2:{t:'يُتجنّب في الحمل لو فيه بديل — ممنوع توقف الدواء من نفسك، لازم تتكلم مع طبيبك الأول. خطر تشوهات الجنين.',
    q:'Do not stop taking antiepileptic drugs without discussing it with your doctor',
    src:'MHRA — antiepileptic drugs in pregnancy',url:'https://www.gov.uk/drug-safety-update/antiepileptic-drugs-in-pregnancy-updated-advice-following-comprehensive-safety-review'},
@@ -9880,7 +9883,8 @@ window.dsPregKey=function(row){
   if(/statin/.test(a)&&!/nystatin/.test(a)) return 'statin';
   if(/doxycyclin/.test(a)) return 'doxycycline';
   if(/tetracyclin|minocyclin|lymecyclin|oxytetracyclin/.test(a)) return 'tetracycline';
-  if(/carbamazepin|phenytoin|fosphenytoin|topiramat|phenobarb|primidon/.test(a)) return 'aed2';
+  if(/phenobarb|primidon/.test(a)) return 'phenobarb';
+  if(/carbamazepin|phenytoin|fosphenytoin|topiramat/.test(a)) return 'aed2';
   return '';
  }catch(e){ return ''; }
 };
