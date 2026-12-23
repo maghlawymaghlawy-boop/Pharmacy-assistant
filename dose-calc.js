@@ -7173,6 +7173,40 @@ function dsAcetylcysteineSachet600Card(row){
 }
 
 
+function dsQuetiapineXRCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('quetiapine')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(/شراب|syrup|حقن|inject|أمبول|فيال|vial/.test(t)) return null;
+  if(!/xr|ext\.?\s*rel|extended|prolonged|ممتد|مطول/.test(t)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/); if(!m) return null;
+  var mg=Math.round(parseFloat(m[1].replace(',','.')));
+  var urlMap={50:'https://www.medicines.org.uk/emc/product/6363/smpc',150:'https://www.medicines.org.uk/emc/product/7605/smpc',200:'https://www.medicines.org.uk/emc/product/7604/smpc',300:'https://www.medicines.org.uk/emc/product/7603/smpc',400:'https://www.medicines.org.uk/emc/product/7602/smpc'};
+  var url=urlMap[mg]; if(!url) return null;
+  var src='Seroquel XL '+mg+' mg prolonged-release tablets — SmPC 4.2 (emc، UK)';
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('كويتيابين '+mg+' مجم ممتد المفعول', src, url, 'النشرة مش بتغطي الأطفال والمراهقين تحت ١٨ سنة — الاستخدام للكبار.');
+  return '<div class="ds-rule" data-dev="quetxr"></div>'+
+   '<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;margin-bottom:8px;">⚠ استطباب متخصص: الدواء ده بيتصرف بروشتة طبيب نفسي — والاستخدام ممنوع في كبار السن المصابين بالخرف (خطر الجلطة والوفاة).</div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">مرة واحدة يوميًا — الجرعة حسب الاستطباب</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">الفصام ونوبات الهوس المتوسطة/الشديدة: ٣٠٠ مجم يوم ١، ٦٠٠ مجم يوم ٢ — المعتادة ٦٠٠ مجم، وتزيد لحد ٨٠٠ مجم (المدى ٤٠٠–٨٠٠).</li>'+
+   '<li style="margin-bottom:4px;">نوبات الاكتئاب في الاضطراب ثنائي القطب: ٥٠ (يوم ١) · ١٠٠ (٢) · ٢٠٠ (٣) · ٣٠٠ مجم (٤) قبل النوم — المعتادة ٣٠٠ مجم.</li>'+
+   '<li style="margin-bottom:4px;">إضافة لعلاج الاكتئاب الأساسي (MDD): ٥٠ مجم يوم ١–٢، و١٥٠ مجم يوم ٣–٤ — ابدأ بأقل جرعة فعّالة.</li>'+
+   '<li style="margin-bottom:4px;">كبار السن: ابدأ ٥٠ مجم/يوم وزوّد ٥٠ مجم كل مرة حسب التحمل.</li>'+
+   '<li style="margin-bottom:4px;">الطريقة: بدون أكل — القرص يُبلع كامل وممنوع يقسم أو يتكسر أو يتطحن. للفصام/الهوس قبل الأكل بساعة على الأقل، وللاكتئاب قبل النوم.</li>'+
+   '<li style="margin-bottom:4px;">التحويل من الأقراص العادية: نفس الجرعة اليومية الإجمالية مرة واحدة يوميًا.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Seroquel XL should be administered once daily, without food. The tablets should be swallowed whole and not split, chewed or crushed. For the treatment of schizophrenia and moderate to severe manic episodes in bipolar disorder: Seroquel XL should be administrated at least one hour before a meal. The daily dose at the start of therapy is 300 mg on Day 1 and 600 mg on Day 2. The recommended daily dose is 600 mg, however if clinically justified the dose may be increased to 800 mg daily. The dose should be adjusted within the effective dose range of 400 mg to 800 mg per day, depending on the clinical response and tolerability of the patient. For the treatment of major depressive episodes in bipolar disorder: Seroquel XL should be administered at bedtime. The total daily dose for the first four days of therapy is 50 mg (Day 1), 100 mg (Day 2), 200 mg (Day 3) and 300 mg (Day 4). The recommended daily dose is 300 mg. For add-on treatment of major depressive episodes in MDD: Seroquel XL should be administered prior to bedtime. The daily dose at the start of therapy is 50 mg on Day 1 and 2, and 150 mg on Day 3 and 4. Clinicians should therefore ensure that the lowest effective dose, starting with 50 mg/day, is used for treatment. Elderly patients should be started on 50 mg/day. The dose can be increased in increments of 50 mg/day to an effective dose, depending on the clinical response and tolerability of the individual patient.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsParacetamolIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7237,6 +7271,7 @@ function dsResultHtml(row, who){
   try{ const _cz=dsCarbamazepineCRCard(row); if(_cz) return _cz; }catch(e){}
   try{ const _pi=dsParacetamolIVCard(row); if(_pi) return _pi; }catch(e){}
   try{ const _ac=dsAcetylcysteineSachet600Card(row); if(_ac) return _ac; }catch(e){}
+  try{ const _qx=dsQuetiapineXRCard(row); if(_qx) return _qx; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10710,6 +10745,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _cz2=dsCarbamazepineCRCard(r||row); if(_cz2) return _cz2; }catch(e){}
   try{ const _pi2=dsParacetamolIVCard(r||row); if(_pi2) return _pi2; }catch(e){}
   try{ const _ac2=dsAcetylcysteineSachet600Card(r||row); if(_ac2) return _ac2; }catch(e){}
+  try{ const _qx2=dsQuetiapineXRCard(r||row); if(_qx2) return _qx2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
