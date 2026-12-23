@@ -6658,6 +6658,33 @@ function dsCefuroximeCard(row){
   return html;
  }catch(e){ return null; }
 }
+// ===== ديكلوفيناك بوتاسيوم أقراص — جرعة الكبار من Voltarol Rapid SmPC (emc) =====
+function dsDicloKCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('diclofenac')<0 || a.indexOf('potassium')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  if(String(DS.mode)!=='adult') return null;   // تبويب الأطفال ليه كارت تاني عندنا — مانلمسوش
+  var fm=String(row&&row.form||'');
+  if(!/أقراص|اقراص|tab/i.test(fm)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,'');
+  var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/); if(!m) return null;
+  var mg=Math.round(parseFloat(m[1].replace(',','.')));
+  if(mg!==25 && mg!==50) return null;
+  return '<div class="ds-rule" data-dev="diclok"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">١٠٠–١٥٠ مجم في اليوم — على جرعتين أو تلاتة</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">الجرعة اليومية للكبار ١٠٠–١٥٠ مجم مقسومة على جرعتين أو تلاتة (الحالات الأخف: ٧٥–١٠٠ مجم في اليوم).</li>'+
+   '<li style="margin-bottom:4px;">الصداع النصفي: ٥٠ مجم أول ما تبدأ الأعراض، ولو مفيش تحسّن بعد ساعتين جرعة ٥٠ مجم تانية، وبعدها ٥٠ مجم كل ٤–٦ ساعات — بحد أقصى ٢٠٠ مجم في اليوم.</li>'+
+   '<li style="margin-bottom:4px;">الجرعة بالملّيجْرام — عدد الأقراص بيتحدد على حسب تركيز قرصك.</li>'+
+   '<li style="margin-bottom:4px;">القرص مع مياه، والأفضل مع الأكل أو بعده.</li>'+
+   '<li style="margin-bottom:4px;">أقل جرعة فعّالة لأقصر مدة — والكبار في السن بحرص أكبر.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من Voltarol Rapid 50 mg Tablets — SmPC 4.2 (emc، UK) · <a href="https://www.medicines.org.uk/emc/product/4333/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('The recommended daily dose is 100-150mg in two or three divided doses. For milder cases, 75-100 mg daily in two or three divided doses is usually sufficient. In migraine an initial dose of 50 mg should be taken at the first signs of an impending attack. In cases where relief 2 hours after the first dose is not sufficient, a further dose of 50 mg may be taken. If needed, further doses of 50 mg may be taken at intervals of 4-6 hours, not exceeding a total dose of 200 mg per day.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -6669,6 +6696,7 @@ function dsResultHtml(row, who){
   try{ const _afl=dsAmoxFlucloxCard(row); if(_afl) return _afl; }catch(e){}
   try{ const _afls=dsAmoxFlucloxSuspCard(row); if(_afls) return _afls; }catch(e){}
   try{ const _cfx=dsCefuroximeCard(row); if(_cfx) return _cfx; }catch(e){}
+  try{ const _dk=dsDicloKCard(row); if(_dk) return _dk; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10130,6 +10158,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _afl2=dsAmoxFlucloxCard(r||row); if(_afl2) return _afl2; }catch(e){}
   try{ const _afls2=dsAmoxFlucloxSuspCard(r||row); if(_afls2) return _afls2; }catch(e){}
   try{ const _cfx2=dsCefuroximeCard(r||row); if(_cfx2) return _cfx2; }catch(e){}
+  try{ const _dk2=dsDicloKCard(r||row); if(_dk2) return _dk2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
