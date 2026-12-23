@@ -6530,7 +6530,22 @@ function dsVitD10kCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+// ===== مش مستحضر دوائي: ألبان أطفال · محليات · محاليل غسيل كلى (قرار سعيد 19:45) =====
+window.DS_NONMED_FORMULA=/infant formula|follow[- ]?on formula|first infant milk|milk formula|baby milk|stage\s?[123]\s*(formula|milk)|powdered infant|ألبان أطفال|حليب أطفال|لبن أطفال|حليب مجفف|حليب بودرة/i;
+window.DS_NONMED_SWEET=/^(sucralose|aspartame|saccharin|sodium saccharin|acesulfame( potassium)?|stevia( extract)?|sucrose|glucose|fructose)$/i;
+window.DS_NONMED_DIAL=/haemodialysis solution|hemodialysis solution|محلول غسيل كل|غسيل كلوي|محلول دياليز/i;
+function dsNonMedProduct(row){
+ try{
+  var en=String(row&&row.en||''), ar=String(row&&row.ar||''), act=String(row&&row.active||'').toLowerCase().trim();
+  if(window.DS_NONMED_FORMULA.test(en+' '+ar+' '+act)) return 'formula';
+  if(window.DS_NONMED_DIAL.test(en+' '+ar+' '+act)) return 'dialysis';
+  var parts=act.split(/[+,]/).map(function(x){return x.trim();}).filter(Boolean);
+  if(parts.length===1 && window.DS_NONMED_SWEET.test(parts[0])) return 'sweetener';
+  return null;
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
+  try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
   try{ const _cyc=dsCycloCard(row); if(_cyc) return _cyc; }catch(e){}
   try{ const _ismn=dsIsmnCard(row); if(_ismn) return _ismn; }catch(e){}
