@@ -6848,6 +6848,38 @@ function dsNebivololCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+// ===== ترامادول نقط فموية ١٠٠ مجم/مل — من Tramadol 100 mg/ml Oral Drops SmPC 4.2 (emc 4648) =====
+function dsTramadolDropsCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(!/(^|[^a-z])tramadol([^a-z]|$)/.test(a)) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&(row.strength||row.st)||'');
+  if(!/drops|نقط|oral drops/i.test(nm)) return null;
+  if(!/100\s*(?:mg|مجم)\s*\/?\s*ml/i.test(nm) && !/100\s*(?:mg|مجم)\s*\/\s*ml/i.test(nm)) return null;
+  var url='https://www.medicines.org.uk/emc/product/4648/smpc';
+  var src='Tramadol 100 mg/ml Oral Drops — SmPC 4.2 (emc، UK)';
+  if(String(DS.mode)==='child'){
+   return '<div class="ds-rule" data-dev="tramadrops"></div>'+
+    '<div class="empty-state" style="font-size:14px;">غير مناسب لهذا السن — نقط الترامادول مش مناسبة لأقل من ١٢ سنة.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc('Tramadol drops is not suitable for children below the age of 12 years.')+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  var lines=['الجرعة المعتادة ٥٠–١٠٠ مجم = ٢٠–٤٠ نقطة، ٣–٤ مرات في اليوم.',
+   'الألم الحاد: البداية ١٠٠ مجم (٤٠ نقطة)، وبعدها ٥٠ أو ١٠٠ مجم كل ٤–٦ ساعات حسب شدة الألم.',
+   'الألم المزمن: البداية ٥٠ مجم، وتزيد بالتدريج كل ٢–٣ أيام.',
+   'أقصى جرعة يومية ٤٠٠ مجم — وأقل جرعة فعّالة لأقصر مدة.',
+   'النقط تتخفف في مياه قبل الاستخدام، ومع أو بدون أكل.',
+   'فوق ٧٥ سنة أو قصور كلوي/كبدي: الفاصل بين الجرعات بيطول — وفي القصور الشديد مش موصى بيه.'];
+  return '<div class="ds-rule" data-dev="tramadrops"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">٢٠–٤٠ نقطة (٥٠–١٠٠ مجم) ٣–٤ مرات في اليوم</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Adults and adolescents above the age of 12 years: The usual daily dose is 50 to 100 mg (20 to 40 drops), 3 to 4 times a day. In children from 12 to 14 years, it is recommended to use the lowest dose. For acute pain an initial dose of 100 mg is usually necessary. For pain associated with chronic conditions an initial dose of 50 mg is advised. It is recommended, when possible in case of chronic treatment, to slowly increase tramadol dosage to its final recommended dose (with increments every 2 to 3 days) in order to reduce the incidence of adverse events. Method of administration: the drops should be administered orally and be diluted with water before administration, independent of meals.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -6862,6 +6894,7 @@ function dsResultHtml(row, who){
   try{ const _dk=dsDicloKCard(row); if(_dk) return _dk; }catch(e){}
   try{ const _ch=dsChloralCard(row); if(_ch) return _ch; }catch(e){}
   try{ const _nb=dsNebivololCard(row); if(_nb) return _nb; }catch(e){}
+  try{ const _td=dsTramadolDropsCard(row); if(_td) return _td; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10326,6 +10359,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _dk2=dsDicloKCard(r||row); if(_dk2) return _dk2; }catch(e){}
   try{ const _ch2=dsChloralCard(r||row); if(_ch2) return _ch2; }catch(e){}
   try{ const _nb2=dsNebivololCard(r||row); if(_nb2) return _nb2; }catch(e){}
+  try{ const _td2=dsTramadolDropsCard(r||row); if(_td2) return _td2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
