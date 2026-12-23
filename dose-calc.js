@@ -6572,6 +6572,33 @@ function dsClarithXLCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+// ===== أموكسيسيلين+فلوكلوكساسيلين كبسولات 500 مجم (250+250) — Flumox SmPC (NAFDAC) =====
+function dsAmoxFlucloxCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('amoxicillin')<0 || a.indexOf('flucloxacillin')<0) return null;
+  var fm=String(row&&row.form||'');
+  if(!/كبسولات|caps/i.test(fm)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,'');
+  var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/); if(!m) return null;
+  if(Math.round(parseFloat(m[1].replace(',','.')))!==500) return null;
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  if(/\d+\s*\/\s*\d+/.test(nm)) return null;   // الاسم فيه 500/500 أو 250/250 → تركيبة تانية
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('أموكسيسيلين+فلوكلوكساسيلين كبسولات', 'Flumox 500mg Capsules — Summary of Product Characteristics، 4.2 (NAFDAC، نيجيريا)', 'https://admin.greenbook.nafdac.gov.ng/uploadImage/smpc_files/2025/01/02/2025010222f7af00-0847-5116-9cba-5c645dc4e29d.pdf', 'النشرة دي مكتوبة للكبار بس (250 مجم–1 جم كل 6–8 ساعات) — مفيش جرعة أطفال فيها.');
+  return '<div class="ds-rule" data-dev="amoxflx"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">٢٥٠ مجم–١ جم كل ٦–٨ ساعات</div>'+
+   '<div class="ds-hint" style="margin-top:6px;">الكبسولة = أموكسيسيلين ٢٥٠ مجم + فلوكلوكساسيلين ٢٥٠ مجم (إجمالي ٥٠٠ مجم).</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">الجرعة للكبار: من ٢٥٠ مجم لحد ١ جم كل ٦–٨ ساعات — يعني من نص كبسولة لحد ٢ كبسولة.</li>'+
+   '<li style="margin-bottom:4px;">في العدوى الشديدة الجرعة ممكن تزيد.</li>'+
+   '<li style="margin-bottom:4px;">الجرعة بتتقلل في القصور الكلوي الشديد.</li>'+
+   '<li style="margin-bottom:4px;">ممنوع لو فيه حساسية من البنسلين.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من Flumox 500mg Capsules — Summary of Product Characteristics، 4.2 (NAFDAC، نيجيريا) · <a href="https://admin.greenbook.nafdac.gov.ng/uploadImage/smpc_files/2025/01/02/2025010222f7af00-0847-5116-9cba-5c645dc4e29d.pdf" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Each capsule contains: Amoxycillin (as trihydrate) 250mg and Flucloxacillin (as monohydrate) 250mg. 4.2 Posology and method of administration: Adults: 250 mg - 1 g every 6 - 8 hours. 4.4 Special warnings and precautions for use: Doses should be reduced in severe renal impairment.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -6580,6 +6607,7 @@ function dsResultHtml(row, who){
   try{ const _isdn=dsIsdnCard(row); if(_isdn) return _isdn; }catch(e){}
   try{ const _vd=dsVitD10kCard(row); if(_vd) return _vd; }catch(e){}
   try{ const _clx=dsClarithXLCard(row); if(_clx) return _clx; }catch(e){}
+  try{ const _afl=dsAmoxFlucloxCard(row); if(_afl) return _afl; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10038,6 +10066,7 @@ function dsFormFromName(r){ try{
 dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ if(dsNonMedProduct(r||row)) return dsNonDrugHtml(r||row); }catch(e){}
   try{ const _clx2=dsClarithXLCard(r||row); if(_clx2) return _clx2; }catch(e){}
+  try{ const _afl2=dsAmoxFlucloxCard(r||row); if(_afl2) return _afl2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
