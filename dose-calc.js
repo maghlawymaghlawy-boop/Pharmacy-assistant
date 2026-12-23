@@ -6310,7 +6310,40 @@ function dsERGate(row, html){
   return html;
  }catch(e){ return html; }
 }
+// ===== سيفرادين حقن (فيال) — جرعة وريد/عضل من SmPC Velosef for Injection (HPRA) =====
+function dsCephVialCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('cephradine')<0 && a.indexOf('cefradine')<0) return null;
+  var fm=String(row&&row.form||'')+' '+String(row&&row.en||'');
+  if(!/فيال|أمبول|امبول|vial|ampoul|inject|حقن/i.test(fm)) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var adult=(DS.mode==='adult');
+  var big=adult?'٢–٤ جم في اليوم على ٤ جرعات متساوية — وريد أو عضل':'٥٠–١٠٠ مجم/كجم/يوم على ٤ جرعات متساوية — وريد أو عضل';
+  var lines=adult
+   ? ['الجرعة الشائعة: ٥٠٠ مجم ٤ مرات في اليوم بفواصل متساوية (كل ٦ ساعات).',
+      'حالات أشد أو مزمنة: لحد ٨ جم في اليوم (مثال: تسمم الدم والتهاب الشغاف).',
+      'وقاية جراحية: جرعة واحدة ١–٢ جم وريد/عضل قبل العملية.',
+      'الكرياتينين أقل من ٢٠ مل/دقيقة: الجرعة بتتقلل (٢٥٠–٥٠٠ مجم كل ٦–١٢ ساعة حسب الحالة) — راجع الطبيب.',
+      'العلاج يتكمّل ٤٨–٧٢ ساعة على الأقل بعد اختفاء الأعراض.']
+   : ['٤ جرعات متساوية في اليوم (كل ٦ ساعات).',
+      'حالات أشد زي التيفويد: ٢٠٠–٣٠٠ مجم/كجم/يوم.',
+      'جرعة الطفل ما تزيدش عن جرعة الكبار، والحد الأقصى ٤ جم في اليوم.',
+      'الكرياتينين أقل من ٢٠ مل/دقيقة: الجرعة بتتقلل — راجع الطبيب.'];
+  var html='<div class="ds-rule" data-dev="cephvial"></div>'+
+   '<div class="ds-dose-big">'+esc(big)+'</div>'+
+   '<div class="ds-hint" style="margin-top:6px;">الطريق: وريد (IV) أو عضل (IM) — الفيال بيتحل قبل الحقن.</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:14px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من Velosef for Injection 500 mg — Summary of Product Characteristics، 4.2 Posology (HPRA، أيرلندا) · <a href="https://assets.hpra.ie/products/Human/12751/LicenseSPC_PA0002-014-009_17112006020330.pdf" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc(adult
+     ? 'The usual dose range of Velosef for injection is 2-4g daily in four equally divided doses. This may be increased up to 8g a day for severe infections, e.g. septicaemia and endocarditis. For the majority of infections, the usual dose is 500 mg q.i.d. (four times a day) in equally spaced doses.'
+     : 'Children under 10 years: The usual dose is 50-100 mg/kg/day total given in four equally divided doses. More serious illnesses (e.g. typhoid fever) may require 200-300 mg/kg/day.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  return html;
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
+  try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
