@@ -8531,6 +8531,7 @@ function dsFormFixName(en){
   if(/\bsachets?\b|\bsach\b|أكياس|ساشيه/i.test(nm)) add('أكياس');
   if(/\boint\.?\b|\bointment\b|مرهم/i.test(nm)) add('مرهم');
   if(/\bgel\b/i.test(nm)) add('جل');
+  if(/\bemulgel\b|إيمولجل/i.test(nm)) add('جل');
   if(/\bcream\b|كريم/i.test(nm)) add('كريم');
   if(/\bdrops?\b|قطرة|نقط/i.test(nm)) add('قطرة');
   if(/\bsyrup\b|\bsyr\b|شراب/i.test(nm)) add('شراب');
