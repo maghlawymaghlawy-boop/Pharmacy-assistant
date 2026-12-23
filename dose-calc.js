@@ -4185,13 +4185,21 @@ window.DS_CEFRADINE={big:'250–500 مجم 4 مرات يوميًا أو 500 مج
  quote:'Adults and children over 10 years: For urinary tract infections the usual dose is 500mg twice daily; severe or chronic infections may require larger doses. \u2026 For respiratory tract infections and skin and soft tissue infections the usual dose is 250mg or 500mg four times daily or 500mg or 1g twice daily depending on the severity and site of infections.',
  quote2:'Children under 10 years: The usual dose is from 25 to 50mg/kg/day total, administered in equally divided doses every 6 or 12 hours. For otitis media daily doses from 75 to 100mg/kg administered in equally divided doses every 6 to 12 hours are recommended. The maximum dose should not exceed 4g per day.',
  src:'SmPC — Velosef Syrup 250 mg/5ml, Powder for oral suspension (cefradine) (HPRA, أيرلندا)',url:'https://assets.hpra.ie/products/Human/12750/LicenseSPC_PA0002-014-004_17052010221704.pdf'};
+window.DS_CEFRADINE125={big:'250–500 مجم 4 مرات يوميًا أو 500 مجم–1 جم مرتين يوميًا',
+ age:'الكبار — التهاب المسالك: 500 مجم 4 مرات يوميًا أو 1 جم مرتين يوميًا',
+ note:'الجرعة بتتحدد حسب نوع ومكان العدوى · ممنوع تعدي 4 جم في اليوم · كمّل العلاج 48–72 ساعة على الأقل بعد اختفاء الأعراض.',
+ quote:'Respiratory tract infections and skin and soft tissue infections: The usual dose is 250mg or 500mg four times daily or 500mg or 1g twice daily depending on the severity and site of infection. Urinary tract infections The usual dose is 500mg four times daily or 1g twice daily.',
+ quote2:'Pediatric population The usual dose is 25 to 50mg/kg/day total, given in two or four equally divided doses. For otitis media daily doses from 75 to 100mg/kg in divided doses every 6 to 12 hours are recommended. Maximum dose 4g per day.',
+ src:'نشرة داخل العلبة — Cefrinex 125mg/5mL Suspension (cephradine) (Bosch Pharmaceuticals, مصر)',url:'https://bosch-pharma.com/pi/cefrinex-oral.pdf'};
 function dsCephradineSuspHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
  if(!/(^|[^a-z])(cephradine|cefradine)([^a-z]|$)/.test(a)) return '';
  const fam=dsItemFamily(row); if(fam!=='liquid' && fam!=='sachet') return '';
- const nm=(String(row&&row.en||'')+' '+String(row&&row.st||'')).toLowerCase();
- if(!/250\s*mg\s*\/\s*5\s*ml/.test(nm.replace(/\s+/g,' '))) return '';
- const C=window.DS_CEFRADINE;
+ const nm=(String(row&&row.en||'')+' '+String(row&&row.st||'')).toLowerCase().replace(/\s+/g,' ');
+ let C=null;
+ if(/250\s*mg\s*\/\s*5\s*ml/.test(nm)) C=window.DS_CEFRADINE;
+ else if(/125\s*mg\s*\/\s*5\s*ml/.test(nm)) C=window.DS_CEFRADINE125;
+ if(!C) return '';
  if(DS.mode==='child'){
    return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال (أقل من 10 سنين)</div><div class="ds-dose-big">25–50 مجم/كجم/يوم مقسومة كل 6 أو 12 ساعة</div>
     <div class="dg-kv"><span>التهاب الأذن الوسطى</span><b>75–100 مجم/كجم/يوم مقسومة كل 6–12 ساعة</b></div>
@@ -7706,6 +7714,7 @@ function dsItemFamily(row){
   if(/فيال|أمبول|امبول|حقن|\bvial\b|ampoule|\bamp\b|injection|\bi\.v\b|\bi\.m\b|infusion/i.test(t)) return 'inj';
   if(/diskus|accuhaler|turbuhaler|handihaler|rotacaps|ellipta/i.test(t)) return 'inhaler';
   if(/بخاخ أنف|nasal spray/i.test(t)) return 'nasalspray';
+  if(/بخاخ/.test(t) && /nasal|naso|nose/i.test(t)) return 'nasalspray';
   if(/نقط أنف|nasal drop/i.test(t)) return 'nasaldrops';
   if(/بخاخ|inhaler|aerosol|evohaler/i.test(t)) return 'inhaler';
   if(/لبوس|تحاميل|suppositor/i.test(t)) return 'supp';
