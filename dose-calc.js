@@ -853,9 +853,23 @@ window.DS_TOP_USE={
  'zinc oxide':{
   src:'Sudocrem Antiseptic Healing Cream — SmPC 4.2 (emc, UK)',
   url:'https://www.medicines.org.uk/emc/product/8860/smpc',
-  conc:'زينك أوكسيد 15.29% وزنا — كريم',
+  conc:'المصدر: كريم زينك أوكسيد 15.29% وزنا',
   quote:'Apply a thin layer with suitable covering where necessary. Renew application as required. No distinction is required between indications or between adults, children and the elderly.',
-  lines:['ادهن طبقة رقيقة على المنطقة المصابة، وغطيها لو محتاج.','جدّد الدهان حسب الحاجة — مفيش فرق في الطريقة بين الكبار والأطفال وكبار السن.','ده مستحضر موضعي — للاستخدام الخارجي بس.','التركيز بيختلف من منتج لمنتج: المصدر ده لتركيز 15.29% — راجع علبتك.']
+  lines:['ادهن طبقة رقيقة على المنطقة المصابة، وغطيها لو محتاج.','جدّد الدهان حسب الحاجة — مفيش فرق في الطريقة بين الكبار والأطفال وكبار السن.','ده مستحضر موضعي — للاستخدام الخارجي بس.']
+ },
+ 'panthenol':{
+  src:'Bepanthen 50 mg/g krem — Charakterystyka Produktu Leczniczego 4.2 (rejestr.ezdrowie.gov.pl، بولندا)',
+  url:'https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/950/characteristic',
+  conc:'المصدر: كريم دكسبانثينول 50 مجم/جم (5%)',
+  quote:'Do stosowania miejscowego na skórę. Nakładać na powierzchnię skóry raz lub kilka razy na dobę w zależności od potrzeb.',
+  lines:['دهان موضعي على الجلد — مرة أو كذا مرة في اليوم حسب الحاجة.','تجنّب ملامسة العين.','متحطّهوش على جروح كبيرة أو عميقة أو ملتهبة بوضوح — راجع الطبيب.','ممكن يسبب حساسية تلامس بسبب الكحول السيتيلي/الستيريلي أو اللانولين أو البروبيلين جليكول.']
+ },
+ 'dexpanthenol':{
+  src:'Bepanthen 50 mg/g krem — Charakterystyka Produktu Leczniczego 4.2 (rejestr.ezdrowie.gov.pl، بولندا)',
+  url:'https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/950/characteristic',
+  conc:'المصدر: كريم دكسبانثينول 50 مجم/جم (5%)',
+  quote:'Do stosowania miejscowego na skórę. Nakładać na powierzchnię skóry raz lub kilka razy na dobę w zależności od potrzeb.',
+  lines:['دهان موضعي على الجلد — مرة أو كذا مرة في اليوم حسب الحاجة.','تجنّب ملامسة العين.','متحطّهوش على جروح كبيرة أو عميقة أو ملتهبة بوضوح — راجع الطبيب.','ممكن يسبب حساسية تلامس بسبب الكحول السيتيلي/الستيريلي أو اللانولين أو البروبيلين جليكول.']
  }
 };
 function dsTopUseCard(row){
@@ -869,9 +883,9 @@ function dsTopUseCard(row){
    var a=acts[i]; var d=T[a]; if(!d) continue;
    return '<div class="ds-rule" data-dev="topuse"></div>'+
     '<div class="ds-dose-big" style="font-size:19px;">طريقة استخدام موضعية</div>'+
+    '<div style="margin:8px 0 6px;padding:8px 10px;background:#FFF7E6;border:1px solid #F0C36D;border-radius:8px;font-size:13px;font-weight:700;color:#7A4E00;">التركيز بيختلف من منتج لمنتج — '+esc(d.conc)+' — راجع علبتك.</div>'+
     '<div class="ds-hint">'+esc(d.lines[0])+'</div>'+
     '<ul style="margin:6px 18px 0 0;padding:0;font-size:13px;line-height:1.7;">'+d.lines.slice(1).map(function(x){return '<li style="margin-bottom:3px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
-    '<div class="ds-ref">'+esc(d.conc)+'</div>'+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
     '<div class="ds-quote">'+esc(d.quote)+'</div>'+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
