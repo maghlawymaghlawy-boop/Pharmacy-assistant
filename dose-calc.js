@@ -8934,7 +8934,7 @@ function dsFormFromName(r){ try{
   [/(^|[^a-z])cream|(^|[\s\-])كريم([\s\-]|$)|(^|[^a-z])cr\.(^|[^a-z])/,'كريم'],
   [/(^|[^a-z])ointment|(^|[^a-z])oint\.?(^|[^a-z])|(^|[\s\-])مرهم([\s\-]|$)/,'مرهم'],
   [/(^|[^a-z])emulgel(^|[^a-z])|إيمولجل/,'جل'],
-  [/(^|[^a-z])quicktab|quick-tab/,'أقراص'],
+  [/(^|[^a-z])quick[e]?tab|quick[e]?-tab/,'أقراص'],
   [/(^|[^a-z])depocaps?|depo-caps?/,'كبسولات'],
   [/(^|[^a-z])gel(^|[^a-z])|(^|[\s\-])جل([\s\-]|$)/,'جل'],
   [/(^|[^a-z])sachet|sachets|أكياس|اكياس|ساشيه|(^|[^a-z])saq/,'أكياس'],
