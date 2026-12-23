@@ -635,6 +635,31 @@ window.COMBO_CONC={"glucose|sodium chloride|0.18%+4.3%": {"label": "Glucose 4.3%
   replace:true
  };
 }catch(e){}})();
+// ===== أتورفاستاتين + إيزيتيميب — Ezetimibe/Atorvastatin 10/10 tablets SmPC 4.2 (emc، ديسمبر 2026) =====
+(function(){try{
+ var C=window.COMBO_CONC||{};
+ C['atorvastatin|ezetimibe|*']={
+  label:'Ezetimibe/Atorvastatin 10 mg/10 mg film-coated tablets',
+  comp:'أتورفاستاتين + إيزيتيميب',
+  src:'SmPC 4.2 (emc, UK)',
+  url:'https://www.medicines.org.uk/emc/product/101938/smpc',
+  forms:['أقراص'],
+  adult:{
+   quote:'The dose range of Ezetimibe/Atorvastatin Tablets is 10/10 mg/day through 10/80 mg/day. Ezetimibe/Atorvastatin Tablets is not suitable for initial therapy. Treatment initiation or dose adjustment if necessary should only be done with the mono-components and after setting the appropriate doses the switch to the fixed dose combination of the appropriate strength is possible.',
+   lines:[
+    'قرص واحد مرة واحدة يوميًا — التركيز اللي على العلبة، والمدى من 10/10 لحد 10/80 مجم في اليوم.',
+    'مش للبداية كعلاج أول: البدء أو تعديل الجرعة بيتم بأتورفاستاتين وإيزيتيميب منفصلين، وبعد ما الجرعات تتظبط ينفع التحويل للقرص المركب.',
+    'ينفع يتاخد في أي وقت من اليوم، مع الأكل أو من غيره.',
+    'مع إلبيزفير/جرازوبريفير أو ليترموفير: أقصى جرعة 10/20 مجم في اليوم.',
+    'مع موانع امتصاص أحماض الصفراء: خده قبلها بساعتين على الأقل أو بعدها بـ4 ساعات.',
+    'كبار السن والكلى: مفيش تعديل في الجرعة · كبد: بحذر، وممنوع في مرض كبد نشط.',
+    'معايرة الدهون لازم تكون مع حمية قليلة الدهون مستمرة.'
+   ]
+  },
+  child:{quote:'The safety and efficacy of Ezetimibe/Atorvastatin Tablets in children has not been established (see section 5.2). No data are available.',lines:['أقل من 18 سنة: مفيش بيانات — مفيش توصية بجرعة.']},
+  replace:true
+ };
+}catch(e){}})();
 // كارت تركيز محدد: جدول بالمللي مرتبط بتركيبة واحدة بس (قرار سعيد 21 ديسمبر 01:13)
 function dsConcKey(row){
   // توحيد صيغة التركيز لمجم/مل: «50mg/100ml» و«0.5 mg/ml» نفس التركيز
