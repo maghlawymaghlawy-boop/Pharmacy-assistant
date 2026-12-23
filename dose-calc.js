@@ -6902,6 +6902,37 @@ function dsLevetiracetamXRCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+// ===== ليفيتيراسيتام حقن/وريد — من Keppra 100 mg/ml concentrate for solution for infusion SmPC 4.2 (emc 2296) =====
+function dsLevetiracetamInjCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(!/(^|[^a-z])levetiracetam([^a-z]|$)/.test(a)) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(!/أمبول|امبول|فيال|vial|ampoul|حقن|inject|infusion|i\.?\s?v\b|وريد/.test(t)) return null;
+  if(!/أقراص|tab|كبسول|cap|شراب|syrup|معلق|susp/i.test(fm)) { /* still inject */ } else return null;
+  var url='https://www.medicines.org.uk/emc/product/2296/smpc';
+  var src='Keppra 100 mg/ml concentrate for solution for infusion — SmPC 4.2 (emc، UK)';
+  if(String(DS.mode)==='child'){
+   return '<div class="ds-rule" data-dev="levinj"></div>'+
+    '<div class="empty-state" style="font-size:14px;">تحت المراجعة — جرعة الأطفال الوريدية محتاجة جدول وزني من النشرة، ولسه مش متحققين منها.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">راجع النشرة قبل أي استخدام</span></div>';
+  }
+  var lines=['الطريق: وريد (IV) فقط — بيتخفف في ١٠٠ مل على الأقل من محلول متوافق ويتعطى على ١٥ دقيقة.',
+   'البداية ٥٠٠ مجم مرتين في اليوم (وممكن ٢٥٠ مجم مرتين لو الطبيب شاف كده)، وتزيد لحد ١٥٠٠ مجم مرتين في اليوم.',
+   'التغيير في الجرعة بخطوات ٢٥٠ أو ٥٠٠ مجم مرتين في اليوم كل ٢–٤ أسابيع.',
+   'التحويل بين الفموي والوريدي مباشر بنفس الجرعة اليومية ونفس عدد المرات — من غير تدرج.',
+   'مفيش خبرة في الاستخدام الوريدي أكتر من ٤ أيام.'];
+  return '<div class="ds-rule" data-dev="levinj"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">وريد (IV): ٥٠٠ مجم مرتين في اليوم — لحد ١٥٠٠ مجم مرتين</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Keppra therapy can be initiated with either intravenous or oral administration. Conversion to or from oral to intravenous administration can be done directly without titration. The total daily dose and frequency of administration should be maintained. Adults (>=18 years) and adolescents (12 to 17 years) weighing 50 kg or more: The initial therapeutic dose is 500 mg twice daily. This dose can be started on the first day of treatment. However, a lower initial dose of 250 mg twice daily may be given based on physician assessment of seizure reduction versus potential side effects. This can be increased to 500 mg twice daily after two weeks. Depending upon the clinical response and tolerability, the daily dose can be increased up to 1,500 mg twice daily. Dose changes can be made in 250 mg or 500 mg twice daily increases or decreases every two to four weeks. There is no experience with administration of intravenous levetiracetam for longer period than 4 days. Keppra concentrate is for intravenous use only and the recommended dose must be diluted in at least 100 ml of a compatible diluent and administered intravenously as a 15-minute intravenous infusion.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -6918,6 +6949,7 @@ function dsResultHtml(row, who){
   try{ const _nb=dsNebivololCard(row); if(_nb) return _nb; }catch(e){}
   try{ const _td=dsTramadolDropsCard(row); if(_td) return _td; }catch(e){}
   try{ const _lx=dsLevetiracetamXRCard(row); if(_lx) return _lx; }catch(e){}
+  try{ const _li=dsLevetiracetamInjCard(row); if(_li) return _li; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10384,6 +10416,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _nb2=dsNebivololCard(r||row); if(_nb2) return _nb2; }catch(e){}
   try{ const _td2=dsTramadolDropsCard(r||row); if(_td2) return _td2; }catch(e){}
   try{ const _lx2=dsLevetiracetamXRCard(r||row); if(_lx2) return _lx2; }catch(e){}
+  try{ const _li2=dsLevetiracetamInjCard(r||row); if(_li2) return _li2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
