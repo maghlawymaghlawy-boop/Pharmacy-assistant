@@ -6028,6 +6028,7 @@ function dsIsTopicalForm(row){ try{ return window.DS_TOP_FORM_RE.test(String(row
 function dsTopicalShapeFix(row,html){
   try{
     if(!dsIsTopicalForm(row)) return '';
+    if(String(html||'').indexOf('ds-src')>=0) return '';
     const plain=String(html||'').replace(/<[^>]+>/g,' ');
     if(!/مش فموي|مفيش جرعة فموية/.test(plain)) return '';
     const f=String(row&&row.form||'').trim()||'موضعي';
