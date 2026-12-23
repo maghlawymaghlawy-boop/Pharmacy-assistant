@@ -6583,9 +6583,16 @@ function dsAmoxFlucloxCard(row){
   if(!/كبسولات|caps/i.test(fm)) return null;
   var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,'');
   var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/); if(!m) return null;
-  if(Math.round(parseFloat(m[1].replace(',','.')))!==500) return null;
+  var stNum=Math.round(parseFloat(m[1].replace(',','.')));
   var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
-  if(/\d+\s*\/\s*\d+/.test(nm)) return null;   // الاسم فيه 500/500 أو 250/250 → تركيبة تانية
+  var pair=nm.match(/(\d+)\s*\/\s*(\d+)\s*(?:mg|مجم)/);
+  if(pair){
+   var p1=parseInt(pair[1],10), p2=parseInt(pair[2],10);
+   if(!(p1===250&&p2===250)) return null;   // 125/125 أو 500/500 → تركيبة تانية
+   if(stNum!==250&&stNum!==500) return null;
+  } else {
+   if(stNum!==500) return null;
+  }
   if(String(DS.mode)!=='adult') return dsChildNotEstablished('أموكسيسيلين+فلوكلوكساسيلين كبسولات', 'Flumox 500mg Capsules — Summary of Product Characteristics، 4.2 (NAFDAC، نيجيريا)', 'https://admin.greenbook.nafdac.gov.ng/uploadImage/smpc_files/2025/01/02/2025010222f7af00-0847-5116-9cba-5c645dc4e29d.pdf', 'النشرة دي مكتوبة للكبار بس (250 مجم–1 جم كل 6–8 ساعات) — مفيش جرعة أطفال فيها.');
   return '<div class="ds-rule" data-dev="amoxflx"></div>'+
    '<div class="ds-dose-big" style="font-size:19px;">٢٥٠ مجم–١ جم كل ٦–٨ ساعات</div>'+
