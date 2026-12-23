@@ -2427,6 +2427,14 @@ window.DS_TOP_ANTIFUNGAL={
     extra:'طبقة رقيقة وتُفرك بلطف · شريط نصف سم يكفي مساحة كف اليد · لو القدمين تُغسل وتُجفف جيدًا بين الصوابع الأول.',
     quote:'The cream should be applied thinly and evenly to the affected area 2 – 3 times daily and rubbed in gently. A strip of cream (½ cm long) is enough to treat an area of about the size of the hand. Treatment should be continued for at least one month for dermatophyte infections, or for at least two weeks for candidal infections. There is no separate dosage schedule for the young or elderly.'
   },
+  tioconazole:{
+    src:'TROSYD 1% crema — RCP 4.2 (AIFA, IT)',
+    url:'https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/51/farmaci/25647/stampati?ts=RCP',
+    big:'يُدهن على المنطقة المصابة مرتين يوميًا — صباحًا ومساءً',
+    cap:'7 أيام في النخالية المبرقشة · 2–4 أسابيع للفطريات الجلدية والكانديدا · لحد 6 أسابيع في القدم الرياضي الشديد',
+    extra:'دهان بمساج خفيف على الجلد المصاب والجلد اللي حواليه مباشرة · المدة بتختلف حسب نوع الفطر ومكان الإصابة.',
+    quote:'Il medicinale va applicato mediante un leggero massaggio due volte al giorno, mattina e sera, sulla cute affetta e su quella immediatamente circostante. La durata del trattamento richiesto per ottenere la guarigione varia da paziente a paziente ed in relazione all\'agente infettante e alla sede di infezione. Un trattamento di 7 giorni è di solito sufficiente per ottenere la guarigione nella maggior parte dei pazienti con Pityriasis versicolor, mentre possono essere necessarie fino a 6 settimane di trattamento in caso di gravi forme di Tinea pedis (piede d\'atleta), specialmente per quanto riguarda la varietà clinica cronica ipercheratosica. La durata del trattamento richiesto per infezioni dermatofitiche ad altre localizzazioni (corpo, pieghe cutanee) per Candidiasi ed Eritrasma è di solito compresa tra le 2 e le 4 settimane.'
+  },
   miconazole:{
     src:'Daktarin 2% w/w Cream — SmPC 4.2 (emc)',
     url:'https://www.medicines.org.uk/emc/product/443/smpc',
@@ -2439,6 +2447,10 @@ window.DS_TOP_ANTIFUNGAL={
 function dsTopAntifungalPick(row){
   const a=String(row&&row.active||'').toLowerCase();
   if(/clotrimazole/.test(a)) return 'clotrimazole';
+  if(/tioconazole/.test(a)){
+    const st=String(row&&(row.st||row.strength)||'');
+    return /(^|[^0-9.,])1\s*%/.test(st) ? 'tioconazole' : null;
+  }
   if(/miconazole/.test(a)) return 'miconazole';
   return null;
 }
