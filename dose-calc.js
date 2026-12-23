@@ -10007,6 +10007,7 @@ function dsFormFromName(r){ try{
 }catch(e){ return ''; }}
 
 dsResultHtml=function(row,who){ let r=dsNormRow(row);
+  try{ if(dsNonMedProduct(r||row)) return dsNonDrugHtml(r||row); }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
