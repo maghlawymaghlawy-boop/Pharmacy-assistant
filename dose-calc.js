@@ -5694,7 +5694,7 @@ function dsDicloKHtml(row){try{
  if(!/(^|[^a-z])diclofenac\s+potassium([^a-z]|$)/.test(a)) return '';
  if(dsItemFamily(row)!=='oral') return '';
  const nm=(String(row&&row.en||'')+' '+String(row&&row.st||'')).toLowerCase();
- if(/depocap|retard|prolonged|extended|\bsr\b|\bxr\b|ممتد/.test(nm)) return '';
+ if(/depocap|retard|prolonged|extended|\bsr\b|\bxr\b|ممتد/.test(nm)) return dsUnderReviewCard(row,'ديكلوفيناك بوتاسيوم ممتد الإفراج (Depocaps) — النشرة الرسمية اللي عندنا أقراص 50 مجم إفراج فوري، ومحتاجين نشرة بنفس الشكل الممتد قبل أي رقم.',null);
  const C=window.DS_DICLOK;
  if(/(^|[^0-9])50\s*(mg|مجم)/.test(nm)){
   if(DS.mode==='child') return dsUnderReviewCard(row,'ديكلوفيناك بوتاسيوم 50 مجم — النشرة فيها جرعة للمراهقين فوق 14 سنة بس (75–100 مجم/يوم). اكتب السن في تبويب الأطفال أو راجع الطبيب.',null);
