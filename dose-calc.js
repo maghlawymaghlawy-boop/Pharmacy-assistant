@@ -6830,6 +6830,10 @@ function dsNebivololCard(row){
     '<div class="ds-quote">'+esc('The efficacy and safety of Nebilet in children and adolescents aged below 18 years has not been established. No data are available. Therefore, use in children and adolescents is not recommended.')+'</div>'+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
   }
+  var mg=0; var ms=String(row&&(row.strength||row.st)||'').match(/(\d+(?:[.,]\d+)?)\s*(?:mg|مجم)/i); if(ms) mg=parseFloat(ms[1].replace(',','.'));
+  var big = (mg===2.5) ? '٢.٥ مجم مرة واحدة في اليوم — بداية لكبار السن أو القصور الكلوي (والمعتاد ٥ مجم)'
+          : (mg===10) ? '١٠ مجم مرة واحدة في اليوم — أقصى جرعة، بعد التدرج من ١.٢٥ مجم'
+          : 'قرص واحد ٥ مجم مرة واحدة في اليوم';
   var lines=['ضغط الدم: قرص واحد ٥ مجم مرة واحدة في اليوم، والأفضل في نفس الوقت كل يوم.',
    'المفعول بيبان بعد أسبوع–أسبوعين، وساعات أحسن نتيجة بتوصل بعد ٤ أسابيع.',
    'كبار السن فوق ٦٥ سنة: البداية ٢.٥ مجم يوميًا، وتزيد لـ٥ مجم لو محتاج — وفوق ٧٥ سنة بحرص ومتابعة.',
@@ -6837,7 +6841,7 @@ function dsNebivololCard(row){
    'قصور الكبد: ممنوع استخدامه.',
    'هبوط القلب المزمن المستقر: البداية ١.٢٥ مجم وتزيد بالتدريج ٢.٥ ← ٥ ← ١٠ مجم كل أسبوع–أسبوعين حسب التحمل، وأقصى جرعة ١٠ مجم يوميًا.'];
   return '<div class="ds-rule" data-dev="nebivolol"></div>'+
-   '<div class="ds-dose-big" style="font-size:19px;">قرص واحد ٥ مجم مرة واحدة في اليوم</div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote">'+esc('Hypertension — Adults: The dose is one tablet (5 mg) daily, preferably at the same time of the day. The blood pressure lowering effect becomes evident after 1-2 weeks of treatment. Occasionally, the optimal effect is reached only after 4 weeks. Patients with renal insufficiency: In patients with renal insufficiency, the recommended starting dose is 2.5 mg daily. If needed, the daily dose may be increased to 5 mg. Patients with hepatic insufficiency: Data in patients with hepatic insufficiency or impaired liver function are limited. Therefore the use of Nebilet in these patients is contra-indicated. Older people: In patients over 65 years, the recommended starting dose is 2.5 mg daily. If needed, the daily dose may be increased to 5 mg. However, in view of the limited experience in patients above 75 years, caution must be exercised and these patients monitored closely. Chronic heart failure (CHF): The initial uptitration should be done according to the following steps at 1-2 weekly intervals based on patient tolerability: 1.25 mg nebivolol, to be increased to 2.5 mg nebivolol once daily, then to 5 mg once daily and then to 10 mg once daily. The maximum recommended dose is 10 mg nebivolol once daily.')+'</div>'+
