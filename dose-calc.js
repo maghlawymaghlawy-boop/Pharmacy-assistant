@@ -6933,6 +6933,62 @@ function dsLevetiracetamInjCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+// ===== أوكسيبوتينين فموي (أقراص/شراب) — من Ditropan 5mg Tablets SmPC 4.2 (emc 11247) =====
+function dsOxybutyninCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(!/(^|[^a-z])oxybutynin([^a-z]|$)/.test(a)) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(/gel|جل|patch|لاصق|top/i.test(t)) return null;
+  var isTab=/أقراص|اقراص|tab/i.test(fm+' '+nm), isLiq=/شراب|syrup|elixir|susp|معلق|محلول/i.test(fm+' '+nm);
+  if(!isTab && !isLiq) return null;
+  if(/(\bmr\b|\bxr\b|extended|prolonged|ممتدة|ext\.)/i.test(t)) return null;
+  var url='https://www.medicines.org.uk/emc/product/11247/smpc';
+  var src='Ditropan 5mg Tablets — SmPC 4.2 (emc، UK)';
+  var mgml=null;
+  if(isLiq){
+    var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+    var p1=st.match(/(\d+(?:[.,]\d+)?)\s*%/); if(p1) mgml=parseFloat(p1[1].replace(',','.'))*10;
+    if(mgml===null){ var p2=st.match(/(\d+(?:[.,]\d+)?)\s*(?:mg|مجم)\s*\/\s*(\d+(?:[.,]\d+)?)\s*(?:ml|مل)/); if(p2) mgml=parseFloat(p2[1].replace(',','.'))/parseFloat(p2[2].replace(',','.')); }
+  }
+  var ar=function(v){ return String(v).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var ml=function(mg){ if(!(mgml>0)) return null; var v=(Math.round((mg/mgml)*10)/10).toString(); return ar(v); };
+  var child = String(DS.mode)==='child';
+  var ageY = (String(DS.ageUnit)==='month') ? (parseFloat(DS.age)||0)/12 : (parseFloat(DS.age)||0);
+  var lines, big, extra='';
+  if(child && ageY>0 && ageY<5){
+   return '<div class="ds-rule" data-dev="oxybutynin"></div>'+
+    '<div class="empty-state" style="font-size:14px;">غير مناسب لهذا السن — أوكسيبوتينين مش موصى بيه تحت ٥ سنين (مفيش بيانات).</div>'+
+    '<div class="ds-src" style="margin-top:8px;">من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc('Ditropan is not recommended in children under 5 years of age due to the absence of data.')+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  if(child){
+   big='٢.٥ مجم مرتين في اليوم — وتزيد لـ٥ مجم مرتين أو تلاتة';
+   lines=['من ٥ سنين وأكثر: ٢.٥ مجم مرتين في اليوم، وتزيد لـ٥ مجم مرتين أو تلاتة حسب الاستجابة والتحمل.',
+    'التبول اللاإرادي بالليل: ٢.٥ مجم مرتين، والجرعة الأخيرة قبل النوم.',
+    'الأقراص طعمها وحش — تتاخد مع كوباية مياه.'];
+   if(ml(2.5)) lines.push('٢.٥ مجم = '+ml(2.5)+' مل من تركيز صنفك · و٥ مجم = '+ml(5)+' مل (محسوب).');
+  } else {
+   big='٥ مجم ٢–٣ مرات في اليوم — وأقصى ٢٠ مجم في اليوم';
+   lines=['الجرعة المعتادة ٥ مجم مرتين أو تلاتة في اليوم، وتزيد لـ٥ مجم أربع مرات (بحد أقصى ٢٠ مجم في اليوم) لو الاستجابة محتاجة والآثار الجانبية محتملة.',
+    'كبار السن (خصوصًا الضعيف): ٢.٥ مجم مرتين في اليوم، وتزيد لـ٥ مجم مرتين.',
+    'الأقراص طعمها وحش — تتاخد مع كوباية مياه.'];
+   if(ml(5)) lines.push('٥ مجم = '+ml(5)+' مل من تركيز صنفك (محسوب).');
+  }
+  if(isLiq && !(Math.abs(mgml-1)<0.001)) extra='<div style="margin-top:6px;padding:7px 9px;background:#fff7e6;border:1px solid #f0c36d;border-radius:6px;font-size:12.5px;color:#7a5200;">تركيز صنفك ('+esc(String(mgml))+' مجم/مل) مختلف عن الشراب اللي في النشرة (١ مجم/مل) — الجرعة بالملّيجْرام هي المرجع.</div>';
+  return '<div class="ds-rule" data-dev="oxybutynin"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+extra+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc(child
+     ? 'Children (5 years of age or older): Neurogenic bladder instability: the usual dose is 2.5 mg twice a day. This dose may be increased to 5 mg two or three times a day to obtain a clinical response provided that the side effects are well tolerated. Nocturnal enuresis: the usual dose is 2.5 mg twice a day. This dose may be increased to 5 mg two or three times a day to obtain a clinical response provided that the side effects are tolerated. The last dose should be given before bedtime.'
+     : 'Adults: The usual dose is 5 mg two or three times a day. This may be increased to a maximum of 5 mg four times a day (maximum dose 20 mg oxybutynin hydrochloride per day) to obtain a clinical response provided that the side effects are tolerated. Elderly: The elimination half-life is increased in the elderly. Therefore, a dose of 2.5 mg twice a day, particularly if the patient is frail, is likely to be adequate. This dose may be increased to 5 mg two times a day to obtain a clinical response provided the side effects are well tolerated. The tablets taste unpleasant and should therefore be swallowed with a glass of water.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -6950,6 +7006,7 @@ function dsResultHtml(row, who){
   try{ const _td=dsTramadolDropsCard(row); if(_td) return _td; }catch(e){}
   try{ const _lx=dsLevetiracetamXRCard(row); if(_lx) return _lx; }catch(e){}
   try{ const _li=dsLevetiracetamInjCard(row); if(_li) return _li; }catch(e){}
+  try{ const _ox=dsOxybutyninCard(row); if(_ox) return _ox; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10417,6 +10474,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _td2=dsTramadolDropsCard(r||row); if(_td2) return _td2; }catch(e){}
   try{ const _lx2=dsLevetiracetamXRCard(r||row); if(_lx2) return _lx2; }catch(e){}
   try{ const _li2=dsLevetiracetamInjCard(r||row); if(_li2) return _li2; }catch(e){}
+  try{ const _ox2=dsOxybutyninCard(r||row); if(_ox2) return _ox2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
