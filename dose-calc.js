@@ -6028,10 +6028,14 @@ function dsIsTopicalForm(row){ try{ return window.DS_TOP_FORM_RE.test(String(row
 function dsTopicalShapeFix(row,html){
   try{
     if(!dsIsTopicalForm(row)) return '';
-    if(String(row&&row.active||'').indexOf('+')>=0) return '';
     const plain=String(html||'').replace(/<[^>]+>/g,' ');
     if(!/مش فموي|مفيش جرعة فموية/.test(plain)) return '';
     const f=String(row&&row.form||'').trim()||'موضعي';
+    if(String(row&&row.active||'').indexOf('+')>=0){
+      return '<div class="ds-dose-big" style="font-size:17px;">طريقة استخدام موضعية — '+esc(f)+'</div>'+
+        '<div class="empty-state">تركيبة متعددة المواد ('+esc(String(row&&row.activeRaw||row.active||''))+'): الجرعة الموضعية = طريقة الاستخدام، ومحتاجين نشرة بنفس التركيبة بالظبط قبل أي رقم.</div>'+
+        '<div class="ds-ref">مفيش جرعة معتمدة للتركيبة دي عندنا — راجع النشرة.</div>';
+    }
     return '<div class="ds-dose-big" style="font-size:17px;">مستحضر موضعي — '+esc(f)+'</div>'+
       '<div class="empty-state">المرجع المتاح عندنا مش بيغطي الشكل ده ('+esc(f)+'). جرعة المستحضر الموضعي = طريقة الاستخدام (كام مرة في اليوم ومدة الاستخدام) ومصدرها نشرة الصنف نفسه — راجع النشرة.</div>'+
       '<div class="ds-ref">ده كارت شكل، مش جرعة فموية.</div>';
@@ -8264,10 +8268,9 @@ function dsResultHtmlRaw(row, who){
   try{
     const _eenTop=dsEyeEarNoseForm(row);
     if(_eenTop){
-      const _labTop=(DS.mode==='adult')?'جرعة الكبار':'جرعة الأطفال';
-      return `<div class="ds-dose-big" style="font-size:15px;">${_labTop}</div>
-        <div class="empty-state">الشكل الصيدلي (${esc(_eenTop)}) مش فموي — مفيش جرعة فموية بتعرض ليه.</div>
-        <div class="ds-ref">قطرة عين/أنف/أذن — أي رقم فموي في المرجع مش للشكل ده. راجع النشرة.</div>`;
+      return `<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">طريقة استخدام موضعية — ${esc(_eenTop)}</div>
+        <div class="empty-state">قطرة/مرهم عين أو أنف أو أذن: الجرعة هنا «طريقة استخدام» (كام قطرة وكام مرة في اليوم) ومصدرها نشرة الصنف نفسه — مش رقم مجم.</div>
+        <div class="ds-ref">مفيش جرعة معتمدة للشكل ده عندنا — راجع النشرة.</div>`;
     }
   }catch(e){}
   try{ if(dsIsMeteredSalbutamol100(row)){ const _si=dsSalbInhalerHtml(row); if(_si) return _si; } }catch(e){}
@@ -8382,9 +8385,9 @@ function dsResultHtmlRaw(row, who){
     const _lab = DS.mode==='adult'? 'جرعة الكبار':'جرعة الأطفال';
     const _een=(()=>{ try{ return dsEyeEarNoseForm(row); }catch(e){ return null; } })();
     if(_een){
-      return `<div class="ds-dose-big" style="font-size:15px;">${_lab}</div>
-        <div class="empty-state">الشكل الصيدلي (${esc(_een)}) مش فموي — مفيش جرعة فموية بتعرض ليه.</div>
-        <div class="ds-ref">قطرة عين/أنف/أذن — أي رقم فموي في المرجع مش للشكل ده. راجع النشرة.</div>`;
+      return `<div class="ds-dose-big" style="font-size:16px;margin-top:4px;">طريقة استخدام موضعية — ${esc(_een)}</div>
+        <div class="empty-state">قطرة/مرهم عين أو أنف أو أذن: الجرعة هنا «طريقة استخدام» (كام قطرة وكام مرة في اليوم) ومصدرها نشرة الصنف نفسه — مش رقم مجم.</div>
+        <div class="ds-ref">مفيش جرعة معتمدة للشكل ده عندنا — راجع النشرة.</div>`;
     }
     const _inj=(()=>{ try{ return dsIsInjectForm(row); }catch(e){ return false; } })();
     if(_inj){
