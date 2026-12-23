@@ -6503,11 +6503,39 @@ function dsIsdnCard(row){
   return html;
  }catch(e){ return null; }
 }
+// ===== فيتامين د3 10,000 وحدة كبسولات — Desunin SmPC (HPRA) =====
+function dsVitD10kCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('cholecalciferol')<0 && a.indexOf('colecalciferol')<0 && a.indexOf('vitamin d3')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||'');
+  if(!/كبسولات|caps/i.test(fm)) return null;
+  var st=(String(row&&(row.strength||row.st)||'')+' '+String(row&&row.en||'')).toLowerCase();
+  var m=st.match(/(\d{1,3}(?:[.,]\d{3})|\d+)\s*(?:i\.?u)/);
+  if(!m) return null;
+  var iu=parseInt(m[1].replace(/[.,]/g,''),10);
+  if(iu!==10000) return null;
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('فيتامين د3 10000 وحدة', 'Desunin 10 000 IU soft capsules — SmPC 4.2 (HPRA، أيرلندا)', 'https://assets.hpra.ie/products/Human/41045/Licence_PA23266-005-001_20102025104446.pdf', 'نشرة الكبسولة 10000 وحدة مكتوبة للكبار — الجرعة بتتحدد لكل حالة على حدة، ومفيش جرعة أطفال فيها.');
+  return '<div class="ds-rule" data-dev="vitd10k"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">كبسولة ١٠٠٠٠ وحدة — كل أسبوعين للوقاية</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">الوقاية من نقص فيتامين د: كبسولة كل أسبوعين. في الحالات عالية الخطورة: كبسولة كل أسبوع.</li>'+
+   '<li style="margin-bottom:4px;">علاج نقص فيتامين د: <b>٢ كبسولة في الأسبوع</b> لمدة ٤–١٢ أسبوع، وبعد أول شهر جرعة صيانة أقل حسب نتيجة التحليل.</li>'+
+   '<li style="margin-bottom:4px;">الجرعة بتحددها الطبيب على حسب الحالة والتغذية ونتيجة 25(OH)D.</li>'+
+   '<li style="margin-bottom:4px;">ممنوع في القصور الكلوي الشديد.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من Desunin 10 000 IU soft capsules — SmPC 4.2 (HPRA، أيرلندا) · <a href="https://assets.hpra.ie/products/Human/41045/Licence_PA23266-005-001_20102025104446.pdf" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Prevention of vitamin D deficiency: 1 capsule every 2 weeks. In a population at high risk of vitamin D deficiency (see below), the dosage could be increased to 1 capsule weekly. Treatment of vitamin D deficiency: 2 capsules weekly for up to 4-12 weeks. After first month, a lower maintenance dose should be considered, dependent upon desirable serum levels of 25-hydroxycolecalciferol (25(OH)D), the severity of the disease and the patient\u2019s response to treatment.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
   try{ const _cyc=dsCycloCard(row); if(_cyc) return _cyc; }catch(e){}
   try{ const _ismn=dsIsmnCard(row); if(_ismn) return _ismn; }catch(e){}
   try{ const _isdn=dsIsdnCard(row); if(_isdn) return _isdn; }catch(e){}
+  try{ const _vd=dsVitD10kCard(row); if(_vd) return _vd; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
