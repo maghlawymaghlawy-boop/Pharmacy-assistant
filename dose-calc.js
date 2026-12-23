@@ -1502,7 +1502,8 @@ function dsFormNotOral(row){
   if(/فموي|oral/i.test(f)) return null;
   // نقط/قطرة فموية = شكل فموي مش موضعي
   if(/^(نقط|قطرة|قطرات)$/.test(f) && !/عين|اذن|أذن|أنف|انف|eye|ear|nasal|ophthalmic|\botic\b/i.test(f+' '+n)) return null;
-  if(/oral (drops?|solution|suspension)/i.test(n) && !/eye|ear|ophthalmic|\botic\b|nasal/i.test(n)) return null;
+  if(/oral\s*(drops?|solution|soln|sol|suspension|susp|syrup|elixir)\b/i.test(n) && !/eye|ear|ophthalmic|\botic\b|nasal/i.test(n)) return null;
+  if(/(محلول|سائل|شراب)\s*فموي|فموي\s*(محلول|سائل|شراب)/.test(f+' '+n)) return null;
   const L='\\u0621-\\u064A\\u0640\\u0660-\\u0669';
   const supp=new RegExp('(^|[^'+L+'])(لبوس|تحاميل|تحميلة|أقماع|اقماع)([^'+L+']|$)');
   if(supp.test(f+' '+n)||/suppositor/i.test(f+' '+n)) return f||'لبوس/تحاميل';
@@ -6878,7 +6879,7 @@ function dsLevetiracetamXRCard(row){
   if(dsIngredientList(row&&row.active).length>1) return null;
   var nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&(row.strength||row.st)||'');
   if(!/أقراص|اقراص|tab/i.test(nm)) return null;
-  if(!/(\bxr\b|\ber\b|extended|prolonged|ممتدة|ext\.)/i.test(nm)) return null;
+  if(!/(\bxr\b|\ber\b|e\.\s?r\b|extended|prolonged|ممتدة|ext\.)/i.test(nm)) return null;
   var url='https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/022285s034lbl.pdf';
   var src='KEPPRA XR (levetiracetam) extended-release tablets — Full Prescribing Information 2.1/2.2 (FDA، 2023)';
   if(String(DS.mode)==='child'){
