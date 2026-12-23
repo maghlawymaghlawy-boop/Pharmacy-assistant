@@ -6703,31 +6703,55 @@ function dsChloralCard(row){
   var url='https://www.medicines.org.uk/emc/product/13223/smpc';
   var src='Chloral Hydrate 500mg/5ml Oral Solution — SmPC 4.1/4.2 (emc، UK)';
   var match=Math.abs(mgml-100)<0.01;
+  var ar=function(v){ return String(v).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var mlOf=function(mg){ if(!(mgml>0)) return null; return ar((Math.round((mg/mgml)*10)/10).toString()); };
   var child = String(DS.mode)==='child';
-  if(child){
-   return '<div class="ds-rule" data-dev="chloral"></div>'+
-    '<div class="empty-state" style="font-size:14px;">تحت المراجعة — الكلورال هيدرات في الأطفال مش موصى بيه عمومًا، ولو استُخدم لازم يكون تحت إشراف طبيب متخصص، والاستطباب ضيق: أرق شديد مع اضطراب نمائي عصبي مشتبه به أو مؤكد، بعد فشل علاجات تانية.</div>'+
+  var ageY = (String(DS.ageUnit)==='month') ? (parseFloat(DS.age)||0)/12 : (parseFloat(DS.age)||0);
+  var w = parseFloat(DS.weight)||0;
+  var indNote='<div style="margin-bottom:6px;padding:7px 9px;background:#eef4ff;border:1px solid #b9cdf0;border-radius:6px;font-size:12.5px;color:#1f3f7a;"><b>استطباب ضيق:</b> أرق شديد بيأثر على الحياة اليومية بعد فشل العلاجات التانية'+(child?'' :'')+' — '+(child? 'والاستخدام في الأطفال مش موصى بيه عمومًا، ولو استُخدم لازم يكون تحت إشراف طبيب متخصص.' : 'ومدة العلاج أسبوعين كحد أقصى.')+'</div>';
+  var concNote = match ? '<div style="margin-top:6px;font-size:12.5px;color:#0a7a34;">التركيز مطابق للنشرة (١٠٠ مجم/مل — ١٠٪).</div>'
+   : '<div style="margin-top:6px;padding:7px 9px;background:#fff7e6;border:1px solid #f0c36d;border-radius:6px;font-size:12.5px;color:#7a5200;">تركيز صنفك مختلف عن النشرة (النشرة ١٠٠ مجم/مل — ١٠٪) — الملّي محسوب على تركيز صنفك، والجرعة بالملّيجْرام هي المرجع.</div>';
+  if(child && ageY>0 && ageY<2){
+   return '<div class="ds-rule" data-dev="chloral"></div>'+indNote+
+    '<div class="empty-state" style="font-size:14px;">غير مناسب لهذا السن — الكلورال هيدرات ممنوع تحت سنتين (السلامة والفاعلية ماتأكدتش).</div>'+
     '<div class="ds-src" style="margin-top:8px;">من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
-    '<div class="ds-quote">'+esc('Chloral Hydrate Oral Solution is indicated for the short-term treatment (maximum 2 weeks) of severe insomnia in children and adolescents with suspected or definite neurodevelopmental disorder, when the insomnia is interfering with normal daily life and other therapies (behavioural and pharmacologic) have failed. Treatment should be as an adjunct to behavioural therapy and sleep hygiene management. The use of Chloral Hydrate Oral Solution in children and adolescents is not generally recommended and if used should be under the supervision of a medical specialist.')+'</div>'+
+    '<div class="ds-quote">'+esc('Chloral hydrate should not be used because the safety and efficacy of chloral hydrate in children aged under 2 years has not been established.')+'</div>'+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
   }
-  var lines=['الاستطباب ضيق: أرق شديد بيأثر على الحياة اليومية، بعد فشل العلاجات التانية (سلوكية أو دوائية) — ومدة العلاج أسبوعين كحد أقصى.',
-   'جرعة واحدة بالليل، قبل النوم بـ١٥–٣٠ دقيقة، مع مياه أو لبن.',
+  if(child){
+   var bigC, linesC, quoteC;
+   if(ageY>0 && ageY<12){
+    bigC='٣٠–٥٠ مجم/كجم مرة واحدة قبل النوم — بحد أقصى ١ جم للجرعة';
+    linesC=['جرعة واحدة بالليل، قبل النوم بـ١٥–٣٠ دقيقة، مع مياه أو لبن.',
+     'الجرعة ٣٠–٥٠ مجم/كجم من وزن الطفل، وبحد أقصى ١ جم في الجرعة.',
+     'أقصى مدة للعلاج أسبوعين، وإعادة الكورس مش مستحبة إلا بمراجعة طبيب.',
+     'ممنوع تحت سنتين — السلامة والفاعلية ماتأكدتش.'];
+    if(w>0) linesC.splice(2,0,'وزن '+ar(w)+' كجم يعني '+ar(Math.round(30*w))+'–'+ar(Math.round(50*w))+' مجم = '+mlOf(30*w)+'–'+mlOf(50*w)+' مل (محسوب).');
+    quoteC='Children (between 2 and 11 years): 30-50 mg/kg (0.3-0.5 ml/kg of the 500mg/5ml strength) of bodyweight. The dose should not exceed 1 g chloral hydrate (10 ml of the 500mg/5ml strength) per dose.';
+   } else {
+    bigC=(mlOf(430)||'')+'–'+(mlOf(860)||'')+' مل قبل النوم (٤٣٠–٨٦٠ مجم)';
+    linesC=['من ١٢ سنة وأكثر: نفس جرعة الكبار — ٤٣٠–٨٦٠ مجم للجرعة، وبحد أقصى ٢ جم في الجرعة الواحدة.',
+     'جرعة واحدة بالليل، قبل النوم بـ١٥–٣٠ دقيقة، مع مياه أو لبن.',
+     'أقصى مدة للعلاج أسبوعين.'];
+    quoteC='Children 12 years and over: The usual dose is 430-860 mg (4.3-8.6 ml of the 500mg/5ml strength). Higher doses should not exceed a maximum of 2 g chloral hydrate (20 ml of the 500mg/5ml strength) per dose.';
+   }
+   return '<div class="ds-rule" data-dev="chloral"></div>'+indNote+
+    '<div class="ds-dose-big" style="font-size:18px;">'+esc(bigC)+'</div>'+concNote+
+    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+linesC.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc(quoteC)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  var bigA, linesA;
+  if(match){ bigA=mlOf(430)+'–'+mlOf(860)+' مل قبل النوم (٤٣٠–٨٦٠ مجم)'; }
+  else { bigA='٤٣٠–٨٦٠ مجم قبل النوم'; }
+  linesA=['جرعة واحدة بالليل، قبل النوم بـ١٥–٣٠ دقيقة، مع مياه أو لبن.',
    'الجرعة المعتادة ٤٣٠–٨٦٠ مجم للجرعة، وبحد أقصى ٢ جم في الجرعة الواحدة.',
    'كبار السن نفس الجرعة (الأقل وزنًا أو مرضى الكبد بحرص أكبر). ممنوع في الفشل الكبدي أو الكلوي الشديد.',
    'إعادة الكورس مش مستحبة إلا بعد مراجعة طبيب متخصص.'];
-  var big, extra='';
-  if(match){
-   var f=function(mg){ var ml=mg/mgml; var v=(Math.round(ml*10)/10).toString(); return v.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
-   big=f(430)+'–'+f(860)+' مل قبل النوم (٤٣٠–٨٦٠ مجم)';
-   extra='<div style="margin-top:6px;font-size:12.5px;color:#0a7a34;">التركيز مطابق للنشرة (١٠٠ مجم/مل — ١٠٪).</div>';
-  } else {
-   big='٤٣٠–٨٦٠ مجم قبل النوم';
-   extra='<div style="margin-top:6px;padding:7px 9px;background:#fff7e6;border:1px solid #f0c36d;border-radius:6px;font-size:12.5px;color:#7a5200;">تركيز صنفك مختلف عن النشرة (النشرة ١٠٠ مجم/مل — ١٠٪) — مفيش تحويل بالملّي هنا، والجرعة بالملّيجْرام بس.</div>';
-  }
-  return '<div class="ds-rule" data-dev="chloral"></div>'+
-   '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+extra+
-   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+  return '<div class="ds-rule" data-dev="chloral"></div>'+indNote+
+   '<div class="ds-dose-big" style="font-size:19px;">'+esc(bigA)+'</div>'+concNote+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+linesA.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote">'+esc('Adults: Chloral Hydrate Oral Solution is indicated for the short-term treatment (maximum 2 weeks) of severe insomnia which is interfering with normal daily life and where other therapies (behavioural and pharmacologic) have failed. Chloral Hydrate Oral Solution should be used as an adjunct to non-pharmacological therapies. Adults: The usual dose is 430-860 mg (4.3-8.6 ml of the 500mg/5ml strength). Higher doses should not exceed a maximum of 2 g chloral hydrate (20 ml of the 500mg/5ml strength) per dose.')+'</div>'+
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
