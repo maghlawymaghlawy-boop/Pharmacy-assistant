@@ -4194,8 +4194,12 @@ window.DS_CEFRADINE125={big:'250–500 مجم 4 مرات يوميًا أو 500 �
 function dsCephradineSuspHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase(); if(a.indexOf('+')>=0) return '';
  if(!/(^|[^a-z])(cephradine|cefradine)([^a-z]|$)/.test(a)) return '';
- const fam=dsItemFamily(row); if(fam!=='liquid' && fam!=='sachet') return '';
+ const fam=dsItemFamily(row);
  const nm=(String(row&&row.en||'')+' '+String(row&&row.st||'')).toLowerCase().replace(/\s+/g,' ');
+ if(fam==='oral' && /(^|[^0-9])(1\s*g|1000\s*mg)([^0-9]|$)/.test(nm)){
+  return dsUnderReviewCard(row,'أقراص سيفرادين 1 جم — النشرة الرسمية اللي عندنا معلق 125 و250 مجم/5 مل وكبسولات 500 مجم؛ مفيش نشرة أقراص 1 جم بنفس الشكل والتركيز. راجع النشرة.',null);
+ }
+ if(fam!=='liquid' && fam!=='sachet') return '';
  let C=null;
  if(/250\s*mg\s*\/\s*5\s*ml/.test(nm)) C=window.DS_CEFRADINE;
  else if(/125\s*mg\s*\/\s*5\s*ml/.test(nm)) C=window.DS_CEFRADINE125;
