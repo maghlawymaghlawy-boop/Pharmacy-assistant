@@ -689,7 +689,8 @@ function dsEmpaMetHtml(row){
   if(!/أقراص|اقراص|tab/i.test(f)) return null;
   const xr=dsEmpaMetIsXR(row);
   const am=(DS.mode!=='adult' && typeof dsAgeMonths==='function')?dsAgeMonths():null;
-  const src='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>';
+  const srcLabel = xr ? d.src : 'SYNJARDY Prescribing Information 2.2/2.4 (DailyMed, US FDA)';
+  const src='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcLabel)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>';
   if(DS.mode==='child'){
     if(xr) return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div><div class="empty-state">مفيش جرعة أطفال</div>'+
       '<div class="ds-ref">أقراص إمباجليفلوزين + ميتفورمين ممتدة المفعول (XR) مسجلة للكبار بس — مفيش بيانات أطفال في النشرة.</div>'+src+
