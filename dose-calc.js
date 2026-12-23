@@ -7076,7 +7076,7 @@ function dsTramadolSuppCard(row){
   if(!/لبوس|تحاميل|تحميلة|أقماع|اقماع|suppositor|supp\b/i.test(t)) return null;
   var st=String(row&&(row.strength||row.st)||'');
   var url='https://www.cbz.si/zzzs/pao/bazazdr2.nsf/o/083BBA1D18438653C12579C2003F4D2D/$File/s-018602.pdf';
-  var src='Povzetek glavnih značilnosti zdravila — Tramal 100 mg svečke، 4.2 (قاعدة الأدوية الرسمية السلوفينية cbz.si)';
+  var src='SmPC معتمد من هيئة الدواء السلوفينية (JAZMP) — عبر قاعدة cbz.si · Tramal 100 mg svečke، 4.2';
   if(String(DS.mode)==='child'){
    return '<div class="ds-rule" data-dev="transupp"></div>'+
     '<div class="empty-state" style="font-size:14px;">غير مناسب لهذا السن — لبوس الترامادول ١٠٠ مجم مش مناسب لأقل من ١٢ سنة (قوة الجرعة كبيرة).</div>'+
