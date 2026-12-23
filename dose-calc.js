@@ -6880,6 +6880,37 @@ function dsTramadolDropsCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+// ===== ليفيتيراسيتام أقراص ممتدة المفعول (XR) — من KEPPRA XR label 2.1/2.2 (FDA/DailyMed) =====
+function dsLevetiracetamXRCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(!/(^|[^a-z])levetiracetam([^a-z]|$)/.test(a)) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&(row.strength||row.st)||'');
+  if(!/أقراص|اقراص|tab/i.test(nm)) return null;
+  if(!/(\bxr\b|\ber\b|extended|prolonged|ممتدة|ext\.)/i.test(nm)) return null;
+  var url='https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/022285s034lbl.pdf';
+  var src='KEPPRA XR (levetiracetam) extended-release tablets — Full Prescribing Information 2.1/2.2 (FDA، 2023)';
+  if(String(DS.mode)==='child'){
+   return '<div class="ds-rule" data-dev="levxr"></div>'+
+    '<div class="empty-state" style="font-size:14px;">غير مناسب لهذا السن — أقراص ليفيتيراسيتام ممتدة المفعول مسجّلة من ١٢ سنة وأكثر (والوزن ٥٠ كجم أو أكثر).</div>'+
+    '<div class="ds-src" style="margin-top:8px;">من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc('KEPPRA XR is indicated for the treatment of partial-onset seizures in patients 12 years of age and older.')+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  var lines=['البداية ١٠٠٠ مجم مرة واحدة في اليوم، وتزيد ١٠٠٠ مجم كل أسبوعين لحد ٣٠٠٠ مجم في اليوم.',
+   'عدد الأقراص بيتحدد على حسب تركيز قرصك (٥٠٠ / ٧٥٠ / ١٠٠٠ مجم) — الجرعة بالملّيجْرام هي المرجع.',
+   'القرص بيتاخد مرة واحدة في اليوم ويتبلع كامل — ممنوع يتحطم أو يتكسر أو يتكسر.',
+   'القصور الكلوي (كبار): كليرنس أكثر من ٨٠ → ١٠٠٠–٣٠٠٠ مجم/يوم؛ ٥٠–٨٠ → ١٠٠٠–٢٠٠٠؛ ٣٠–٥٠ → ٥٠٠–١٥٠٠؛ أقل من ٣٠ → ٥٠٠–١٠٠٠ — كلها مرة واحدة كل ٢٤ ساعة.',
+   'ممنوع إيقافه فجأة — لازم سحب تدريجي.'];
+  return '<div class="ds-rule" data-dev="levxr"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">١٠٠٠ مجم مرة واحدة في اليوم — وتزيد ١٠٠٠ كل أسبوعين لحد ٣٠٠٠ مجم</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Adults and Adolescents 12 Years of Age and Older Weighing 50 kg or More: Initiate treatment with a dose of 1000 mg once daily. The once daily dosage may be adjusted in increments of 1000 mg every 2 weeks to a maximum recommended daily dose of 3000 mg/day once daily. Administration: KEPPRA XR is administered once daily. KEPPRA XR tablets should be swallowed whole. The tablets should not be chewed, broken, or crushed. Table 1: Dosage Adjustment Regimen for Adult Patients with Renal Impairment — Normal (>80 mL/min/1.73m2): 1000 to 3000 mg every 24 hours; Mild (50-80): 1000 to 2000 mg every 24 hours; Moderate (30-50): 500 to 1500 mg every 24 hours; Severe (<30): 500 to 1000 mg every 24 hours.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -6895,6 +6926,7 @@ function dsResultHtml(row, who){
   try{ const _ch=dsChloralCard(row); if(_ch) return _ch; }catch(e){}
   try{ const _nb=dsNebivololCard(row); if(_nb) return _nb; }catch(e){}
   try{ const _td=dsTramadolDropsCard(row); if(_td) return _td; }catch(e){}
+  try{ const _lx=dsLevetiracetamXRCard(row); if(_lx) return _lx; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10360,6 +10392,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _ch2=dsChloralCard(r||row); if(_ch2) return _ch2; }catch(e){}
   try{ const _nb2=dsNebivololCard(r||row); if(_nb2) return _nb2; }catch(e){}
   try{ const _td2=dsTramadolDropsCard(r||row); if(_td2) return _td2; }catch(e){}
+  try{ const _lx2=dsLevetiracetamXRCard(r||row); if(_lx2) return _lx2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
