@@ -6342,8 +6342,49 @@ function dsCephVialCard(row){
   return html;
  }catch(e){ return null; }
 }
+// ===== سيكلوسبورين (ciclosporin) — جرعة بالوزن حسب الاستطباب من SmPC Neoral (emc) =====
+function dsCycloCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('cyclosporin')<0 && a.indexOf('ciclosporin')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||'');
+  var inj=/فيال|أمبول|امبول|vial|ampoul|inject|حقن|محلول للحقن/i.test(fm);
+  var oral=/كبسولات|أقراص|اقراص|شراب|محلول فموي|caps|tab|syrup|oral/i.test(fm) || fm==='';
+  if(!inj && !oral) return null;
+  var adult=(DS.mode==='adult');
+  var src='Neoral Soft Gelatin Capsules / Oral Solution — Summary of Product Characteristics، 4.2 Posology (emc، UK)';
+  var url='https://www.medicines.org.uk/emc/product/1034/smpc';
+  var big, lines, quote;
+  if(inj){
+   big='وريد: ٣–٥ مجم/كجم/يوم — بالتقطير الوريدي';
+   lines=['ده مركز للحقن الوريدي (مش فموي) — لازم يتخفف ويتحط بالتقطير.',
+          'زرع النخاع: ٣–٥ مجم/كجم/يوم بالتقطير، وبعدها بيتحوّل لفموي حوالي ١٢.٥ مجم/كجم/يوم مقسومة جرعتين.',
+          'الجرعة الوريدية لازم تكون مكافئة للجرعة الفموية — الطبيب اللي بيحددها.',
+          'التحويل من الفموي للوريدي أو العكس بيتعمل تحت إشراف طبيب متخصص في الأدوية المثبطة للمناعة.'];
+   quote='The recommended intravenous dose is 3 to 5 mg/kg/day. If the concentrate for solution for infusion is used, careful consideration should be given to administering an adequate intravenous dose that corresponds to the oral dose.';
+  } else {
+   big='الجرعة بالوزن — مقسومة على جرعتين في اليوم';
+   lines=['زرع عضو: ١٠–١٥ مجم/كجم/يوم مقسومة جرعتين، تبدأ ١٢ ساعة قبل العملية، وبعدها تنزل تدريجيًا حسب مستوى الدواء في الدم لحد ٢–٦ مجم/كجم/يوم.',
+          'زرع نخاع: فموي ١٢.٥–١٥ مجم/كجم/يوم مقسومة جرعتين من يوم قبل العملية.',
+          'غير الزرع (قزحية، متلازمة كلوية، روماتويد، صدفية): ممنوع تعدّي ٥ مجم/كجم/يوم — ما عدا التهاب القزحية المهدد للنظر (لحد ٧ مجم/كجم/يوم) والأطفال في المتلازمة الكلوية (٦ مجم/كجم/يوم).',
+          'خُد الجرعة على نفس الميعاد ونفس العلاقة بالأكل كل يوم.',
+          'الجرعة بتتظبط على مستوى الدواء في الدم ومتابعة وظائف الكلى — مش رقم ثابت.'];
+   if(!adult) lines[2]='غير الزرع (قزحية، متلازمة كلوية، روماتويد، صدفية): الأطفال في المتلازمة الكلوية ٦ مجم/كجم/يوم، وباقي الحالات ممنوع تعدّي ٥ مجم/كجم/يوم — ما عدا التهاب القزحية المهدد للنظر (لحد ٧ مجم/كجم/يوم).';
+   quote='The daily doses of Neoral should be given in two divided doses equally distributed throughout the day. It is recommended that Neoral be administered on a consistent schedule with regard to time of day and in relation to meals. Treatment with Neoral should be initiated within 12 hours before surgery at a dose of 10 to 15 mg/kg given in 2 divided doses. Except in patients with sight-threatening endogenous uveitis and in children with nephrotic syndrome, the total daily dose must never exceed 5 mg/kg.';
+  }
+  var html='<div class="ds-rule" data-dev="cyclo"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  return html;
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
+  try{ const _cyc=dsCycloCard(row); if(_cyc) return _cyc; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
