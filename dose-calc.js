@@ -2449,6 +2449,8 @@ function dsTopAntifungalPick(row){
   if(/clotrimazole/.test(a)) return 'clotrimazole';
   if(/tioconazole/.test(a)){
     const st=String(row&&(row.st||row.strength)||'');
+    const fm=String(row&&row.form||'')+' '+String(row&&row.en||'');
+    if(/محلول|نقط|solution|drops/i.test(fm)) return null;
     return /(^|[^0-9.,])1\s*%/.test(st) ? 'tioconazole' : null;
   }
   if(/miconazole/.test(a)) return 'miconazole';
@@ -4947,7 +4949,7 @@ const DS_TOP_SINGLE={
    quote:'Uncovered lesions - apply gently three or four times daily. Covered lesions - less frequent applications may be adequate.',
    note:'الجروح المغطاة: تكرار أقل قد يكون كافيًا.', age:'كبار وأطفال',
    src:'SmPC — Fucidin 20 mg/g Cream (emc, UK)', url:'https://www.medicines.org.uk/emc/product/5510/smpc'},
- 'tioconazole':{st:/(?:^|[^0-9])28(?![0-9])|(?:^|[^0-9.,])1\s*%(?![0-9])|^$/, form:/محلول|نقط|كريم/i, big:'دهان على الأظافر المتأثرة والجلد اللي حواليها — كل 12 ساعة',
+ 'tioconazole':{st:/(?:^|[^0-9])28(?![0-9])/, form:/محلول|نقط/i, big:'دهان على الأظافر المتأثرة والجلد اللي حواليها — كل 12 ساعة',
    quote:'The solution should be applied to the affected nails and immediately surrounding skin every twelve hours using the applicator brush supplied.',
    note:'مدة العلاج تصل لستة أشهر وقابلة للتمديد لسنة. الأطفال: النشرة بتقول مفيش احتياطات خاصة — نفس جرعة الكبار.', age:'كبار وأطفال (نفس جرعة الكبار)',
    src:'SmPC — Tioconazole 28% w/w Nail Solution (emc, UK)', url:'https://www.medicines.org.uk/emc/product/1071/smpc'},
