@@ -6813,6 +6813,37 @@ window.dsMissLogView=function(){
       }).catch(function(e){ var b=document.getElementById('dsMissBody'); if(b) b.textContent='مش قادر أجيب السجل دلوقتي.'; });
   }catch(e){}
 };
+// ===== نيبيفولول أقراص — من Nebilet 5mg Tablets SmPC 4.2 (emc 1620) =====
+function dsNebivololCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(!/(^|[^a-z])nebivolol([^a-z]|$)/.test(a)) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  if(!/أقراص|اقراص|tab/i.test(String(row&&row.form||''))) return null;
+  var url='https://www.medicines.org.uk/emc/product/1620/smpc';
+  var src='Nebilet 5mg Tablets — SmPC 4.2 (emc، UK)';
+  var child = String(DS.mode)==='child';
+  if(child){
+   return '<div class="ds-rule" data-dev="nebivolol"></div>'+
+    '<div class="empty-state" style="font-size:14px;">غير مناسب لهذا السن — النيبيفولول ماتأكدش تحت ١٨ سنة، ومش موصى بيه للأطفال والمراهقين.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc('The efficacy and safety of Nebilet in children and adolescents aged below 18 years has not been established. No data are available. Therefore, use in children and adolescents is not recommended.')+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  var lines=['ضغط الدم: قرص واحد ٥ مجم مرة واحدة في اليوم، والأفضل في نفس الوقت كل يوم.',
+   'المفعول بيبان بعد أسبوع–أسبوعين، وساعات أحسن نتيجة بتوصل بعد ٤ أسابيع.',
+   'كبار السن فوق ٦٥ سنة: البداية ٢.٥ مجم يوميًا، وتزيد لـ٥ مجم لو محتاج — وفوق ٧٥ سنة بحرص ومتابعة.',
+   'القصور الكلوي: البداية ٢.٥ مجم يوميًا، وتزيد لـ٥ مجم لو محتاج.',
+   'قصور الكبد: ممنوع استخدامه.',
+   'هبوط القلب المزمن المستقر: البداية ١.٢٥ مجم وتزيد بالتدريج ٢.٥ ← ٥ ← ١٠ مجم كل أسبوع–أسبوعين حسب التحمل، وأقصى جرعة ١٠ مجم يوميًا.'];
+  return '<div class="ds-rule" data-dev="nebivolol"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">قرص واحد ٥ مجم مرة واحدة في اليوم</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Hypertension — Adults: The dose is one tablet (5 mg) daily, preferably at the same time of the day. The blood pressure lowering effect becomes evident after 1-2 weeks of treatment. Occasionally, the optimal effect is reached only after 4 weeks. Patients with renal insufficiency: In patients with renal insufficiency, the recommended starting dose is 2.5 mg daily. If needed, the daily dose may be increased to 5 mg. Patients with hepatic insufficiency: Data in patients with hepatic insufficiency or impaired liver function are limited. Therefore the use of Nebilet in these patients is contra-indicated. Older people: In patients over 65 years, the recommended starting dose is 2.5 mg daily. If needed, the daily dose may be increased to 5 mg. However, in view of the limited experience in patients above 75 years, caution must be exercised and these patients monitored closely. Chronic heart failure (CHF): The initial uptitration should be done according to the following steps at 1-2 weekly intervals based on patient tolerability: 1.25 mg nebivolol, to be increased to 2.5 mg nebivolol once daily, then to 5 mg once daily and then to 10 mg once daily. The maximum recommended dose is 10 mg nebivolol once daily.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -6826,6 +6857,7 @@ function dsResultHtml(row, who){
   try{ const _cfx=dsCefuroximeCard(row); if(_cfx) return _cfx; }catch(e){}
   try{ const _dk=dsDicloKCard(row); if(_dk) return _dk; }catch(e){}
   try{ const _ch=dsChloralCard(row); if(_ch) return _ch; }catch(e){}
+  try{ const _nb=dsNebivololCard(row); if(_nb) return _nb; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10289,6 +10321,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _cfx2=dsCefuroximeCard(r||row); if(_cfx2) return _cfx2; }catch(e){}
   try{ const _dk2=dsDicloKCard(r||row); if(_dk2) return _dk2; }catch(e){}
   try{ const _ch2=dsChloralCard(r||row); if(_ch2) return _ch2; }catch(e){}
+  try{ const _nb2=dsNebivololCard(r||row); if(_nb2) return _nb2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
