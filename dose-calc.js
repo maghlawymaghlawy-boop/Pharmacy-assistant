@@ -715,6 +715,30 @@ function dsEmpaMetHtml(row){
     '<div class="ds-quote">'+esc(q)+'</div>'+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
 }
+// ===== هيدروكلوروثيازيد + فالسارتان (Co-Diovan) — SmPC 4.2 (emc، ديسمبر 2026) =====
+(function(){try{
+ var C=window.COMBO_CONC||{};
+ C['hydrochlorothiazide|valsartan|*']={
+  label:'Co-Diovan 160/12.5 mg Tablets',
+  comp:'هيدروكلوروثيازيد + فالسارتان',
+  src:'SmPC 4.2 (emc, UK)',
+  url:'https://www.medicines.org.uk/emc/product/7746/smpc',
+  forms:['أقراص'],
+  adult:{
+   quote:'The recommended dose of Co-Diovan 80/12.5mg is one film-coated tablet once daily. Dose titration with the individual components is recommended. The clinical response to Co-Diovan should be evaluated after initiating therapy and if blood pressure remains uncontrolled, the dose may be increased by increasing either one of the components to a maximum dose of Co-Diovan 320 mg/25 mg. Co-Diovan can be taken with or without food and should be administered with water.',
+   lines:[
+    'قرص واحد مرة واحدة يوميًا — بالتركيز اللي على العلبة (80/12.5 أو 160/12.5 أو 160/25 أو 320/12.5 أو 320/25).',
+    'لو الضغط مش متحكم: الزيادة بمكوّن واحد، والحد الأقصى 320 مجم فالسارتان / 25 مجم هيدروكلوروثيازيد.',
+    'الأفضل المعايرة بالمكونات المنفصلة عشان نقلل هبوط الضغط — التبديل المباشر ممكن لو الضغط مش متحكم على مكوّن واحد وبنفس ترتيب المعايرة.',
+    'الأثر بيبان في أسبوعين، وأقصى تأثير عادةً في 4 أسابيع — وممكن يحتاج 4–8 أسابيع.',
+    'ينفع مع الأكل أو من غيره، مع كوباية مية.',
+    'الكلى: ممنوع لو GFR أقل من 30 أو انقطاع بول · الكبد: فالسارتان مايزيدش عن 80 مجم في القصور المتوسط، وممنوع في القصور الشديد أو تليف القنوات المرارية.'
+   ]
+  },
+  child:{quote:'Co-Diovan is not recommended for use in children below the age of 18 years due to a lack of data on safety and efficacy.',lines:['أقل من 18 سنة: مش موصى به — مفيش بيانات سلامة وفاعلية.']},
+  replace:true
+ };
+}catch(e){}})();
 // كارت تركيز محدد: جدول بالمللي مرتبط بتركيبة واحدة بس (قرار سعيد 21 ديسمبر 01:13)
 function dsConcKey(row){
   // توحيد صيغة التركيز لمجم/مل: «50mg/100ml» و«0.5 mg/ml» نفس التركيز
@@ -756,7 +780,8 @@ window.VERIFIED_COMBO_ACTIVES = window.VERIFIED_COMBO_ACTIVES || {
   "dexamethasone|tobramycin": 1,
   "brimonidine|timolol": 1,
   "betamethasone|calcipotriol": 1,
-  "glucose|sodium chloride": 1
+  "glucose|sodium chloride": 1,
+  "hydrochlorothiazide|valsartan": 1
 };
 // مرادفات أسماء المواد: الاسم الأمريكي (USAN) ≡ الدولي (INN) — نفس المادة.
 // المصدر الموثّق: DailyMed setid 2239742b-74e1-4bc2-b5a8-15c4758d6f7b — العنوان «GLYBURIDE AND METFORMIN HYDROCHLORIDE tablet»
