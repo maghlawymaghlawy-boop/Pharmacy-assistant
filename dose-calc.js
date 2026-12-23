@@ -8728,7 +8728,8 @@ function dsConcMissing(row){
  try{
   const t=(String(row&&row.en||'')+' '+String(row&&row.st||'')+' '+String(row&&row.strength||'')).toLowerCase();
   const RE=/(\d[\d.,]*)\s*(mg|mcg|µg|iu|i\.u\.?|مجم|ميكروجرام|وحدة)\s*(\/\s*\d*\s*(ml|مل)|per\s*(ml|drop)|\/\s*drop|drop|قطرة|نقطة)|%/i;
-  return !RE.test(t);
+  const RE2=/(\d[\d.,]*)\s*(mg|mcg|µg|iu|i\.u\.?|مجم|ميكروجرام|وحدة)/i;
+  return !(RE.test(t)||RE2.test(t));
  }catch(e){ return false; }
 }
 function dsVitDDropCard(row){try{
