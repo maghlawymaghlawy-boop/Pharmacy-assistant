@@ -5597,7 +5597,7 @@ function dsERWord(txt){
   try{
     const t=String(txt||'').toLowerCase();
     if(/(^|[^a-z0-9])(s\.?\s?r|e\.?\s?r|x\.?\s?r|x\.?\s?l|c\.?\s?r|o\.?\s?d|m\.?\s?r)(\b|\.)/i.test(t)) return true;
-    if(/retard|prolonged|extended|slow release|24\s*h|(^|[^a-z])l\.?a\.?([^a-z]|$)|ممتد|طويل المفعول|معدل الإفراج|معدّل الإفراج|بطيء الإفراج/i.test(t)) return true;
+    if(/retard|prolonged|extended|modified[\s\-]*release|slow release|24\s*h|(^|[^a-z])l\.?a\.?([^a-z]|$)|ممتد|طويل المفعول|معدل الإفراج|معدّل الإفراج|بطيء الإفراج/i.test(t)) return true;
     return false;
   }catch(e){ return false; }
 }
