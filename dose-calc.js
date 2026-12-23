@@ -7013,6 +7013,58 @@ function dsOxybutyninCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+// ===== ترامادول حقن ٥٠ مجم/مل — من Tramadol 50 mg/ml solution for injection/infusion SmPC 4.2 (emc 13177) =====
+function dsTramadolInjCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(!/(^|[^a-z])tramadol([^a-z]|$)/.test(a)) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(!/أمبول|امبول|فيال|vial|ampoul|حقن|inject|infusion|i\.?\s?v\b|وريد/.test(t)) return null;
+  var url='https://www.medicines.org.uk/emc/product/13177/smpc';
+  var src='Tramadol 50 mg/ml solution for injection/infusion — SmPC 4.2 (emc، UK)';
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var mgml=50;
+  var m2=st.match(/(\d+(?:[.,]\d+)?)\s*(?:mg|مجم)\s*\/\s*(\d+(?:[.,]\d+)?)\s*(?:ml|مل)/);
+  if(m2) mgml=parseFloat(m2[1].replace(',','.'))/parseFloat(m2[2].replace(',','.'));
+  var ar=function(v){ return String(v).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var child = String(DS.mode)==='child';
+  var ageY = (String(DS.ageUnit)==='month') ? (parseFloat(DS.age)||0)/12 : (parseFloat(DS.age)||0);
+  var w=parseFloat(DS.weight)||0;
+  var concNote = (Math.abs(mgml-50)<0.01) ? '<div style="margin-top:6px;font-size:12.5px;color:#0a7a34;">التركيز مطابق للنشرة (٥٠ مجم/مل).</div>'
+   : '<div style="margin-top:6px;padding:7px 9px;background:#fff7e6;border:1px solid #f0c36d;border-radius:6px;font-size:12.5px;color:#7a5200;">تركيز الأمبول مختلف عن النشرة (النشرة ٥٠ مجم/مل) — الجرعة بالملّيجْرام هي المرجع.</div>';
+  if(child && ageY>0 && ageY<1){
+   return '<div class="ds-rule" data-dev="traminj"></div>'+
+    '<div class="empty-state" style="font-size:14px;">غير مناسب لهذا السن — الترامادول ممنوع تحت سنة.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc('Tramadol should not be used in children under 1 year of age.')+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  if(child && ageY>0 && ageY<12){
+   var lines=['الطريق: وريد ببطء (١ مل = ٥٠ مجم في الدقيقة) أو عضل أو تحت الجلد.',
+    'الجرعة الواحدة ١–٢ مجم/كجم من الوزن.',
+    'أقصى جرعة يومية: الأقل من ٨ مجم/كجم أو ٤٠٠ مجم.'];
+   if(w>0) lines.splice(2,0,'وزن '+ar(w)+' كجم يعني '+ar(Math.round(1*w))+'–'+ar(Math.round(2*w))+' مجم للجرعة = '+ar((Math.round((1*w)/mgml*10)/10))+'–'+ar((Math.round((2*w)/mgml*10)/10))+' مل (محسوب).');
+   return '<div class="ds-rule" data-dev="traminj"></div>'+
+    '<div class="ds-dose-big" style="font-size:18px;">وريد/عضل: ١–٢ مجم/كجم للجرعة</div>'+concNote+
+    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc('For children up to the age of 12, the single dose of tramadol is 1-2 mg per kg body weight. The lowest effective dose for analgesia should generally be selected. The total daily dose must not exceed the lowest of these doses - 8 mg/kg body weight or 400 mg of the active substance. Intravenous (solution is to be injected slowly (1 ml (50 mg of tramadol hydrochloride) per minute)), intramuscular or subcutaneous injection.')+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  return '<div class="ds-rule" data-dev="traminj"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">وريد ببطء / عضل: ٥٠–١٠٠ مجم (١–٢ مل) كل ٤–٦ ساعات</div>'+concNote+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    ['الطريق: وريد ببطء (١ مل = ٥٠ مجم في الدقيقة) أو عضل أو تحت الجلد — وممكن يتخفف في محلول للتنقيط.',
+     'الجرعة ٥٠–١٠٠ مجم (١–٢ مل من تركيز ٥٠ مجم/مل) كل ٤–٦ ساعات حسب شدة الألم.',
+     'أقصى جرعة يومية ٤٠٠ مجم، وأقل جرعة فعّالة لأقصر مدة.',
+     'فوق ٧٥ سنة أو قصور كلوي/كبدي: الفاصل بين الجرعات بيطول.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Adults and adolescents above the age of 12 years: Depending on the intensity of pain, 50-100 mg of tramadol (corresponds to 1-2 ml of Tramadol) is administered every 4-6 hours. The total daily dose of 400 mg should not be exceeded. Method of administration: Intravenous (solution is to be injected slowly (1 ml (50 mg of tramadol hydrochloride) per minute)), intramuscular or subcutaneous injection. Tramadol may also be diluted in solution for infusion.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -7031,6 +7083,7 @@ function dsResultHtml(row, who){
   try{ const _lx=dsLevetiracetamXRCard(row); if(_lx) return _lx; }catch(e){}
   try{ const _li=dsLevetiracetamInjCard(row); if(_li) return _li; }catch(e){}
   try{ const _ox=dsOxybutyninCard(row); if(_ox) return _ox; }catch(e){}
+  try{ const _ti=dsTramadolInjCard(row); if(_ti) return _ti; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10499,6 +10552,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _lx2=dsLevetiracetamXRCard(r||row); if(_lx2) return _lx2; }catch(e){}
   try{ const _li2=dsLevetiracetamInjCard(r||row); if(_li2) return _li2; }catch(e){}
   try{ const _ox2=dsOxybutyninCard(r||row); if(_ox2) return _ox2; }catch(e){}
+  try{ const _ti2=dsTramadolInjCard(r||row); if(_ti2) return _ti2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
