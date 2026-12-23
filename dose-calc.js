@@ -6252,6 +6252,40 @@ function dsChildAdultOnlyGuard(row, html){
  }catch(e){ return html; }
 }
 
+// ===== سيبروفلوكساسين ممتد الإفراج (XR) — جرعة كبار من ليبل FDA لـCIPRO XR =====
+function dsCiproErCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('ciprofloxacin')<0) return null;
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+String(row&&row.form||'');
+  if(!/\bxl\b|\bxr\b|\be\.?r\.?\b|\bs\.?r\.?\b|extended|prolong|retard|sust/i.test(nm)) return null;
+  if(!/أقراص|اقراص|tab/i.test(String(row&&row.form||''))) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,'');
+  var mg=null;
+  var m1=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/); if(m1) mg=parseFloat(m1[1].replace(',','.'));
+  else { var m2=st.match(/(\d+(?:[.,]\d+)?)\s*(gm|g|جم)\b/); if(m2) mg=parseFloat(m2[1].replace(',','.'))*1000; }
+  if(!mg || (Math.round(mg)!==500 && Math.round(mg)!==1000)) return null;
+  var d500=(Math.round(mg)===500);
+  var big=d500?'قرص ٥٠٠ مجم مرة واحدة كل ٢٤ ساعة':'قرص ١٠٠٠ مجم مرة واحدة كل ٢٤ ساعة';
+  var lines=d500
+    ? ['التهاب المسالك البولية السفلي غير المعقّد: قرص ٥٠٠ مجم مرة واحدة كل ٢٤ ساعة **لمدة ٣ أيام**.',
+       'ابلع القرص كامل — ممنوع تقسيمه أو سحقه أو مضغه.',
+       'لو الكرياتينين أقل من ٣٠ مل/دقيقة: الجرعة ما تعدّيش ٥٠٠ مجم في اليوم.',
+       'ده شكل ممتد (XR) — مش بديل مباشر لحبوب الإفراج الفوري، والجرعتين مش زي بعض.']
+    : ['التهاب المسالك البولية المعقّد والتهاب الكُلية والحويضة الحاد: قرص ١٠٠٠ مجم مرة واحدة كل ٢٤ ساعة **لمدة ٧–١٤ يوم**.',
+       'ابلع القرص كامل — ممنوع تقسيمه أو سحقه أو مضغه.',
+       'لو الكرياتينين أقل من ٣٠ مل/دقيقة: الجرعة القصوى ٥٠٠ مجم في اليوم.',
+       'ده شكل ممتد (XR) — مش بديل مباشر لحبوب الإفراج الفوري، والجرعتين مش بعض.'];
+  var html='<div class="ds-rule" data-dev="ciproer"></div>'+
+    '<div class="ds-dose-big">'+esc(big)+'</div>'+
+    '<ul style="margin:8px 18px 0 0;padding:0;font-size:14px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</li>';}).join('')+'</ul>'+
+    '<div class="ds-hint" style="margin-top:8px;">الشكل الممتد مخصص للكبار فقط — مفيش جرعة أطفال له.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من CIPRO XR (ciprofloxacin) extended-release tablets — Highlights of Prescribing Information، Dosage and Administration (FDA، NDA 021473) · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/021473s043lbl.pdf" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc('Uncomplicated urinary tract infection: 500 mg orally every 24 hours for 3 days. Complicated urinary tract infection and acute uncomplicated pyelonephritis: 1000 mg orally every 24 hours for 7-14 days. Take whole. Do not split, crush, or chew tablets. Renally impaired patients with complicated urinary tract infections or acute uncomplicated pyelonephritis with creatinine clearance of < 30 mL/min, dosage should not exceed 500 mg daily.')+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  return html;
+ }catch(e){ return null; }
+}
 function dsERGate(row, html){
  try{
   const h=String(html||'');
@@ -6310,6 +6344,7 @@ function dsResultHtml(row, who){
     const oldy=/WHO Model Formulary 2008/i.test(String(_h));
     _h += '<div class="ds-ref">جرعة من المصدر — راجع النشرة للتأكد من الشكل.'+(oldy?' مصدر قديم (2008).':'')+'</div>';
   }
+  try{ const _cpe=dsCiproErCard(row); if(_cpe) _h=_cpe; }catch(e){}
   try{ _h=dsERGate(row,_h); }catch(e){}
   try{ _h=dsChildAdultOnlyGuard(row,_h); }catch(e){}
   try{
