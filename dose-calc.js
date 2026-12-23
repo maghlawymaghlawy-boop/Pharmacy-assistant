@@ -7096,6 +7096,41 @@ function dsTramadolSuppCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي (سلوفيني) — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+// ===== كاربامازيبين ممتد المفعول (CR/XR) — من Tegretol Prolonged Release SmPC 4.2 (emc 5932) =====
+function dsCarbamazepineCRCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(!/(^|[^a-z])carbamazepine([^a-z]|$)/.test(a)) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(!/أقراص|اقراص|tab/i.test(t)) return null;
+  if(!/(\bcr\b|\bxr\b|\bsr\b|extended|prolonged|controlled|retard|ممتدة|ext\.)/i.test(t)) return null;
+  var url='https://www.medicines.org.uk/emc/product/5932/smpc';
+  var src='Tegretol Prolonged Release — SmPC 4.2 (emc، UK)';
+  var child = String(DS.mode)==='child';
+  var w=parseFloat(DS.weight)||0;
+  var ar=function(v){ return String(v).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var lines;
+  if(child){
+   lines=['الجرعة ١٠–٢٠ مجم/كجم في اليوم على عدة جرعات مقسّمة، وتزيد بالتدريج حسب الاستجابة.',
+    'الأقراص مش موصى بيها للأطفال الصغار جدًا — راجع النشرة قبل الاستخدام.'];
+   if(w>0) lines.push('وزن '+ar(w)+' كجم يعني '+ar(Math.round(10*w))+'–'+ar(Math.round(20*w))+' مجم في اليوم (محسوب).');
+  } else {
+   lines=['البداية ١٠٠–٢٠٠ مجم مرة أو مرتين في اليوم، وبعدها زيادة بطيئة لحد ما توصل للاستجابة — وغالبًا ٨٠٠–١٢٠٠ مجم في اليوم على جرعتين.',
+    'في بعض الحالات ممكن توصل لـ١٦٠٠ أو ٢٠٠٠ مجم في اليوم — تحت متابعة طبية ومستوى الدواء في الدم.',
+    'القرص يتبلع كامل أو نصف (لو فيه خط تقسيم) — ممنوع يتكسر أو يتكسر بالضغط عليه.',
+    'كبار السن (٦٥ سنة وأكثر): الجرعة تختار بحرص بسبب التفاعلات الدوائية.',
+    '⚠ ممنوع إيقاف الدواء فجأة — السحب تدريجي.'];
+  }
+  return '<div class="ds-rule" data-dev="cbzcr"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc(child?'١٠–٢٠ مجم/كجم في اليوم — على جرعات مقسّمة':'١٠٠–٢٠٠ مجم مرة أو مرتين كبداية — وغالبًا ٨٠٠–١٢٠٠ مجم/يوم على جرعتين')+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Tegretol Prolonged Release is given orally, generally in the same total daily dose as conventional Tegretol dosage forms but usually in two divided doses. When starting treatment with Tegretol Prolonged Release in monotherapy, 100-200mg once or twice daily is recommended. This may be followed by a slow increase in dosage until the best response is obtained, often 800-1200mg daily. In some instances, 1600mg or even 2000mg daily may be necessary. Tegretol Prolonged Release (either the whole or half divisible tablet as prescribed), should not be chewed but should be swallowed with a little liquid, before, during or between meals. Children and adolescents: Usual dosage 10-20mg/kg bodyweight daily in several divided doses.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -7116,6 +7151,7 @@ function dsResultHtml(row, who){
   try{ const _ox=dsOxybutyninCard(row); if(_ox) return _ox; }catch(e){}
   try{ const _ti=dsTramadolInjCard(row); if(_ti) return _ti; }catch(e){}
   try{ const _ts=dsTramadolSuppCard(row); if(_ts) return _ts; }catch(e){}
+  try{ const _cz=dsCarbamazepineCRCard(row); if(_cz) return _cz; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10586,6 +10622,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _ox2=dsOxybutyninCard(r||row); if(_ox2) return _ox2; }catch(e){}
   try{ const _ti2=dsTramadolInjCard(r||row); if(_ti2) return _ti2; }catch(e){}
   try{ const _ts2=dsTramadolSuppCard(r||row); if(_ts2) return _ts2; }catch(e){}
+  try{ const _cz2=dsCarbamazepineCRCard(r||row); if(_cz2) return _cz2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
