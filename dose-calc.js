@@ -836,8 +836,8 @@ function dsCosmIs(name){
 }
 function dsCosmeticCard(row){
  try{
-  var f=String(row&&row.form||'')+' '+String(row&&row.en||'');
-  if(!/كريم|لوشن|جل|سيروم|شامبو|غسول|ماسك|زيت|بلسم|تونر|فوم|وايب|مناديل|بودرة|صابون|مرطب|بخاخ|سبراي|cream|lotion|serum|shampoo|\bgel\b|mask|\boil\b|toner|foam|wipes|powder|spray|balm|wash/i.test(f)) return null;
+  var fm=String(row&&row.form||'');
+  if(!/كريم|لوشن|جل|سيروم|شامبو|غسول|ماسك|زيت|بلسم|تونر|فوم|وايب|مناديل|بودرة|صابون|مرطب/i.test(fm)) return null;
   if(/كبسولات|أقراص|اقراص|أمبول|فيال|capsul|tablet|ampoule|vial/i.test(String(row&&row.form||''))) return null;
   var acts=[]; try{ acts=dsIngredientList(row&&row.active); }catch(e){ return null; }
   if(!acts.length) return null;
