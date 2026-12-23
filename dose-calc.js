@@ -6433,10 +6433,68 @@ function dsIsmnCard(row){
   return html;
  }catch(e){ return null; }
 }
+// ===== إيزوسوربيد دينيترات (ISDN) — تحت اللسان / أقراص / ريتراد =====
+window.DS_ISDN={
+ '5sl':{src:'Carvasin 5 mg compresse sublinguali — Riassunto delle Caratteristiche del Prodotto، 4.2 (AIFA، إيطاليا)',
+   url:'https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/7046/farmaci/18269/stampati?ts=RCP',
+   conc:'المصدر: أقراص إيزوسوربيد دينيترات 5 مجم تحت اللسان',
+   big:'قرص ٥ مجم تحت اللسان — عند النوبة أو للوقاية قبل المجهود',
+   lines:['سيب القرص يدوب تحت اللسان (بيدوب في حوالي ٢٠ ثانية) — للعلاج أو الوقاية من نوبة الذبحة.','ممكن تتكرر كل ٢–٣ ساعات.','الجرعة الأولى ما تعدّيش ٥ مجم عشان خطر هبوط الضغط.'],
+   quote:'Carvasin sublinguale: (le compresse si sciolgono in 20 secondi) lasciar sciogliere una compressa sotto la lingua come cura e/o prevenzione dell\u2019attacco di angina di petto. La somministrazione sublinguale può essere ripetuta ogni 2-3 ore. La dose iniziale non dovrebbe superare i 5 mg per il verificarsi occasionale di gravi effetti ipotensivi.'},
+ '10oral':{src:'Carvasin 10 mg compresse — Riassunto delle Caratteristiche del Prodotto، 4.2 (AIFA، إيطاليا)',
+   url:'https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/7046/farmaci/18269/stampati?ts=RCP',
+   conc:'المصدر: أقراص إيزوسوربيد دينيترات 10 مجم',
+   big:'قرص ١٠ مجم ٤ مرات في اليوم',
+   lines:['قبل الوجبات التلاتة وقبل النوم.','الجرعة الأولى ما تعدّيش ٥ مجم عشان خطر هبوط الضغط.','الجرعة بتتظبط على حسب الاستجابة والضغط — والأقل الفعّالة هي المطلوبة.'],
+   quote:'Carvasin 10 mg compresse: una compressa 4 volte al dì, prima dei tre pasti e prima di coricarsi. La dose iniziale non dovrebbe superare i 5 mg per il verificarsi occasionale di gravi effetti ipotensivi.'},
+ '20oral':{src:'Isosorbide Dinitrate Tablets — Dosage and Administration (DailyMed، FDA)',
+   url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=723d9f78-9d77-4575-af27-1aa117e6b8d7',
+   conc:'المصدر: أقراص إيزوسوربيد دينيترات 10–40 مجم',
+   big:'قرص ٢٠ مجم — ٢–٣ مرات في اليوم',
+   lines:['جرعة البداية ٥–٢٠ مجم ٢–٣ مرات في اليوم، والصيانة ١٠–٤٠ مجم ٢–٣ مرات في اليوم.','لازم فترة راحة من النيترات ١٤ ساعة على الأقل في اليوم عشان مايتعمّلش تحمّل.','الجرعة الأقل اللي بتعمل التأثير هي المطلوبة.'],
+   quote:'The usual starting dose of Isosorbide Dinitrate is 5 mg to 20 mg two or three times daily. For maintenance therapy, 10 mg to 40 mg two or three times daily is recommended. Some patients may require higher doses. A daily dose-free interval of at least 14 hours is advisable to minimize tolerance.'},
+ '20ret':{src:'Isoket Retard 20 mg Tablets — Summary of Product Characteristics، 4.2 Posology (emc، UK)',
+   url:'https://www.medicines.org.uk/emc/product/9210/smpc',
+   conc:'المصدر: أقراص إيزوسوربيد دينيترات 20 مجم ممتدة الإفراج',
+   big:'قرص ٢٠ مجم ممتد — مرتين في اليوم',
+   lines:['الجرعة التانية بعد ٦–٨ ساعات من الأولى.','لو محتاج جرعة أعلى: قرص ٣ مرات في اليوم مع فترة راحة ١٢ ساعة كل ٢٤ ساعة.','القرص يتاخد كامل من غير مضغ مع كمية مياه كافية.'],
+   quote:'Adults: One tablet to be taken twice daily without chewing and with a sufficient amount of fluid. The second dose should be given 6 to 8 hours after the first dose. For patients with higher nitrate requirements the dose may be increased to one tablet three times daily, but ensuring a 12 hours treatment free interval every 24 hours.'}
+};
+function dsIsdnCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('isosorbide')<0 || a.indexOf('dinitrate')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||'');
+  if(!/أقراص|اقراص|كبسولات|caps|tab/i.test(fm)) return null;
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+fm;
+  var sl=/sublingual|تحت اللسان/i.test(nm);
+  var ret=/retard|s\.?r\b|m\.?r\b|prolong|ممتد/i.test(nm);
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,'');
+  var mg=null; var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/); if(m) mg=Math.round(parseFloat(m[1].replace(',','.')));
+  if(mg==null) return null;
+  var key=null;
+  if(sl && mg===5) key='5sl';
+  else if(!sl && !ret && mg===10) key='10oral';
+  else if(!sl && !ret && mg===20) key='20oral';
+  else if(!sl && ret && mg===20) key='20ret';
+  if(!key) return null;
+  var d=window.DS_ISDN[key]; if(!d) return null;
+  var html='<div class="ds-rule" data-dev="isdn"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">'+esc(d.big)+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+d.lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-hint" style="margin-top:6px;">'+esc(d.conc)+'</div>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  return html;
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
   try{ const _cyc=dsCycloCard(row); if(_cyc) return _cyc; }catch(e){}
   try{ const _ismn=dsIsmnCard(row); if(_ismn) return _ismn; }catch(e){}
+  try{ const _isdn=dsIsdnCard(row); if(_isdn) return _isdn; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
