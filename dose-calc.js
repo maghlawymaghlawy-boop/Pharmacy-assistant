@@ -5677,7 +5677,7 @@ function dsDexketoHtml(row){try{
  if(!/(^|[^0-9])25\s*(mg|مجم)/.test(nm)) return '';
  const C=window.DS_DEXKETO;
  if(DS.mode==='child') return dsUnderReviewCard(row,'ديكسكيتوبروفين — مفيش جرعة أطفال منشورة في المرجع اللي عندنا (النشرة للكبار). راجع الطبيب.',null);
- return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div><div class="ds-dose-big">${esc(C.big)}</div>
+ return `<div class="ds-dose-big" data-dsband="1" style="font-size:17px;">جرعة الكبار</div><div class="ds-dose-big">${esc(C.big)}</div>
   <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div><div class="ds-hint">${esc(C.note)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div><div class="ds-quote">${esc(C.quote2)}</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
@@ -8934,6 +8934,8 @@ function dsFormFromName(r){ try{
   [/(^|[^a-z])cream|(^|[\s\-])كريم([\s\-]|$)|(^|[^a-z])cr\.(^|[^a-z])/,'كريم'],
   [/(^|[^a-z])ointment|(^|[^a-z])oint\.?(^|[^a-z])|(^|[\s\-])مرهم([\s\-]|$)/,'مرهم'],
   [/(^|[^a-z])emulgel(^|[^a-z])|إيمولجل/,'جل'],
+  [/(^|[^a-z])quicktab|quick-tab/,'أقراص'],
+  [/(^|[^a-z])depocaps?|depo-caps?/,'كبسولات'],
   [/(^|[^a-z])gel(^|[^a-z])|(^|[\s\-])جل([\s\-]|$)/,'جل'],
   [/(^|[^a-z])sachet|sachets|أكياس|اكياس|ساشيه|(^|[^a-z])saq/,'أكياس'],
   [/(^|[^a-z])(amp|ampoule|ampoules|ampoul|nebule|nebules)(^|[^a-z])|(^|[\s\-])(أمبول|امبول)/,'أمبولات'],
