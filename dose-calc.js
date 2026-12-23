@@ -762,6 +762,30 @@ function dsEmpaMetHtml(row){
   replace:true
  };
 }catch(e){}})();
+// ===== كو-تريموكسازول (سلفاميثوكسازول + تريميثوبريم) أقراص — SmPC 4.2 (emc، ديسمبر 2026) =====
+(function(){try{
+ var C=window.COMBO_CONC||{};
+ C['sulfamethoxazole|trimethoprim|*']={
+  label:'Co-Trimoxazole 80/400 mg Tablets',
+  comp:'سلفاميثوكسازول + تريميثوبريم',
+  src:'SmPC 4.2 (emc, UK)',
+  url:'https://www.medicines.org.uk/emc/product/11465/smpc',
+  forms:['أقراص'],
+  adult:{
+   quote:'>18 years old: 2 tablets every 12 hours. Treatment should be continued until the patient has been symptom free for two days; the majority will require treatment for at least 5 days. If clinical improvement is not evident after 7 days of therapy, the patient should be reassessed.',
+   lines:[
+    'الكبار (أكبر من 18 سنة): قرصين (80/400 مجم لكل قرص) كل 12 ساعة — يعني 960 مجم مرتين يوميًا.',
+    'من 12 لـ18 سنة: نفس الجرعة — قرصين كل 12 ساعة.',
+    'كمّل لحد يومين بعد ما الأعراض تختفي، والأغلب محتاج 5 أيام على الأقل · لو مفيش تحسن بعد 7 أيام راجع الطبيب.',
+    'الكلى: تصفية الكرياتينين أكبر من 30: قرصين كل 12 ساعة · من 15 لـ30: قرص كل 12 ساعة · أقل من 15: مش موصى به.',
+    'ممنوع في الأطفال أول 6 أسابيع من العمر.',
+    'شرب مية كتير أثناء العلاج لتقليل خطر الحصوات الكلوية.'
+   ]
+  },
+  child:{quote:'Co-trimoxazole should not be given to infants during the first 6 weeks of life.',lines:['ممنوع في أول 6 أسابيع من العمر.','من 12 لـ18 سنة: قرصين كل 12 ساعة (جرعة الكبار).','أقل من 12 سنة: الجرعة بالوزن — 6 مجم تريميثوبريم + 30 مجم سلفاميثوكسازول لكل كجم في اليوم على جرعتين (محسوبة من النشرة).']},
+  replace:true
+ };
+}catch(e){}})();
 // كارت تركيز محدد: جدول بالمللي مرتبط بتركيبة واحدة بس (قرار سعيد 21 ديسمبر 01:13)
 function dsConcKey(row){
   // توحيد صيغة التركيز لمجم/مل: «50mg/100ml» و«0.5 mg/ml» نفس التركيز
@@ -805,7 +829,8 @@ window.VERIFIED_COMBO_ACTIVES = window.VERIFIED_COMBO_ACTIVES || {
   "betamethasone|calcipotriol": 1,
   "glucose|sodium chloride": 1,
   "hydrochlorothiazide|valsartan": 1,
-  "amlodipine|hydrochlorothiazide|valsartan": 1
+  "amlodipine|hydrochlorothiazide|valsartan": 1,
+  "sulfamethoxazole|trimethoprim": 1
 };
 // مرادفات أسماء المواد: الاسم الأمريكي (USAN) ≡ الدولي (INN) — نفس المادة.
 // المصدر الموثّق: DailyMed setid 2239742b-74e1-4bc2-b5a8-15c4758d6f7b — العنوان «GLYBURIDE AND METFORMIN HYDROCHLORIDE tablet»
