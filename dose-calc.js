@@ -666,6 +666,7 @@ window.DS_EMPA_MET={
  url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8006ba29-ee3a-f852-a9bb-c8ec9b41cf66',
  quote:'The recommended total daily dosage of empagliflozin is 10 mg. For additional glycemic control, empagliflozin may be increased to a maximum total daily dosage of 25 mg in patients tolerating 10 mg daily and metformin HCl may be increased to a maximum total daily dosage of 2,000 mg, with gradual escalation to reduce gastrointestinal adverse reactions with metformin HCl. Take SYNJARDY orally twice daily with meals. Take SYNJARDY XR orally once daily with a meal in the morning. Swallow each tablet whole. Do not split, crush, dissolve, or chew.',
  kidQuote:'Take SYNJARDY orally twice daily with meals; with gradual dose escalation to reduce gastrointestinal adverse reactions with metformin HCl',
+ irQuote:'The recommended total daily dosage of empagliflozin is 10 mg. For additional glycemic control, empagliflozin may be increased to a maximum total daily dosage of 25 mg in patients tolerating 10 mg daily and metformin HCl may be increased to a maximum total daily dosage of 2,000 mg, with gradual escalation to reduce gastrointestinal adverse reactions with metformin HCl. Take SYNJARDY orally twice daily with meals.',
  lines:[
   'الهدف اليومي من إمباجليفلوزين 10 مجم، وممكن يتزود لحد 25 مجم لو السكر مش متحكم والمريض بيتحمل.',
   'أقصى ميتفورمين في اليوم 2000 مجم — والتزويد بالتدريج عشان أعراض المعدة.',
@@ -704,12 +705,13 @@ function dsEmpaMetHtml(row){
   }
   const big = xr ? 'قرص واحد مرة واحدة يوميًا مع الأكل في الصباح' : 'قرص واحد مرتين يوميًا مع الأكل';
   const extra = xr ? 'القرص ممتد المفعول: ابلعه كامل — ممنوع يتقسم أو يتكسر أو يتدغدغ.' : 'القرص فوري المفعول — خده مع الأكل عشان المعدة.';
+  const q=(xr? d.quote : d.irQuote);
   const li=d.lines.map(function(x){return '<li style="margin-bottom:3px;">'+esc(x)+'</li>';}).join('');
   return '<div class="ds-rule" data-dev="tab"></div><div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
     '<div class="ds-hint">'+esc(extra)+'</div>'+
     '<ul style="margin:6px 18px 0 0;padding:0;font-size:13px;line-height:1.7;">'+li+'</ul>'+
     '<div class="ds-ref">إمباجليفلوزين + ميتفورمين — جرعة كبار من نشرة الشركة المصنعة.</div>'+src+
-    '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+    '<div class="ds-quote">'+esc(q)+'</div>'+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
 }
 // كارت تركيز محدد: جدول بالمللي مرتبط بتركيبة واحدة بس (قرار سعيد 21 ديسمبر 01:13)
