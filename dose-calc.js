@@ -739,6 +739,29 @@ function dsEmpaMetHtml(row){
   replace:true
  };
 }catch(e){}})();
+// ===== أملوديبين + هيدروكلوروثيازيد + فالسارتان (Exforge HCT) — PI 2.1/8.4 (DailyMed، ديسمبر 2026) =====
+(function(){try{
+ var C=window.COMBO_CONC||{};
+ C['amlodipine|hydrochlorothiazide|valsartan|*']={
+  label:'Exforge HCT (amlodipine/valsartan/hydrochlorothiazide) tablets',
+  comp:'أملوديبين + فالسارتان + هيدروكلوروثيازيد',
+  src:'Prescribing Information 2.1/8.4 (DailyMed, US FDA)',
+  url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=18d7820d-471f-4ee2-9ec6-25d8d27c77de',
+  forms:['أقراص'],
+  adult:{
+   quote:'Dose once-daily. The dosage may be increased after 2 weeks of therapy. The full blood pressure lowering effect was achieved 2 weeks after being on the maximal dose of Exforge HCT. The maximum recommended dose of Exforge HCT is 10/320/25 mg.',
+   lines:[
+    'قرص واحد مرة واحدة يوميًا — بالتركيز اللي على العلبة (5/160/12.5 أو 10/160/12.5 أو 5/160/25 أو 10/160/25 أو 10/320/25).',
+    'الزيادة بعد أسبوعين من العلاج، وأقصى جرعة 10/320/25 مجم.',
+    'للمرضى اللي ضغطهم مش متحكم على اتنين من التلات كلاسات: حاصرات الكالسيوم، حاصرات مستقبلات الأنجيوتنسين، والمدرات.',
+    'التأثير الكامل بيبان بعد أسبوعين على الجرعة القصوى.',
+    'الأقراص بتتبلع كاملة مع مية — ينفع مع الأكل أو من غيره.'
+   ]
+  },
+  child:{quote:'The safety and effectiveness of Exforge HCT in pediatric patients have not been established.',lines:['الأطفال: مفيش بيانات سلامة وفاعلية — مفيش توصية بجرعة.']},
+  replace:true
+ };
+}catch(e){}})();
 // كارت تركيز محدد: جدول بالمللي مرتبط بتركيبة واحدة بس (قرار سعيد 21 ديسمبر 01:13)
 function dsConcKey(row){
   // توحيد صيغة التركيز لمجم/مل: «50mg/100ml» و«0.5 mg/ml» نفس التركيز
@@ -781,7 +804,8 @@ window.VERIFIED_COMBO_ACTIVES = window.VERIFIED_COMBO_ACTIVES || {
   "brimonidine|timolol": 1,
   "betamethasone|calcipotriol": 1,
   "glucose|sodium chloride": 1,
-  "hydrochlorothiazide|valsartan": 1
+  "hydrochlorothiazide|valsartan": 1,
+  "amlodipine|hydrochlorothiazide|valsartan": 1
 };
 // مرادفات أسماء المواد: الاسم الأمريكي (USAN) ≡ الدولي (INN) — نفس المادة.
 // المصدر الموثّق: DailyMed setid 2239742b-74e1-4bc2-b5a8-15c4758d6f7b — العنوان «GLYBURIDE AND METFORMIN HYDROCHLORIDE tablet»
