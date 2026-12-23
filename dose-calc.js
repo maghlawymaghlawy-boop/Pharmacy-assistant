@@ -8102,6 +8102,7 @@ function dsPovidoneGargleHtml(row){
         '<div class="ds-dose-big" style="font-size:16px;">ممنوع أقل من 6 سنين</div>'+
         '<div class="empty-state">الغرغرة دي ممنوعة في الأطفال 6 سنين وأقل.</div>'+
         '<div class="ds-quote" style="margin-top:6px;">Must NOT be used in children of 6 years and under.</div>'+
+        '<div class="ds-quote" style="margin-top:6px;">Adults, the elderly and children over 6 years of age: Use undiluted with an equal volume of warm water. Gargle or rinse with up to 10 ml of Betadine Gargle and Mouthwash for up to 30 seconds without swallowing. Repeat up to four times daily, for up to 14 days in a row, or as directed by your doctor or pharmacist. Do not use for more than 14 days.</div>'+
         '<div class="ds-ref" style="margin-top:6px;">راجع النشرة.</div>'+
         '<div class="ds-src" style="margin-top:6px;">منقولة حرفيًا من '+esc(SRC)+' · <a href="'+URL+'" target="_blank" rel="noopener">افتح الصفحة</a></div>'+
         '</div>';
