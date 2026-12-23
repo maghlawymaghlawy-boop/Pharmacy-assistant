@@ -6384,9 +6384,59 @@ function dsCycloCard(row){
   return html;
  }catch(e){ return null; }
 }
+// ===== إيزوسوربيد مونونيترات — جرعة حسب التركيز والشكل (SmPC Elantan / Imdur، HPRA) =====
+window.DS_ISMN={
+ '20ir':{src:'Elantan 20 mg Tablets — Summary of Product Characteristics، 4.2 Posology (HPRA، أيرلندا)',
+   url:'https://assets.hpra.ie/products/Human/22547/Licence_PA2118-002-003_27032023150609.pdf',
+   conc:'المصدر: أقراص إيزوسوربيد مونونيترات 20 مجم',
+   big:'قرص ٢٠ مجم — ٢–٣ مرات في اليوم بفواصل غير متساوية',
+   lines:['خُد الجرعات على فترات غير متساوية عشان تسمح بفترة راحة من النيترات (من غير ما يتعمّل تحمّل).','أقصى جرعة ١٢٠ مجم في اليوم — والجرعة الأقل الفعّالة هي اللي تتستخدم.','القرص بعد الأكل، كامل مع شوية مياه — من غير مضغ.','ممنوع توقف العلاج فجأة — الجرعة بتتقلل تدريجيًا.'],
+   quote:'One tablet to be taken asymmetrically (to allow a nitrate low period) two or three times a day. The dosage may be increased up to 120 mg per day. Dosage regime should be designed according to the clinical response of the patient. Tablets should be taken after meals, unchewed with a little fluid. The lowest effective dose should be used.'},
+ '40ir':{src:'Elantan 40 mg Tablets — Summary of Product Characteristics، 4.2 Posology (HPRA، أيرلندا)',
+   url:'https://assets.hpra.ie/products/Human/22545/Licence_PA2118-002-002_12012021125215.pdf',
+   conc:'المصدر: أقراص إيزوسوربيد مونونيترات 40 مجم',
+   big:'قرص ٤٠ مجم — ٢–٣ مرات في اليوم بفواصل غير متساوية',
+   lines:['خُد الجرعات على فترات غير متساوية عشان تسمح بفترة راحة من النيترات.','أقصى جرعة ١٢٠ مجم في اليوم — يعني ٣ أقراص ٤٠ مجم كحد أقصى.','القرص بعد الأكل، كامل مع شوية مياه — من غير مضغ.','ممنوع توقف العلاج فجأة — الجرعة بتتقلل تدريجيًا.'],
+   quote:'One tablet to be taken asymmetrically (to allow a nitrate low period) two or three times a day. The dosage may be increased up to 120 mg per day. Dosage regime should be designed according to the clinical response of the patient. Tablets should be taken after meals, unchewed with a little fluid. The lowest effective dose should be used.'},
+ '60sr':{src:'Imdur 60 mg Prolonged-release Film-Coated Tablets — Summary of Product Characteristics، 4.2 Posology (HPRA، أيرلندا)',
+   url:'https://assets.hpra.ie/products/Human/33067/LicenseSPC_PPA1447-001-001_25022013165041.pdf',
+   conc:'المصدر: أقراص إيزوسوربيد مونونيترات 60 مجم ممتدة الإفراج',
+   big:'قرص ٦٠ مجم مرة واحدة في اليوم — صباحًا',
+   lines:['الجرعة ممكن تزيد لـ١٢٠ مجم مرة واحدة في الصباح (الجرعة كلها مع بعض).','لو الصداع مشكلة: ممكن تبدأ ٣٠ مجم أول ٢–٤ أيام وبعدها ترفع.','القرص ما يتقضمش ولا يتكسر — يتاخد كامل مع نص كوباية مياه.','الشكل الممتد ده للوقاية، مش لعلاج النوبة الحادة — النوبة الحادة ليها حبوب تحت اللسان.'],
+   quote:'Imdur 60 mg once daily, to be taken in the morning. The dose may be increased to 120 mg daily, the whole dose to be given together in the morning. This will produce effective nitrate blood levels during the day with low blood levels at night to prevent the development of tolerance. The dose can be titrated to minimise the possibility of headache, by initiating treatment with a 30 mg dose, for the first two to four days. Whole Imdur tablets, or if needed, the divided halves, must not be chewed or crushed.'}
+};
+function dsIsmnCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('isosorbide')<0 || a.indexOf('mononitrate')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||'');
+  if(!/أقراص|اقراص|كبسولات|caps|tab/i.test(fm)) return null;
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+fm;
+  var sr=/s\.?r\b|m\.?r\b|retard|depot|prolong|\blong\b|ممتد|ممتدة/i.test(nm);
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,'');
+  var mg=null; var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/); if(m) mg=Math.round(parseFloat(m[1].replace(',','.')));
+  if(mg==null) return null;
+  var key=null;
+  if(!sr && mg===20) key='20ir';
+  else if(!sr && mg===40) key='40ir';
+  else if(sr && mg===60) key='60sr';
+  if(!key) return null;
+  var d=window.DS_ISMN[key]; if(!d) return null;
+  var html='<div class="ds-rule" data-dev="ismn"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">'+esc(d.big)+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+d.lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-hint" style="margin-top:6px;">'+esc(d.conc)+'</div>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc(d.quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  return html;
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
   try{ const _cyc=dsCycloCard(row); if(_cyc) return _cyc; }catch(e){}
+  try{ const _ismn=dsIsmnCard(row); if(_ismn) return _ismn; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
