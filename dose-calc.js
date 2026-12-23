@@ -5978,6 +5978,8 @@ function dsResultHtml(row, who){
     const _ccHtml=_cc? dsComboConcHtml(row) : '';
     if(_cc && _cc.replace){
       _h = _ccHtml || _h;
+    } else if(!_h && _ccHtml){
+      _h = _ccHtml;   // كارت فاضي؟ جدول التركيب أحسن من لا شيء
     } else if(_h && !/تحت المراجعة/.test(_h)){
       const vc=dsVialCountLine(row,_h); if(vc) _h+=vc;
       const mn=dsInjMassNote(row,_h); if(mn) _h+=mn;
