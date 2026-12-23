@@ -786,6 +786,40 @@ function dsEmpaMetHtml(row){
   replace:true
  };
 }catch(e){}})();
+// ===== كو-تريموكسازول شراب 240 مجم/5 مل — SmPC 4.2 (emc، ديسمبر 2026) =====
+(function(){try{
+ var C=window.COMBO_CONC||{};
+ var tab=C['sulfamethoxazole|trimethoprim|*'];
+ if(!tab||tab.byForm) return;
+ var _ctSusp={
+  label:'Co-Trimoxazole 40 mg/200 mg per 5 ml Paediatric Suspension',
+  comp:'سلفاميثوكسازول + تريميثوبريم (شراب 240 مجم/5 مل)',
+  src:'SmPC 4.2 (emc, UK)',
+  url:'https://www.medicines.org.uk/emc/product/6994/smpc',
+  forms:['معلق'],
+  adult:{
+   quote:'Adults and children over 12 years: >30 | 10 ml every 12 hours | 15 to 30 | 5 ml every 12 hours. Treatment should be continued until the patient has been symptom free for two days; the majority will require treatment for at least 5 days.',
+   lines:[
+    'كبار وأكبر من 12 سنة: 10 مل كل 12 ساعة (تصفية كرياتينين أكبر من 30).',
+    'تصفية الكرياتينين من 15 لـ30: 5 مل كل 12 ساعة · أقل من 15: مش موصى به.',
+    'كمّل لحد يومين بعد اختفاء الأعراض، والأغلب 5 أيام على الأقل · راجع الطبيب لو مفيش تحسن بعد 7 أيام.',
+    'شرب مية كتير أثناء العلاج.'
+   ]
+  },
+  child:{
+   quote:'6 to 12 years | 10 ml every 12 hours | 6 months to 5 years | 5 ml every 12 hours | 6 weeks to 5 months | 2.5 ml every 12 hours',
+   lines:[
+    'من 6 لـ12 سنة: 10 مل كل 12 ساعة.',
+    'من 6 شهور لـ5 سنين: 5 مل كل 12 ساعة.',
+    'من 6 أسابيع لـ5 شهور: 2.5 مل كل 12 ساعة.',
+    'ممنوع أقل من 6 أسابيع من العمر.',
+    'الجرعة الأساسية بالوزن: 6 مجم تريميثوبريم + 30 مجم سلفاميثوكسازول لكل كجم في اليوم على جرعتين (محسوبة من النشرة).'
+   ]
+  },
+  replace:true
+ };
+ C['sulfamethoxazole|trimethoprim|*']={byForm:{'أقراص':tab,'معلق':_ctSusp}};
+}catch(e){}})();
 // كارت تركيز محدد: جدول بالمللي مرتبط بتركيبة واحدة بس (قرار سعيد 21 ديسمبر 01:13)
 function dsConcKey(row){
   // توحيد صيغة التركيز لمجم/مل: «50mg/100ml» و«0.5 mg/ml» نفس التركيز
