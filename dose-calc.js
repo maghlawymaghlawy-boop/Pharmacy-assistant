@@ -6708,7 +6708,9 @@ function dsChloralCard(row){
   var child = String(DS.mode)==='child';
   var ageY = (String(DS.ageUnit)==='month') ? (parseFloat(DS.age)||0)/12 : (parseFloat(DS.age)||0);
   var w = parseFloat(DS.weight)||0;
-  var indNote='<div style="margin-bottom:6px;padding:7px 9px;background:#eef4ff;border:1px solid #b9cdf0;border-radius:6px;font-size:12.5px;color:#1f3f7a;"><b>استطباب ضيق:</b> أرق شديد بيأثر على الحياة اليومية بعد فشل العلاجات التانية'+(child?'' :'')+' — '+(child? 'والاستخدام في الأطفال مش موصى بيه عمومًا، ولو استُخدم لازم يكون تحت إشراف طبيب متخصص.' : 'ومدة العلاج أسبوعين كحد أقصى.')+'</div>';
+  var indNote = child
+   ? '<div style="margin-bottom:6px;padding:7px 9px;background:#eef4ff;border:1px solid #b9cdf0;border-radius:6px;font-size:12.5px;color:#1f3f7a;"><b>استطباب ضيق:</b> أرق شديد <b>مع اضطراب نمائي عصبي مشتبه به أو مؤكد</b>، بعد فشل علاجات تانية (سلوكية أو دوائية) — <b>ومش موصى بيه عمومًا في الأطفال، ولو استُخدم لازم يكون تحت إشراف طبيب متخصص.</b></div>'
+   : '<div style="margin-bottom:6px;padding:7px 9px;background:#eef4ff;border:1px solid #b9cdf0;border-radius:6px;font-size:12.5px;color:#1f3f7a;"><b>استطباب ضيق:</b> أرق شديد بيأثر على الحياة اليومية بعد فشل العلاجات التانية (سلوكية أو دوائية) — ومدة العلاج أسبوعين كحد أقصى.</div>';
   var concNote = match ? '<div style="margin-top:6px;font-size:12.5px;color:#0a7a34;">التركيز مطابق للنشرة (١٠٠ مجم/مل — ١٠٪).</div>'
    : '<div style="margin-top:6px;padding:7px 9px;background:#fff7e6;border:1px solid #f0c36d;border-radius:6px;font-size:12.5px;color:#7a5200;">تركيز صنفك مختلف عن النشرة (النشرة ١٠٠ مجم/مل — ١٠٪) — الملّي محسوب على تركيز صنفك، والجرعة بالملّيجْرام هي المرجع.</div>';
   if(child && ageY>0 && ageY<2){
