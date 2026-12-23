@@ -7207,6 +7207,41 @@ function dsQuetiapineXRCard(row){
 }
 
 
+function dsOxybutyninGelCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('oxybutynin')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(!/جل|gel/.test(t)) return null;
+  if(/أقراص|tab|كبسول|caps|شراب|syrup|أمبول|فيال|vial|inject|حقن/.test(t)) return null;
+  var url='https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/022204s010lbl.pdf';
+  var src='GELNIQUE (oxybutynin chloride) topical gel 10% — Prescribing Information، القسم 2 و3 (FDA، USA)';
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/);
+  var mg=m?Math.round(parseFloat(m[1].replace(',','.'))):0;
+  var concNote = (mg===100)
+   ? '<div style="margin-top:6px;font-size:12.5px;color:#0a7a34;">الكيس ١ جم فيه ١٠٠ مجم أوكسيبوتينين (١٠٪ جل) — ده كمية في الكيس، مش جرعة تُبلع.</div>'
+   : '<div style="margin-top:6px;padding:7px 9px;background:#fff7e6;border:1px solid #f0c36d;border-radius:6px;font-size:12.5px;color:#7a5200;">تركيز الكيس مختلف عن النشرة (النشرة ١٠٠ مجم/جم = ١٠٪) — راجع النشرة.</div>';
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('أوكسيبوتينين جل موضعي', src, url, 'النشرة للكبار بس — مفيش بيانات أمان/فايدة في الأطفال.');
+  return '<div class="ds-rule" data-dev="oxygel"></div>'+
+   '<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;margin-bottom:8px;">⚠ للاستخدام الموضعي فقط — ممنوع يُبلع. الجل قابل للاشتعال لحد ما ينشف، وابعد عن مصدر نار.</div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">مرة واحدة يوميًا — كيس واحد على جلد جاف</div>'+concNote+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">طريقة الاستخدام: محتوى كيس واحد مرة يوميًا على جلد جاف وسليم في البطن أو أعلى الذراع/الكتف أو الفخذ.</li>'+
+   '<li style="margin-bottom:4px;">غيّر مكان التطبيق كل يوم، ومتحطّوش على نفس المكان يومين ورا بعض.</li>'+
+   '<li style="margin-bottom:4px;">اغسل إيديك بعد التطبيق، وغطّي المكان بلبس بعد ما الجل ينشف.</li>'+
+   '<li style="margin-bottom:4px;">ممنوع لمس المكان المنقول منه الجل لحد ما ينشف (خطر انتقال الدواء لشخص تاني).</li>'+
+   '<li style="margin-bottom:4px;">ممنوع في احتباس البول أو احتباس محتوى المعدة أو الجلوكوما ضيقة الزاوية غير المتحكم فيها.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('The contents of one sachet or one actuation of the metered-dose pump of GELNIQUE should be applied once daily to dry, intact skin on the abdomen, upper arms/shoulders, or thighs. Application sites should be rotated. Application of GELNIQUE should not be made to the same site on consecutive days. GELNIQUE is for topical application only and should not be ingested. Gel: 10%.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsParacetamolIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7272,6 +7307,7 @@ function dsResultHtml(row, who){
   try{ const _pi=dsParacetamolIVCard(row); if(_pi) return _pi; }catch(e){}
   try{ const _ac=dsAcetylcysteineSachet600Card(row); if(_ac) return _ac; }catch(e){}
   try{ const _qx=dsQuetiapineXRCard(row); if(_qx) return _qx; }catch(e){}
+  try{ const _og=dsOxybutyninGelCard(row); if(_og) return _og; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10746,6 +10782,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _pi2=dsParacetamolIVCard(r||row); if(_pi2) return _pi2; }catch(e){}
   try{ const _ac2=dsAcetylcysteineSachet600Card(r||row); if(_ac2) return _ac2; }catch(e){}
   try{ const _qx2=dsQuetiapineXRCard(r||row); if(_qx2) return _qx2; }catch(e){}
+  try{ const _og2=dsOxybutyninGelCard(r||row); if(_og2) return _og2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
