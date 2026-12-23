@@ -6599,6 +6599,30 @@ function dsAmoxFlucloxCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+// ===== أموكسيسيلين+فلوكلوكساسيلين معلق 250 مجم/5 مل — Flumox Dry Mix SmPC (NAFDAC) =====
+function dsAmoxFlucloxSuspCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('amoxicillin')<0 || a.indexOf('flucloxacillin')<0) return null;
+  var fm=String(row&&row.form||'');
+  if(!/معلق|سائل|susp|liquid/i.test(fm)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,'');
+  if(!/250(?:[.,]0+)?\s*(mg|مجم)\s*\/\s*5\s*(ml|مل)/.test(st) && !/^250(?:mg|مجم)$/.test(st)) return null;
+  var adult=(String(DS.mode)==='adult');
+  var lines=adult
+   ? ['الجرعة للكبار: من ٢٥٠ مجم لحد ١ جم كل ٦–٨ ساعات.','الجرعة بتتقلل في القصور الكلوي الشديد.','ممنوع لو فيه حساسية من البنسلين.']
+   : ['أقل من سنتين: ١٢٥–٢٥٠ مجم (نص–١ معلقة صغيرة) كل ٦–٨ ساعات.','من ٢ لـ١٢ سنة: ٢٥٠–٥٠٠ مجم (١–٢ معلقة صغيرة) كل ٦–٨ ساعات.','الكبار (فوق ١٢ سنة): ٢٥٠ مجم–١ جم كل ٦–٨ ساعات.','ممنوع لو فيه حساسية من البنسلين.'];
+  var big=adult?'٢٥٠ مجم–١ جم كل ٦–٨ ساعات':'١٢٥–٢٥٠ مجم (نص–١ معلقة) كل ٦–٨ ساعات — أقل من سنتين';
+  return '<div class="ds-rule" data-dev="amoxflxs"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+   '<div class="ds-hint" style="margin-top:6px;">كل ٥ مل = أموكسيسيلين ١٢٥ مجم + فلوكلوكساسيلين ١٢٥ مجم (إجمالي ٢٥٠ مجم).</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-ref" style="margin-top:6px;">التحضير: رجّ الزجاجة، ضيف حوالي ٥٠ مل مياه، رج كويس، كمّل للعلامة وسيبها ٥ دقايق. بعد التحضير تتخزن في التلاجة وتُستخدم خلال ١٠ أيام — ورجّها قبل كل استخدام.</div>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من Flumox 250mg Dry Mix (Oral Suspension) — Summary of Product Characteristics، 4.2 (NAFDAC، نيجيريا) · <a href="https://admin.greenbook.nafdac.gov.ng/uploadImage/smpc_files/2024/09/17/202409177963460b-33e2-5cc6-a7e3-2f6a06c78e5f.pdf" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Each 5ml contains: Amoxycillin (as trihydrate) 125mg and Flucloxacillin (as monohydrate) 125mg. 4.2 Posology and method of administration: Oral administration: Adults: 250 mg - 1 g every 6 - 8 hours. Children up to 2 years: 125 - 250 mg (1/2 - 1 teaspoonful) every 6-8 hours. Children 2 to 12 years: 250 - 500 mg (1 - 2 teaspoonful) every 6-8 hours.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -6608,6 +6632,7 @@ function dsResultHtml(row, who){
   try{ const _vd=dsVitD10kCard(row); if(_vd) return _vd; }catch(e){}
   try{ const _clx=dsClarithXLCard(row); if(_clx) return _clx; }catch(e){}
   try{ const _afl=dsAmoxFlucloxCard(row); if(_afl) return _afl; }catch(e){}
+  try{ const _afls=dsAmoxFlucloxSuspCard(row); if(_afls) return _afls; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10067,6 +10092,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ if(dsNonMedProduct(r||row)) return dsNonDrugHtml(r||row); }catch(e){}
   try{ const _clx2=dsClarithXLCard(r||row); if(_clx2) return _clx2; }catch(e){}
   try{ const _afl2=dsAmoxFlucloxCard(r||row); if(_afl2) return _afl2; }catch(e){}
+  try{ const _afls2=dsAmoxFlucloxSuspCard(r||row); if(_afls2) return _afls2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
