@@ -4234,7 +4234,7 @@ function dsEbastineSolHtml(row){try{
  if(mgml!==1) return '';
  const C=window.DS_EBASTINE_SOL;
  if(DS.mode==='child'){
-  return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال — شراب 1 مجم/مل</div>
+  return `<div class="ds-dose-big" data-dsband="1" style="font-size:17px;">جرعة الأطفال — شراب 1 مجم/مل</div>
    <div class="dg-kv"><span>6–11 سنة</span><b>5 مل (5 مجم) مرة واحدة يوميًا</b></div>
    <div class="dg-kv"><span>2–5 سنين</span><b>2,5 مل (2,5 مجم) مرة واحدة يوميًا</b></div>
    <div class="dg-kv"><span>أقل من سنتين</span><b>الأمان مش مثبت — راجع الطبيب</b></div>
@@ -4242,7 +4242,7 @@ function dsEbastineSolHtml(row){try{
    <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
    <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
  }
- return `<div class="ds-dose-big" style="font-size:17px;">جرعة الكبار</div><div class="ds-dose-big">${esc(C.big)}</div>
+ return `<div class="ds-dose-big" data-dsband="1" style="font-size:17px;">جرعة الكبار — شراب 1 مجم/مل</div><div class="ds-dose-big">${esc(C.big)}</div>
   <div class="dg-kv"><span>الفئة العمرية</span><b>${esc(C.age)}</b></div><div class="ds-hint">${esc(C.note)}</div>
   <div class="ds-quote" style="margin-top:8px;">${esc(C.quote)}</div>
   <div class="ds-src">الجرعة منقولة حرفيًا من ${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
