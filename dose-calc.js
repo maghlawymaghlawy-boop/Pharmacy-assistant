@@ -879,6 +879,7 @@ function dsTopUseCard(row){
   if(!/كريم|مرهم|لوشن|معجون|دهان|paste|ointment|cream|lotion/i.test(fm)) return null;
   var acts=[]; try{ acts=dsIngredientList(row&&row.active); }catch(e){ acts=[]; }
   if(!acts.length) return null;
+  if(acts.length!==1) return null; // مادة واحدة بس: المنتج المركّب ماياخدش كارت طريقة استخدام مادة واحدة
   for(var i=0;i<acts.length;i++){
    var a=acts[i]; var d=T[a]; if(!d) continue;
    return '<div class="ds-rule" data-dev="topuse"></div>'+
