@@ -7133,6 +7133,48 @@ function dsCarbamazepineCRCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+// ===== باراسيتامول وريد ١٠ مجم/مل — من Perfalgan 10 mg/ml solution for infusion SmPC 4.2 (emc 100803) =====
+function dsParacetamolIVCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(!/paracetamol|acetaminophen/.test(a)) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(!/أمبول|امبول|فيال|vial|ampoul|infusion|i\.?\s?v\b|وريد|حقن|inject/.test(t)) return null;
+  var url='https://www.medicines.org.uk/emc/product/100803/smpc';
+  var src='Perfalgan 10 mg/ml solution for infusion — SmPC 4.2 (emc، UK)';
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var mgml=10, m2=st.match(/(\d+(?:[.,]\d+)?)\s*(?:mg|مجم)\s*\/\s*(\d+(?:[.,]\d+)?)\s*(?:ml|مل)/);
+  if(m2) mgml=parseFloat(m2[1].replace(',','.'))/parseFloat(m2[2].replace(',','.'));
+  var concNote=(Math.abs(mgml-10)<0.01)?'<div style="margin-top:6px;font-size:12.5px;color:#0a7a34;">التركيز مطابق للنشرة (١٠ مجم/مل).</div>'
+   :'<div style="margin-top:6px;padding:7px 9px;background:#fff7e6;border:1px solid #f0c36d;border-radius:6px;font-size:12.5px;color:#7a5200;">تركيز الفيال مختلف عن النشرة (النشرة ١٠ مجم/مل) — الجرعة بالملّيجْرام هي المرجع.</div>';
+  var child=String(DS.mode)==='child';
+  var w=parseFloat(DS.weight)||0;
+  var ar=function(v){ return String(v).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var lines;
+  if(child){
+   lines=['الطريق: وريد (تنقيط) — فيال ١٠٠ مل للوزن أكثر من ٣٣ كجم، وفيال ٥٠ مل للأقل من ٣٣ كجم.',
+    '≤ ١٠ كجم: ٧.٥ مجم/كجم للجرعة (أقصى ٣٠ مجم/كجم في اليوم).',
+    '١٠–٣٣ كجم: ١٥ مجم/كجم للجرعة (أقصى ٦٠ مجم/كجم في اليوم وبحد أقصى ٢ جم).',
+    '٣٣–٥٠ كجم: ١٥ مجم/كجم للجرعة (أقصى ٦٠ مجم/كجم في اليوم وبحد أقصى ٣ جم).',
+    'أقل فاصل بين الجرعات ٤ ساعات (٦ ساعات في القصور الكلوي الشديد)، وبحد أقصى ٤ جرعات في ٢٤ ساعة.'];
+   if(w>0) lines.splice(1,0,'وزن '+ar(w)+' كجم: الجرعة حسب الشريط أعلاه — الكارت بيحسبها لو الوزن مسجّل.');
+  } else {
+   lines=['الطريق: وريد (تنقيط) — ١ جم = ١٠٠ مل من تركيز ١٠ مجم/مل.',
+    'أكثر من ٥٠ كجم بدون عوامل خطر للكبد: ١ جم كل ٤–٦ ساعات، بحد أقصى ٤ جم في اليوم.',
+    'أكثر من ٥٠ كجم مع عوامل خطر للكبد: بحد أقصى ٣ جم في اليوم.',
+    'أقل فاصل بين الجرعات ٤ ساعات (٦ ساعات في القصور الكلوي الشديد)، وبحد أقصى ٤ جرعات في ٢٤ ساعة.',
+    'الحد الأقصى اليومي بيفترض إن المريض مش بياخد باراسيتامول من مصدر تاني.'];
+  }
+  return '<div class="ds-rule" data-dev="paraiv"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc(child?'وريد (تنقيط): الجرعة حسب الوزن — ٧.٥ إلى ١٥ مجم/كجم للجرعة':'وريد (تنقيط): ١ جم (١٠٠ مل) كل ٤–٦ ساعات — أقصى ٤ جم/يوم')+'</div>'+concNote+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('The 100 ml vial is restricted to adults, adolescents and children weighing more than 33 kg. Dosing based on patient weight: <= 10 kg: 7.5 mg/kg per administration (0.75 ml/kg), maximum daily dose 30 mg/kg; > 10 kg to <= 33 kg: 15 mg/kg (1.5 ml/kg), maximum daily dose 60 mg/kg not exceeding 2 g; > 33 kg to <= 50 kg: 15 mg/kg (1.5 ml/kg), maximum daily dose 60 mg/kg not exceeding 3 g; > 50 kg with additional risk factors for hepatotoxicity: 1 g (100 ml), maximum daily dose 3 g; > 50 kg and no additional risk factors for hepatotoxicity: 1 g (100 ml), maximum daily dose 4 g. The minimum interval between each administration must be at least 4 hours. The minimum interval between each administration in patients with severe renal impairment must be at least 6 hours. No more than 4 doses to be given in 24 hours.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -7154,6 +7196,7 @@ function dsResultHtml(row, who){
   try{ const _ti=dsTramadolInjCard(row); if(_ti) return _ti; }catch(e){}
   try{ const _ts=dsTramadolSuppCard(row); if(_ts) return _ts; }catch(e){}
   try{ const _cz=dsCarbamazepineCRCard(row); if(_cz) return _cz; }catch(e){}
+  try{ const _pi=dsParacetamolIVCard(row); if(_pi) return _pi; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10625,6 +10668,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _ti2=dsTramadolInjCard(r||row); if(_ti2) return _ti2; }catch(e){}
   try{ const _ts2=dsTramadolSuppCard(r||row); if(_ts2) return _ts2; }catch(e){}
   try{ const _cz2=dsCarbamazepineCRCard(r||row); if(_cz2) return _cz2; }catch(e){}
+  try{ const _pi2=dsParacetamolIVCard(r||row); if(_pi2) return _pi2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
