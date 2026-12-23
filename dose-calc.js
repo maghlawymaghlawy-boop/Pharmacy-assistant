@@ -476,7 +476,8 @@ function dsRender(){
         <label>وحدة السن<select id="dsAgeUnit"><option value="year"${DS.ageUnit==='year'?' selected':''}>سنة</option><option value="month"${DS.ageUnit==='month'?' selected':''}>شهر</option></select></label>
       </div>`:''}
     </div>
-    <div class="card" id="dsResult">${dsResultHtml(row, who)}</div>`:''}
+    <div class="card" id="dsResult">${dsResultHtml(row, who)}</div>
+    <div style="text-align:left;margin:-4px 0 10px;"><button type="button" onclick="window.dsMissLogView&&window.dsMissLogView()" style="font-size:11.5px;padding:5px 9px;border:1px solid #d8d8d8;background:#fafafa;border-radius:6px;cursor:pointer;">سجل الأصناف بدون جرعة</button></div>`:''}
     ${dgFoot()}
   `;
   const inp=root.querySelector('#dsSearch');
@@ -6741,6 +6742,77 @@ function dsChloralCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+// ===== سجل الأصناف اللي ظهرت بدون جرعة (استخدام حقيقي فقط) =====
+function dsMissState(html){
+  try{
+    var b=String(html||''); if(!b) return null;
+    var t=b.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); if(!t) return null;
+    if(b.indexOf('data-dev="cosmetic"')>=0) return null;
+    if(t.indexOf('مش مستضر دوائي')>=0) return null;
+    if(t.indexOf('مالوش جرعة دوائية')>=0) return null;
+    if(t.indexOf('مفيش مادة فعالة')>=0) return null;
+    if(t.indexOf('تحت المراجعة')>=0) return 'تحت المراجعة';
+    if(t.indexOf('الشكل مش مسجل')>=0||t.indexOf('الشكل الصيدلي مش مسجل')>=0) return 'الشكل مش مسجل';
+    if(t.indexOf('منتج مركّب')>=0||t.indexOf('من نشرة نفس التركيب')>=0||t.indexOf('تركيبة متعددة المواد')>=0) return 'تركيب متعدد';
+    if(b.indexOf('ds-src')>=0) return null;
+    return 'بلا مصدر';
+  }catch(e){ return null; }
+}
+function dsMissRec(row, html){
+  if(window.__DS_NOLOG) return;
+  try{
+    var st=dsMissState(html); if(!st) return;
+    var en=String(row&&row.en||'').trim(); if(!en) return;
+    var slug=en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'unknown';
+    var mode=String((typeof DS!=='undefined'&&DS.mode)||'adult');
+    var day=new Date().toISOString().slice(0,10);
+    var key='__miss2__'+day+'__'+mode+'__'+slug;
+    try{ if(sessionStorage.getItem('ds_m2_'+key)) return; sessionStorage.setItem('ds_m2_'+key,'1'); }catch(e){}
+    var now=new Date().toISOString().slice(0,19);
+    var rec={name:en, code:(row&&row.i!=null?String(row.i):''), mode:mode, state:st,
+      active:String(row&&row.active||'').slice(0,140), form:String(row&&row.form||''), strength:String((row&&(row.strength||row.st))||''),
+      age:String((typeof DS!=='undefined'&&DS.age)||''), ageUnit:String((typeof DS!=='undefined'&&DS.ageUnit)||''), weight:String((typeof DS!=='undefined'&&DS.weight)||''),
+      hits:1, first:now, last:now};
+    fetch(DS_AMT_URL+'drug_amounts?drug_key=eq.'+encodeURIComponent(key)+'&select=amounts',{headers:dsAmtHeaders()})
+      .then(function(r){ return r.ok?r.json():[]; })
+      .then(function(rows){
+        try{ var prev=(rows&&rows[0]&&rows[0].amounts)||{}; rec.hits=(prev.hits||0)+1; if(prev.first) rec.first=prev.first; }catch(e){}
+        fetch(DS_AMT_URL+'drug_amounts?on_conflict=drug_key',{method:'POST',headers:dsAmtHeaders('resolution=merge-duplicates,return=minimal'),body:JSON.stringify([{drug_key:key,amounts:rec}])}).catch(function(){});
+      }).catch(function(){});
+  }catch(e){}
+}
+window.dsMissLogView=function(){
+  try{
+    var old=document.getElementById('dsMissWrap'); if(old) old.remove();
+    var w=document.createElement('div'); w.id='dsMissWrap';
+    w.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(20,20,20,.55);display:flex;align-items:flex-start;justify-content:center;padding:24px 10px;overflow:auto;';
+    w.innerHTML='<div style="background:#fff;max-width:820px;width:100%;border-radius:12px;padding:14px;direction:rtl;box-shadow:0 12px 40px rgba(0,0,0,.3);">'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><b style="font-size:15px;">الأصناف اللي ظهرت بدون جرعة</b>'+
+      '<span><button type="button" id="dsMissCsv" style="font-size:12px;margin-left:6px;">تنزيل CSV</button>'+
+      '<button type="button" id="dsMissX" style="font-size:12px;">إغلاق</button></span></div>'+
+      '<div id="dsMissBody" style="font-size:12.5px;">بيتحمّل…</div></div>';
+    document.body.appendChild(w);
+    w.querySelector('#dsMissX').onclick=function(){ w.remove(); };
+    fetch(DS_AMT_URL+'drug_amounts?drug_key=like.__miss2__*&select=drug_key,amounts&order=drug_key.desc&limit=300',{headers:dsAmtHeaders()})
+      .then(function(r){ return r.ok?r.json():[]; })
+      .then(function(rows){
+        var list=(rows||[]).map(function(x){ var a=x.amounts||{}; return {day:String(x.drug_key||'').split('__')[2]||'', name:a.name||'', mode:a.mode||'', state:a.state||'', hits:a.hits||0, last:a.last||'', active:a.active||'', strength:a.strength||''}; });
+        list.sort(function(p,q){ return (q.last||'').localeCompare(p.last||'') || (q.hits||0)-(p.hits||0); });
+        var byName={}; list.forEach(function(x){ var k=x.name+'|'+x.mode; if(!byName[k]||(x.last||'')>(byName[k].last||'')) byName[k]=x; });
+        var top=Object.keys(byName).map(function(k){return byName[k];}).sort(function(p,q){ return (q.hits||0)-(p.hits||0); }).slice(0,10);
+        var html='<div style="margin-bottom:8px;color:#555;">آخر ٣٠٠ سجل · إجمالي الصفوف: '+list.length+' · مرتّبة بالأحدث</div>'+
+         '<div style="overflow:auto;max-height:46vh;"><table style="width:100%;border-collapse:collapse;"><thead><tr style="background:#f6f6f6;"><th style="padding:4px;text-align:right;">الصنف</th><th>الوضع</th><th>الحالة</th><th>مرات</th><th>آخر مرة</th></tr></thead><tbody>'+
+         list.slice(0,150).map(function(x){ return '<tr style="border-bottom:1px solid #eee;"><td style="padding:4px;">'+esc(x.name)+(x.strength?' <span style="color:#888;">'+esc(x.strength)+'</span>':'')+'</td><td style="text-align:center;">'+(x.mode==='child'?'أطفال':'كبار')+'</td><td style="text-align:center;">'+esc(x.state)+'</td><td style="text-align:center;">'+esc(String(x.hits))+'</td><td style="text-align:center;color:#666;">'+esc(String(x.last).replace('T',' '))+'</td></tr>'; }).join('')+
+         '</tbody></table></div>'+
+         '<div style="margin-top:10px;font-size:12.5px;"><b>الأكثر تكرارًا:</b> '+top.map(function(x){return esc(x.name)+' ('+esc(String(x.hits))+')';}).join(' · ')+'</div>';
+        document.getElementById('dsMissBody').innerHTML=html;
+        document.getElementById('dsMissCsv').onclick=function(){
+          var csv='\uFEFFname,mode,state,hits,last,active,strength\n'+list.map(function(x){ return ['"'+String(x.name).replace(/"/g,'""')+'"',x.mode,x.state,x.hits,x.last,'"'+String(x.active).replace(/"/g,'""')+'"','"'+String(x.strength).replace(/"/g,'""')+'"'].join(','); }).join('\n');
+          var a=document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv); a.download='ds-miss-log.csv'; a.click();
+        };
+      }).catch(function(e){ var b=document.getElementById('dsMissBody'); if(b) b.textContent='مش قادر أجيب السجل دلوقتي.'; });
+  }catch(e){}
+};
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -10237,6 +10309,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
     }
    }
   }catch(e){}
+  try{ dsMissRec(r||row, h); }catch(e){}
   return h; };
 
 // ===== سالبوتامول — كارت مربوط بالشكل (SmPC: Evohaler 850 · Respirator 852 · Syrup 854 · Tablets BP) =====
