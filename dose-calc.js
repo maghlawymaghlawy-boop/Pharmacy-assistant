@@ -6685,6 +6685,62 @@ function dsDicloKCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+// ===== كلورال هيدرات شراب — من Chloral Hydrate 500mg/5ml Oral Solution SmPC 4.2 (emc 13223) =====
+function dsChloralCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('chloral')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||'');
+  if(!/شراب|syrup|معلق|susp|محلول|solution/i.test(fm)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var mgml=null, mm=st.match(/(\d+(?:[.,]\d+)?)\s*%/);
+  if(mm) mgml=parseFloat(mm[1].replace(',','.'))*10;
+  if(mgml===null){ var m2=st.match(/(\d+(?:[.,]\d+)?)\s*(?:mg|مجم)\s*\/\s*(\d+(?:[.,]\d+)?)\s*(?:ml|مل)/); if(m2) mgml=parseFloat(m2[1].replace(',','.'))/parseFloat(m2[2].replace(',','.')); }
+  if(!(mgml>0)) return null;
+  var url='https://www.medicines.org.uk/emc/product/13223/smpc';
+  var src='Chloral Hydrate 500mg/5ml Oral Solution — SmPC 4.2 (emc، UK)';
+  var f=function(mg){ var ml=mg/mgml; return (Math.round(ml*10)/10).toString(); };
+  var match=Math.abs(mgml-100)<0.01;
+  var concLine = match
+   ? '<div style="margin-top:6px;font-size:12.5px;color:#0a7a34;">التركيز مطابق للنشرة (١٠٠ مجم/مل — ١٠٪).</div>'
+   : '<div style="margin-top:6px;padding:7px 9px;background:#fff7e6;border:1px solid #f0c36d;border-radius:6px;font-size:12.5px;color:#7a5200;">التركيز بيختلف عن النشرة: النشرة ١٠٠ مجم/مل (١٠٪) وصنفك '+esc(String(mgml))+' مجم/مل — الجرعة بالملّي محسوبة على تركيز صنفك، والجرعة بالملّيجرام هي المرجع.</div>';
+  var child = String(DS.mode)==='child';
+  var ageY = (String(DS.ageUnit)==='month') ? (parseFloat(DS.age)||0)/12 : (parseFloat(DS.age)||0);
+  var w = parseFloat(DS.weight)||0;
+  var big, lines, quote, extra='';
+  if(child && ageY>0 && ageY<2){
+   return '<div class="ds-rule" data-dev="chloral"></div>'+
+    '<div class="empty-state" style="font-size:14px;">غير مناسب لهذا السن — الكلورال هيدرات ممنوع تحت سنتين (السلامة والفاعلية ماتأكدتش).</div>'+
+    '<div class="ds-src" style="margin-top:8px;">من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc('Chloral hydrate should not be used because the safety and efficacy of chloral hydrate in children aged under 2 years has not been established.')+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  if(child && ageY>0 && ageY<12){
+   big='٣٠–٥٠ مجم/كجم مرة واحدة قبل النوم — بحد أقصى ١ جم للجرعة';
+   lines=['جرعة واحدة بالليل، قبل النوم بـ١٥–٣٠ دقيقة، مع مياه أو لبن.',
+    'الجرعة ٣٠–٥٠ مجم/كجم من وزن الطفل، وبحد أقصى ١ جم في الجرعة.'];
+   if(w>0) lines.push('وزن '+esc(String(w))+' كجم يعني '+esc(String(Math.round(30*w)))+'–'+esc(String(Math.round(50*w)))+' مجم = '+f(30*w)+'–'+f(50*w)+' مل (محسوب).');
+   lines.push('أقصى مدة للعلاج أسبوعين، وإعادة الكورس مش مستحبة إلا بمراجعة طبيب.');
+   lines.push('ممنوع تحت سنتين — السلامة والفاعلية ماتأكدتش.');
+   quote='Children (between 2 and 11 years): 30-50 mg/kg (0.3-0.5 ml/kg of the 500mg/5ml strength) of bodyweight. The dose should not exceed 1 g chloral hydrate (10 ml of the 500mg/5ml strength) per dose.';
+  } else {
+   big=f(430)+'–'+f(860)+' مل قبل النوم ('+esc(String(Math.round(430)))+'–'+esc(String(Math.round(860)))+' مجم)';
+   lines=['جرعة واحدة بالليل، قبل النوم بـ١٥–٣٠ دقيقة، مع مياه أو لبن.',
+    'الجرعة المعتادة ٤٣٠–٨٦٠ مجم للجرعة، وبحد أقصى ٢ جم في الجرعة الواحدة.',
+    'من ١٢ سنة وأكثر نفس جرعة الكبار، وكبار السن نفس الجرعة (الأقل وزنًا أو مرضى الكبد بحرص أكبر).',
+    'أقصى مدة للعلاج أسبوعين، وإعادة الكورس مش مستحبة إلا بمراجعة طبيب.',
+    'ممنوع في الفشل الكبدي أو الكلوي الشديد.'];
+   quote='Adults: The usual dose is 430-860 mg (4.3-8.6 ml of the 500mg/5ml strength). Higher doses should not exceed a maximum of 2 g chloral hydrate (20 ml of the 500mg/5ml strength) per dose. Children 12 years and over: The usual dose is 430-860 mg (4.3-8.6 ml of the 500mg/5ml strength). Higher doses should not exceed a maximum of 2 g chloral hydrate (20 ml of the 500mg/5ml strength) per dose.';
+  }
+  return '<div class="ds-rule" data-dev="chloral"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+concLine+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -6697,6 +6753,7 @@ function dsResultHtml(row, who){
   try{ const _afls=dsAmoxFlucloxSuspCard(row); if(_afls) return _afls; }catch(e){}
   try{ const _cfx=dsCefuroximeCard(row); if(_cfx) return _cfx; }catch(e){}
   try{ const _dk=dsDicloKCard(row); if(_dk) return _dk; }catch(e){}
+  try{ const _ch=dsChloralCard(row); if(_ch) return _ch; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10159,6 +10216,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _afls2=dsAmoxFlucloxSuspCard(r||row); if(_afls2) return _afls2; }catch(e){}
   try{ const _cfx2=dsCefuroximeCard(r||row); if(_cfx2) return _cfx2; }catch(e){}
   try{ const _dk2=dsDicloKCard(r||row); if(_dk2) return _dk2; }catch(e){}
+  try{ const _ch2=dsChloralCard(r||row); if(_ch2) return _ch2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
