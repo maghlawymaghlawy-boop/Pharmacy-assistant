@@ -8008,31 +8008,6 @@ function dsDompSuppHtml(row){
     if(a!=='domperidone') return '';
     if(String(row&&row.form||'').indexOf('لبوس')<0) return '';
     const st=String(row&&(row.st||row.strength)||'').toLowerCase().replace(/\s+/g,'');
-    if(/^60(?:mg|مجم)?$/.test(st)){
-      const SRC6='Motilium 10 mg Suppositories — SmPC 4.2 (HPRA, IE) — النشرة دي بتغطي لبوس 10 و30 و60 مجم';
-      const URL6='https://assets.hpra.ie/products/Human/22238/LicenseSPC_PA0823-051-003_20052014132105.pdf';
-      if(DS.mode==='child'){
-        return '<div data-dsband="1">'+
-          '<div class="ds-dose-big" style="font-size:16px;">غير مناسب لهذا السن</div>'+
-          '<div class="empty-state">اللبوس مش مناسب للأطفال أقل من 12 سنة أو أقل من 35 كجم — النشرة بتقول استخدم الشراب عشان الدقة.</div>'+
-          '<div class="ds-quote" style="margin-top:6px;">Due to the need for accurate dosing, suppositories are unsuitable for use in children and adolescents weighing less than 35kg. Use of the oral suspension is recommended in these patients.</div>'+
-          '<div class="ds-ref" style="margin-top:6px;">راجع النشرة.</div>'+
-          '<div class="ds-src" style="margin-top:6px;">منقولة حرفيًا من Motilium 30 mg Suppositories — SmPC 4.2 (HPRA, IE) · <a href="https://assets.hpra.ie/products/Human/22239/LicenseSPC_PA0823-051-004_13032015102118.pdf" target="_blank" rel="noopener">افتح الصفحة</a></div>'+
-          '</div>';
-      }
-      return '<div data-dsband="1">'+
-        '<div class="ds-dose-big">لبوسة 60 مجم في الشرج — مرتين يوميًا</div>'+
-        '<div class="ds-hint" style="font-size:12px;margin-top:2px;">أقصى جرعة يومية 120 مجم</div>'+
-        '<div class="ds-quote" style="margin-top:6px;">60 mg suppositories two times per day with a maximum daily dose of 120mg.</div>'+
-        '<div class="ds-ref" style="margin-top:6px;font-weight:700;">ملخص عربي</div>'+
-        '<ul style="margin:4px 18px 0 0;padding:0;font-size:13px;line-height:1.7;">'+
-          '<li>الكبار والمراهقين (أكبر من 12 سنة ووزن 35 كجم أو أكتر): لبوسة 60 مجم مرتين يوميًا، وأقصى جرعة يومية 120 مجم.</li>'+
-          '<li>مدة العلاج الأولية 4 أسابيع مع إعادة تقييم، وممنوع تزيد عن 14 يوم متواصل من غير استشارة طبية.</li>'+
-          '<li>ممنوع في القصور الكبدي المتوسط أو الشديد.</li>'+
-        '</ul>'+
-        '<div class="ds-src" style="margin-top:6px;">منقولة حرفيًا من '+esc(SRC6)+' · <a href="'+URL6+'" target="_blank" rel="noopener">افتح الصفحة</a></div>'+
-        '</div>';
-    }
     if(!/^30(?:mg|مجم)?$/.test(st)) return '';
     const SRC='Motilium 30 mg Suppositories — SmPC 4.2 (HPRA, IE)';
     const URL='https://assets.hpra.ie/products/Human/22239/LicenseSPC_PA0823-051-004_13032015102118.pdf';
