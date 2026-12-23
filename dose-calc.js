@@ -6349,6 +6349,8 @@ function dsCycloCard(row){
   if(a.indexOf('cyclosporin')<0 && a.indexOf('ciclosporin')<0) return null;
   if(dsIngredientList(row&&row.active).length>1) return null;
   var fm=String(row&&row.form||'');
+  // مستحضرات العين (إمولشن/قطرة) مش حقن وريد — الكارت ده مايتطبّقش عليها
+  if(/عين|eye|قطرة|قطره|ophthalm|emulsion|إمولشن/i.test(fm+' '+String(row&&row.en||''))) return null;
   var inj=/فيال|أمبول|امبول|vial|ampoul|inject|حقن|محلول للحقن/i.test(fm);
   var oral=/كبسولات|أقراص|اقراص|شراب|محلول فموي|caps|tab|syrup|oral/i.test(fm) || fm==='';
   if(!inj && !oral) return null;
