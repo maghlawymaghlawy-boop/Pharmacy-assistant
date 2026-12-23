@@ -6233,6 +6233,14 @@ function dsCiticolineConcReason(row){try{
  if(mgml===null || mgml===100) return '';
  return dsUnderReviewCard(row,'مفيش نشرة رسمية بالتركيز ده — التركيزات المنشورة لسيتيكولين فموي سائل 100 مجم/مل بس، والصنف ده تركيزه مختلف. مفيش رقم بيتعرض لحد ما نلاقي نشرة بنفس التركيز.',null);
 }catch(e){ return ''; }}
+// ===== «مش مثبت في الأطفال» — كارت موحّد من غير أي رقم =====
+function dsChildNotEstablished(name, src, url, why){
+ return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">غير مناسب لهذا السن</span></div>'+
+  '<div class="ds-dose-big" style="font-size:16px;">'+esc(name||'')+' — مفيش جرعة أطفال</div>'+
+  '<div class="empty-state">'+esc(why||'النشرة بتقول إن أمان وفعالية المستحضر في الأطفال لسه ما اتثبتوش.')+'</div>'+
+  '<div class="ds-hint">مفيش رقم بيتعرض للسن ده — راجع الطبيب قبل أي استخدام.</div>'+
+  (src? '<div class="ds-src" style="margin-top:8px;">المصدر: '+esc(src)+(url?' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a>':'')+'</div>' : '');
+}
 function dsChildAdultOnlyGuard(row, html){
  try{
   if(String(DS.mode)!=='child') return html;
@@ -6245,6 +6253,8 @@ function dsChildAdultOnlyGuard(row, html){
   if(/كريم|مرهم|جل|لوشن|دهان|cream|ointment|gel|lotion|قطرة عين|قطرة أذن|نقط عين|نقط أذن|eye drop|ear drop|ophth|otic|موضعي|topical|\beye\b|\bear\b/i.test(fm)) return html;
   const DOSE=/((مجم|mg|مل|ml|ميكروجرام|mcg|وحدة|iu)[^.]{0,50}(يوميًا|يوميا|مرة|مرات|ساعة|ساعات|daily|every|times))|((يوميًا|يوميا|مرة|مرات|ساعة|ساعات|daily|every|times)[^.]{0,50}(مجم|mg|مل|ml|ميكروجرام|mcg|وحدة|iu))/i;
   if(!DOSE.test(t)) return html;
+  const NEG=/has not (yet )?been established|not (yet )?established|not recommended in (children|paediatric|pediatric)|no data (are )?available in (children|paediatric|pediatric)|not established in (children|paediatric|pediatric)|not been established in (children|paediatric|pediatric)|safety and efficacy[^.]{0,80}(children|paediatric|pediatric)[^.]{0,40}not/i;
+  if(NEG.test(t) && !/مجم\/كجم|mg\/kg|كجم\/يوم|kg\/day/i.test(t)) return dsChildNotEstablished(row&&(row.ar||row.en)||'', '', '', 'مصدر الكارت بيقول إن أمان وفعالية المستحضر في الأطفال لسه ما اتثبتوش — مفيش جرعة أطفال.');
   if(/سنة|سنوات|سنه|شهر|أشهر|اشهر|كجم|وزن|عمر|year|month|weight|أطفال|اطفال|children|paediatric|pediatric/i.test(t)) return html;
   return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">غير مناسب لهذا السن</span></div>
     <div class="empty-state">مفيش جرعة أطفال في المصدر — الكارت اللي عندنا جرعة كبار بس، ومفيش شرط سني مكتوب في المصدر.</div>
@@ -6265,6 +6275,7 @@ function dsCiproErCard(row){
   var m1=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/); if(m1) mg=parseFloat(m1[1].replace(',','.'));
   else { var m2=st.match(/(\d+(?:[.,]\d+)?)\s*(gm|g|جم)\b/); if(m2) mg=parseFloat(m2[1].replace(',','.'))*1000; }
   if(!mg || (Math.round(mg)!==500 && Math.round(mg)!==1000)) return null;
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('سيبروفلوكساسين ممتد الإفراج', 'CIPRO XR (ciprofloxacin) extended-release tablets — Highlights of Prescribing Information (FDA)', 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/021473s043lbl.pdf', 'الشكل الممتد ده للكبار بس — مفيش جرعة أطفال له في النشرة.');
   var d500=(Math.round(mg)===500);
   var big=d500?'قرص ٥٠٠ مجم مرة واحدة كل ٢٤ ساعة':'قرص ١٠٠٠ مجم مرة واحدة كل ٢٤ ساعة';
   var lines=d500
@@ -6423,6 +6434,7 @@ function dsIsmnCard(row){
   else if(sr && mg===60) key='60sr';
   if(!key) return null;
   var d=window.DS_ISMN[key]; if(!d) return null;
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('إيزوسوربيد مونونيترات', d.src, d.url, 'النشرة بتقول إن أمان وفعالية المستحضر في الأطفال لسه ما اتثبتوش.');
   var html='<div class="ds-rule" data-dev="ismn"></div>'+
    '<div class="ds-dose-big" style="font-size:19px;">'+esc(d.big)+'</div>'+
    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+d.lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
@@ -6480,6 +6492,7 @@ function dsIsdnCard(row){
   else if(!sl && ret && mg===20) key='20ret';
   if(!key) return null;
   var d=window.DS_ISDN[key]; if(!d) return null;
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('إيزوسوربيد دينيترات', d.src, d.url, 'النشرة بتقول إن أمان وفعالية المستحضر في الأطفال لسه ما اتثبتوش.');
   var html='<div class="ds-rule" data-dev="isdn"></div>'+
    '<div class="ds-dose-big" style="font-size:19px;">'+esc(d.big)+'</div>'+
    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+d.lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
