@@ -6717,7 +6717,7 @@ function dsChloralCard(row){
    'إعادة الكورس مش مستحبة إلا بعد مراجعة طبيب متخصص.'];
   var big, extra='';
   if(match){
-   var f=function(mg){ var ml=mg/mgml; return (Math.round(ml*10)/10).toString(); };
+   var f=function(mg){ var ml=mg/mgml; var v=(Math.round(ml*10)/10).toString(); return v.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
    big=f(430)+'–'+f(860)+' مل قبل النوم (٤٣٠–٨٦٠ مجم)';
    extra='<div style="margin-top:6px;font-size:12.5px;color:#0a7a34;">التركيز مطابق للنشرة (١٠٠ مجم/مل — ١٠٪).</div>';
   } else {
