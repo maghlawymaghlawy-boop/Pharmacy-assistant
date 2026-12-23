@@ -853,23 +853,31 @@ window.DS_TOP_USE={
  'zinc oxide':{
   src:'Sudocrem Antiseptic Healing Cream — SmPC 4.2 (emc, UK)',
   url:'https://www.medicines.org.uk/emc/product/8860/smpc',
-  conc:'المصدر: كريم زينك أوكسيد 15.29% وزنا',
+  conc:'المصدر: كريم زينك أوكسيد 15.29% وزنا', concNum:'15.29%',
   quote:'Apply a thin layer with suitable covering where necessary. Renew application as required. No distinction is required between indications or between adults, children and the elderly.',
   lines:['ادهن طبقة رقيقة على المنطقة المصابة، وغطيها لو محتاج.','جدّد الدهان حسب الحاجة — مفيش فرق في الطريقة بين الكبار والأطفال وكبار السن.','ده مستحضر موضعي — للاستخدام الخارجي بس.']
  },
  'panthenol':{
   src:'Bepanthen 50 mg/g krem — Charakterystyka Produktu Leczniczego 4.2 (rejestr.ezdrowie.gov.pl، بولندا)',
   url:'https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/950/characteristic',
-  conc:'المصدر: كريم دكسبانثينول 50 مجم/جم (5%)',
+  conc:'المصدر: كريم دكسبانثينول 50 مجم/جم (5%)', concNum:'50mg/g',
   quote:'Do stosowania miejscowego na skórę. Nakładać na powierzchnię skóry raz lub kilka razy na dobę w zależności od potrzeb.',
   lines:['دهان موضعي على الجلد — مرة أو كذا مرة في اليوم حسب الحاجة.','تجنّب ملامسة العين.','متحطّهوش على جروح كبيرة أو عميقة أو ملتهبة بوضوح — راجع الطبيب.','ممكن يسبب حساسية تلامس بسبب الكحول السيتيلي/الستيريلي أو اللانولين أو البروبيلين جليكول.']
  },
  'dexpanthenol':{
   src:'Bepanthen 50 mg/g krem — Charakterystyka Produktu Leczniczego 4.2 (rejestr.ezdrowie.gov.pl، بولندا)',
   url:'https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/950/characteristic',
-  conc:'المصدر: كريم دكسبانثينول 50 مجم/جم (5%)',
+  conc:'المصدر: كريم دكسبانثينول 50 مجم/جم (5%)', concNum:'50mg/g',
   quote:'Do stosowania miejscowego na skórę. Nakładać na powierzchnię skóry raz lub kilka razy na dobę w zależności od potrzeb.',
   lines:['دهان موضعي على الجلد — مرة أو كذا مرة في اليوم حسب الحاجة.','تجنّب ملامسة العين.','متحطّهوش على جروح كبيرة أو عميقة أو ملتهبة بوضوح — راجع الطبيب.','ممكن يسبب حساسية تلامس بسبب الكحول السيتيلي/الستيريلي أو اللانولين أو البروبيلين جليكول.']
+ },
+ 'salicylic acid':{
+  src:'Salicylic Acid 6% Cream / 6% Lotion — Dosage and Administration (DailyMed، FDA)',
+  url:'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=129ccc6e-4eb2-495d-8583-427cb223b783',
+  conc:'المصدر: لوشن ساليسيليك أسيد 6%',
+  concNum:'6%',
+  quote:'The preferable method of use is to apply SA 6% thoroughly to the affected area and to cover the treated area at night after washing and before retiring.',
+  lines:['ادهن المستحضر على المنطقة المصابة كويس، وغطّيها بالليل بعد الغسل وقبل النوم.','بلّل الجلد ٥ دقايق على الأقل قبل الدهان — البلل بيزوّد الفاعلية.','اغسل المنطقة في الصبح. لو حصل جفاف أو تهيّج شديد، حط كريم أو لوشن بسيط.','اغسل إيديك كويس بعد الدهان إلا لو بتعالج إيديك.','متحطّش ضمادة مغلقة أو ملابس ضاغطة أو مرهم بترولاتوم على المنطقة — بيزوّد الامتصاص.']
  }
 };
 function dsTopUseCard(row){
@@ -889,7 +897,10 @@ function dsTopUseCard(row){
    if(_tk(a)!==_at) continue;
    return '<div class="ds-rule" data-dev="topuse"></div>'+
     '<div class="ds-dose-big" style="font-size:19px;">طريقة استخدام موضعية</div>'+
-    '<div style="margin:8px 0 6px;padding:8px 10px;background:#FFF7E6;border:1px solid #F0C36D;border-radius:8px;font-size:13px;font-weight:700;color:#7A4E00;">التركيز بيختلف من منتج لمنتج — '+esc(d.conc)+' — راجع علبتك.</div>'+
+    ((function(){ var _st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,'');
+      var _m=!!(d.concNum && _st.indexOf(String(d.concNum).toLowerCase())>=0);
+      if(_m) return '<div style="margin:8px 0 6px;padding:8px 10px;background:#EAF7EA;border:1px solid #9CCF9C;border-radius:8px;font-size:13px;font-weight:700;color:#1E5B1E;">التركيز مطابق للمصدر — '+esc(d.conc)+'</div>';
+      return '<div style="margin:8px 0 6px;padding:8px 10px;background:#FFF7E6;border:1px solid #F0C36D;border-radius:8px;font-size:13px;font-weight:700;color:#7A4E00;">التركيز بيختلف من منتج لمنتج — '+esc(d.conc)+' — راجع علبتك.</div>'; })())+
     '<div class="ds-hint">'+esc(d.lines[0])+'</div>'+
     '<ul style="margin:6px 18px 0 0;padding:0;font-size:13px;line-height:1.7;">'+d.lines.slice(1).map(function(x){return '<li style="margin-bottom:3px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
