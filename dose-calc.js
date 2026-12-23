@@ -7141,6 +7141,38 @@ function dsCarbamazepineCRCard(row){
  }catch(e){ return null; }
 }
 // ===== باراسيتامول وريد ١٠ مجم/مل — من Perfalgan 10 mg/ml solution for infusion SmPC 4.2 (emc 100803) =====
+function dsAcetylcysteineSachet600Card(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('acetylcystein')<0 && a.indexOf('acetyl cystein')<0 && a.indexOf('acetylcyste')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(/أقراص|tab|كبسول|caps|أمبول|ampoul|فيال|vial|شراب|syrup|نقط|drop|محلول وريد|infusion/.test(t)) return null;
+  if(!/أكياس|كيس|sachet|powder|granul|مسحوق|بودرة/.test(t)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/); if(!m) return null;
+  if(Math.round(parseFloat(m[1].replace(',','.')))!==600) return null;
+  var url='https://assets.hpra.ie/products/Human/29300/Licence_PA1732-003-001_19062020155413.pdf';
+  var src='Trebon 600 mg powder for oral solution — SmPC 4.2 (HPRA، أيرلندا)';
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('أسيتيل سيستين ٦٠٠ مجم أكياس', src, url, 'النشرة للكبار بس: مفيش فايدة/أمان متثبتة من سنتين وطالع، وممنوع تحت سنتين.');
+  return '<div class="ds-rule" data-dev="accsach"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">٦٠٠ مجم مرة يوميًا — كيس واحد</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">الجرعة المعتادة للكبار: ٦٠٠ مجم (كيس واحد) مرة يوميًا.</li>'+
+   '<li style="margin-bottom:4px;">الطبيب ممكن يزوّد الجرعة حسب تقييم النتيجة.</li>'+
+   '<li style="margin-bottom:4px;">الطريقة: فك الكيس في نص كوباية مياه واشربه على طول.</li>'+
+   '<li style="margin-bottom:4px;">ممنوع تحت سنتين، ومفيش فايدة/أمان متثبتة من سنتين وطالع — فيه تركيزات أقل أنسب للسن ده.</li>'+
+   '<li style="margin-bottom:4px;">حذر في الربو (احتمال تزويق الشعب)، وقرحة المعدة، وعدم تحمل الهيستامين.</li>'+
+   '<li style="margin-bottom:4px;">لو ظهر تغيّر جديد في الجلد أو الأغشية المخاطية: وقّف الدواء وكلّم الطبيب فورًا.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('In general the usual recommended dosage is: 600mg once daily. The dosage may be increased according to the instructions of the treating doctor based on the assessment of treatment outcomes. Children older than 2 years of age and adolescents: The safety and efficacy of Trebon is not established in children aged 2 years and older and adolescents (see section 4.4). Other products with lower strengths of acetylcysteine are more suitable for this age group. Children under 2 years of age: Trebon is contraindicated in children aged under 2 years (see section 4.3). Method of administration: Dissolve the content of one sachet in half a glass of water. This produces a solution that should be consumed immediately.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsParacetamolIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7204,6 +7236,7 @@ function dsResultHtml(row, who){
   try{ const _ts=dsTramadolSuppCard(row); if(_ts) return _ts; }catch(e){}
   try{ const _cz=dsCarbamazepineCRCard(row); if(_cz) return _cz; }catch(e){}
   try{ const _pi=dsParacetamolIVCard(row); if(_pi) return _pi; }catch(e){}
+  try{ const _ac=dsAcetylcysteineSachet600Card(row); if(_ac) return _ac; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10676,6 +10709,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _ts2=dsTramadolSuppCard(r||row); if(_ts2) return _ts2; }catch(e){}
   try{ const _cz2=dsCarbamazepineCRCard(r||row); if(_cz2) return _cz2; }catch(e){}
   try{ const _pi2=dsParacetamolIVCard(r||row); if(_pi2) return _pi2; }catch(e){}
+  try{ const _ac2=dsAcetylcysteineSachet600Card(r||row); if(_ac2) return _ac2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
