@@ -9252,6 +9252,7 @@ function dsFormFromName(r){ try{
   [/(^|[^a-z])(eye|ear)[^a-z]{0,3}(oint|ointment)|ophth[a-z]*[^a-z]{0,3}oint|مرهم\s*(لل)?عين|مرهم عين/,'مرهم'],
   [/(^|[^a-z])(eye|ear)[^a-z]{0,3}(drop|drops|dps)|ophthiole|ophthalmic|قطرة\s*(لل)?عين|قطرة للعين|نقط عين|قطرة عين/,'نقط'],
   [/(^|[^a-z])supp(ositor(y|ies))?(^|[^a-z])|(^|[\s\-])لبوس([\s\-]|$)/,'لبوس'],
+  [/(^|[^a-z])mouth\s?wash|(^|[^a-z])gargle|غسول\s*فم|غرغر/,'غسول فم'],
   [/(^|[^a-z])syrup|sirup|(^|[\s\-])شراب([\s\-]|$)|(^|[^a-z])syr\./,'شراب'],
   [/(^|[^a-z])susp(ension)?(^|[^a-z])|معلق|ساسبنسن/,'معلق'],
   [/(^|[^a-z])(drop|drops|dps)(^|[^a-z])|(^|[\s\-])نقط([\s\-]|$)|(^|[\s\-])قطرة([\s\-]|$)/,'نقط'],
