@@ -6623,6 +6623,41 @@ function dsAmoxFlucloxSuspCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+// ===== سيفيوروكسيم أسيتيل فموي (أقراص/معلق) — Zinnat SmPC (emc) =====
+function dsCefuroximeCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('cefuroxime')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||'');
+  var isTab=/أقراص|اقراص|tab/i.test(fm), isSusp=/معلق|susp|شراب|syrup/i.test(fm);
+  if(!isTab && !isSusp) return null;
+  var url=isSusp?'https://www.medicines.org.uk/emc/product/3814/smpc':'https://www.medicines.org.uk/emc/product/3810/smpc';
+  var src=isSusp?'Zinnat Suspension 125mg — Summary of Product Characteristics، 4.2 (emc، UK)':'Zinnat Tablets 250mg — Summary of Product Characteristics، 4.2 (emc، UK)';
+  var adult=(String(DS.mode)==='adult');
+  var big=adult?'٢٥٠ مجم مرتين في اليوم — والمدة ٧ أيام (٥–١٠)':'١٠ مجم/كجم مرتين في اليوم — والحد الأقصى ١٢٥ مجم مرتين'
+  var lines=adult
+   ? ['التهاب اللوز والبلعوم والجيوب: ٢٥٠ مجم مرتين في اليوم.',
+      'التهاب الأذن الوسطى وانتكاسة الشعب المزمنة: ٥٠٠ مجم مرتين في اليوم.',
+      'التهاب المثانة والكُلية والحويضة والجلد: ٢٥٠ مجم مرتين في اليوم (الحويضة ١٠–١٤ يوم).',
+      'مرض لايم: ٥٠٠ مجم مرتين في اليوم لمدة ١٤ يوم (١٠–٢١).',
+      'المدة المعتادة ٧ أيام (من ٥ لـ١٠).']
+   : ['أقل من ٤٠ كجم: ١٠ مجم/كجم مرتين في اليوم (بحد أقصى ١٢٥ مجم مرتين) لمعظم العدوى.',
+      'التهاب الأذن الوسطى أو العدوى الأشد أو التهاب المثانة/الحويضة/الجلد: ١٥ مجم/كجم مرتين (بحد أقصى ٢٥٠ مجم مرتين).',
+      'الأطفال من ٣ شهور: ١٠ مجم/كجم مرتين (بحد أقصى ٢٥٠ مجم/يوم)، وفي الأذن أو الأشد ١٥ مجم/كجم مرتين (بحد أقصى ٥٠٠ مجم/يوم).',
+      'مفيش خبرة في الأطفال أقل من ٣ شهور.'];
+  if(!adult && isTab) lines.push('الأقراص والمعلق مش متكافئين ملّيجرام بملّيجرام — ما تبدّلهمش.');
+  var html='<div class="ds-rule" data-dev="cefurox"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc(adult
+     ? 'The usual course of therapy is seven days (may range from five to ten days). Table 1. Adults and children (>=40 kg): Acute tonsillitis and pharyngitis, acute bacterial sinusitis: 250 mg twice daily. Acute otitis media: 500 mg twice daily. Acute exacerbations of chronic bronchitis: 500 mg twice daily. Cystitis: 250 mg twice daily. Pyelonephritis: 250 mg twice daily. Uncomplicated skin and soft tissue infections: 250 mg twice daily. Lyme disease: 500 mg twice daily for 14 days (range of 10 to 21 days).'
+     : 'Table 2. Children (<40 kg): Acute tonsillitis and pharyngitis, acute bacterial sinusitis: 10 mg/kg twice daily to a maximum of 125 mg twice daily. Children aged two years or older with otitis media or, where appropriate, with more severe infections: 15 mg/kg twice daily to a maximum of 250 mg twice daily. There is no experience of using Zinnat in children under the age of 3 months.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  return html;
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -6633,6 +6668,7 @@ function dsResultHtml(row, who){
   try{ const _clx=dsClarithXLCard(row); if(_clx) return _clx; }catch(e){}
   try{ const _afl=dsAmoxFlucloxCard(row); if(_afl) return _afl; }catch(e){}
   try{ const _afls=dsAmoxFlucloxSuspCard(row); if(_afls) return _afls; }catch(e){}
+  try{ const _cfx=dsCefuroximeCard(row); if(_cfx) return _cfx; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10093,6 +10129,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _clx2=dsClarithXLCard(r||row); if(_clx2) return _clx2; }catch(e){}
   try{ const _afl2=dsAmoxFlucloxCard(r||row); if(_afl2) return _afl2; }catch(e){}
   try{ const _afls2=dsAmoxFlucloxSuspCard(r||row); if(_afls2) return _afls2; }catch(e){}
+  try{ const _cfx2=dsCefuroximeCard(r||row); if(_cfx2) return _cfx2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
