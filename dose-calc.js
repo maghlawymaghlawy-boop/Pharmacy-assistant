@@ -7065,6 +7065,37 @@ function dsTramadolInjCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+// ===== ترامادول لبوس ١٠٠ مجم — من Povzetek glavnih značilnosti zdravila: Tramal 100 mg svečke (cbz.si، سلوفينيا) =====
+function dsTramadolSuppCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(!/(^|[^a-z])tramadol([^a-z]|$)/.test(a)) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(!/لبوس|تحاميل|تحميلة|أقماع|اقماع|suppositor|supp\b/i.test(t)) return null;
+  var st=String(row&&(row.strength||row.st)||'');
+  var url='https://www.cbz.si/zzzs/pao/bazazdr2.nsf/o/083BBA1D18438653C12579C2003F4D2D/$File/s-018602.pdf';
+  var src='Povzetek glavnih značilnosti zdravila — Tramal 100 mg svečke، 4.2 (قاعدة الأدوية الرسمية السلوفينية cbz.si)';
+  if(String(DS.mode)==='child'){
+   return '<div class="ds-rule" data-dev="transupp"></div>'+
+    '<div class="empty-state" style="font-size:14px;">غير مناسب لهذا السن — لبوس الترامادول ١٠٠ مجم مش مناسب لأقل من ١٢ سنة (قوة الجرعة كبيرة).</div>'+
+    '<div class="ds-src" style="margin-top:8px;">من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc('Zaradi velikih jakosti odmerka, svečke niso primerne za otroke, mlajše od 12 let.')+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  var lines=['الطريق: شرجي (لبوس) — لبوسة واحدة ١٠٠ مجم كل ٤–٦ ساعات.',
+   'أقصى جرعة يومية ٤٠٠ مجم. أقل جرعة فعّالة لأقصر مدة.',
+   'فوق ٧٥ سنة أو قصور كلوي/كبدي: الفاصل بين الجرعات بيطول.',
+   'اللبوس مش مناسب لأقل من ١٢ سنة.'];
+  return '<div class="ds-rule" data-dev="transupp"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">شرجي (لبوس): لبوسة ١٠٠ مجم كل ٤–٦ ساعات — أقصى ٤٠٠ مجم/يوم</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Odrasli in mladostniki, starejši od 12 let: 100 mg tramadolijevega klorida na 4-6 ur. Načeloma vedno izberemo najmanjši analgetično učinkovit odmerek zdravila. Praviloma naj ne bi presegli največjega dnevnega odmerka tramadolijevega klorida, ki je 400 mg.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي (سلوفيني) — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -7084,6 +7115,7 @@ function dsResultHtml(row, who){
   try{ const _li=dsLevetiracetamInjCard(row); if(_li) return _li; }catch(e){}
   try{ const _ox=dsOxybutyninCard(row); if(_ox) return _ox; }catch(e){}
   try{ const _ti=dsTramadolInjCard(row); if(_ti) return _ti; }catch(e){}
+  try{ const _ts=dsTramadolSuppCard(row); if(_ts) return _ts; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10553,6 +10585,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _li2=dsLevetiracetamInjCard(r||row); if(_li2) return _li2; }catch(e){}
   try{ const _ox2=dsOxybutyninCard(r||row); if(_ox2) return _ox2; }catch(e){}
   try{ const _ti2=dsTramadolInjCard(r||row); if(_ti2) return _ti2; }catch(e){}
+  try{ const _ts2=dsTramadolSuppCard(r||row); if(_ts2) return _ts2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
