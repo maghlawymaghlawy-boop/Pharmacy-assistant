@@ -879,9 +879,14 @@ function dsTopUseCard(row){
   if(!/كريم|مرهم|لوشن|معجون|دهان|paste|ointment|cream|lotion/i.test(fm)) return null;
   var acts=[]; try{ acts=dsIngredientList(row&&row.active); }catch(e){ acts=[]; }
   if(!acts.length) return null;
-  if(acts.length!==1) return null; // مادة واحدة بس: المنتج المركّب ماياخدش كارت طريقة استخدام مادة واحدة
+  // مادة واحدة بس: اسم المادة الفعالة لازم يطابق الاسم بالكامل (مش جزء من تركيبة مكتوبة بشرطة أو مسافة)
+  var _tk=function(x){ return String(x||'').toLowerCase().replace(/\([^)]*\)/g,' ')
+     .replace(/[0-9]+([.,][0-9]+)?\s*(mg|mcg|g|ml|iu|%|مجم|جم|مل)?/g,' ')
+     .split(/[^a-z\u0600-\u06ff]+/).filter(function(w){ return w && w.length>1; }).sort().join(' '); };
+  var _at=_tk(row&&row.active); if(!_at) return null;
   for(var i=0;i<acts.length;i++){
    var a=acts[i]; var d=T[a]; if(!d) continue;
+   if(_tk(a)!==_at) continue;
    return '<div class="ds-rule" data-dev="topuse"></div>'+
     '<div class="ds-dose-big" style="font-size:19px;">طريقة استخدام موضعية</div>'+
     '<div style="margin:8px 0 6px;padding:8px 10px;background:#FFF7E6;border:1px solid #F0C36D;border-radius:8px;font-size:13px;font-weight:700;color:#7A4E00;">التركيز بيختلف من منتج لمنتج — '+esc(d.conc)+' — راجع علبتك.</div>'+
