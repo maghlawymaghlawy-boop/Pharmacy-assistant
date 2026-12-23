@@ -8153,12 +8153,7 @@ function dsRupatadineSyrHtml(row){
         '<div class="ds-src" style="margin-top:6px;">منقولة حرفيًا من '+esc(SRC)+' · <a href="'+URL+'" target="_blank" rel="noopener">افتح الصفحة</a></div>'+
         '</div>';
     }
-    return '<div data-dsband="1">'+
-      '<div class="ds-dose-big" style="font-size:16px;">الشراب للأطفال 2–11 سنة — الكبار بياخدوا أقراص 10 مجم</div>'+
-      '<div class="ds-quote" style="margin-top:6px;">In adults and adolescents (over 12 years of age), the administration of rupatadine 10 mg tablets is more appropriate.</div>'+
-      '<div class="ds-ref" style="margin-top:6px;">ملخص عربي: الشراب تركيزه للأطفال — الكبار والمراهقين فوق 12 سنة الأنسب لهم أقراص 10 مجم. جرعة الأطفال بالوزن في تبويب الأطفال.</div>'+
-      '<div class="ds-src" style="margin-top:6px;">منقولة حرفيًا من '+esc(SRC)+' · <a href="'+URL+'" target="_blank" rel="noopener">افتح الصفحة</a></div>'+
-      '</div>';
+    return '';   // الكبار: النشرة بتحوّلهم لأقراص 10 مجم — مفيش جرعة كبار بالشراب، فنسيب السبب المكتوب زي ما هو
   }catch(e){ return ''; }
 }
 
