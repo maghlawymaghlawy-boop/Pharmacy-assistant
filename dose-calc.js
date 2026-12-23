@@ -6544,6 +6544,34 @@ function dsNonMedProduct(row){
   return null;
  }catch(e){ return null; }
 }
+// ===== كلاريثروميسين ممتد الإفراج 500 مجم (XL/SR) — Xetinin XL SmPC (emc) =====
+function dsClarithXLCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('clarithromycin')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||'');
+  if(!/أقراص|اقراص|tab/i.test(fm)) return null;
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+fm;
+  if(!/\bxl\b|\bs\.?r\b|prolong|extended|modified|ممتد/i.test(nm)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,'');
+  var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/); if(!m) return null;
+  if(Math.round(parseFloat(m[1].replace(',','.')))!==500) return null;
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('كلاريثروميسين ممتد 500 مجم', 'Xetinin XL 500mg prolonged release tablets — SmPC 4.2 (emc، UK)', 'https://www.medicines.org.uk/emc/product/101806/smpc', 'الشكل الممتد مش مخصص لأقل من 12 سنة — الأطفال بياخدوا المعلق، والجرعة هنا للكبار وأكبر من 12 سنة.');
+  return '<div class="ds-rule" data-dev="clarxl"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">قرص ٥٠٠ مجم مرة واحدة في اليوم — مع الأكل</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">الجرعة المعتادة للكبار: قرص ٥٠٠ مجم مرة واحدة يوميًا مع الأكل.</li>'+
+   '<li style="margin-bottom:4px;">في العدوى الشديدة: قرصين ٥٠٠ مجم في اليوم.</li>'+
+   '<li style="margin-bottom:4px;">مدة العلاج عادة ٦–١٤ يوم.</li>'+
+   '<li style="margin-bottom:4px;">القرص ما يتقضمش ولا يتكسر — يتاخد كامل.</li>'+
+   '<li style="margin-bottom:4px;">ممنوع في القصور الكلوي الشديد (كرياتينين أقل من ٣٠ مل/دقيقة)؛ وفي ٣٠–٦٠ مل/دقيقة أقصى جرعة قرص واحد ٥٠٠ مجم في اليوم.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من Xetinin XL 500mg prolonged release tablets — SmPC 4.2 (emc، UK) · <a href="https://www.medicines.org.uk/emc/product/101806/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('The usual recommended dosage of Xetinin XL Tablets in adults is one 500mg modified-release tablet daily to be taken with food. In more severe infections, the dosage can be increased to two 500mg modified-release tablets daily. The usual duration of treatment is 6 to 14 days. Do not crush or chew Xetinin XL 500 mg Tablets.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
@@ -6551,6 +6579,7 @@ function dsResultHtml(row, who){
   try{ const _ismn=dsIsmnCard(row); if(_ismn) return _ismn; }catch(e){}
   try{ const _isdn=dsIsdnCard(row); if(_isdn) return _isdn; }catch(e){}
   try{ const _vd=dsVitD10kCard(row); if(_vd) return _vd; }catch(e){}
+  try{ const _clx=dsClarithXLCard(row); if(_clx) return _clx; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10008,6 +10037,7 @@ function dsFormFromName(r){ try{
 
 dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ if(dsNonMedProduct(r||row)) return dsNonDrugHtml(r||row); }catch(e){}
+  try{ const _clx2=dsClarithXLCard(r||row); if(_clx2) return _clx2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
