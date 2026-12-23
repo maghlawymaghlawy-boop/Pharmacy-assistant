@@ -5657,7 +5657,9 @@ function dsKeto150Reason(row){try{
  if(dsItemFamily(row)!=='oral') return '';
  const nm=(String(row&&row.en||'')+' '+String(row&&row.st||'')+' '+String(row&&row.form||'')).toLowerCase();
  if(!/(^|[^0-9])150\s*(mg|مجم)/.test(nm)) return '';
- if(/s\.?r|\bxr\b|\bla\b|l\.a\.|retard|prolonged|extended|slow release|ممتد|مؤجل/.test(nm)) return '';
+ if(/s\.?r|\bxr\b|\bla\b|l\.a\.|retard|prolonged|extended|slow release|ممتد|مؤجل/.test(nm)){
+  return dsUnderReviewCard(row,'كيتوبروفين 150 مجم ممتد الإفراج — المرجع اللي عندنا بيغطي 50 و75 مجم إفراج فوري و200 مجم ممتد (Oruvail)، ومفيش نشرة 150 مجم ممتد. محتاج نشرة بنفس التركيز والشكل.',null);
+ }
  return dsUnderReviewCard(row,'أقراص كيتوبروفين 150 مجم — كل النشرات الرسمية المتاحة بتركيز 150 مجم ممتدة الإفراج، والصنف ده مش مكتوب عليه إنه ممتد. محتاج نشرة بنفس الشكل قبل أي رقم.',null);
 }catch(e){ return ''; }}
 function dsCiticolineConcReason(row){try{
