@@ -6977,7 +6977,7 @@ function dsOxybutyninCard(row){
   if(/gel|جل|patch|لاصق|top/i.test(t)) return null;
   var isTab=/أقراص|اقراص|tab/i.test(fm+' '+nm), isLiq=/شراب|syrup|elixir|susp|معلق|محلول/i.test(fm+' '+nm);
   if(!isTab && !isLiq) return null;
-  if(/(\bmr\b|\bxr\b|extended|prolonged|ممتدة|ext\.)/i.test(t)) return null;
+  if(/(\bmr\b|m\.\s?r\.|\bxr\b|x\.\s?r\.|extended|prolonged|ممتدة|ext\.)/i.test(t)) return null;
   var url='https://www.medicines.org.uk/emc/product/11247/smpc';
   var src='Ditropan 5mg Tablets — SmPC 4.2 (emc، UK)';
   var mgml=null;
@@ -7011,7 +7011,7 @@ function dsOxybutyninCard(row){
     'الأقراص طعمها وحش — تتاخد مع كوباية مياه.'];
    if(ml(5)) lines.push('٥ مجم = '+ml(5)+' مل من تركيز صنفك (محسوب).');
   }
-  if(isLiq && !(Math.abs(mgml-1)<0.001)) extra='<div style="margin-top:6px;padding:7px 9px;background:#fff7e6;border:1px solid #f0c36d;border-radius:6px;font-size:12.5px;color:#7a5200;">تركيز صنفك ('+esc(String(mgml))+' مجم/مل) مختلف عن الشراب اللي في النشرة (١ مجم/مل) — الجرعة بالملّيجْرام هي المرجع.</div>';
+  if(isLiq && mgml>0 && !(Math.abs(mgml-1)<0.001)) extra='<div style="margin-top:6px;padding:7px 9px;background:#fff7e6;border:1px solid #f0c36d;border-radius:6px;font-size:12.5px;color:#7a5200;">تركيز صنفك ('+esc(String(mgml))+' مجم/مل) مختلف عن الشراب اللي في النشرة (١ مجم/مل) — الجرعة بالملّيجْرام هي المرجع.</div>';
   return '<div class="ds-rule" data-dev="oxybutynin"></div>'+
    '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+extra+
    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
