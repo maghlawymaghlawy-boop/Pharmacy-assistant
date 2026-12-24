@@ -15609,7 +15609,7 @@ function dsTruncBadge(h){
   var _rest=h.slice(m.index+m[0].length);
   var _cut=_rest.search(/<button|<div class="ds-src"|<div class="ds-srcblock"/);
   var _area=(_cut>=0)?_rest.slice(0,_cut):_rest;
-  _area=_area.replace(/<div class="ds-quote">[\s\S]*?<\/div>/g,' ')
+  _area=_area.replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g,' ')
              .replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ')
              .replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
   if(/[0-9\u0660-\u0669]/.test(_area)) return h;
