@@ -15603,7 +15603,9 @@ function dsTruncBadge(h){
   if(!h || typeof h!=='string') return h;
   if(h.indexOf('ds-trunc-badge')>=0) return h;
   if(/مفيش جرعة معتادة|شكل مش فموي|مستحضر تجميلي|اكتب السن|اكتب الوزن/.test(h)) return h;
-  var _b=h
+  var _m=h.match(/<div class="ds-dose-big"[^>]*>/);
+  var _tail=_m? h.slice(_m.index) : h;
+  var _b=_tail
     .replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g,' ')
     .replace(/<div class="ds-src"[^>]*>[\s\S]*?<\/div>/g,' ')
     .replace(/<div class="ds-srcblock"[^>]*>[\s\S]*?<\/div>/g,' ')
@@ -15612,12 +15614,11 @@ function dsTruncBadge(h){
     .replace(/<button[\s\S]*?<\/button>/g,' ')
     .replace(/<[^>]+>/g,' ');
   _b=_b.replace(/جرعة الكبار/g,' ').replace(/الحالة/g,' ').replace(/الفرع/g,' ').replace(/ملاحظات/g,' ').replace(/القائم بالإدخال/g,' ').replace(/طريقة الاستخدام/g,' ').replace(/جرعة الأطفال/g,' ');
-  if((_b.match(/[\u0600-\u06FF]/g)||[]).length>=8) return h;
+  if((_b.match(/[\u0600-\u06FF]/g)||[]).length>=40) return h;
   var badge='<span class="ds-trunc-badge" style="display:inline-block;margin:0 6px 0 0;padding:1px 7px;border-radius:9px;background:#FDE8E8;color:#9B1C1C;font-size:11px;font-weight:700;border:1px solid #F3B4B4;vertical-align:middle;">جرعة مختصرة — راجع النشرة</span>';
-  var m=h.match(/<div class="ds-dose-big"[^>]*>(جرعة الكبار[^<]*)<\/div>/);
-  if(m) return h.replace(m[0], m[1]+badge+'</div>');
-  var m2=h.match(/<div class="ds-dose-big"[^>]*>/);
-  if(m2) return h.replace(m2[0], m2[0]+badge);
+  var mm=h.match(/<div class="ds-dose-big"[^>]*>(جرعة الكبار[^<]*)<\/div>/);
+  if(mm) return h.replace(mm[0], mm[1]+badge+'</div>');
+  if(_m) return h.replace(_m[0], _m[0]+badge);
   return '<div style="margin:0 0 6px;">'+badge+'</div>'+h;
  }catch(e){ return h; }
 }
