@@ -6247,6 +6247,7 @@ function dsChildAdultOnlyGuard(row, html){
  try{
   if(String(DS.mode)!=='child') return html;
   try{ const _ez=dsEzSimvaCard(row); if(_ez) return _ez; }catch(e){}
+  try{ const _rl=dsRingerLactateCard(row); if(_rl) return _rl; }catch(e){}
   const h=String(html||'');
   if(!h || h.indexOf('تحت المراجعة')>=0) return html;
   const t=h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
@@ -10130,7 +10131,6 @@ function dsRingerLactateCard(row){
   var items=adult
    ? ['كبار وكبار السن: ٥٠٠ مل – ٣ لتر/٢٤ ساعة.',
       'لتعويض حجم الدم المفقود: ٣–٥ أضعاف حجم الدم المفقود.',
-      'أطفال: ٢٠–١٠٠ مل/كجم/٢٤ ساعة.',
       'معدل التقطير عادةً ٤٠ مل/كجم/٢٤ ساعة للكبار — والجرعة والسرعة والمدة بتتحدد حسب الاستطباب والسن والوزن والحالة والمحاليل المصاحبة.',
       'في الأطفال: محلول فيه لاكتات يتعطى بحذر خاص لحديثي الولادة والرضّع أقل من ٦ شهور.',
       'الطريق: وريدي بالتقطير بس.']
