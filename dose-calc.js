@@ -10718,109 +10718,59 @@ function dsPropofolCard(row){
   if(/(^|[^0-9.])2\s*%|20\s*mg\s*\/\s*ml|20mg\/ml/.test(hay)) conc=20;
   else if(/(^|[^0-9.])1\s*%|10\s*mg\s*\/\s*ml|10mg\/ml/.test(hay)) conc=10;
   if(conc===null) return null;
-  var url='https://www.medicines.org.uk/emc/product/11295/smpc';
-  var src='SmPC — Propofol 10 mg/ml Emulsion for injection/infusion — emc، المملكة المتحدة';
-  var quote='Propofol 10 mg/ml may only be administered by doctors that have been trained in anaesthesiology intensive care. Sedation or anaesthesia with Propofol 10 mg/ml and the surgical or diagnostic procedure may not be performed by the same person. The cardiac, circulatory and respiratory functions should be continuously monitored (e.g. ECG, pulse oxymetry). Induction of anaesthesia — For the induction of anaesthesia, Propofol 10 mg/ml is administered, titrated at a speed of 20 - 40 mg propofol every 10 seconds, until unconsciousness occurs. Most adults less than 55 years of age would normally require a total dose of 1.5 to 2.5 mg propofol/kg of body weight. For patients in risk groups ASA III and IV, especially in the case of prior cardiac damage and elderly patients, it may be necessary to reduce the total dosage down to 1 mg propofol/kg body of mass. Maintenance of anaesthesia — For maintenance of anaesthesia by means of continuous infusion, the dosage and infusion speed must be adjusted for each individual. Normally, the dosage is 4-12 mg propofol/kg of body mass per hour. For repeated bolus injection, generally 25 - 50 mg propofol (2.5 - 5 ml Propofol 10 mg/ml) are subsequently injected. Anaesthesia in children from 1 month of age — Most children over 8 years of age require approximately 2.5 mg Propofol/kg of body mass for induction of anaesthesia. In the case of younger children, especially those in the age range of 1 month to 3 years, the required dose may be higher (2.5 - 4 mg Propofol/kg of body mass). Maintenance — a satisfactory state of anaesthesia is normally achieved at doses in the range of 9 - 15 mg/kg of body mass per hour. Sedation of patients over 16 years of age during intensive care — the desired depths of sedation can be achieved with doses in the range of 0.3 to 4.0 mg propofol/kg of body mass per hour. Propofol 10 mg/ml may not be used for the sedation of children aged 16 years or younger as part of intensive care. Sedation of adults for surgical and diagnostic procedures — For induction of anaesthesia, generally 0.5 - 1.0 mg propofol/kg of body mass are administered for 1 - 5 minutes. Contraindications — hypersensitivity to active substance, soybeans, peanuts, or to any of the other ingredients; for the sedation of patients aged 16 years or younger as part of intensive care.';
+  var two=(conc===20);
+  var url=two? 'https://www.medicines.org.uk/emc/product/11294/smpc' : 'https://www.medicines.org.uk/emc/product/11295/smpc';
+  var src=two? 'SmPC — Propofol 20 mg/ml (2%) Emulsion for injection/infusion — emc، المملكة المتحدة' : 'SmPC — Propofol 10 mg/ml (1%) Emulsion for injection/infusion — emc، المملكة المتحدة';
+  var quote=two
+   ? 'Propofol 20 mg/ml may only be administered by doctors that have been trained in anaesthesiology or intensive care. Sedation or anaesthesia with Propofol 20 mg/ml and the surgical or diagnostic procedure may not be performed by the same person. The cardiac, circulatory and respiratory functions should be continuously monitored (e.g. ECG, pulse oxymetry). Administration of boluses with Propofol 20 mg/ml is not recommended. Induction of anaesthesia — Propofol 20 mg/ml is administered, titrated at a speed of 20 - 40 mg Propofol every 10 seconds, by means of an infusion pump until unconsciousness occurs. Most adults less than 55 years of age would normally require a total dose of 1.5 - 2.5 mg propofol/kg of body weight. For patients in risk groups ASA III and IV, especially in the case of prior cardiac damage and elderly patients, it may be necessary to reduce the total dosage down to 1 mg Propofol/kg of bodymass. Maintenance of anaesthesia — Normally, the dosage is 4 -12 mg propofol/kg of body mass per hour. Anaesthesia in children from 3 years of age — Most children over 8 years of age require approximately 2.5 mg Propofol/kg of body mass for induction of anaesthesia. In the case of younger children, the required dose may be higher (2.5 - 4 mg Propofol/kg of body mass). Maintenance — a satisfactory state of anaesthesia is normally achieved at doses in the range of 9 - 15 mg Propofol/kg of body mass per hour. There is not sufficient information available yet regarding use in children under 3 years of age. Sedation of patients over 16 years of age during intensive care — the desired depths of sedation can be achieved with doses in the range of 0.3 to 4.0 mg propofol/kg of body mass per hour. Propofol 20 mg/ml may not be used for the sedation of children aged 16 years or younger as part of intensive care. Contraindications — hypersensitivity to the active substance, soybeans, peanuts, or to any of the other ingredients of the emulsion; as anaesthesia in children under 3 years of age; for the sedation of patients aged 16 years or younger as part of intensive care.'
+   : 'Propofol 10 mg/ml may only be administered by doctors that have been trained in anaesthesiology intensive care. Sedation or anaesthesia with Propofol 10 mg/ml and the surgical or diagnostic procedure may not be performed by the same person. The cardiac, circulatory and respiratory functions should be continuously monitored (e.g. ECG, pulse oxymetry). Induction of anaesthesia — Propofol 10 mg/ml is administered, titrated at a speed of 20 - 40 mg propofol every 10 seconds, until unconsciousness occurs. Most adults less than 55 years of age would normally require a total dose of 1.5 to 2.5 mg propofol/kg of body weight. For patients in risk groups ASA III and IV, especially in the case of prior cardiac damage and elderly patients, it may be necessary to reduce the total dosage down to 1 mg propofol/kg body of mass. Maintenance of anaesthesia — Normally, the dosage is 4-12 mg propofol/kg of body mass per hour. For repeated bolus injection, generally 25 - 50 mg propofol (2.5 - 5 ml Propofol 10 mg/ml) are subsequently injected. Anaesthesia in children from 1 month of age — Most children over 8 years of age require approximately 2.5 mg Propofol/kg of body mass for induction of anaesthesia. In the case of younger children, especially those in the age range of 1 month to 3 years, the required dose may be higher (2.5 - 4 mg Propofol/kg of body mass). Maintenance — a satisfactory state of anaesthesia is normally achieved at doses in the range of 9 - 15 mg/kg of body mass per hour. Sedation of patients over 16 years of age during intensive care — the desired depths of sedation can be achieved with doses in the range of 0.3 to 4.0 mg propofol/kg of body mass per hour. Propofol 10 mg/ml may not be used for the sedation of children aged 16 years or younger as part of intensive care. Sedation of adults for surgical and diagnostic procedures — For induction of anaesthesia, generally 0.5 - 1.0 mg propofol/kg of body mass are administered for 1 - 5 minutes. Contraindications — hypersensitivity to active substance, soybeans, peanuts, or to any of the other ingredients; for the sedation of patients aged 16 years or younger as part of intensive care.';
   var adult=(String(DS.mode)==='adult');
   var w=parseFloat(DS.weight)||0;
   var arN=function(x){ return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}).replace(/\./g,'٫'); };
+  var ml=function(mg){ return Math.round((mg/conc)*100)/100; };
   var big, items;
   if(adult){
    big='تحريض: ١.٥–٢.٥ مجم/كجم · صيانة: ٤–١٢ مجم/كجم/ساعة';
-   items=['التحريض: يُعطى بالتنقيط ٢٠–٤٠ مجم كل ١٠ ثواني لحد فقدان الوعي — الإجمالي عادةً ١.٥–٢.٥ مجم/كجم للكبار تحت ٥٥ سنة.',
+   items=['التحريض: يتنقط بسرعة ٢٠–٤٠ مجم كل ١٠ ثواني'+(two?' بمضخة تقطير':'')+' لحد فقدان الوعي — الإجمالي عادةً ١.٥–٢.٥ مجم/كجم للكبار تحت ٥٥ سنة.',
      'كبار السن أو ASA III–IV أو مريض قلب: الجرعة تنزل لحد ١ مجم/كجم وبسرعة أبطأ (٢٠ مجم كل ١٠ ثواني).',
-     'الصيانة بالتقطير: ٤–١٢ مجم/كجم/ساعة، وتنزل لحد ٤ مجم/كجم/ساعة في كبار السن/نقص حجم الدم/ASA III–IV.',
-     'الصيانة بجرعات متكررة: ٢٥–٥٠ مجم (٢.٥–٥ مل من تركيز ١٠ مجم/مل) كل مرة.',
-     'تهدئة مريض في العناية (فوق ١٦ سنة): ٠.٣–٤ مجم/كجم/ساعة بالتقطير المستمر.',
-     'تهدئة لإجراء جراحي/تشخيصي: ٠.٥–١ مجم/كجم على ١–٥ دقايق.',
-     'الجرعة بتتظبط على حسب رد فعل المريض والتحضير المسبق، والإضافة المعتادة مسكنات.'];
+     'الصيانة بالتقطير: ٤–١٢ مجم/كجم/ساعة، وتنزل لحد ٤ مجم/كجم/ساعة في كبار السن/نقص حجم الدم/ASA III–IV.'];
+   if(two){
+     items.push('الجرعات المتقطعة (bolus) غير موصى بها في تركيز ٢٪ — النشرة بتقول صريح: Administration of boluses with Propofol 20 mg/ml is not recommended.');
+   } else {
+     items.push('الصيانة بجرعات متكررة: ٢٥–٥٠ مجم = '+arN(ml(25))+'–'+arN(ml(50))+' مل من تركيز ١٠ مجم/مل (محسوب).');
+   }
+   items.push('تهدئة مريض في العناية (فوق ١٦ سنة): ٠.٣–٤ مجم/كجم/ساعة بالتقطير المستمر.');
+   if(!two) items.push('تهدئة لإجراء جراحي/تشخيصي: ٠.٥–١ مجم/كجم على ١–٥ دقايق.');
+   items.push('الجرعة بتتظبط على حسب رد فعل المريض والتحضير المسبق، والإضافة المعتادة مسكنات.');
    if(w>0){
      var lo=Math.round(1.5*w*10)/10, hi=Math.round(2.5*w*10)/10;
-     items.unshift('لوزن '+arN(w)+' كجم: التحريض '+arN(lo)+'–'+arN(hi)+' مجم = '+arN(Math.round(lo/conc*10)/10)+'–'+arN(Math.round(hi/conc*10)/10)+' مل (محسوب) · الصيانة '+arN(Math.round(4*w*10)/10)+'–'+arN(Math.round(12*w*10)/10)+' مجم/ساعة (محسوب).');
+     items.unshift('لوزن '+arN(w)+' كجم: التحريض '+arN(lo)+'–'+arN(hi)+' مجم = '+arN(ml(lo))+'–'+arN(ml(hi))+' مل (محسوب على '+arN(conc)+' مجم/مل) · الصيانة '+arN(Math.round(4*w*10)/10)+'–'+arN(Math.round(12*w*10)/10)+' مجم/ساعة (محسوب).');
    }
   } else {
-   big='أطفال من شهر: تحريض ٢.٥–٤ مجم/كجم (تحت ٣ سنين) · ٢.٥ مجم/كجم (فوق ٨ سنين) · صيانة ٩–١٥ مجم/كجم/ساعة';
+   big=(two? 'أطفال من ٣ سنين: تحريض ٢.٥–٤ مجم/كجم · صيانة ٩–١٥ مجم/كجم/ساعة' : 'أطفال من شهر: تحريض ٢.٥–٤ مجم/كجم (تحت ٣ سنين) · ٢.٥ مجم/كجم (فوق ٨ سنين) · صيانة ٩–١٥ مجم/كجم/ساعة');
    items=['التحريض بيتنقط ببطء لحد ظهور علامات التخدير، والجرعة بتتظبط بالسن والوزن.',
-     'فوق ٨ سنين: حوالي ٢.٥ مجم/كجم · من شهر لـ٣ سنين: ٢.٥–٤ مجم/كجم (أعلى).',
+     'فوق ٨ سنين: حوالي ٢.٥ مجم/كجم · الأصغر: ٢.٥–٤ مجم/كجم.',
      'الصيانة: ٩–١٥ مجم/كجم/ساعة، وممكن تكون أعلى في الأطفال الصغيرين.',
-     'ASA III–IV: جرعات أقل.',
-     'ممنوع استخدامه لتهدئة أطفال ١٦ سنة أو أقل في العناية المركزة — ده مكتوب في قسم الممنوعات.',
-     'تحت شهر واحد: مفيش جرعة في النشرة.'];
+     'ASA III–IV: جرعات أقل.'];
+   if(two){
+     items.push('ممنوع كتخدير لأطفال تحت ٣ سنين — النشرة بتقول مفيش بيانات كافية تحت ٣ سنين، والممنوعات فيها «as anaesthesia in children under 3 years of age».');
+   } else {
+     items.push('ممنوع استخدامه لتهدئة أطفال ١٦ سنة أو أقل في العناية المركزة.');
+     items.push('تحت شهر واحد: مفيش جرعة في النشرة.');
+   }
    if(w>0){
      var l2=Math.round(2.5*w*10)/10, h2=Math.round(4*w*10)/10;
-     items.unshift('لوزن '+arN(w)+' كجم: التحريض ٢.٥–٤ مجم/كجم = '+arN(l2)+'–'+arN(h2)+' مجم (محسوب) · الصيانة ٩–١٥ مجم/كجم/ساعة = '+arN(Math.round(9*w*10)/10)+'–'+arN(Math.round(15*w*10)/10)+' مجم/ساعة (محسوب).');
+     items.unshift('لوزن '+arN(w)+' كجم: التحريض ٢.٥–٤ مجم/كجم = '+arN(l2)+'–'+arN(h2)+' مجم = '+arN(ml(l2))+'–'+arN(ml(h2))+' مل (محسوب على '+arN(conc)+' مجم/مل) · الصيانة ٩–١٥ مجم/كجم/ساعة = '+arN(Math.round(9*w*10)/10)+'–'+arN(Math.round(15*w*10)/10)+' مجم/ساعة (محسوب).');
    }
   }
   return '<div class="ds-rule" data-dev="propofol" data-dsband="1" data-dsoralband="1"></div>'+
    '<div style="background:#fdecea;border:2px solid #c0392b;border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:14px;line-height:1.8;color:#8a2b20;font-weight:800;">'+
-   'تخدير — طبيب تخدير فقط · مش للاستخدام خارج بيئة التخدير · لازم مراقبة مستمرة للقلب والتنفس والأكسجين وأجهزة الإنعاش جاهزة · ممنوع لتهدئة أطفال ١٦ سنة أو أقل في العناية · ممنوع في حساسية الصويا أو الفول السوداني أو أي مكون · ممنوع يتعاطاه نفس الشخص اللي بيعمل الإجراء.</div>'+
+   'تخدير — طبيب تخدير فقط · مش للاستخدام خارج بيئة التخدير · لازم مراقبة مستمرة للقلب والتنفس والأكسجين وأجهزة الإنعاش جاهزة · ممنوع لتهدئة أطفال ١٦ سنة أو أقل في العناية · ممنوع في حساسية الصويا أو الفول السوداني أو أي مكون · ممنوع يتعاطاه نفس الشخص اللي بيعمل الإجراء'+(two?' · الجرعات المتقطعة ممنوعة في تركيز ٢٪':'')+'.</div>'+
    '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
    '</ul>'+
-   '<div class="ds-hint" style="margin-top:6px;">تركيز الصنف ده '+esc(String(conc))+' مجم/مل — كل التحويلات بالمل محسوبة على التركيز ده ('+(conc===10?'١٪':'٢٪')+').</div>'+
-   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
-   '<div class="ds-quote">'+esc(quote)+'</div>'+
-   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
- }catch(e){ return null; }
-}
-function dsAtracuriumCard(row){
- try{
-  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
-  if(!/(^|[^a-z])atracurium([^a-z]|$)/.test(act)) return null;
-  if(/[+,]/.test(act)) return null;
-  var formS=String(row&&row.form||'').toLowerCase();
-  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
-  var nml=nm.toLowerCase();
-  if(/أقراص|اقراص|tab\b|tablet|كبسول|شراب|كريم|جل/.test(formS)) return null;
-  if(!/أمبول|امبول|amp|vial|فيال|inject|حقن|infusion|i\.v/.test(formS+' '+nml)) return null;
-  var hay=(String(row&&(row.strength||row.st)||'')+' '+nml).toLowerCase().replace(/\s+/g,'');
-  var conc=null;
-  var m1=hay.match(/(\d+(?:[.,]\d+)?)\s*mg\s*\/\s*(\d+(?:[.,]\d+)?)\s*ml/);
-  if(m1){ var a1=parseFloat(m1[1].replace(',','.')), v1=parseFloat(m1[2].replace(',','.')); if(v1) conc=a1/v1; }
-  if(conc===null){ var m2=hay.match(/(\d+(?:[.,]\d+)?)\s*mg\s*\/\s*ml/); if(m2) conc=parseFloat(m2[1].replace(',','.')); }
-  if(conc===null) return null;
-  if(Math.abs(conc-10)>1e-9) return null;
-  var url='https://www.medicines.org.uk/emc/product/951/smpc';
-  var src='SmPC — Atracurium besilate 10 mg/ml Solution for injection/infusion — emc، المملكة المتحدة';
-  var quote='Route of administration: Intravenous injection or continuous infusion. Used by injection in adults: atracurium besilate is administered by intravenous injection. The dosage range recommended for adults is 0.3 to 0.6 mg/kg (depending on the duration of full block required) and will provide adequate relaxation for about 15 to 35 minutes. Endotracheal intubation can usually be accomplished within 90 seconds from the intravenous injection of 0.5 to 0.6 mg/kg. Full block can be prolonged with supplementary doses of 0.1 to 0.2 mg/kg as required. Successive supplementary dosing does not give rise to accumulation of neuromuscular blocking effect. The neuromuscular block produced by atracurium besilate can be rapidly reversed by standard doses of anticholinesterase agents, such as neostigmine and edrophonium, accompanied or preceded by atropine. Use as an infusion in adults: After an initial bolus dose of 0.3 to 0.6 mg/kg, atracurium besilate can be used to maintain neuromuscular block during long surgical procedures by administration as a continuous infusion at rates of 0.3 to 0.6 mg/kg/hour. Atracurium besilate can be administered by infusion during cardiopulmonary bypass surgery at the recommended infusion rates. Induced hypothermia to a body temperature of 25° to 26°C reduces the rate of inactivation of atracurium, therefore full neuromuscular block may be maintained by approximately half the original infusion rate at these low temperatures. Use in Children: The dosage in children over the age of one month is similar to that in adults on a bodyweight basis. Use in Neonates: The use of atracurium besilate is not recommended in neonates since there are insufficient data available. Use in the elderly: atracurium besilate may be used at standard dosage in elderly patients. It is recommended, however, that the initial dose be at the lower end of the range and that it be administered slowly.';
-  var adult=(String(DS.mode)==='adult');
-  var w=parseFloat(DS.weight)||0;
-  var arN=function(x){ return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}).replace(/\./g,'٫'); };
-  var big, items;
-  if(adult){
-   big='٠.٣–٠.٦ مجم/كجم وريد · صيانة ٠.٣–٠.٦ مجم/كجم/ساعة';
-   items=['الجرعة ٠.٣–٠.٦ مجم/كجم حسب مدة الإرخاء المطلوبة — بتدي إرخاء كامل حوالي ١٥–٣٥ دقيقة.',
-     'التنبيه الرغامي (التنبيب): ٠.٥–٠.٦ مجم/كجم، وبيتم عادةً خلال ٩٠ ثانية.',
-     'جرعات إضافية ٠.١–٠.٢ مجم/كجم عند الحاجة، ومن غير تراكم في التأثير.',
-     'الصيانة بالتقطير بعد بولس ٠.٣–٠.٦ مجم/كجم: ٠.٣–٠.٦ مجم/كجم/ساعة.',
-     'جراحة القلب بالمجازة: نفس المعدل — وفي انخفاض الحرارة لـ٢٥–٢٦°م المعدل ينزل لحوالي النص.',
-     'كبار السن: جرعة عادية، بس ابدأ من آخر المدى وببطء.',
-     'الإرخاء ممكن يتعكس بنيوستيجمين أو إدروفونيوم مع أو قبل أتروبين.',
-     '١ مل = ١٠ مجم (محسوب): أمبول ٢٥ مجم = ٢.٥ مل · أمبول ٥٠ مجم = ٥ مل.'];
-   if(w>0){
-     var lo=Math.round(0.3*w*10)/10, hi=Math.round(0.6*w*10)/10;
-     items.unshift('لوزن '+arN(w)+' كجم: البولس '+arN(lo)+'–'+arN(hi)+' مجم = '+arN(Math.round(lo/10*10)/10)+'–'+arN(Math.round(hi/10*10)/10)+' مل (محسوب) · الصيانة '+arN(Math.round(0.3*w*10)/10)+'–'+arN(Math.round(0.6*w*10)/10)+' مجم/ساعة (محسوب).');
-   }
-  } else {
-   big='أطفال فوق شهر: نفس جرعة الكبار بالوزن (٠.٣–٠.٦ مجم/كجم) · حديثو الولادة: مفيش توصية';
-   items=['النشرة بتقول: الجرعة في الأطفال فوق شهر واحد زي الكبار على أساس الوزن.',
-     'حديثو الولادة: الاستخدام غير موصى به لقلة البيانات.',
-     'البولس ٠.٣–٠.٦ مجم/كجم، والصيانة بالتقطير ٠.٣–٠.٦ مجم/كجم/ساعة.',
-     'لازم تهوية صناعية ومراقبة كاملة للوظايف الحيوية.'];
-   if(w>0){
-     var l2=Math.round(0.3*w*10)/10, h2=Math.round(0.6*w*10)/10;
-     items.unshift('لوزن '+arN(w)+' كجم: البولس '+arN(l2)+'–'+arN(h2)+' مجم = '+arN(Math.round(l2/10*10)/10)+'–'+arN(Math.round(h2/10*10)/10)+' مل (محسوب).');
-   }
-  }
-  return '<div class="ds-rule" data-dev="atracurium" data-dsband="1" data-dsoralband="1"></div>'+
-   '<div style="background:#fdecea;border:2px solid #c0392b;border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:14px;line-height:1.8;color:#8a2b20;font-weight:800;">'+
-   'تخدير — طبيب تخدير فقط · إرخاء عضلي كامل: تهوية صناعية ومراقبة إجبارية · ممنوع من غير أجهزة تنفس وإنعاش جاهزة · ممنوع في حديثي الولادة · جرعة زايدة أو نقص مراقبة = خطر توقف تنفس.</div>'+
-   '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
-   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
-   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
-   '</ul>'+
-   '<div class="ds-hint" style="margin-top:6px;">الكتالوج بيسجّل الأمبولات بتركيز ١٠ مجم/مل (٢٥ مجم/٢.٥ مل و٥٠ مجم/٥ مل) — نفس تركيز النشرة.</div>'+
+   '<div class="ds-hint" style="margin-top:6px;">تركيز الصنف ده '+esc(String(conc))+' مجم/مل ('+(two?'٢٪':'١٪')+') — كل تحويلات المل في الكارت محسوبة على التركيز ده، والاقتباس من نشرة بنفس التركيز.</div>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote">'+esc(quote)+'</div>'+
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
