@@ -10667,30 +10667,49 @@ function dsTamoxifenCard(row){
   if(!/أقراص|اقراص|قرص|tablet|tab/.test(nm)) return null;
   var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
   if(!/(10|20|40)\s*(mg|مجم)/.test(st) && !/(10|20|40)\s*(mg|مجم)/.test(nm)) return null;
-  var url='https://www.medicines.org.uk/emc/product/2247/smpc';
-  var src='SmPC — Tamoxifen 10 mg Film-Coated Tablets (emc، UK)';
+  var sm=st.match(/(10|20|40)\s*(?:mg|مجم)/) || nm.toLowerCase().match(/(10|20|40)\s*(?:mg|مجم)/);
+  var mg=sm?parseInt(sm[1],10):20;
   var warn='<div style="background:#FBEAE8;color:#8A2E24;font-size:12.5px;font-weight:800;border-radius:8px;padding:6px 10px;margin-bottom:6px;">⚠ دواء أورام/هرموني — تحت إشراف طبيب أونكولوجي · استطبابه ضيق · ممنوع في الحمل</div>';
   var head='<div class="ds-rule" data-dev="tamox"></div>'+warn;
+  if(mg===40){
+   return head+
+    '<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div>'+
+    '<div class="empty-state">النشرة المتاحة للقرص ١٠ مجم و٢٠ مجم بس — مفيش نشرة بتركيز ٤٠ مجم، فمش هنقول إزاي تتقسم الجرعة اليومية على قرص ٤٠ مجم من غير نشرة بالتركيز ده.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">محتاج نشرة ٤٠ مجم · <a href="https://www.medicines.org.uk/emc/product/12211/smpc" target="_blank" rel="noopener">نشرة ٢٠ مجم للمراجعة</a></div>';
+  }
+  var is20=(mg===20);
+  var url=is20?'https://www.medicines.org.uk/emc/product/12211/smpc':'https://www.medicines.org.uk/emc/product/2247/smpc';
+  var src=is20?'SmPC — Tamoxifen 20mg Tablets (emc، UK)':'SmPC — Tamoxifen 10 mg Film-Coated Tablets (emc، UK)';
+  var q1a=is20
+   ? 'The recommended daily dose of Tamoxifen is normally 20 mg. No additional benefit, in terms of delayed recurrence or improved survival in patients, has been demonstrated with higher doses. Substantive evidence supporting the use of treatment with 30-40 mg per day is not available, although these doses have been used in some patients with advanced disease.'
+   : 'Breast cancer: Adults: The recommended daily dose of tamoxifen is normally 20mg. No additional benefit, in terms of delayed recurrence or improved survival in patients, has been demonstrated with higher doses. Substantive evidence supporting the use of treatment with 30-40mg per day is not available, although these doses have been used in some patients with advanced disease.';
+  var q1b=is20
+   ? 'Similar dosing regimens of Tamoxifen have been used in elderly patients with breast cancer and in some of these patients it has been used as sole therapy.'
+   : 'Elderly people: Similar dosing regimens of tamoxifen have been used in older people with breast cancer and in some of these patients it has been used as sole therapy.';
+  var q2=is20
+   ? 'Before commencing any course of treatment, whether initial or subsequent, the possibility of pregnancy must be excluded. In women who are menstruating regularly, but with anovular cycles, the initial course of treatment consists of 20 mg given daily on the second, third, fourth and fifth days of the menstrual cycle. If unsatisfactory basal temperature records or poor pre-ovulatory cervical mucus indicate that this initial course of treatment has been unsuccessful, further courses may be given during subsequent menstrual periods, increasing the dosage to 40 mg and then to 80 mg daily.'
+   : 'Anovulatory infertility: Before commencing any course of treatment, whether initial or subsequent, the possibility of pregnancy must be excluded. In women who are menstruating regularly, but with anovular cycles, the initial course of treatment consists of 20 mg given daily on the second, third, fourth and fifth days of the menstrual cycle.';
   if(String(DS.mode)!=='adult'){
    return head+
     '<div class="ds-dose-big" style="font-size:16px;">مفيش جرعة أطفال مسجلة</div>'+
     '<div class="empty-state">التاموكسيفين مستحضر للكبار في سرطان الثدي والعقم التبويضي — مفيش جرعة أطفال في النشرة المتاحة.</div>'+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>';
   }
+  var comp=is20?'يعني قرص ٢٠ مجم واحد':'يعني قرصين ١٠ مجم (محسوب)';
   return head+
    '<div class="ds-dose-big" style="font-size:17px;">٢٠ مجم مرة واحدة يوميًا في سرطان الثدي</div>'+
-   '<div class="ds-dose-sub">يعني قرصين ١٠ مجم أو قرص ٢٠ مجم واحد (محسوب) · والجرعات الأعلى مش أثبتت فايدة إضافية</div>'+
+   '<div class="ds-dose-sub">'+comp+' · والجرعات الأعلى مش أثبتت فايدة إضافية</div>'+
    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
    '<li style="margin-bottom:4px;">سرطان الثدي للكبار: ٢٠ مجم يوميًا — الجرعات الأعلى (٣٠–٤٠ مجم) مش ليها دليل على فايدة في تأخير الرجوع أو تحسين البقاء، بس استُخدمت في حالات متقدمة.</li>'+
    '<li style="margin-bottom:4px;">كبار السن: نفس النظام، وفي بعض الحالات استُخدم كعلاج وحيد.</li>'+
-   '<li style="margin-bottom:4px;">العقم التبويضي (حالات مختارة): ٢٠ مجم يوميًا في اليوم التاني للتالت للرابع للخامس من الدورة — **بعد استبعاد الحمل الأول**.</li>'+
+   '<li style="margin-bottom:4px;">العقم التبويضي (حالات مختارة): ٢٠ مجم يوميًا في الأيام التاني والتالت والرابع والخامس من الدورة — بعد استبعاد الحمل الأول.'+(is20?' ولو الكورس الأول مش ناجح، الكورسات اللي بعده ممكن توصل ٤٠ ثم ٨٠ مجم يوميًا.':'')+'</li>'+
    '<li style="margin-bottom:4px;">الوقاية الأولية من سرطان الثدي: تبدأ بس بواسطة طبيب خبير وبمسار رعاية مشترك.</li>'+
-   '<li style="margin-bottom:4px;">الجرعة اليومية بتتاخد مرة واحدة، والقرص يتقرط بماي.</li>'+
    '<li style="margin-bottom:4px;">الطريق: فموي.</li>'+
    '</ul>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
-   '<div class="ds-quote">'+esc('Breast cancer: Adults: The recommended daily dose of tamoxifen is normally 20mg. No additional benefit, in terms of delayed recurrence or improved survival in patients, has been demonstrated with higher doses. Substantive evidence supporting the use of treatment with 30-40mg per day is not available, although these doses have been used in some patients with advanced disease. Elderly people: Similar dosing regimens of tamoxifen have been used in older people with breast cancer and in some of these patients it has been used as sole therapy.')+'</div>'+
-   '<div class="ds-quote" style="margin-top:6px;">'+esc('Anovulatory infertility: Before commencing any course of treatment, whether initial or subsequent, the possibility of pregnancy must be excluded. In women who are menstruating regularly, but with anovular cycles, the initial course of treatment consists of 20 mg given daily on the second, third, fourth and fifth days of the menstrual cycle.')+'</div>'+
+   '<div class="ds-quote">'+esc(q1a)+'</div>'+
+   '<div class="ds-quote" style="margin-top:6px;">'+esc(q1b)+'</div>'+
+   '<div class="ds-quote" style="margin-top:6px;">'+esc(q2)+'</div>'+
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
