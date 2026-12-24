@@ -7242,6 +7242,41 @@ function dsOxybutyninGelCard(row){
 }
 
 
+function dsPiracetamSolutionCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('piracetam')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(/أمبول|ampoul|فيال|vial|inject|حقن|كبسول|caps|أقراص|tab/.test(t)) return null;
+  if(!/شراب|syrup|محلول|solution|oral|فموي/.test(t)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var mgml=null;
+  var p1=st.match(/(\d+(?:[.,]\d+)?)\s*%/); if(p1) mgml=parseFloat(p1[1].replace(',','.'))*10;
+  if(mgml===null){ var p2=st.match(/(\d+(?:[.,]\d+)?)\s*(?:mg|مجم|gm|جم|g)\s*\/\s*(\d+(?:[.,]\d+)?)\s*(?:ml|مل)/); if(p2){ var num=parseFloat(p2[1].replace(',','.')), den=parseFloat(p2[2].replace(',','.')); var unit=/gm|جم|g/.test(p2[0])?1000:1; mgml=(num*unit)/den; } }
+  if(mgml===null){ var p3=st.match(/(\d+(?:[.,]\d+)?)\s*(?:mg|مجم)\s*\/\s*(?:ml|مل)/); if(p3) mgml=parseFloat(p3[1].replace(',','.')); }
+  if(!(mgml>0) || Math.abs(mgml-200)>1) return null;
+  var url='https://cima.aemps.es/cima/pdfs/es/ft/54713/FT_54713.html.pdf';
+  var src='AEMPS (إسبانيا) — Nootropil 200 mg/ml solución oral، Ficha Técnica 4.2';
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('بيراسيتام ٢٠٠ مجم/مل محلول فموي', src, url, 'النشرة دي للكبار — مفيش جرعة أطفال مسجلة للبيراسيتام.');
+  return '<div class="ds-rule" data-dev="pirsol"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">٢٤ مل يوميًا في البداية — بعد كده ١٢ مل يوميًا</div>'+
+   '<div class="ds-hint" style="margin-top:6px;">ده ٤.٨ جم ثم ٢.٤ جم بيراسيتام يوميًا — التركيز ٢٠٠ مجم/مل.</div>'+
+   '<div style="margin-top:8px;font-size:12.5px;font-weight:800;color:#555;">ملخص عربي:</div>'+
+   '<ul style="margin:6px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">تدهور القدرات الذهنية: ٤.٨ جم (٢٤ مل) يوميًا في أول أسابيع، بعدها ٢.٤ جم (١٢ مل) يوميًا.</li>'+
+   '<li style="margin-bottom:4px;">الجرعة اليومية بتتقسم على ٢–٣ مرات.</li>'+
+   '<li style="margin-bottom:4px;">الرمع العضلي القشري: ابدأ ٧.٢ جم (٣٦ مل) يوميًا وزوّد ٤.٨ جم (٢٤ مل) كل ٣–٤ أيام لحد ٢٤ جم (١٢٠ مل) يوميًا كحد أقصى.</li>'+
+   '<li style="margin-bottom:4px;">القصور الكلوي: الجرعة اليومية بتتعدل حسب الكرياتينين — وكبار السن بيتابعوا الكرياتينين بانتظام.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Tratamiento sintomático de los estados de deterioro mental: Iniciar el tratamiento administrando 4,8 g (24 ml de solución oral) al día durante las primeras semanas, para proseguir el tratamiento con una dosis de 2,4 g al día (12 ml de solución oral). Las dosis diarias de piracetam se distribuirán en 2 - 3 tomas. Tratamiento de las mioclonías corticales: Iniciar el tratamiento con 7,2 g/día (36 ml de solución oral) e ir incrementando la dosificación 4,8 g/día (24 ml de solución oral), cada 3 - 4 días, hasta obtener una respuesta satisfactoria o hasta un máximo de 24 g/día (120 ml de solución oral). La dosis diaria de piracetam se administrarán en 2 - 3 tomas. Pacientes con insuficiencia renal: La dosis diaria se debe individualizar de acuerdo con la función renal del paciente.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsParacetamolIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7308,6 +7343,7 @@ function dsResultHtml(row, who){
   try{ const _ac=dsAcetylcysteineSachet600Card(row); if(_ac) return _ac; }catch(e){}
   try{ const _qx=dsQuetiapineXRCard(row); if(_qx) return _qx; }catch(e){}
   try{ const _og=dsOxybutyninGelCard(row); if(_og) return _og; }catch(e){}
+  try{ const _ps=dsPiracetamSolutionCard(row); if(_ps) return _ps; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10784,6 +10820,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _ac2=dsAcetylcysteineSachet600Card(r||row); if(_ac2) return _ac2; }catch(e){}
   try{ const _qx2=dsQuetiapineXRCard(r||row); if(_qx2) return _qx2; }catch(e){}
   try{ const _og2=dsOxybutyninGelCard(r||row); if(_og2) return _og2; }catch(e){}
+  try{ const _ps2=dsPiracetamSolutionCard(r||row); if(_ps2) return _ps2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
