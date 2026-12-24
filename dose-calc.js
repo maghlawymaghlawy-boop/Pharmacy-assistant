@@ -16062,6 +16062,7 @@ function dsAcetylcys300Reason(row){
  try{
   var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
   if(act.indexOf('acetylcysteine')<0) return null;
+  if(/[+,&]/.test(act)) return null;
   var formS=String(row&&row.form||'').toLowerCase();
   var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
   var nml=nm.toLowerCase();
