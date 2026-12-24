@@ -10211,7 +10211,7 @@ function dsGlucose2540Card(row){
        'أقصى معدل ٠.٢٥ جم/كجم/ساعة ده للكبار والمراهقين من ١٥ سنة — للأطفال أقل، وبيتحسب على الوزن والحالة.',
        'محلول ٤٠٪ مرتفع الأسمولية — الإعطاء للأطفال بيتحسب ويتراقب في المستشفى، مش جرعة جاهزة.',
        'راقب السكر والصوديوم والأملاح قبل وأثناء الإعطاء.'];
-   return '<div class="ds-rule" data-dev="glu40iv"></div>'+
+   return '<div class="ds-rule" data-dev="glu40iv" data-dsband="1"></div>'+
     '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
     items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
@@ -10224,7 +10224,7 @@ function dsGlucose2540Card(row){
   var s25='SmPC — Dexatas 25% (Glucose 25% Solution for Infusion) (هيئة الدواء والصيدلة الكينية — Pharmacy and Poisons Board of Kenya)';
   var q25='The dosage and constant infusion rate of intravenous dextrose must be selected with caution, particularly in neonates and low birth weight infants, because of the increased risk of hyperglycemia/ hypoglycemia. In the neonate, an injection of 250 to 500 mg (1 to 2 mL)/kg/dose (5 to 10 mL of 25% dextrose in a 5 kg infant) is recommended to control acute symptomatic hypoglycemia (tremors, convulsions, etc.). Larger or repeated single doses (up to 10 or 12 mL of 25% dextrose) may be required in severe cases or older infants. A specimen for blood glucose determination should be taken before injecting the dextrose. In such emergencies, dextrose should be administered promptly without awaiting pretreatment test results. Subsequent continuous intravenous infusion of dexatas injection may be needed to stabilize blood glucose levels. Further treatment should be guided by evaluation of the underlying disorder. Method of administration: The solution is for administration by intravenous infusion (peripheral or central vein). When possible, glucose concentrations of greater than 12% should be administered by central vein to reduce the risk for phlebitis and thrombosis.';
   if(adult){
-   return '<div class="ds-rule" data-dev="glu25iv"></div>'+
+   return '<div class="ds-rule" data-dev="glu25iv" data-dsband="1"></div>'+
     '<div class="ds-dose-big" style="font-size:17px;">تحت المراجعة — مفيش جرعة كبار متحققة</div>'+
     '<div class="empty-state">نشرة محلول الجلوكوز ٢٥٪ اللي عندنا مكتوبة لحديثي الولادة والأطفال الصغار (نقص السكر العرضي الحاد) — مفيش فيها جرعة كبار، ومش هناخد رقم من ملصق أطفال.</div>'+
     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
@@ -10235,7 +10235,7 @@ function dsGlucose2540Card(row){
     '<div class="ds-quote">'+esc(q25)+'</div>'+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
   }
-  return '<div class="ds-rule" data-dev="glu25iv"></div>'+
+  return '<div class="ds-rule" data-dev="glu25iv" data-dsband="1"></div>'+
    '<div class="ds-dose-big" style="font-size:17px;">حديثي الولادة: ٢٥٠–٥٠٠ مجم/كجم للجرعة (١–٢ مل/كجم) وريد</div>'+
    '<div class="ds-dose-sub">الحالات الشديدة أو الرضّع الأكبر: جرعة واحدة أكبر لحد ١٠–١٢ مل من محلول ٢٥٪</div>'+
    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
