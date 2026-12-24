@@ -7393,6 +7393,42 @@ function dsParacetamolSusp120Card(row){
 }
 
 
+function dsParacetamolDropsCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('paracetamol')<0 && a.indexOf('acetaminophen')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(!/نقط|drop/.test(t)) return null;
+  if(/شراب|syrup|معلق|susp|أقراص|tab|كبسول|caps|لبوس|suppos|أكياس|sachet|أمبول|فيال/.test(t)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)\s*\/\s*(?:ml|مل)/);
+  if(!m) return null;
+  if(Math.abs(parseFloat(m[1].replace(',','.'))-100)>0.5) return null;
+  var url='https://medsinfo.sahpra.org.za/medicine/6cYiN1h7yzypx-brov1t';
+  var src='SAHPRA (جنوب أفريقيا) — Panado Infant Drops (paracetamol 60 mg/0.6 ml = 100 mg/ml)، صفحة الدواء';
+  if(String(DS.mode)!=='adult'){
+   return '<div class="ds-rule" data-dev="paradrops"></div>'+
+    '<div class="ds-dose-big" style="font-size:18px;">من ٠.٦ لـ١.٢ مل للجرعة — من ٣ شهور لسنة</div>'+
+    '<div class="ds-hint" style="margin-top:6px;">ده ٦٠–١٢٠ مجم (محسوب) — التركيز ١٠٠ مجم/مل.</div>'+
+    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    '<li style="margin-bottom:4px;">السن: من ٣ شهور لحد سنة — ٠.٦ إلى ١.٢ مل (٦٠–١٢٠ مجم).</li>'+
+    '<li style="margin-bottom:4px;">تتكرر كل ٤ ساعات لو لزم، وبحد أقصى ٤ جرعات في ٢٤ ساعة.</li>'+
+    '<li style="margin-bottom:4px;">ممنوع تحت ٣ شهور من غير استشارة طبيب.</li>'+
+    '</ul>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح المصدر</a></div>'+
+    '<div class="ds-quote">'+esc('Infants: 3 months to 1 year: 0,6 to 1,2 ml (60 mg to 120 mg). Repeat dosage 4 hourly if necessary, but not more than 4 doses in 24 hours. What Panado Infant Drops contains: Paracetamol 60 mg per 0.6 ml.')+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  return '<div class="ds-rule" data-dev="paradrops-ad"></div>'+
+   '<div class="ds-dose-big" style="font-size:17px;">مفيش جرعة كبار مسجلة للنقط دي</div>'+
+   '<div class="empty-state" style="margin-top:6px;">المصدر المتاح للنقط ١٠٠ مجم/مل مكتوب للأطفال من ٣ شهور لسنة بس. الكبار بياخدوا أقراص أو كبسولات أو أكياس بالجرعة المكتوبة على الشكل بتاعهم.</div>'+
+   '<div class="ds-src" style="margin-top:8px;">من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح المصدر</a></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsParacetamolIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7456,6 +7492,7 @@ function dsResultHtml(row, who){
   try{ const _ts=dsTramadolSuppCard(row); if(_ts) return _ts; }catch(e){}
   try{ const _cz=dsCarbamazepineCRCard(row); if(_cz) return _cz; }catch(e){}
   try{ const _psp=dsParacetamolSusp120Card(row); if(_psp) return _psp; }catch(e){}
+  try{ const _pdr=dsParacetamolDropsCard(row); if(_pdr) return _pdr; }catch(e){}
   try{ const _pi=dsParacetamolIVCard(row); if(_pi) return _pi; }catch(e){}
   try{ const _ac=dsAcetylcysteineSachet600Card(row); if(_ac) return _ac; }catch(e){}
   try{ const _qx=dsQuetiapineXRCard(row); if(_qx) return _qx; }catch(e){}
@@ -10936,6 +10973,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _ts2=dsTramadolSuppCard(r||row); if(_ts2) return _ts2; }catch(e){}
   try{ const _cz2=dsCarbamazepineCRCard(r||row); if(_cz2) return _cz2; }catch(e){}
   try{ const _psp2=dsParacetamolSusp120Card(r||row); if(_psp2) return _psp2; }catch(e){}
+  try{ const _pdr2=dsParacetamolDropsCard(r||row); if(_pdr2) return _pdr2; }catch(e){}
   try{ const _pi2=dsParacetamolIVCard(r||row); if(_pi2) return _pi2; }catch(e){}
   try{ const _ac2=dsAcetylcysteineSachet600Card(r||row); if(_ac2) return _ac2; }catch(e){}
   try{ const _qx2=dsQuetiapineXRCard(r||row); if(_qx2) return _qx2; }catch(e){}
