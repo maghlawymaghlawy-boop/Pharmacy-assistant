@@ -7504,6 +7504,52 @@ function dsPentoxifyllineSR400Card(row){
 }
 
 
+function dsRifampicinCapCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('rifampicin')<0 && a.indexOf('rifampin')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  if(/isoniazid|pyrazinamide|ethambutol/.test(a)) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(!/كبسول|caps/.test(t)) return null;
+  if(/شراب|syrup|معلق|susp|أمبول|فيال|vial|inject|حقن|نقط|drop/.test(t)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/); if(!m) return null;
+  var mg=Math.round(parseFloat(m[1].replace(',','.')));
+  var urlMap={150:'https://www.medicines.org.uk/emc/product/6382/smpc',300:'https://www.medicines.org.uk/emc/product/6384/smpc'};
+  var url=urlMap[mg]; if(!url) return null;
+  var src='Rifadin '+mg+'mg Capsules — SmPC 4.2 (emc، UK)';
+  var quote='The daily dose of Rifadin, calculated from the patient\'s body weight, should preferably be taken at least 30 minutes before a meal or 2 hours after a meal to ensure rapid and complete absorption. Tuberculosis: Rifadin should be given with other effective anti-tuberculosis drugs to prevent the possible emergence of rifampicin-resistant strains of Mycobacteria. Adults: The recommended single daily dose in tuberculosis is 8 - 12 mg/kg. Usual Daily dose: Patients weighing less than 50 kg - 450 mg. Patients weighing 50 kg or more - 600 mg. Children: In children, oral doses of 10 - 20 mg/kg body weight daily are recommended, although a total daily dose should not usually exceed 600 mg. Leprosy: 600 mg doses of rifampicin should be given once per month. Alternatively, a daily regimen may be used. The recommended single daily dose is 10 mg/kg. Brucellosis, Legionnaires Disease or serious staphylococcal infections: Adults: The recommended daily dose is 600 - 1200 mg given in 2 - 4 divided doses, together with another appropriate antibiotic. Prophylaxis of meningococcal meningitis: Adults: 600 mg twice daily for 2 days. Children (1 - 12 years): 10 mg/kg twice daily for 2 days. Children (3 months - 1 year): 5 mg/kg twice daily for 2 days.';
+  if(String(DS.mode)!=='adult'){
+   return '<div class="ds-rule" data-dev="rifcap"></div>'+
+    '<div class="ds-dose-big" style="font-size:18px;">أطفال: ١٠–٢٠ مجم/كجم يوميًا — بحد أقصى ٦٠٠ مجم في اليوم</div>'+
+    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    '<li style="margin-bottom:4px;">الجرعة اليومية بتتحسب على الوزن: ١٠–٢٠ مجم/كجم يوميًا، والإجمالي عادةً مايزيدش عن ٦٠٠ مجم.</li>'+
+    '<li style="margin-bottom:4px;">وقاية من التهاب السحايا بالمكورات السحائية (١–١٢ سنة): ١٠ مجم/كجم مرتين يوميًا لمدة يومين — و(٣ شهور–سنة): ٥ مجم/كجم مرتين يوميًا لمدة يومين.</li>'+
+    '<li style="margin-bottom:4px;">الجرعة تُاخد قبل الأكل بنص ساعة على الأقل أو بعد الأكل بساعتين.</li>'+
+    '</ul>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc(quote)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  return '<div class="ds-rule" data-dev="rifcap-ad"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">كبار: ٦٠٠ مجم مرة يوميًا (وزن ٥٠ كجم أو أكتر) — ٤٥٠ مجم لو أقل من ٥٠ كجم</div>'+
+   '<div class="ds-hint" style="margin-top:6px;">جرعة الدرن ٨–١٢ مجم/كجم يوميًا. خدها قبل الأكل بنص ساعة على الأقل أو بعد الأكل بساعتين.</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">الدرن: ٨–١٢ مجم/كجم يوميًا — ٤٥٠ مجم لو الوزن أقل من ٥٠ كجم، و٦٠٠ مجم لو ٥٠ كجم أو أكتر. ولازم مع أدوية درن تانية.</li>'+
+   '<li style="margin-bottom:4px;">الجزام: ٦٠٠ مجم مرة كل شهر (أو ١٠ مجم/كجم يوميًا في نظام يومي) — ومعاه دواء جزام تاني على الأقل.</li>'+
+   '<li style="margin-bottom:4px;">الحمى المالطية والليجيونيلا والعدوى العنقودية الشديدة: ٦٠٠–١٢٠٠ مجم يوميًا على ٢–٤ جرعات مع مضاد حيوي تاني.</li>'+
+   '<li style="margin-bottom:4px;">وقاية من التهاب السحايا بالمكورات السحائية: ٦٠٠ مجم مرتين يوميًا لمدة يومين.</li>'+
+   '<li style="margin-bottom:4px;">الدواء بيتصرف مع أدوية الدرن التانية — وممنوع ياخده لوحده في الدرن.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsParacetamolIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7570,6 +7616,7 @@ function dsResultHtml(row, who){
   try{ const _pp=dsProgesteronePessaryCard(row); if(_pp) return _pp; }catch(e){}
   try{ const _pc=dsProgesteroneCap200Card(row); if(_pc) return _pc; }catch(e){}
   try{ const _pt=dsPentoxifyllineSR400Card(row); if(_pt) return _pt; }catch(e){}
+  try{ const _rf=dsRifampicinCapCard(row); if(_rf) return _rf; }catch(e){}
   try{ const _pi=dsParacetamolIVCard(row); if(_pi) return _pi; }catch(e){}
   try{ const _ac=dsAcetylcysteineSachet600Card(row); if(_ac) return _ac; }catch(e){}
   try{ const _qx=dsQuetiapineXRCard(row); if(_qx) return _qx; }catch(e){}
@@ -11053,6 +11100,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _pp2=dsProgesteronePessaryCard(r||row); if(_pp2) return _pp2; }catch(e){}
   try{ const _pc2=dsProgesteroneCap200Card(r||row); if(_pc2) return _pc2; }catch(e){}
   try{ const _pt2=dsPentoxifyllineSR400Card(r||row); if(_pt2) return _pt2; }catch(e){}
+  try{ const _rf2=dsRifampicinCapCard(r||row); if(_rf2) return _rf2; }catch(e){}
   try{ const _pi2=dsParacetamolIVCard(r||row); if(_pi2) return _pi2; }catch(e){}
   try{ const _ac2=dsAcetylcysteineSachet600Card(r||row); if(_ac2) return _ac2; }catch(e){}
   try{ const _qx2=dsQuetiapineXRCard(r||row); if(_qx2) return _qx2; }catch(e){}
