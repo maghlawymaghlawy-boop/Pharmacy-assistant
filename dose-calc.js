@@ -7277,6 +7277,42 @@ function dsPiracetamSolutionCard(row){
 }
 
 
+function dsPiracetamInjCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('piracetam')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(!/أمبول|ampoul|فيال|vial|inject|حقن|i\.v|i\.m/.test(t)) return null;
+  if(/شراب|syrup|كبسول|caps|أقراص|tab/.test(t)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var mgml=null;
+  var p2=st.match(/(\d+(?:[.,]\d+)?)\s*(gm|جم|g|mg|مجم)\s*\/\s*(\d+(?:[.,]\d+)?)\s*(?:ml|مل)/);
+  if(p2){ var num=parseFloat(p2[1].replace(',','.')), den=parseFloat(p2[3].replace(',','.')), unit=/gm|جم|g/.test(p2[2])?1000:1; mgml=(num*unit)/den; }
+  if(mgml===null){ var p3=st.match(/(\d+(?:[.,]\d+)?)\s*(?:mg|مجم)\s*\/\s*(?:ml|مل)/); if(p3) mgml=parseFloat(p3[1].replace(',','.')); }
+  if(!(mgml>0) || Math.abs(mgml-200)>1) return null;
+  var url='https://cima.aemps.es/cima/dochtml/ft/55917/FichaTecnica_55917.html';
+  var src='AEMPS (إسبانيا) — Nootropil 200 mg/ml solución inyectable، Ficha Técnica 4.2';
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('بيراسيتام ٢٠٠ مجم/مل أمبولات', src, url, 'النشرة دي للكبار — مفيش جرعة أطفال مسجلة للبيراسيتام.');
+  return '<div class="ds-rule" data-dev="pirinj"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">وريد (IV): ٢٤ مل يوميًا في البداية — بعد كده ١٢ مل يوميًا</div>'+
+   '<div class="ds-hint" style="margin-top:6px;">ده ٤.٨ جم ثم ٢.٤ جم بيراسيتام يوميًا — الأمبول ٥ مل = ١ جم (٢٠٠ مجم/مل).</div>'+
+   '<div style="margin-top:8px;font-size:12.5px;font-weight:800;color:#555;">ملخص عربي:</div>'+
+   '<ul style="margin:6px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">الطريق: وريد (IV) — الأمبول بيتحقن ببطء على مدى عدة دقائق. النشرة بتغطي الوريد؛ متحقنهاش عضل.</li>'+
+   '<li style="margin-bottom:4px;">تدهور القدرات الذهنية: ٤.٨ جم (٢٤ مل) يوميًا في أول أسابيع، بعدها ٢.٤ جم (١٢ مل) يوميًا.</li>'+
+   '<li style="margin-bottom:4px;">الجرعة اليومية بتتقسم على ٢–٣ مرات.</li>'+
+   '<li style="margin-bottom:4px;">الرمع العضلي القشري: ابدأ ٧.٢ جم (٣٦ مل) يوميًا وزوّد ٤.٨ جم (٢٤ مل) كل ٣–٤ أيام لحد ٢٤ جم (١٢٠ مل) يوميًا كحد أقصى.</li>'+
+   '<li style="margin-bottom:4px;">القصور الكلوي وكبار السن: الجرعة بتتعدل حسب الكرياتينين.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Tratamiento sintomático de los estados de deterioro mental: Iniciar el tratamiento administrando 4,8 g al día (24 ml de solución inyectable al día) durante las primeras semanas, para proseguir el tratamiento con una dosis de 2,4 g al día (12 ml de solución inyectable al día). Las dosis diarias de piracetam se distribuirán en 2 - 3 administraciones. Tratamiento de las mioclonías corticales: Iniciar el tratamiento con 7,2 g/día (36 ml de solución inyectable al día) e ir incrementando la dosificación 4,8 g/día (24 ml de solución inyectable al día), cada 3 - 4 días, hasta obtener una respuesta satisfactoria o hasta un máximo de 24 g/día (120 ml de solución inyectable). Forma de administración — Administración parenteral: En aquellos casos en los que sea necesaria una administración parenteral (p.ej. dificultades en la deglución, inconsciencia) piracetam puede administrarse por vía intravenosa a la dosis recomendada. Las ampollas inyectables se administran por vía intravenosa durante varios minutos.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsParacetamolIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7344,6 +7380,7 @@ function dsResultHtml(row, who){
   try{ const _qx=dsQuetiapineXRCard(row); if(_qx) return _qx; }catch(e){}
   try{ const _og=dsOxybutyninGelCard(row); if(_og) return _og; }catch(e){}
   try{ const _ps=dsPiracetamSolutionCard(row); if(_ps) return _ps; }catch(e){}
+  try{ const _pij=dsPiracetamInjCard(row); if(_pij) return _pij; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10821,6 +10858,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _qx2=dsQuetiapineXRCard(r||row); if(_qx2) return _qx2; }catch(e){}
   try{ const _og2=dsOxybutyninGelCard(r||row); if(_og2) return _og2; }catch(e){}
   try{ const _ps2=dsPiracetamSolutionCard(r||row); if(_ps2) return _ps2; }catch(e){}
+  try{ const _pij2=dsPiracetamInjCard(r||row); if(_pij2) return _pij2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
