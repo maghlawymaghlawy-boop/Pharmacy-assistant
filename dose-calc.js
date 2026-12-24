@@ -10375,6 +10375,7 @@ function dsRamiprilHtml(row){
    '<li style="margin-bottom:4px;">يتاخد كل يوم في نفس الوقت، قبل أو مع أو بعد الأكل (الأكل مابيغيّرش الامتصاص) — يتقرط بالماي ويمنع مضغه أو دقه.</li>'+
    '<li style="margin-bottom:4px;">ممنوع في الحمل (التلاتة أشهر التانية والتالتة) · تاريخ وذمة وعائية · مع ساكوبيتريل/فالسارتان · ضيق شريان كلوي ثنائي مهم.</li>'+
    '<li style="margin-bottom:4px;">الطريق: فموي.</li>'+
+   '<li style="margin-bottom:4px;">فرق بين جهتين: النشرة الأوروبية (Tritace) بتحدد أقصى ١٠ مجم/يوم، والملصق الأمريكي (DailyMed) بيسمح لحد ٢٠ مجم/يوم في الضغط — الكارت ده مبني على نشرة Tritace الأوروبية.</li>'+
    '</ul>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote">'+esc('Hypertension - Starting dose: TRITACE should be started gradually with an initial recommended dose of 2.5 mg daily. Titration and maintenance dose: The dose can be doubled at interval of two to four weeks to progressively achieve target blood pressure; the maximum permitted dose of TRITACE is 10 mg daily. Usually the dose is administered once daily.')+'</div>'+
