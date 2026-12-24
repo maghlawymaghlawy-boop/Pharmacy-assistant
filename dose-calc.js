@@ -12968,7 +12968,7 @@ function dsFormFromName(r){ try{
   [/(^|[^a-z])depocaps?|depo-caps?/,'كبسولات'],
   [/(^|[^a-z])gel(^|[^a-z])|(^|[\s\-])جل([\s\-]|$)/,'جل'],
   [/(^|[^a-z])sachet|sachets|أكياس|اكياس|ساشيه|(^|[^a-z])saq/,'أكياس'],
-  [/(^|[^a-z])(amp|ampoule|ampoules|ampoul|nebule|nebules)(^|[^a-z])|(^|[\s\-])(أمبول|امبول)/,'أمبولات'],
+  [/(^|[^a-z])(amps|amp|ampoule|ampoules|ampoul|nebule|nebules)(\.|[^a-z]|$)|(^|[\s\-])(أمبول|امبول)/,'أمبولات'],
   [/(^|[^a-z])vial|(^|[\s\-])فيال([\s\-]|$)/,'فيال'],
   [/(^|[^a-z])i\.?\s?v\.?\s*inf|(^|[^a-z])infusion|(^|[^a-z])inf\.|(^|[^a-z])for\s+inf([^a-z]|$)/,'محلول'],
   [/(^|[^a-z])i\.?\s?v\.?\s*inj|(^|[^a-z])iv\s*\/\s*im([^a-z]|$)|(^|[^a-z])i\.m\.?\s*\/\s*i\.v\.?\s*inj/,'فيال'],
