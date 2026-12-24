@@ -7584,6 +7584,78 @@ function dsFentanylPatchCard(row){
 }
 
 
+function dsTerconazoleCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('terconazole')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  var isSupp=/لبوس|pessar|suppos|تحاميل|اقماع|أقماع/.test(t);
+  var isCream=/كريم|cream/.test(t);
+  if(isSupp&&isCream) return null;
+  if(!isSupp&&!isCream) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var pct=null,mg=null;
+  if(isCream){
+   var mp=st.match(/(\d+(?:[.,]\d+)?)\s*(?:%|\.\/\.)/)||nm.match(/(\d+(?:[.,]\d+)?)\s*(?:%|\.\/\.)/);
+   if(!mp) return null;
+   pct=parseFloat(mp[1].replace(',','.'));
+   if(pct!==0.4&&pct!==0.8) return null;
+  } else {
+   var mm=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/)||nm.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/);
+   if(!mm) return null;
+   mg=Math.round(parseFloat(mm[1].replace(',','.')));
+   if(mg!==80) return null;
+  }
+  var urlC='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=91c8519c-314e-4b30-95a5-aefa3b0338d9';
+  var urlS='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=b4f50a11-bd39-4023-9145-2da60f6b085f';
+  if(isCream){
+   var srcC='Terconazole Vaginal Cream '+pct+'% — Dosage and Administration (FDA، إدارة الغذاء والدواء الأمريكية) عبر DailyMed';
+   if(String(DS.mode)!=='adult') return dsChildNotEstablished('تيركونازول '+pct+'% كريم مهبلي', srcC, urlC, 'النشرة مكتوبة لالتهاب المهبل بالفطريات في النساء البالغات — ومفيش فيها جرعة أطفال.');
+   var days=(pct===0.4)?'٧ أيام':'٣ أيام';
+   var mgPer=(pct===0.4)?'٢٠':'٤٠';
+   var quoteC=(pct===0.4)
+    ? 'One full applicator (5 g) of Terconazole Vaginal Cream (20 mg terconazole) should be administered intravaginally once daily at bedtime for seven consecutive days.'
+    : 'One full applicator (5 g) of Terconazole Vaginal Cream (40 mg terconazole) should be administered intravaginally once daily at bedtime for three consecutive days.';
+   var extra=(pct===0.4)
+    ? '<li style="margin-bottom:4px;">محسوب: أنبوبة ٣٠ جم = ٦ مكابس (٥ جم للمكبس) — وكورس الـ٧ أيام محتاج ٣٥ جم.</li>'
+    : '<li style="margin-bottom:4px;">محسوب: أنبوبة ٣٠ جم = ٦ مكابس (٥ جم للمكبس) — والكورس ٣ أيام = ١٥ جم.</li>';
+   return '<div class="ds-rule" data-dev="terccream'+(pct===0.4?'04':'08')+'"></div>'+
+    '<div class="ds-hint" style="margin-bottom:6px;">لالتهاب المهبل بالفطريات (كنديدا) في النساء البالغات — يُصرف بروشتة، والتشخيص يتأكد بمسحة/مزرعة.</div>'+
+    '<div class="ds-dose-big" style="font-size:18px;">مكبس واحد (٥ جم) مهبليًا مرة يوميًا وقت النوم — '+days+'</div>'+
+    '<div class="ds-hint" style="margin-top:6px;">٥ جم كريم '+pct+'٪ = '+mgPer+' مجم تيركونازول للمكبس الواحد.</div>'+
+    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    '<li style="margin-bottom:4px;">طريقة الاستخدام: المكبس بيتحط في المهبل مرة واحدة يوميًا وقت النوم، والكورس يتكمل كامل حتى لو الأعراض خفت.</li>'+
+    '<li style="margin-bottom:4px;">للاستخدام المهبلي فقط — مش للفم ولا للعين.</li>'+
+    '<li style="margin-bottom:4px;">لو حصل تهيج أو حرارة أو رعشة أو أعراض أشبه بالإنفلونزا: وقف الدواء ومتعيدش الكورس.</li>'+
+    '<li style="margin-bottom:4px;">الحساسية المفرطة (أنافيلاكسي) وانحلال البشرة السمي اتسجلوا مع التيركونازول — وقف الدواء فورًا لو حصلوا.</li>'+
+    '<li style="margin-bottom:4px;">الكورس مش بيتأثر بالدورة الشهرية.</li>'+
+    extra+
+    '</ul>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcC)+' · <a href="'+urlC+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc(quoteC)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  var srcS='Terconazole Vaginal Suppositories 80 mg — Dosage and Administration (FDA، إدارة الغذاء والدواء الأمريكية) عبر DailyMed';
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('تيركونازول ٨٠ مجم لبوس مهبلي', srcS, urlS, 'النشرة مكتوبة لالتهاب المهبل بالفطريات في النساء — ومفيش فيها جرعة أطفال.');
+  return '<div class="ds-rule" data-dev="tercsupp80"></div>'+
+   '<div class="ds-hint" style="margin-bottom:6px;">لالتهاب المهبل بالفطريات (كنديدا) — يُصرف بروشتة، والتشخيص يتأكد بمسحة/مزرعة.</div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">لبوسة واحدة ٨٠ مجم مهبليًا مرة يوميًا وقت النوم — ٣ أيام</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">طريقة الاستخدام: لبوسة واحدة (٨٠ مجم) في المهبل مرة يوميًا وقت النوم لمدة ٣ أيام متتالية.</li>'+
+   '<li style="margin-bottom:4px;">للاستخدام المهبلي فقط — مش للفم ولا للعين.</li>'+
+   '<li style="margin-bottom:4px;">قاعدة اللبوس ممكن تتفاعل مع اللاتكس (واقي ذكري أو حاجز مهبلي) — يُفضل تجنب الاستخدام المتزامن.</li>'+
+   '<li style="margin-bottom:4px;">الحساسية المفرطة (أنافيلاكسي) وانحلال البشرة السمي اتسجلوا مع التيركونازول — وقف الدواء فورًا لو حصلوا.</li>'+
+   '<li style="margin-bottom:4px;">الكورس مش بيتأثر بالدورة الشهرية.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcS)+' · <a href="'+urlS+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('One Terconazole Vaginal Suppository (80 mg terconazole) should be administered intravaginally once daily at bedtime for three consecutive days.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsAmoxicillinInjCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7696,6 +7768,7 @@ function dsResultHtml(row, who){
   try{ const _rf=dsRifampicinCapCard(row); if(_rf) return _rf; }catch(e){}
   try{ const _fp=dsFentanylPatchCard(row); if(_fp) return _fp; }catch(e){}
   try{ const _am=dsAmoxicillinInjCard(row); if(_am) return _am; }catch(e){}
+  try{ const _tc=dsTerconazoleCard(row); if(_tc) return _tc; }catch(e){}
   try{ const _pi=dsParacetamolIVCard(row); if(_pi) return _pi; }catch(e){}
   try{ const _ac=dsAcetylcysteineSachet600Card(row); if(_ac) return _ac; }catch(e){}
   try{ const _qx=dsQuetiapineXRCard(row); if(_qx) return _qx; }catch(e){}
@@ -11182,6 +11255,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _rf2=dsRifampicinCapCard(r||row); if(_rf2) return _rf2; }catch(e){}
   try{ const _fp2=dsFentanylPatchCard(r||row); if(_fp2) return _fp2; }catch(e){}
   try{ const _am2=dsAmoxicillinInjCard(r||row); if(_am2) return _am2; }catch(e){}
+  try{ const _tc2=dsTerconazoleCard(r||row); if(_tc2) return _tc2; }catch(e){}
   try{ const _pi2=dsParacetamolIVCard(r||row); if(_pi2) return _pi2; }catch(e){}
   try{ const _ac2=dsAcetylcysteineSachet600Card(r||row); if(_ac2) return _ac2; }catch(e){}
   try{ const _qx2=dsQuetiapineXRCard(r||row); if(_qx2) return _qx2; }catch(e){}
