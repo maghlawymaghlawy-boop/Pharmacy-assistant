@@ -10138,7 +10138,11 @@ function dsRingerCard(row){
   var nml=nm.toLowerCase();
   if(/lactate|acetate|لاكتات|أسيتات|اسيتات|hartmann|هارتمان/.test(nml)) return null;
   var isAct=(act==='calcium chloride+potassium chloride+sodium chloride');
-  if(!isAct && !/ringer|رينجر/.test(nml)) return null;
+  if(!isAct){
+   if(act) return null;
+   if(!/ringer|رينجر/.test(nml)) return null;
+   if(/dextrose|glucose|glucos|جلوكوز|دكستروز|&/.test(nml)) return null;
+  }
   if(!/i\.?\s?v|intraven|infusion|inf\.|وريد|إنفوجن|انفوجن/.test(nml)) return null;
   var url='https://www.medicines.org.uk/emc/product/1865/smpc';
   var src="SmPC — Ringer's Solution for Infusion (emc، UK)";
