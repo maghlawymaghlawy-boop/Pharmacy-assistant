@@ -7349,6 +7349,50 @@ function dsPiracetamSolidCard(row){
 }
 
 
+function dsParacetamolSusp120Card(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('paracetamol')<0 && a.indexOf('acetaminophen')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(!/شراب|syrup|معلق|susp/.test(t)) return null;
+  if(/أمبول|فيال|vial|inject|حقن|لبوس|suppos|أقراص|tab|كبسول|caps|نقط|drop|أكياس|sachet/.test(t)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var mgml=null;
+  var p1=st.match(/(\d+(?:[.,]\d+)?)\s*(?:mg|مجم)\s*\/\s*(\d+(?:[.,]\d+)?)\s*(?:ml|مل)/);
+  if(p1) mgml=parseFloat(p1[1].replace(',','.'))/parseFloat(p1[2].replace(',','.'));
+  if(mgml===null){ var p2=st.match(/(\d+(?:[.,]\d+)?)\s*(?:g|جم|gm)\s*\/\s*(\d+(?:[.,]\d+)?)\s*(?:ml|مل)/); if(p2) mgml=(parseFloat(p2[1].replace(',','.'))*1000)/parseFloat(p2[2].replace(',','.')); }
+  if(mgml===null){ var p3=st.match(/(\d+(?:[.,]\d+)?)\s*(?:g|جم|gm)\s*\/\s*100\s*(?:ml|مل)/); if(p3) mgml=(parseFloat(p3[1].replace(',','.'))*1000)/100; }
+  if(!(mgml>0) || Math.abs(mgml-24)>0.5) return null;
+  var url='https://www.medicines.org.uk/emc/product/6693/smpc';
+  var src='Paracetamol 120 mg/5 ml Oral Suspension — SmPC 4.2 (emc، UK)';
+  if(String(DS.mode)!=='adult'){
+   return '<div class="ds-rule" data-dev="parasusp"></div>'+
+    '<div class="ds-dose-big" style="font-size:18px;">حسب السن — من ٢.٥ مل لـ٢٠ مل للجرعة، ٤ مرات في اليوم كحد أقصى</div>'+
+    '<div class="ds-hint" style="margin-top:6px;">التركيز ١٢٠ مجم/٥ مل (٢٤ مجم/مل) — الأرقام بالملّي من النشرة، والمجم محسوب.</div>'+
+    '<div style="margin-top:8px;font-size:12.5px;font-weight:800;color:#555;">ملخص عربي:</div>'+
+    '<ul style="margin:6px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    '<li style="margin-bottom:4px;">٢–٣ شهور: ٢.٥ مل (٦٠ مجم محسوب) — وبعد ٤–٦ ساعات جرعة تانية ٢.٥ مل بحد أقصى جرعتين (لو الوزن فوق ٤ كجم والطفل مولود بعد ٣٧ أسبوع).</li>'+
+    '<li style="margin-bottom:4px;">٣–٦ شهور: ٢.٥ مل ٤ مرات في اليوم.</li>'+
+    '<li style="margin-bottom:4px;">٦–٢٤ شهر: ٥ مل ٤ مرات في اليوم.</li>'+
+    '<li style="margin-bottom:4px;">٢–٤ سنين: ٧.٥ مل ٤ مرات في اليوم.</li>'+
+    '<li style="margin-bottom:4px;">٤–٨ سنين: ١٠ مل ٤ مرات · ٨–١٠ سنين: ١٥ مل ٤ مرات · ١٠–١٢ سنة: ٢٠ مل ٤ مرات.</li>'+
+    '<li style="margin-bottom:4px;">ممنوع أقل من شهرين. فاصل ٤ ساعات على الأقل بين الجرعات، وأقصى ٤ جرعات في ٢٤ ساعة.</li>'+
+    '<li style="margin-bottom:4px;">ممنوع تكمل أكتر من ٣ أيام من غير ما تراجع الطبيب.</li>'+
+    '</ul>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc('For the relief of fever after vaccinations at 2, 3 and 4 months: One 2.5 mL spoonful (small end). This dose may be given up to 4 times a day starting at the time of vaccination. Do not give more than 4 doses in any 24 hour period. Leave at least 4 hours between doses. Age 2 - 3 months: Pain and other causes of fever - if your baby weighs over 4 kg and was born after 37 weeks: One 2.5 mL spoonful (small end). If necessary, after 4-6 hours, give a second 2.5 mL dose. Do not give to babies less than 2 months of age. Do not give more than 2 doses. Child\'s Age: 3 - 6 months: One 2.5 mL spoonful (small end) 4 times; 6 - 24 months: One 5 mL spoonful (large end) 4 times; 2 - 4 years: One 5.0 mL spoonful (large end) and one 2.5 mL spoonful (small end) 4 times; 4 - 8 years: Two 5 mL spoonfuls (large end) 4 times; 8 - 10 years: Three 5 mL spoonfuls (large end) 4 times; 10 - 12 years: Four 5 mL spoonfuls (large end) 4 times. Do not give this medicine to your child for more than 3 days without speaking to your doctor or pharmacist.')+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  return '<div class="ds-rule" data-dev="parasusp-ad"></div>'+
+   '<div class="ds-dose-big" style="font-size:17px;">مفيش جرعة كبار مسجلة للشراب ده</div>'+
+   '<div class="empty-state" style="margin-top:6px;">نشرة الشراب ١٢٠ مجم/٥ مل مكتوبة للأطفال بس. الكبار بياخدوا أقراص أو كبسولات أو أكياس باراسيتامول بالجرعة المكتوبة على الشكل بتاعهم.</div>'+
+   '<div class="ds-src" style="margin-top:8px;">من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsParacetamolIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7411,6 +7455,7 @@ function dsResultHtml(row, who){
   try{ const _ti=dsTramadolInjCard(row); if(_ti) return _ti; }catch(e){}
   try{ const _ts=dsTramadolSuppCard(row); if(_ts) return _ts; }catch(e){}
   try{ const _cz=dsCarbamazepineCRCard(row); if(_cz) return _cz; }catch(e){}
+  try{ const _psp=dsParacetamolSusp120Card(row); if(_psp) return _psp; }catch(e){}
   try{ const _pi=dsParacetamolIVCard(row); if(_pi) return _pi; }catch(e){}
   try{ const _ac=dsAcetylcysteineSachet600Card(row); if(_ac) return _ac; }catch(e){}
   try{ const _qx=dsQuetiapineXRCard(row); if(_qx) return _qx; }catch(e){}
@@ -10890,6 +10935,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _ti2=dsTramadolInjCard(r||row); if(_ti2) return _ti2; }catch(e){}
   try{ const _ts2=dsTramadolSuppCard(r||row); if(_ts2) return _ts2; }catch(e){}
   try{ const _cz2=dsCarbamazepineCRCard(r||row); if(_cz2) return _cz2; }catch(e){}
+  try{ const _psp2=dsParacetamolSusp120Card(r||row); if(_psp2) return _psp2; }catch(e){}
   try{ const _pi2=dsParacetamolIVCard(r||row); if(_pi2) return _pi2; }catch(e){}
   try{ const _ac2=dsAcetylcysteineSachet600Card(r||row); if(_ac2) return _ac2; }catch(e){}
   try{ const _qx2=dsQuetiapineXRCard(r||row); if(_qx2) return _qx2; }catch(e){}
