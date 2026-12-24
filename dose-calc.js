@@ -7393,6 +7393,47 @@ function dsParacetamolSusp120Card(row){
 }
 
 
+function dsProgesteronePessaryCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('progesterone')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  if(/hydroxyprogesterone|medroxyprogesterone|dydrogesterone/.test(a)) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(!/لبوس|pessar|suppos|تحاميل/.test(t)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/); if(!m) return null;
+  var mg=Math.round(parseFloat(m[1].replace(',','.')));
+  var urlMap={200:'https://www.medicines.org.uk/emc/product/5568/smpc',400:'https://www.medicines.org.uk/emc/product/5569/smpc'};
+  var url=urlMap[mg]; if(!url) return null;
+  var src='Cyclogest '+mg+'mg pessaries — SmPC 4.2 (emc، UK)';
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('بروجستيرون '+mg+' مجم لبوس', src, url, 'النشرة بتقول مفيش استخدام معتبر في الأطفال.');
+  var quote=(mg===200)
+   ? 'For the treatment of premenstrual syndrome and puerperal depression: 200mg daily to 400mg twice a day, by vaginal or rectal insertion. For premenstrual syndrome commence treatment on day 14 of menstrual cycle and continue treatment until onset of menstruation. If symptoms are present at ovulation commence treatment on day 12. For the prevention of preterm birth in high-risk pregnant women with a singleton pregnancy: 200mg administered vaginally once a day at bedtime, starting between 16 and 24 weeks and continued until at least 34 weeks of pregnancy. Paediatric population: There is no relevant use of Cyclogest in the paediatric population.'
+   : 'For the treatment of premenstrual syndrome and puerperal depression: 200mg daily to 400mg twice a day, by vaginal or rectal insertion. For premenstrual syndrome commence treatment on day 14 of menstrual cycle and continue treatment until onset of menstruation. If symptoms are present at ovulation commence treatment on day 12. For luteal phase support as part of an ART treatment: 400 mg administered vaginally twice a day starting at oocyte retrieval. The administration of Cyclogest should be continued for 38 days, if pregnancy has been confirmed. Paediatric population: There is no relevant use of Cyclogest in the paediatric population.';
+  var lines;
+  if(mg===200){
+   lines=['متلازمة ما قبل الدورة والاكتئاب بعد الولادة: من ٢٠٠ مجم يوميًا لحد ٤٠٠ مجم مرتين في اليوم — إدخال مهبلي أو شرجي.',
+    'لما قبل الدورة: ابدأ يوم ١٤ من الدورة وكمّل لحد بداية الدورة — ولو الأعراض بتبدأ عند التبويض ابدأ يوم ١٢.',
+    'منع الولادة المبكرة (حمل فردي وعوامل خطورة): ٢٠٠ مجم مهبليًا مرة يوميًا وقت النوم، من الأسبوع ١٦–٢٤ لحد ٣٤ أسبوع على الأقل.',
+    'مفيش خبرة في القصور الكبدي أو الكلوي، ومفيش استخدام معتبر في الأطفال.'];
+  } else {
+   lines=['متلازمة ما قبل الدورة والاكتئاب بعد الولادة: من ٢٠٠ مجم يوميًا لحد ٤٠٠ مجم مرتين في اليوم — إدخال مهبلي أو شرجي.',
+    'لما قبل الدورة: ابدأ يوم ١٤ من الدورة (أو يوم ١٢ لو الأعراض عند التبويض) وكمّل لحد بداية الدورة.',
+    'دعم طور الجسم الأصفر في التلقيح الصناعي/أطفال الأنابيب: ٤٠٠ مجم مهبليًا مرتين في اليوم من يوم سحب البويضات، ويتكمل ٣٨ يوم لو الحمل اتأكد.',
+    'مفيش خبرة في القصور الكبدي أو الكلوي، ومفيش استخدام معتبر في الأطفال.'];
+  }
+  return '<div class="ds-rule" data-dev="progpess"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">لبوس '+mg+' مجم — الجرعة حسب الاستطباب</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+lines.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsParacetamolIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7456,6 +7497,7 @@ function dsResultHtml(row, who){
   try{ const _ts=dsTramadolSuppCard(row); if(_ts) return _ts; }catch(e){}
   try{ const _cz=dsCarbamazepineCRCard(row); if(_cz) return _cz; }catch(e){}
   try{ const _psp=dsParacetamolSusp120Card(row); if(_psp) return _psp; }catch(e){}
+  try{ const _pp=dsProgesteronePessaryCard(row); if(_pp) return _pp; }catch(e){}
   try{ const _pi=dsParacetamolIVCard(row); if(_pi) return _pi; }catch(e){}
   try{ const _ac=dsAcetylcysteineSachet600Card(row); if(_ac) return _ac; }catch(e){}
   try{ const _qx=dsQuetiapineXRCard(row); if(_qx) return _qx; }catch(e){}
@@ -10936,6 +10978,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _ts2=dsTramadolSuppCard(r||row); if(_ts2) return _ts2; }catch(e){}
   try{ const _cz2=dsCarbamazepineCRCard(r||row); if(_cz2) return _cz2; }catch(e){}
   try{ const _psp2=dsParacetamolSusp120Card(r||row); if(_psp2) return _psp2; }catch(e){}
+  try{ const _pp2=dsProgesteronePessaryCard(r||row); if(_pp2) return _pp2; }catch(e){}
   try{ const _pi2=dsParacetamolIVCard(r||row); if(_pi2) return _pi2; }catch(e){}
   try{ const _ac2=dsAcetylcysteineSachet600Card(r||row); if(_ac2) return _ac2; }catch(e){}
   try{ const _qx2=dsQuetiapineXRCard(r||row); if(_qx2) return _qx2; }catch(e){}
