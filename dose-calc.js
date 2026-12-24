@@ -9226,8 +9226,10 @@ function dsVitDDropCard(row){try{
   if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
   const f=String(row&&row.form||'')+' '+String(row&&row.en||'').toLowerCase()+' '+String(row&&row.ar||'');
   if(!/drops|نقط|قطرة/.test(f)) return '';
-  const t=(String(row&&row.en||'')+' '+String(row&&row.st||'')).toLowerCase().replace(/\s+/g,'');
-  if(!/400(i\.?u\.?|iu)\/ml/.test(t)) return '';
+  const t=(String(row&&row.en||'')+' '+String(row&&row.st||'')).toLowerCase();
+  var _re=/(\d+(?:[.,]\d+)?)\s*(?:i\.?u\.?|iu)\s*\/\s*ml/g, _m, _ok=false, _bad=false;
+  while((_m=_re.exec(t))){ var _v=parseFloat(_m[1].replace(',','.')); if(Math.abs(_v-400)<1e-9) _ok=true; else _bad=true; }
+  if(!_ok || _bad) return '';
   const url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f823cb3a-607c-4272-a0c1-da823dabd8e9';
   const head='<div class="ds-dose-big" style="font-size:17px;">400 وحدة/مل — فيتامين D3 نقط فموية</div>';
   const src=`<div class="ds-src">منقولة حرفيًا من ملصق D-VITE Pediatric Oral Liquid (DailyMed) · <a href="${url}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
@@ -11500,8 +11502,9 @@ function dsVitD400DropCard(row){
   var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+String(row&&row.form||'');
   var nml=nm.toLowerCase();
   if(/liposomal|ليبوزوم/.test(nml)) return null;
-  if(/400\s*i\.?u\.?\s*\/\s*ml/.test(nml)) return null;
-  if(!/400\s*i\.?u\.?[^0-9a-z]{0,4}(\/|per)\s*drop|400\s*i\.?u\.?\s*per\s*drop/.test(nml)) return null;
+  var _dre=/(\d+(?:[.,]\d+)?)\s*(?:i\.?u\.?|iu)\s*(?:\/|per)\s*drop/g, _dm, _dok=false, _dbad=false;
+  while((_dm=_dre.exec(nml))){ var _dv=parseFloat(_dm[1].replace(',','.')); if(Math.abs(_dv-400)<1e-9) _dok=true; else _dbad=true; }
+  if(!_dok || _dbad) return null;
   var url='https://assets.hpra.ie/products/Human/21374/Licence_PA0773-006-001_23072021145809.pdf';
   var src='SmPC — Sapvit-D3 400 IU/drop oral drops, solution (HPRA، أيرلندا)';
   var warn='<div style="background:#FBEAE8;color:#8A2E24;font-size:12.5px;font-weight:800;border-radius:8px;padding:6px 10px;margin-bottom:6px;">⚠ فيتامين د٣ — الجرعة بتحددها الطبيب · فوق الحد الأقصى الأعلى (UL) خطر آثار جانبية — ممنوع تزيد من غير إشراف طبي · النقطة ٤٠٠ وحدة بالظبط</div>';
