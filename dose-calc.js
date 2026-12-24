@@ -11416,8 +11416,10 @@ function dsAlfacalcidolInjCard(row){
     '<div class="ds-dose-sub">حديثي الولادة والمبتسرين: ٠.٠٥–٠.١ ميكروجرام/كجم/يوم (٠.٠٢٥–٠.٠٥ مل/كجم/يوم)</div>';
    if(w>0){
     var mcg=0.05*w, ml=Math.round((mcg/2)*1000)/1000;
-    perKg='<div class="ds-dose-big">'+ml+' مل ('+ (Math.round(mcg*1000)/1000) +' ميكروجرام) يوميًا كبداية</div>'+
-     '<div class="ds-dose-sub">محسوبة على ٠.٠٥ ميكروجرام/كجم/يوم والوزن '+w+' كجم — النقط/الأمبول ٢ ميكروجرام/مل (محسوب)</div>';
+    var AR='٠١٢٣٤٥٦٧٨٩';
+    var n2a=function(x){return String(x).replace(/[0-9]/g,function(d){return AR[+d];});};
+    perKg='<div class="ds-dose-big">'+n2a(ml)+' مل ('+n2a(Math.round(mcg*1000)/1000)+' ميكروجرام) يوميًا كبداية</div>'+
+     '<div class="ds-dose-sub">محسوبة على ٠.٠٥ ميكروجرام/كجم/يوم والوزن '+n2a(w)+' كجم — الأمبول ٢ ميكروجرام/مل (محسوب)</div>';
    }
    return head+perKg+
     '<div class="empty-state">الأطفال أقل من ٢٠ كجم: ٠.٠٥ ميكروجرام/كجم/يوم · وفوق ٢٠ كجم زي الكبار ١ ميكروجرام/يوم. الجرعة بتتظبط على كالسيوم الدم.</div>'+
