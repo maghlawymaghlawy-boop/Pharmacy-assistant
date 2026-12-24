@@ -7550,6 +7550,40 @@ function dsRifampicinCapCard(row){
 }
 
 
+function dsFentanylPatchCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('fentanyl')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(!/لاصق|patch|transdermal/.test(t)) return null;
+  if(/أمبول|ampoul|فيال|vial|inject|حقن|أقراص|tab|بخاخ|spray|نقط|drop/.test(t)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mcg|µg|microgram|ميكروجرام)/) || nm.toLowerCase().match(/(\d+)\s*(?:mcg|µg|microgram|ميكروجرام)/);
+  if(!m) return null;
+  var mcg=Math.round(parseFloat(m[1].replace(',','.')));
+  var urlMap={12:'https://www.medicines.org.uk/emc/product/157/smpc',25:'https://www.medicines.org.uk/emc/product/6942/smpc',50:'https://www.medicines.org.uk/emc/product/6941/smpc',75:'https://www.medicines.org.uk/emc/product/6940/smpc',100:'https://www.medicines.org.uk/emc/product/6939/smpc'};
+  var url=urlMap[mcg]; if(!url) return null;
+  var src='Durogesic DTrans '+mcg+' mcg/hr Transdermal Patch — SmPC 4.2 (emc، UK)';
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('فينتانيل '+mcg+' ميكروجرام/ساعة لاصق', src, url, 'اللاصق ده للكبار — الاستخدام في الأطفال تحت إشراف متخصص بس، ومفيش جرعة أطفال مسجلة هنا.');
+  return '<div class="ds-rule" data-dev="fenpatch"></div>'+
+   '<div style="background:#FBEAE8;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;color:#B8443A;margin-bottom:8px;">⚠ أفيون قوي: ممنوع في المريض اللي مش متعود على الأفيون (opioid-naïve) إلا في أضيق الحدود وبمراقبة لصيقة. استطباب متخصص — آلام مزمنة شديدة.</div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">لاصق واحد كل ٧٢ ساعة — والجرعة بتتحدد من جدول التحويل حسب الأفيون السابق</div>'+
+   '<div class="ds-hint" style="margin-top:6px;">اللاصق ده بيوصّل حوالي '+mcg+' ميكروجرام/ساعة (≈ '+((mcg*0.024).toFixed(1))+' مجم في اليوم — محسوب).</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">ابدأ بالجرعة المحسوبة من الجرعة اليومية للأفيون اللي المريض عليه (جدول التحويل في النشرة) — مش رقم ثابت لكل مريض.</li>'+
+   '<li style="margin-bottom:4px;">الزيادة أو التقليل بخطوات ١٢ أو ٢٥ ميكروجرام/ساعة، والهدف أقل جرعة فعّالة.</li>'+
+   '<li style="margin-bottom:4px;">ممنوع في المريض غير المتعود على الأفيون؛ ولو مفيش بديل، أقل جرعة (١٢ ميكروجرام/ساعة) بس مع مراقبة لصيقة — احتمال هبوط تنفسي حاد وارد.</li>'+
+   '<li style="margin-bottom:4px;">اللاصق بيتغير كل ٧٢ ساعة على جلد سليم غير متهيج.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Durogesic DTrans doses should be individualised based upon the status of the patient and should be assessed at regular intervals after application. The lowest effective dose should be used. The patches are designed to deliver approximately 12, 25, 50, 75, and 100 mcg/h fentanyl to the systemic circulation, which represent about 0.3, 0.6, 1.2, 1.8, and 2.4 mg per day respectively. Initial dosage selection: The appropriate initiating dose of Durogesic DTrans should be based on the patient\'s current opioid use. It is recommended that Durogesic DTrans be used in patients who have demonstrated opioid tolerance. Opioid-tolerant patients: The dosage may subsequently be titrated upwards or downwards, if required, in increments of either 12 or 25 mcg/h to achieve the lowest appropriate dosage of Durogesic DTrans depending on response and supplementary analgesic requirements. Opioid-naïve patients: Generally, the transdermal route is not recommended in opioid-naïve patients. In the circumstance in which commencing with oral opioids is not considered possible and Durogesic DTrans is considered to be the only appropriate treatment option for opioid-naïve patients, only the lowest starting dose (i.e. 12 mcg/h) should be considered. In such circumstances, the patient must be closely monitored. The potential for serious or life-threatening hypoventilation exists even if the lowest dose of Durogesic DTrans is used in initiating therapy in opioid-naïve patients.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsParacetamolIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7617,6 +7651,7 @@ function dsResultHtml(row, who){
   try{ const _pc=dsProgesteroneCap200Card(row); if(_pc) return _pc; }catch(e){}
   try{ const _pt=dsPentoxifyllineSR400Card(row); if(_pt) return _pt; }catch(e){}
   try{ const _rf=dsRifampicinCapCard(row); if(_rf) return _rf; }catch(e){}
+  try{ const _fp=dsFentanylPatchCard(row); if(_fp) return _fp; }catch(e){}
   try{ const _pi=dsParacetamolIVCard(row); if(_pi) return _pi; }catch(e){}
   try{ const _ac=dsAcetylcysteineSachet600Card(row); if(_ac) return _ac; }catch(e){}
   try{ const _qx=dsQuetiapineXRCard(row); if(_qx) return _qx; }catch(e){}
@@ -11101,6 +11136,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _pc2=dsProgesteroneCap200Card(r||row); if(_pc2) return _pc2; }catch(e){}
   try{ const _pt2=dsPentoxifyllineSR400Card(r||row); if(_pt2) return _pt2; }catch(e){}
   try{ const _rf2=dsRifampicinCapCard(r||row); if(_rf2) return _rf2; }catch(e){}
+  try{ const _fp2=dsFentanylPatchCard(r||row); if(_fp2) return _fp2; }catch(e){}
   try{ const _pi2=dsParacetamolIVCard(r||row); if(_pi2) return _pi2; }catch(e){}
   try{ const _ac2=dsAcetylcysteineSachet600Card(r||row); if(_ac2) return _ac2; }catch(e){}
   try{ const _qx2=dsQuetiapineXRCard(r||row); if(_qx2) return _qx2; }catch(e){}
