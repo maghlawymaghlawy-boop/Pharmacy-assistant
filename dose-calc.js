@@ -11306,20 +11306,126 @@ window.DS_SALB={
   hint:'الأطفال 2–6 سنين: 2.5 مل 3 مرات يوميًا كبداية؛ 6–12 سنة: 5 مل 3 مرات يوميًا.',
   src:'SmPC — Ventolin Syrup 2 mg/5 ml (salbutamol) — emc, UK',url:'https://www.medicines.org.uk/emc/product/854/smpc'}
 };
+// ===== سالبوتامول — كروت التركيز (نيبولات 1 و2 مجم/مل · محلول 5 مجم/مل · أمبولات حقن) =====
+function dsSalbNebuleCard(row,mgPer2_5){
+ try{
+  var adult=(String(DS.mode)==='adult');
+  var srcTxt=(mgPer2_5===2.5)
+   ?'SmPC — Ventolin Nebules 2.5 mg/2.5 ml (salbutamol) (HPRA، هيئة تنظيم الأدوية الأيرلندية)'
+   :'SmPC — Salbutamol 2 mg/ml nebuliser solution (5 mg/2.5 ml) (emc، UK)';
+  var url=(mgPer2_5===2.5)?'https://assets.hpra.ie/products/Human/24540/Licence_PA1077-049-005_08102019120432.pdf':'https://www.medicines.org.uk/emc/product/10257/smpc';
+  var quote=(mgPer2_5===2.5)
+   ? 'Adults and adolescents aged 12 years and over: A suitable starting dose of salbutamol by wet inhalation is 2.5 milligrams. This may be increased to 5 milligrams. Treatment may be repeated up to four times daily. In adult dosing, up to 40 milligrams per day, can be given under strict medical supervision in hospital for the treatment of severe airways obstruction. Paediatric population: For children aged 4 to 11 years: A suitable starting dose of salbutamol by wet inhalation is 2.5 milligrams. This may be increased to 5 milligrams. Treatment may be repeated up to four times daily. Other pharmaceutical forms may be more appropriate for administration in children under 4 years old. Clinical efficacy of nebulised salbutamol in infants under 18 months is uncertain. As transient hypoxaemia may occur, supplemental oxygen therapy should be considered. Salbutamol inhaled formulations are administered by the inhaled route only, to be breathed in through the mouth. Ventolin Nebules are intended to be used undiluted. However, if prolonged delivery time is desirable (more than 10 minutes) dilution using sterile normal saline as a diluent may be required. Ventolin Nebules are to be used with a nebuliser, under the direction of a physician. The solution must not be injected, or swallowed.'
+   : 'Adults (including the elderly): 2.5 mg to 5 mg salbutamol up to four times a day. Up to 40 mg per day can be given under strict medical supervision in hospital. Paediatric Population: Children aged 12 years and over: Dose as per adult population. Children aged 4-11 years: 2.5 mg to 5 mg up to four times a day. Other pharmaceutical forms may be more appropriate for administration in children under 4 years old. Private purchase of nebuliser devices for use at home to deliver rescue therapy for the acute treatment of asthma in children and adolescents is not recommended. Only specialists in respiratory medicine should initiate and clinically manage use of nebulisers and associated nebulised medicines at home for acute treatment of asthma in children and adolescents. Children should be trained in the correct use of their device to deliver rescue therapy and use should be supervised by a responsible adult. Urgent medical assistance should be sought if worsening asthma symptoms are not relieved by rescue medicines, even if there is short-term recovery following use of prescribed nebulised medication. Infants under 18 months old: Clinical efficacy of nebulised salbutamol in infants under 18 months is uncertain. As transient hypoxia may occur supplemental oxygen therapy should be considered. Salbutamol nebulisers solutions are intended to be used undiluted. However, if prolonged delivery time (more than 10 minutes) is required, the solution may be diluted with sterile normal saline. Salbutamol nebuliser solutions are for inhalation use only, to be breathed in through the mouth, under the direction of a physician, using a suitable nebuliser.';
+  var sub=(mgPer2_5===2.5)
+   ? 'النبولة ٢.٥ مجم/٢.٥ مل — نبولة واحدة = جرعة البداية ٢.٥ مجم'
+   : 'النبولة ٥ مجم/٢.٥ مل — محسوب: نص النبولة (١.٢٥ مل) = ٢.٥ مجم';
+  var big=adult
+   ? '٢.٥ مجم بالنيبولايزر — تزيد لـ٥ مجم · حتى ٤ مرات يوميًا'
+   : 'أطفال ٤–١١ سنة: ٢.٥ مجم تبدأ بيها — وتزيد لـ٥ مجم · حتى ٤ مرات يوميًا';
+  var items=adult
+   ? ['الطريق: استنشاق بالفم بالنيبولايزر بس — ممنوع يُحقن أو يُبلع.',
+      'كبار وأطفال ٤–١١ سنة: نفس البداية ٢.٥ مجم، وتزيد لـ٥ مجم، وتتكرر حتى ٤ مرات يوميًا.',
+      'أقل من ٤ سنين: أشكال تانية أنسب. وأقل من ١٨ شهر الفعالية مش مؤكدة وممكن يحصل نقص أكسجين مؤقت — يُفضل أكسجين تكميلي.',
+      'في البالغين: لحد ٤٠ مجم في اليوم ممكن تحت إشراف طبي صارم في المستشفى.',
+      'النبولة تُستخدم من غير تخفيف؛ لو الجلسة أطول من ١٠ دقايق ممكن تتخفف بمحلول ملح معقم.',
+      'زيادة الاستخدام علامة على تدهور الربو — لازم إعادة تقييم الخطة العلاجية.']
+   : ['الطريق: استنشاق بالفم بالنيبولايزر بس — ممنوع يُحقن أو يُبلع.',
+      'الجرعة دي من نص الأطفال في النشرة (٤–١١ سنة). أقل من ٤ سنين: أشكال تانية أنسب.',
+      'أقل من ١٨ شهر: الفعالية مش مؤكدة وممكن يحصل نقص أكسجين مؤقت — يُفضل أكسجين تكميلي.',
+      'جلسات البخار المنزلية في نوبات الربو الحادة عند الأطفال لازم يبدأها ويتابعها أخصائي صدر.',
+      'لو الأعراض مارادتش على البخار: اطلب مساعدة طبية فورية.'];
+  return '<div class="ds-rule" data-dev="salbneb'+(mgPer2_5===2.5?'25':'5')+'"></div>'+
+   '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
+   '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcTxt)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+function dsSalbRespirCard(row){
+ try{
+  var adult=(String(DS.mode)==='adult');
+  var big=adult
+   ? '٢.٥ مجم = ٠.٥ مل من المحلول، تتخفف لـ٢ مل بمحلول ملح — وتزيد لـ٥ مجم (١ مل) · حتى ٤ مرات يوميًا'
+   : 'أقل من ١٢ سنة: ٢.٥ مجم (٠.٥ مل) تتخفف لـ٢–٢.٥ مل — وفوق ١٨ شهر ممكن لـ٥ مجم · حتى ٤ مرات يوميًا';
+  var items=adult
+   ? ['الطريق: استنشاق بالفم بالنيبولايزر بس — ممنوع يُحقن أو يُبلع.',
+      'كبار: ٢.٥ مجم (٠.٥ مل) تتخفف لـ٢ مل، وتزيد لـ٥ مجم (١ مل) في ٢.٥ مل — وتتكرر حتى ٤ مرات يوميًا.',
+      'بعض البالغين ممكن يحتاجوا لحد ١٠ مجم — تحت إشراف طبي.']
+   : ['الطريق: استنشاق بالفم بالنيبولايزر بس — ممنوع يُحقن أو يُبلع.',
+      'أقل من ١٢ سنة: البداية ٠.٥ مل (٢.٥ مجم) تتخفف لـ٢–٢.٥ مل بمحلول ملح.',
+      'فوق ١٨ شهر: بعض الأطفال ممكن يحتاجوا لحد ٥ مجم.',
+      'أقل من ١٨ شهر: الفعالية مش مؤكدة وممكن يحصل نقص أكسجين مؤقت — يُفضل أكسجين تكميلي. وأقل من ٤ سنين فيه أشكال أنسب.',
+      'من ١٢ سنة: جرعة الكبار تنطبق — راجع تبويب الكبار.'];
+  var quote=adult
+   ? 'Adults: Ventolin Respirator solution 0.5 ml (2.5 mg of salbutamol) should be diluted to a final volume of 2 ml with sterile normal saline. This may be increased to 1 ml (5 mg of salbutamol) diluted to a final volume of 2.5 ml. … Some adult patients may require higher doses of salbutamol up to 10 mg … Intermittent treatment may be repeated up to four times daily.'
+   : 'Paediatric Population: The same mode of administration for intermittent administration is also applicable to children. The minimum starting dosage for children under the age of 12 years is 0.5 ml (2.5 mg of salbutamol) diluted to 2 to 2.5 ml with sterile normal saline. Some children (over the age of 18 months) may, however, require higher doses of salbutamol up to 5 mg. Intermittent treatment may be repeated up to four times daily. Children aged 12 years and over: Dose as per adult population. In infants under 18 months the clinical efficacy of nebulised salbutamol is uncertain. As transient hypoxaemia may occur supplemental oxygen therapy should be considered. Other pharmaceutical forms may be more appropriate for administration in children under 4 years old.';
+  return '<div class="ds-rule" data-dev="salbresp"></div>'+
+   '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
+   '<div class="ds-hint" style="margin-top:6px;">التحويل بالمل ده لمحلول ٥ مجم/مل (٠.٥٪) بس — لو العلبة بتركيز تاني استخدم النشرة بتاعتها.</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من SmPC — Ventolin Respirator Solution 5 mg/ml (0.5%) (salbutamol) (emc، UK) · <a href="https://www.medicines.org.uk/emc/product/852/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+function dsSalbInjCard(row){
+ try{
+  var adult=(String(DS.mode)==='adult');
+  if(!adult){
+   return '<div class="ds-rule" data-dev="salbinj-child"></div>'+
+    '<div class="ds-dose-big" style="font-size:16px;">أقل من ١٢ سنة: مفيش جرعة معتمدة لحقن السالبوتامول</div>'+
+    '<div class="empty-state">النشرة بتقول أمان وفعالية حقن السالبوتامول في الأطفال أقل من ١٢ سنة ما اتثبتوش، ومفيش توصية بجرعة.</div>'+
+    '<div class="ds-hint">من ١٢ سنة وأكثر: جرعة الكبار تنطبق — راجع تبويب الكبار. الحقن للاستخدام الطبي في المستشفى تحت إشراف طبيب.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من SmPC — Ventolin Injection 0.5 mg/ml (0.05% · 500 micrograms/ml) (emc، UK) · <a href="https://www.medicines.org.uk/emc/product/2192/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc('Paediatric Population: The safety and efficacy of Ventolin Injection in children under the age of 12 has not been established. From the available data no recommendation on posology can be made. Children aged 12 years and over: Dose as per adult population.')+'</div>';
+  }
+  return '<div class="ds-rule" data-dev="salbinj"></div>'+
+   '<div class="ds-hint" style="margin-bottom:6px;">للتشنج الشعبي الشديد (حالة ربو حادة) — دواء يُصرف بروشتة، والاستخدام والإشراف طبي في المستشفى.</div>'+
+   '<div class="ds-dose-big" style="font-size:17px;">عضلي/تحت الجلد: ٥٠٠ ميكروجرام (٨ ميكروجرام/كجم) كل ٤ ساعات · وريدي ببطء: ٢٥٠ ميكروجرام (٤ ميكروجرام/كجم)</div>'+
+   '<div class="ds-dose-sub">الأمبولة ٠.٥ مجم في ١ مل (٥٠٠ ميكروجرام/مل) — الجرعة الوريدية نص أمبولة</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">تحت الجلد: ٥٠٠ ميكروجرام (٨ ميكروجرام/كجم) وتتكرر كل ٤ ساعات حسب الحاجة.</li>'+
+   '<li style="margin-bottom:4px;">عضلي: ٥٠٠ ميكروجرام (٨ ميكروجرام/كجم) وتتكرر كل ٤ ساعات حسب الحاجة.</li>'+
+   '<li style="margin-bottom:4px;">وريدي ببطء: ٢٥٠ ميكروجرام (٤ ميكروجرام/كجم). وممكن تُخفف لـ١٠ مل بماء للحقن (تركيز ٥٠ ميكروجرام/مل) ويُعطى ٥ مل من المخفف (٢٥٠ ميكروجرام/٥ مل) ببطء في الوريد.</li>'+
+   '<li style="margin-bottom:4px;">أقل من ١٢ سنة: أمان وفعالية الحقن ما اتثبتوش، ومفيش توصية بجرعة.</li>'+
+   '<li style="margin-bottom:4px;">١٢ سنة وأكثر: نفس جرعة الكبار.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من SmPC — Ventolin Injection 0.5 mg/ml (0.05% · 500 micrograms/ml) (emc، UK) · <a href="https://www.medicines.org.uk/emc/product/2192/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Ventolin Injection may be administered by the subcutaneous, intramuscular or intravenous route, under the direction of a physician. Adults: Subcutaneous route: 500 micrograms (8 micrograms/kg body weight) and repeated every four hours as required. Intramuscular route: 500 micrograms (8 micrograms/kg body weight) and repeated every four hours as required. Slow intravenous injection: 250 micrograms (4 micrograms/kg bodyweight) injected slowly. If necessary the dose may be repeated. The use of Ventolin Injection 500 micrograms in 1ml (500 micrograms/ml, for intravenenous administration may be facilitated by dilution to 10ml with Water for Injection BP (final concentration of 50 micrograms/ml) and 5mls of the diluted preparation (250 micrograms/5ml) administered by slow intravenous injection. Paediatric Population: The safety and efficacy of Ventolin Injection in children under the age of 12 has not been established. From the available data no recommendation on posology can be made. Children aged 12 years and over: Dose as per adult population.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsSalbutamolHtml(row){try{
  const a=String(row&&row.active||'').toLowerCase();
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])salbutamol([^a-z]|$)/.test(a)) return '';
  if(a.length>30) return '';
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
+ const _st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,'');
+ const _isInjName=/inj|ampoul|أمبول|امبول|حقن|s\.c|i\.m|\bamp\b/i.test(nm);
+ if(_isInjName && /0\.5\s*mg\s*\/\s*ml|500\s*(mcg|microgram|ميكروجرام)|0\.05\s*%/.test(nm)) return dsSalbInjCard(row);
+ const _isNebule=/nebuli|nebule|نيبول|unit dose/i.test(nm) && /2\.5\s*ml|2\.5ml/.test(nm);
+ const _isRespir=/respirator|0\.5\s*%|5\s*mg\s*\/\s*ml/i.test(nm);
+ if(_isNebule && /^2\.5\s*(mg|مجم)/.test(_st)) return dsSalbNebuleCard(row,2.5);
+ if(_isNebule && /^5\s*(mg|مجم)/.test(_st)) return dsSalbNebuleCard(row,5);
+ if(_isRespir && !_isNebule) return dsSalbRespirCard(row);
  if(/nebuli|respirator|inh\.? soln|inhalation solution|محلول استنشاق/i.test(nm) || (/أمبولات/.test(String(row&&row.form||''))&&/2\.5\s*ml/i.test(nm)))
    return dsSalbRow(window.DS_SALB.neb,'سالبوتامول بالنيبوليزر');
  if(/inhaler|inhal\.|actuation|diskus|accuhaler|rotacaps|aerosol|بخاخ|spray/i.test(nm))
    return dsSalbRow(window.DS_SALB.inh,'سالبوتامول بالاستنشاق');
  if(/\bs\.?r\.?\b|\bc\.?r\.?\b|sustained|controlled|كبسول/i.test(nm))
    return dsUnderReviewCard(row,'الكبسولات ممتدة المفعول محتاجة مصدر بالتركيز والعدد الصح — مش هينفع كارت الأقراص العادية.','');
- if(/inj|ampoul|أمبول|حقن|s\.c|i\.m/i.test(nm))
+ if(/inj|ampoul|أمبول|حقن|s\.c|i\.m/i.test(nm)){
+   if(/0\.5\s*mg\s*\/\s*ml|500\s*(mcg|microgram|ميكروجرام)|0\.05\s*%/.test(nm)) return dsSalbInjCard(row);
    return dsUnderReviewCard(row,'جرعة الحقن بتتحدد في المستشفى — محتاجة مصدر مخصوص.','');
+ }
  if(/syrup|شراب|oral solution/i.test(nm)) return dsSalbRow(window.DS_SALB.syr,'سالبوتامول شراب');
  if(/tab|أقراص|tabl/i.test(nm)) return dsSalbRow(window.DS_SALB.tab,'سالبوتامول أقراص');
  return '';
