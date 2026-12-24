@@ -10128,10 +10128,10 @@ function dsGlucose2540Card(row){
   if(Math.abs(pct-40)<1e-9){
    var u40='https://www.medicines.org.uk/emc/product/15298/smpc';
    var s40='SmPC — 40% w/v Glucose Intravenous Infusion BP (emc، UK)';
-   var q40='The dosage of the solution depends on the patient\'s individual glucose and fluid requirements. Fluid balance, serum glucose, and other electrolytes may need to be monitored before and during administration, especially in patients with increased non-osmotic vasopressin release (syndrome of inappropriate antidiuretic hormone secretion, SIADH) and in patients co-medicated with vasopressin agonist drugs due to the risk of hyponatraemia. Monitoring of serum sodium is particularly important for physiologically hypotonic fluids. 40% w/v Glucose Intravenous Infusion BP may become hypotonic after administration due to glucose metabolisation in the body. Therapy of hypoglycaemia: For the treatment of hypoglycaemia, the dose and the administration rate have to be adjusted according to the actual blood glucose concentration and the general condition of the patient. Glucose for caloric support / component of parenteral nutrition — Maximum infusion rate: Adults and adolescents from 15th year of life: The maximum rate of 0.25 g of glucose per kg bodyweight per hour (4 mg glucose/kg/min) should not be exceeded in order to avoid exceeding the glucose oxidation capacity of the patient.';
+   var q40='The dosage of the solution depends on the patient\'s individual glucose and fluid requirements. Fluid balance, serum glucose, and other electrolytes may need to be monitored before and during administration, especially in patients with increased non-osmotic vasopressin release (syndrome of inappropriate antidiuretic hormone secretion, SIADH) and in patients co-medicated with vasopressin agonist drugs due to the risk of hyponatraemia. Monitoring of serum sodium is particularly important for physiologically hypotonic fluids. 40% w/v Glucose Intravenous Infusion BP may become hypotonic after administration due to glucose metabolisation in the body. Therapy of hypoglycaemia: For the treatment of hypoglycaemia, the dose and the administration rate have to be adjusted according to the actual blood glucose concentration and the general condition of the patient. Glucose for caloric support / component of parenteral nutrition — Maximum infusion rate: Adults and adolescents from 15th year of life: The maximum rate of 0.25 g of glucose per kg bodyweight per hour (4 mg glucose/kg/min) should not be exceeded in order to avoid exceeding the glucose oxidation capacity of the patient. Paediatric population: For treatment of hypoglycaemia in children, use of 10% glucose solution is recommended. Newborns, especially preterm neonates with low birth weight, are especially at risk of hyperglycaemia or hypoglycaemia. Close monitoring of the blood glucose level is mandatory to avoid long term adverse events or fatal outcome. Recommended parenteral glucose supply in (pre)term newborns in mg/kg per min (g/kg per day): Preterm newborns — Day 1: 4-8 (5.8-11.5); Day 2 onwards: Target 8-10 (11.5-14.4); Min 4 (5.8); max 12 (17.3). Term newborns — Day 1: 2.5-5 (3.6-7.2); Day 2 onwards: Target 5-10 (7.2-14.4); Min 2.5 (3.6); max 12 (17.3). Recommended parenteral glucose supply in infants and children according to body weight and phase of illness (units are mg/kg/min (g/kg per day)): 28 d - 10 kg — Acute Phase: 2-4 (2.9-5.8); Stable Phase: 4-6 (5.8-8.6); Recovery phase: 6-10 (8.6-14).';
    var big=adult
     ? 'مفيش جرعة ثابتة — الجرعة على حسب سكر الدم واحتياج المريض · أقصى معدل ٠.٢٥ جم/كجم/ساعة'
-    : 'حديثي الولادة: الجرعة على حسب سكر الدم — أقصى معدل ٠.٢٥ جم/كجم/ساعة للكبار والمراهقين';
+    : 'أطفال: النشرة بتوصي بمحلول جلوكوز ١٠٪ لعلاج نقص السكر في الأطفال — مش ٤٠٪';
    var items=adult
     ? ['نقص السكر: الجرعة ومعدل الإعطاء بيتظبطوا على حسب سكر الدم الفعلي وحالة المريض — مفيش رقم ثابت في النشرة.',
        'كجرعة سعرات/جزء من التغذية الوريدية: أقصى معدل ٠.٢٥ جم جلوكوز/كجم/ساعة (٤ مجم/كجم/دقيقة) للكبار والمراهقين من ١٥ سنة.',
@@ -10139,9 +10139,12 @@ function dsGlucose2540Card(row){
        'محلول مرتفع الأسمولية — في الغالب وريد مركزي، وفي الطوارئ بس ممكن طرفي بمعدل بطيء.',
        'راقب السكر والصوديوم والأملاح وميزان السوائل قبل وأثناء الإعطاء (خطر نقص صوديوم — خصوصًا SIADH وأدوية فازوبريسين).',
        'الطريق: وريدي بالتقطير بس — مش تحت الجلد ولا عضلي.']
-    : ['النشرة بتدي جدول تزويد الجلوكوز للأطفال المبتسرين وحديثي الولادة (مجم/كجم/دقيقة — جم/كجم/يوم) يوم ١ ويوم ٢ وطالع.',
-       'محلول ٤٠٪ مرتفع الأسمولية — الإعطاء للأطفال بيتحسب ويتراقب في المستشفى، ومش بيتعطى كجرعة جاهزة من غير حساب.',
-       'أقصى معدل ٠.٢٥ جم/كجم/ساعة للكبار والمراهقين من ١٥ سنة — أقل من كده للأطفال.',
+    : ['نقص السكر في الأطفال: النشرة بتقول صراحةً إن علاج نقص السكر في الأطفال يُوصى فيه بمحلول جلوكوز ١٠٪ — يعني ٤٠٪ مش التركيز المختار للطفل.',
+       'حديثي الولادة المبتسرين (تزويد الجلوكوز بالوريد): ٤–٨ مجم/كجم/دقيقة يوم ١ (٥.٨–١١.٥ جم/كجم/يوم) · الهدف ٨–١٠ · الحد الأدنى ٤ والأقصى ١٢.',
+       'حديثي الولادة تمام الحمل: ٢.٥–٥ مجم/كجم/دقيقة يوم ١ (٣.٦–٧.٢ جم/كجم/يوم) · الهدف ٥–١٠ · الحد الأدنى ٢.٥ والأقصى ١٢.',
+       'الرضّع والأطفال (٢٨ يوم – ١٠ كجم): ٢–٤ مجم/كجم/دقيقة في الطور الحاد · ٤–٦ في الطور المستقر · ٦–١٠ في طور التعافي.',
+       'أقصى معدل ٠.٢٥ جم/كجم/ساعة ده للكبار والمراهقين من ١٥ سنة — للأطفال أقل، وبيتحسب على الوزن والحالة.',
+       'محلول ٤٠٪ مرتفع الأسمولية — الإعطاء للأطفال بيتحسب ويتراقب في المستشفى، مش جرعة جاهزة.',
        'راقب السكر والصوديوم والأملاح قبل وأثناء الإعطاء.'];
    return '<div class="ds-rule" data-dev="glu40iv"></div>'+
     '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
