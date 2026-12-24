@@ -10337,6 +10337,12 @@ function dsZincSulphOralCard(row){
     '<li style="margin-bottom:4px;">الزينك بيقلل امتصاص التتراسيكلين والكينولونات والحديد — افصل بينهم.</li>'+
     '<li style="margin-bottom:4px;">الطريق: فموي.</li>'+
     '</ul>'+
+    '<div style="margin-top:8px;padding:8px;border:1px dashed #B8443A;border-radius:8px;">'+
+    '<div style="font-weight:800;font-size:12.5px;color:#B8443A;">إرشاد WHO/UNICEF للإسهال — ده مش من نشرة الصنف اللي فوق</div>'+
+    '<div style="font-size:13px;line-height:1.8;margin-top:4px;">أقل من ٦ شهور: <b>١٠ مجم</b> مرة واحدة يوميًا · من ٦ شهور لـ٥ سنين: <b>٢٠ مجم</b> مرة واحدة يوميًا — لمدة ١٠–١٤ يوم.</div>'+
+    '<div style="font-size:12px;line-height:1.7;margin-top:4px;">على الشراب ٢٠ مجم/٥ مل: ٢٠ مجم = ٥ مل · ١٠ مجم = ٢.٥ مل (محسوب). <b>النشرة نفسها مكتوبة لحد سنتين بس</b> — الطفل بين ٦ شهور وسنتين له رقم في النشرة، وفوق سنتين الرقم من إرشاد WHO.</div>'+
+    '<div style="font-size:11.5px;margin-top:4px;">المصدر: WHO-PQ SmPC — Zinc (as sulfate monohydrate) 10 mg/5mL oral solution (WHO، يونيو ٢٠٢٥) · <a href="https://extranet.who.int/prequal/sites/default/files/whopar_files/DI010part4v2.pdf" target="_blank" rel="noopener">افتح المصدر</a></div>'+
+    '</div>'+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     '<div class="ds-quote">'+esc(quote)+'</div>'+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>'+
