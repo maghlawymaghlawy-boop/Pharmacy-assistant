@@ -15659,7 +15659,56 @@ function dsTruncBadge(h){
       try{ var alb3=dsAlbumin20Card(row); if(alb3) return alb3; }catch(e){}
       try{ var topi3=dsTopiramateTabCard(row); if(topi3) return topi3; }catch(e){}
       try{ var colc3=dsColchicineTabCard(row); if(colc3) return colc3; }catch(e){}
+function dsOlanzapineTabCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])olanzapine([^a-z]|$)/.test(act)) return null;
+  if(/[+,&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var nml=nm.toLowerCase();
+  if(/كبسول|كبسولة|caps|فيال|vial|أمبول|امبول|amp|حقن|inj|شراب|susp|syrup|فيال/.test(formS+' '+nml)) return null;
+  if(!/أقراص|اقراص|tab/.test(formS+' '+nml)) return null;
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
+  var st=null,url=null,src=null;
+  if(/(^|[^0-9.,])20mg/.test(hay)){ st='20'; url='https://www.medicines.org.uk/emc/product/3095/smpc'; src='SmPC — Olanzapine 20 mg tablets — emc، المملكة المتحدة'; }
+  else if(/(^|[^0-9.,])10mg/.test(hay)){ st='10'; url='https://www.medicines.org.uk/emc/product/14727/smpc'; src='SmPC — Olanzapine 10 mg tablets — emc، المملكة المتحدة'; }
+  else if(/(^|[^0-9.,])7\.5mg/.test(hay)){ st='7.5'; url='https://www.medicines.org.uk/emc/product/14735/smpc'; src='SmPC — Olanzapine 7.5 mg tablets — emc، المملكة المتحدة'; }
+  else if(/(^|[^0-9.,])5mg/.test(hay)){ st='5'; url='https://www.medicines.org.uk/emc/product/15469/smpc'; src='SmPC — ZYPREXA 5 mg coated tablets (olanzapine) — emc، المملكة المتحدة'; }
+  if(!st) return null;
+  var quote='4.2 Posology and method of administration — Adults — Schizophrenia: The recommended starting dose for olanzapine is 10 mg/day. Manic episode: The starting dose is 15 mg as a single daily dose in monotherapy or 10 mg daily in combination therapy (see section 5.1). Preventing recurrence in bipolar disorder: The recommended starting dose is 10 mg/day. For patients who have been receiving olanzapine for treatment of manic episode, continue therapy for preventing recurrence at the same dose. If a new manic, mixed, or depressive episode occurs, olanzapine treatment should be continued (with dose optimisation as needed), with supplementary therapy to treat mood symptoms, as clinically indicated. During treatment for schizophrenia, manic episode and recurrence prevention in bipolar disorder, daily dosage may subsequently be adjusted on the basis of individual clinical status within the range 5-20 mg/day. An increase to a dose greater than the recommended starting dose is advised only after appropriate clinical reassessment and should generally occur at intervals of not less than 24 hours. Olanzapine can be given without regards for meals as absorption is not affected by food. Gradual tapering of the dose should be considered when discontinuing olanzapine. Elderly: A lower starting dose (5 mg/day) is not routinely indicated but should be considered for those 65 and over when clinical factors warrant (see also section 4.4). Renal and/or hepatic impairment: A lower starting dose (5 mg) should be considered for such patients. In cases of moderate hepatic insufficiency (cirrhosis, Child-Pugh Class A or B), the starting dose should be 5 mg and only increased with caution. Paediatric population: Olanzapine is not recommended for use in children and adolescents below 18 years of age due to a lack of data on safety and efficacy.';
+  var adult=(String(DS.mode)==='adult');
+  var big,items;
+  if(adult){
+   big='البالغين: سكيزوفرينيا ١٠ مجم/يوم بداية · الهوس ١٥ مجم/يوم لوحده أو ١٠ مجم مع الليثيوم/الفالبروات · المدى ٥–٢٠ مجم/يوم';
+   items=['سكيزوفرينيا: جرعة البداية ١٠ مجم/يوم.',
+    'نوبة الهوس: ١٥ مجم مرة يوميًا لو العلاج أحادي، أو ١٠ مجم/يوم لو مع ليثيوم أو فالبروات.',
+    'الوقاية من تكرار الاضطراب الوجداني ثنائي القطب: ١٠ مجم/يوم — واللي كان بياخد جرعة الهوس يكمّل بنفس الجرعة.',
+    'المدى بعد كده ٥–٢٠ مجم/يوم حسب الحالة، وأي زيادة فوق جرعة البداية بعد إعادة تقييم سريرية وبفاصل ٢٤ ساعة على الأقل.',
+    'كبار السن (٦٥+): جرعة بداية أقل (٥ مجم/يوم) مش مطلوبة روتينيًا بس تُعتبر لو الحالة السريرية تستدعي.',
+    'قصور كلوي و/أو كبدي: يُعتبر بداية ٥ مجم. قصور كبدي متوسط (تليف كبدي Child-Pugh A أو B): البداية ٥ مجم والزيادة بحذر.',
+    'ممكن يتاخد مع أو بدون أكل (الامتصاص مش بيتأثر بالأكل). عند الإيقاف: سحب تدريجي.',
+    'ملاحظة: الجرعة هنا للبالغين — والحالة محتاجة متابعة طبيب (دواء Rx).'];
+  } else {
+   big='الأطفال أقل من ١٨ سنة: مش موصى به';
+   items=['النشرة بتقول: أولانزابين مش موصى به للأطفال والمراهقين أقل من ١٨ سنة لنقص بيانات الأمان والفاعلية.',
+    'وفي دراسات قصيرة على المراهقين اتسجلت زيادة أكبر في الوزن ودهون الدم والبرولاكتين مقارنة بالبالغين.',
+    'الكارت مش هيعرض رقم أطفال من مصدر مش معتمد للأطفال.'];
+  }
+  return '<div class="ds-rule" data-dev="olanz" data-dsband="1"></div>'+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">⚠ تحذيرات لازم تتقري قبل الجرعة: أولانزابين مش موصى به في مرضى الخرف المصحوب بذهان أو اضطرابات سلوكية (زيادة الوفيات وأحداث وعائية دماغية). متلازمة الذهان الخبيث (NMS) ممكنة — وقّف فورًا لو حرارة عالية وتيبس عضلي وتغير الوعي. راقب سكر الدم والوزن (فرط سكر ومرض سكري، وأحيانًا حماض كيتوني أو غيبوبة). يُستخدم بحذر لو فيه عوامل خطر لتمديد QT.</div>'+
+   '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
       try{ var palo3=dsPalonosetronCard(row); if(palo3) return palo3; }catch(e){}
+      try{ var olz3=dsOlanzapineTabCard(row); if(olz3) return olz3; }catch(e){}
       var _h=_dsR(row,who);
       try{
         var _nof=dsFormNotOral(row);
