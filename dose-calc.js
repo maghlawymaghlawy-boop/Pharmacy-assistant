@@ -10173,7 +10173,7 @@ function dsEntecavirCard(row){
    }
    if(!kidLine && w<10) kidLine='الوزن أقل من ١٠ كجم — النشرة مالهاش جرعة أطفال مسجّلة تحت ١٠ كجم';
   }
-  var warn='<div class="ds-rule" data-dev="entecavir" data-dsband="1"></div>'+
+  var warn='<div class="ds-rule" data-dev="entecavir" data-dsband="1" data-dsoralband="1"></div>'+
    '<div style="background:#fdecea;border:1px solid #e0a8a1;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:13px;line-height:1.75;color:#8a2b20;font-weight:700;">'+
    'روشتة · استطباب ضيق — علاج التهاب الكبد B المزمن تحت إشراف متخصص · الجرعة بتختلف حسب الحالة: مريض ما أخدش علاج قبل كده ≠ مقاوم للاميفيودين ≠ كبد غير متعوّض · ممنوع استخدامه في HIV من غير نظام علاج كامل · وقف العلاج ممكن يعمل تفاقم في الالتهاب الكبدي — راقب وظايف الكبد شهور بعد الوقف · حماض لاكتيك وتضخم كبد دهني (نادر لكن ممكن يكون مميت) في المرضى غير المتعوّضين.</div>';
   var big, items;
@@ -12687,6 +12687,7 @@ function dsOddFormGate(row, html){ try{
 function dsOralFormGate(row, html){
   try{
     if(!html) return html;
+    if(/data-dsoralband="1"/.test(String(html))) return html;
     const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
     if(/tab|tabl|cap|قرص|كبسول|أقراص|caplet|كبسولة/i.test(nm)) return html;
     if(!/syrup|syr\b|susp|sachet|drops|drop|oral|شراب|معلق|أكياس|اكياس|نقط|بخاخ|spray|محلول|solution|لبوس|suppos/i.test(nm)) return html;
