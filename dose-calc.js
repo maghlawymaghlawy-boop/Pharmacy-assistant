@@ -10864,7 +10864,7 @@ function dsPerindoprilArgCard(row){
   var url=is10?'https://www.medicines.org.uk/emc/product/10546/smpc':'https://www.medicines.org.uk/emc/product/10545/smpc';
   var src=is10?'SmPC — Coversyl Arginine 10 mg Film-coated Tablets (emc، UK)':'SmPC — Coversyl Arginine 5 mg Film-coated Tablets (emc، UK)';
   var warn='<div style="background:#FBEAE8;color:#8A2E24;font-size:12.5px;font-weight:800;border-radius:8px;padding:6px 10px;margin-bottom:6px;">⚠ مثبط ACE — بروشتة · ممنوع في الحمل (التلت التاني والتالت) · ممنوع مع أليسكيرين في مريض سكر أو كلى ضعيفة · تاريخ وذمة وعائية مع مثبطات ACE = ممنوع</div>';
-  var head='<div class="ds-rule" data-dev="perind"></div>'+warn;
+  var head='<div class="ds-rule" data-dev="perind" data-dsband="1"></div>'+warn;
   if(String(DS.mode)!=='adult'){
    return head+
     '<div class="ds-dose-big" style="font-size:16px;">مفيش جرعة أطفال مسجلة</div>'+
