@@ -15605,10 +15605,10 @@ function dsTruncBadge(h){
   var m=h.match(/<div class="ds-dose-big"[^>]*>(جرعة الكبار[^<]*)<\/div>/);
   if(!m) return h;
   var after=h.slice(m.index+m[0].length, m.index+m[0].length+180);
-  var looksTrunc = (after.indexOf('…')>=0) || /^\s*[A-Za-z]/.test(after.replace(/<[^>]*>/g,''));
+  var looksTrunc = (after.indexOf('…')>=0);
   if(!looksTrunc) return h;
   var badge='<span class="ds-trunc-badge" style="display:inline-block;margin:0 6px 0 0;padding:1px 7px;border-radius:9px;background:#FDE8E8;color:#9B1C1C;font-size:11px;font-weight:700;border:1px solid #F3B4B4;vertical-align:middle;">جرعة مختصرة — تحت المراجعة</span>';
-  return h.replace(m[0], m[1]+badge+m[2]+'</div>');
+  return h.replace(m[0], m[1]+badge+'</div>');
  }catch(e){ return h; }
 }
 
