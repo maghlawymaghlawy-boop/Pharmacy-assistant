@@ -10074,6 +10074,38 @@ function dsSmectiteHtml(row){
 }
 
 // ===== كلوريد صوديوم 0.9% وريدي (محلول إنفوجن) — SmPC HPRA =====
+// ===== كلوريد صوديوم 0.45% وريدي (محلول منخفض الصوديوم) — SmPC emc =====
+function dsNaCl045IVCard(row){
+ try{
+  var url='https://www.medicines.org.uk/emc/product/1869/smpc';
+  var src='SmPC — Sodium Chloride 0.45% Solution for Infusion (emc، UK)';
+  var quote='Fluid balance, serum electrolytes and acid-base balance should be monitored before and during administration, with particular attention to serum sodium in patients with increased non-osmotic vasopressin release (syndrome of inappropriate antidiuretic hormone secretion, SIADH) and in patients co-medicated with vasopressin agonist drugs, due to the risk of hospital acquired hyponatraemia. Monitoring of serum sodium is particularly important for hypotonic fluids. Sodium Chloride 0.45% Solution for Infusion has a tonicity of 154 mOsm/l (approx.). The infusion rate and volumedepend on age, weight, clinical condition (e.g. burns, surgery, head-injury, infections),and concomitant therapy should be determined by the consulting physician experienced in intravenous fluid therapy. Recommended dosage: For adults, older people and adolescents: 500 ml to 3 litres/24h, For babies and children: 20 to 100 ml per 24 h and per kg of body weight, depending on the age and the total body mass. The recommended dosage when used as a vehicle or diluent ranges from 50 to 250 ml per dose of medicinal product to be administered. Administration rate: The infusion rate depends on the patient clinical conditions. It is usually: 40 ml/kg/24h for adults, older people and adolescents, 5 ml/kg/h in average for paediatric patients but the value varies with age: 6-8 ml/kg/h for infants, 4-6 ml/kg/h for toddlers, 2-4 ml/kg/h for schoolchildren. Infants and toddlers: age ranges from about 28 days to 23 months. Children and schoolchildren: age ranges from about 2 years to 11 years.';
+  var adult=(String(DS.mode)==='adult');
+  var big=adult
+   ? '٥٠٠ مل – ٣ لتر في ٢٤ ساعة (سوائل منخفضة الصوديوم)'
+   : 'أطفال: ٢٠–١٠٠ مل/كجم/٢٤ ساعة — بمعدل ٥ مل/كجم/ساعة في المتوسط';
+  var items=adult
+   ? ['كبار وكبار السن والمراهقين: ٥٠٠ مل – ٣ لتر/٢٤ ساعة.',
+      'أطفال: ٢٠–١٠٠ مل/كجم/٢٤ ساعة حسب السن ووزن الجسم الكلي.',
+      'كمذيب/حامل لدواء تاني: ٥٠–٢٥٠ مل لكل جرعة.',
+      'معدل التقطير عادةً ٤٠ مل/كجم/٢٤ ساعة للكبار — والسرعة والحجم بيتحددوا حسب الحالة (حروق · جراحة · إصابات رأس · عدوى) والأدوية المصاحبة، بقرار طبيب خبير بالسوائل الوريدية.',
+      'محلول منخفض الصوديوم (أسمولية ~١٥٤ ملي أوسمول/لتر) — مراقبة الصوديوم في الدم أهم هنا، وخطر نقص الصوديوم المكتسب بالمستشفى أعلى (خصوصًا SIADH وأدوية فازوبريسين).',
+      'الطريق: وريدي بالتقطير بمجموعة معقمة بس — مش للفم ولا للحقن المباشر.']
+   : ['أطفال: ٢٠–١٠٠ مل/كجم/٢٤ ساعة حسب السن ووزن الجسم الكلي.',
+      'معدل التقطير في الأطفال في المتوسط ٥ مل/كجم/ساعة — وبيختلف بالسن: رضّع ٦–٨ · أطفال بيمشوا (٢٨ يوم–٢٣ شهر) ٤–٦ · من ٢ لـ١١ سنة ٢–٤ مل/كجم/ساعة.',
+      'الجرعة دي من نص الأطفال في النشرة — الكبار ليهم تبويب تاني.',
+      'محلول منخفض الصوديوم — راقب الصوديوم في الدم قبل وأثناء الإعطاء.',
+      'الطريق: وريدي بالتقطير بمجموعة معقمة بس.'];
+  return '<div class="ds-rule" data-dev="nacl045iv"></div>'+
+   '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsSodiumChlorideIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -10087,8 +10119,10 @@ function dsSodiumChlorideIVCard(row){
   var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
   var m=st.match(/(\d+(?:[.,]\d+)?)\s*%/) || nml.match(/(\d+(?:[.,]\d+)?)\s*%/);
   if(!m) return null;
-  if(Math.abs(parseFloat(m[1].replace(',','.'))-0.9)>1e-9) return null;
+  var pct=parseFloat(m[1].replace(',','.'));
+  if(Math.abs(pct-0.9)>1e-9 && Math.abs(pct-0.45)>1e-9) return null;
   if(/[+]\s*\d/.test(st)) return null;
+  if(Math.abs(pct-0.45)<1e-9) return dsNaCl045IVCard(row);
   var url='https://assets.hpra.ie/products/Human/30674/Licence_PA2299-002-001_16102026131439.pdf';
   var src='SmPC — Sodium Chloride 0.9% w/v Intravenous Infusion BP (HPRA، هيئة تنظيم الأدوية الأيرلندية)';
   var quote='Fluid balance, serum electrolytes and acid-base balance should be monitored before and during administration, with particular attention to serum sodium in patients with increased non-osmotic vasopressin release (syndrome of inappropriate antidiuretic hormone secretion, SIADH) and in patients co-medicated with vasopressin agonist drugs, due to the risk of hospital acquired hyponatraemia. Sodium Chloride 0.9% intravenous infusion has a tonicity of 308 mOsm/l (approx.). The infusion rate and volume depend on age, weight, clinical condition (e.g. burns, surgery, head-injury, infections),and concomitant therapy should be determined by the consulting physician experienced in intravenous fluid therapy. Recommended dosage: The recommended dosage for treatment of isotonic extracellular dehydration and sodium depletion is: For adults: 500 ml to 3 litres/24h. For babies and children: 20 to 100 ml per 24h and per kg of body weight, depending of the age and the total body mass. The recommended dosage when used as a vehicle or diluent ranges from 50 to 250 ml per dose of medicinal product to be administered. When Sodium Chloride 0.9 % is used as a diluent for injectable preparations of other drugs, the dosage and the infusion rate will also be dictated by the nature and the dose regimen of the prescribed drug. Method of administration: The solution is for administration by intravenous infusion through a sterile and non-pyrogenic administration set, using aseptic technique.';
