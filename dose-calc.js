@@ -10517,7 +10517,6 @@ function dsPiroxicamDisp20Card(row){
    '<li style="margin-bottom:4px;">ممنوع في: تاريخ قرحة أو نزيف أو ثقب في الجهاز الهضمي · قرحة نشطة · أمراض معوية ملتهبة · حساسية من مضادات الالتهاب غير الستيرويدية أو الأسبرين.</li>'+
    '<li style="margin-bottom:4px;">يتاخد مع أو بعد الأكل · القرص سريع الذوبان ممكن يتقرط بماي أو يتحط على اللسان يتفكك ويتقرط مع الريق.</li>'+
    '<li style="margin-bottom:4px;">الطريق: فموي.</li>'+
-   (is10?'<li style="margin-bottom:4px;font-weight:800;">القرص ١٠ مجم غير مقسوم — النشرة بتوصف قرص ٥ مجم بأنه «scored on both edges … can be divided into equal doses»، وقرص ١٠ مجم موصوف من غير أي خط قسمة. للبداية استخدم قرص ٥ مجم (أو ٢.٥ مجم).</li>':'<li style="margin-bottom:4px;">القرص ٥ مجم مقسوم على الحرفين و«can be divided into equal doses» — ينفع تقسمه لجرعات متساوية.</li>')+
    '<li style="margin-bottom:4px;">الكارت ده على نشرة Coversyl Arginine — لو الصنف عندك perindopril erbumine فالتركيزات مختلفة (٤ مجم إربومين = ٥ مجم أرجينين) والجرعة تتحسب من نشرة الإربومين.</li>'+
    '</ul>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
@@ -10884,6 +10883,7 @@ function dsPerindoprilArgCard(row){
    '<li style="margin-bottom:4px;">قصور القلب المصحوب بأعراض: بداية ٢.٥ مجم صباحًا تحت إشراف طبي، وتزيد لـ٥ مجم مرة يوميًا بعد أسبوعين لو اتحملها.</li>'+
    '<li style="margin-bottom:4px;">مع مدرات البول: لو ممكن يوقف المدر ٢–٣ أيام قبل البداية، وإلا يبدأ بـ٢.٥ مجم مع متابعة الكلى والبوتاسيوم.</li>'+
    '<li style="margin-bottom:4px;">الطريق: فموي.</li>'+
+   (is10?'<li style="margin-bottom:4px;font-weight:800;">القرص ١٠ مجم غير مقسوم — النشرة بتوصف قرص ٥ مجم بأنه scored on both edges و can be divided into equal doses، وقرص ١٠ مجم موصوف من غير أي خط قسمة. للبداية استخدم قرص ٥ مجم (أو ٢.٥ مجم).</li>':'<li style="margin-bottom:4px;">القرص ٥ مجم مقسوم على الحرفين و can be divided into equal doses — ينفع تقسمه لجرعات متساوية.</li>')+
    '</ul>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote">'+esc('The recommended starting dose is 5 mg given once daily in the morning. Patients with a strongly activated renin-angiotensin-aldosterone system (in particular, renovascular hypertension, salt and/or volume depletion, cardiac decompensation or severe hypertension) may experience an excessive drop in blood pressure following the initial dose. A starting dose of 2.5 mg is recommended in such patients and the initiation of treatment should take place under medical supervision. The dose may be increased to 10 mg once daily after one month of treatment.')+'</div>'+
