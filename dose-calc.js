@@ -15615,6 +15615,7 @@ function dsTruncBadge(h){
     .replace(/<[^>]+>/g,' ');
   _b=_b.replace(/جرعة الكبار/g,' ').replace(/الحالة/g,' ').replace(/الفرع/g,' ').replace(/ملاحظات/g,' ').replace(/القائم بالإدخال/g,' ').replace(/طريقة الاستخدام/g,' ').replace(/جرعة الأطفال/g,' ');
   if((_b.match(/[\u0600-\u06FF]/g)||[]).length>=40) return h;
+  if(/[0-9\u0660-\u0669]/.test(_b)) return h;
   var badge='<span class="ds-trunc-badge" style="display:inline-block;margin:0 6px 0 0;padding:1px 7px;border-radius:9px;background:#FDE8E8;color:#9B1C1C;font-size:11px;font-weight:700;border:1px solid #F3B4B4;vertical-align:middle;">جرعة مختصرة — راجع النشرة</span>';
   var mm=h.match(/<div class="ds-dose-big"[^>]*>(جرعة الكبار[^<]*)<\/div>/);
   if(mm) return h.replace(mm[0], mm[1]+badge+'</div>');
