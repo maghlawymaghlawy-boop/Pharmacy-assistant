@@ -15604,8 +15604,12 @@ function dsTruncBadge(h){
   if(h.indexOf('ds-trunc-badge')>=0) return h;
   var m=h.match(/<div class="ds-dose-big"[^>]*>(جرعة الكبار[^<]*)<\/div>/);
   if(!m) return h;
-  var after=h.slice(m.index+m[0].length, m.index+m[0].length+180);
-  var looksTrunc = (after.indexOf('…')>=0);
+  var _big=String(m[1]||'').replace(/<[^>]*>/g,'');
+  var _hasNum=/[0-9\u0660-\u0669]/.test(_big);
+  var after=h.slice(m.index+m[0].length, m.index+m[0].length+600);
+  var _hasEll=(after.indexOf('…')>=0);
+  var _enQuote=/^\s*<div class="ds-quote"[^>]*>\s*[A-Za-z]/.test(after);
+  var looksTrunc = _hasEll || (!_hasNum && _enQuote);
   if(!looksTrunc) return h;
   var badge='<span class="ds-trunc-badge" style="display:inline-block;margin:0 6px 0 0;padding:1px 7px;border-radius:9px;background:#FDE8E8;color:#9B1C1C;font-size:11px;font-weight:700;border:1px solid #F3B4B4;vertical-align:middle;">جرعة مختصرة — تحت المراجعة</span>';
   return h.replace(m[0], m[1]+badge+'</div>');
