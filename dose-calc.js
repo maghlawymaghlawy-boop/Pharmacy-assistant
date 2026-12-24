@@ -7328,9 +7328,11 @@ function dsPiracetamSolidCard(row){
   var url='https://dati.zva.gov.lv/zalu-registrs/info/95-0100/smpc';
   var src='ZVA (لاتفيا) — Piracetam Olpha 400 mg cietās kapsulas، 4.2';
   if(String(DS.mode)!=='adult') return dsChildNotEstablished('بيراسيتام ٤٠٠ مجم كبسولات/أقراص', src, url, 'النشرة دي للكبار — مفيش جرعة أطفال مسجلة للبيراسيتام في الشكل ده.');
+  var isTab=/أقراص|اقراص|tab/i.test(fm+' '+nm);
+  var unit=isTab?'قرص':'كبسولة';
   return '<div class="ds-rule" data-dev="pirsolid"></div>'+
-   '<div class="ds-dose-big" style="font-size:19px;">٢.٤–٤.٨ جم يوميًا — ٦ إلى ١٢ كبسولة (محسوب)</div>'+
-   '<div class="ds-hint" style="margin-top:6px;">الكبسولة ٤٠٠ مجم — الجرعة اليومية بتتقسم على ٢–٣ مرات.</div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">٢.٤–٤.٨ جم يوميًا — ٦ إلى ١٢ '+unit+' (محسوب)</div>'+
+   '<div class="ds-hint" style="margin-top:6px;">ال'+unit+' ٤٠٠ مجم — الجرعة اليومية بتتقسم على ٢–٣ مرات.</div>'+
    '<div style="margin-top:8px;font-size:12.5px;font-weight:800;color:#555;">ملخص عربي:</div>'+
    '<ul style="margin:6px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
    '<li style="margin-bottom:4px;">الأعراض الذهنية العضوية: ٢.٤–٤.٨ جم يوميًا على ٢–٣ مرات.</li>'+
@@ -7338,7 +7340,7 @@ function dsPiracetamSolidCard(row){
    '<li style="margin-bottom:4px;">الدوار: ٢.٤–٤.٨ جم يوميًا على ٢–٣ مرات.</li>'+
    '<li style="margin-bottom:4px;">سحب الكحول: لحد ٢.٤ جم يوميًا — واضطرابات الذاكرة المزمنة: جرعة بداية لحد ١٢ جم يوميًا.</li>'+
    '<li style="margin-bottom:4px;">القصور الكلوي: ٥٠–٧٩ مل/دقيقة → تلتين الجرعة على ٢–٣ مرات؛ ٣٠–٤٩ → تلث الجرعة على مرتين.</li>'+
-   '<li style="margin-bottom:4px;">الكبسولة ٤٠٠ مجم مش مناسبة لعلاج الرمع العضلي القشري (الجرعة صغيرة في الكبسولة).</li>'+
+   '<li style="margin-bottom:4px;">ال'+unit+' ٤٠٠ مجم مش مناسب لعلاج الرمع العضلي القشري (الجرعة صغيرة في ال'+unit+').</li>'+
    '</ul>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote">'+esc('Pieaugušie Psihoorganiskā sindroma simptomātiska ārstēšana Ieteicamā dienas deva ir 2,4-4,8 g, dalot divās vai trīs reizes devās. Cerebrovaskulāru bojājumu seku, īpaši afāzijas ārstēšana: Akūtajā periodā dienas deva ir 9-12 g, uzturošā deva ir 2,4-4,8 g dienā. Ārstēšanas ilgums ir ne mazāks par 3 nedēļām. Vertigo un ar to saistītu līdzsvara traucējumu ārstēšana: Ieteicamā dienas deva ir 2,4-4,8 g, dalot divās vai trīs reizes devās. Alkohola abstinences un hroniska alkoholisma izraisītu kognitīvo traucējumu kompleksa ārstēšana: Alkoholisma izraisītu kognitīvo traucējumu ārstēšanai sākuma deva ir līdz 12 g dienā; abstinences ārstēšanai – līdz 2,4 g dienā. Pacienti ar nieru darbības traucējumiem: Dienas deva jāpielāgo individuāli atbilstoši nieru funkcijai. Piracetam Olpha 400 mg cietās kapsulas nav piemērotas kortikāla mioklonusa ārstēšanai mazās piracetāma devas vienā kapsulā dēļ.')+'</div>'+
