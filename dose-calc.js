@@ -15667,17 +15667,25 @@ function dsOlanzapineTabCard(row){
   var formS=String(row&&row.form||'').toLowerCase();
   var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
   var nml=nm.toLowerCase();
-  if(/كبسول|كبسولة|caps|فيال|vial|أمبول|امبول|amp|حقن|inj|شراب|susp|syrup|فيال/.test(formS+' '+nml)) return null;
-  if(/orally disintegrating|disintegrating|\bodt\b|أوروديسبيرس|سريع الذوبان|يتفكك في الفم/.test(formS+' '+nml)) return null;
-  if(!/أقراص|اقراص|tab/.test(formS+' '+nml)) return null;
+  if(/كبسول|كبسولة|caps|فيال|vial|أمبول|امبول|amp|حقن|inj|شراب|susp|syrup/.test(formS+' '+nml)) return null;
   var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
-  var st=null,url=null,src=null;
-  if(/(^|[^0-9.,])20mg/.test(hay)){ st='20'; url='https://www.medicines.org.uk/emc/product/3095/smpc'; src='SmPC — Olanzapine 20 mg tablets — emc، المملكة المتحدة'; }
-  else if(/(^|[^0-9.,])10mg/.test(hay)){ st='10'; url='https://www.medicines.org.uk/emc/product/14727/smpc'; src='SmPC — Olanzapine 10 mg tablets — emc، المملكة المتحدة'; }
-  else if(/(^|[^0-9.,])7\.5mg/.test(hay)){ st='7.5'; url='https://www.medicines.org.uk/emc/product/14735/smpc'; src='SmPC — Olanzapine 7.5 mg tablets — emc، المملكة المتحدة'; }
-  else if(/(^|[^0-9.,])5mg/.test(hay)){ st='5'; url='https://www.medicines.org.uk/emc/product/15469/smpc'; src='SmPC — ZYPREXA 5 mg coated tablets (olanzapine) — emc، المملكة المتحدة'; }
+  var isOdt=/orally disintegrating|orodispers|disintegrating|\bodt\b|velotab|أوروديسبيرس|سريع الذوبان|يتفكك في الفم/.test(formS+' '+nml);
+  var st=null,url=null,src=null,odtNote='';
+  if(isOdt){
+    if(/(^|[^0-9.,])20mg/.test(hay)){ st='20'; url='https://www.medicines.org.uk/emc/product/15464/smpc'; src='SmPC — ZYPREXA VELOTAB 20 mg orodispersible tablets — emc، المملكة المتحدة'; }
+    else if(/(^|[^0-9.,])10mg/.test(hay)){ st='10'; url='https://www.medicines.org.uk/emc/product/15466/smpc'; src='SmPC — ZYPREXA VELOTAB 10 mg orodispersible tablets — emc، المملكة المتحدة'; }
+    else if(/(^|[^0-9.,])5mg/.test(hay)){ st='5'; url='https://www.medicines.org.uk/emc/product/15467/smpc'; src='SmPC — ZYPREXA VELOTAB 5 mg orodispersible tablets — emc، المملكة المتحدة'; }
+    if(st) odtNote='ZYPREXA VELOTAB orodispersible tablet should be placed in the mouth, where it will rapidly disperse in saliva, so it can be easily swallowed. Removal of the intact orodispersible tablet from the mouth is difficult. Since the orodispersible tablet is fragile, it should be taken immediately on opening the blister. Alternatively, it may be dispersed in a full glass of water or other suitable beverage (orange juice, apple juice, milk or coffee) immediately before administration.';
+  } else {
+    if(!/أقراص|اقراص|tab/.test(formS+' '+nml)) return null;
+    if(/(^|[^0-9.,])20mg/.test(hay)){ st='20'; url='https://www.medicines.org.uk/emc/product/3095/smpc'; src='SmPC — Olanzapine 20 mg tablets — emc، المملكة المتحدة'; }
+    else if(/(^|[^0-9.,])10mg/.test(hay)){ st='10'; url='https://www.medicines.org.uk/emc/product/14727/smpc'; src='SmPC — Olanzapine 10 mg tablets — emc، المملكة المتحدة'; }
+    else if(/(^|[^0-9.,])7\.5mg/.test(hay)){ st='7.5'; url='https://www.medicines.org.uk/emc/product/14735/smpc'; src='SmPC — Olanzapine 7.5 mg tablets — emc، المملكة المتحدة'; }
+    else if(/(^|[^0-9.,])5mg/.test(hay)){ st='5'; url='https://www.medicines.org.uk/emc/product/15469/smpc'; src='SmPC — ZYPREXA 5 mg coated tablets (olanzapine) — emc، المملكة المتحدة'; }
+    else if(/(^|[^0-9.,])2\.5mg/.test(hay)){ st='2.5'; url='https://www.medicines.org.uk/emc/product/3097/smpc'; src='SmPC — Olanzapine 2.5 mg tablets — emc، المملكة المتحدة'; }
+  }
   if(!st) return null;
-  var quote='4.2 Posology and method of administration — Adults — Schizophrenia: The recommended starting dose for olanzapine is 10 mg/day. Manic episode: The starting dose is 15 mg as a single daily dose in monotherapy or 10 mg daily in combination therapy (see section 5.1). Preventing recurrence in bipolar disorder: The recommended starting dose is 10 mg/day. For patients who have been receiving olanzapine for treatment of manic episode, continue therapy for preventing recurrence at the same dose. If a new manic, mixed, or depressive episode occurs, olanzapine treatment should be continued (with dose optimisation as needed), with supplementary therapy to treat mood symptoms, as clinically indicated. During treatment for schizophrenia, manic episode and recurrence prevention in bipolar disorder, daily dosage may subsequently be adjusted on the basis of individual clinical status within the range 5-20 mg/day. An increase to a dose greater than the recommended starting dose is advised only after appropriate clinical reassessment and should generally occur at intervals of not less than 24 hours. Olanzapine can be given without regards for meals as absorption is not affected by food. Gradual tapering of the dose should be considered when discontinuing olanzapine. Elderly: A lower starting dose (5 mg/day) is not routinely indicated but should be considered for those 65 and over when clinical factors warrant (see also section 4.4). Renal and/or hepatic impairment: A lower starting dose (5 mg) should be considered for such patients. In cases of moderate hepatic insufficiency (cirrhosis, Child-Pugh Class A or B), the starting dose should be 5 mg and only increased with caution. Paediatric population: Olanzapine is not recommended for use in children and adolescents below 18 years of age due to a lack of data on safety and efficacy.';
+  var quote='4.2 Posology and method of administration — Adults — Schizophrenia: The recommended starting dose for olanzapine is 10 mg/day. Manic episode: The starting dose is 15 mg as a single daily dose in monotherapy or 10 mg daily in combination therapy (see section 5.1). Preventing recurrence in bipolar disorder: The recommended starting dose is 10 mg/day. For patients who have been receiving olanzapine for treatment of manic episode, continue therapy for preventing recurrence at the same dose. If a new manic, mixed, or depressive episode occurs, olanzapine treatment should be continued (with dose optimisation as needed), with supplementary therapy to treat mood symptoms, as clinically indicated. During treatment for schizophrenia, manic episode and recurrence prevention in bipolar disorder, daily dosage may subsequently be adjusted on the basis of individual clinical status within the range 5-20 mg/day. An increase to a dose greater than the recommended starting dose is advised only after appropriate clinical reassessment and should generally occur at intervals of not less than 24 hours. Olanzapine can be given without regards for meals as absorption is not affected by food. Gradual tapering of the dose should be considered when discontinuing olanzapine. Elderly: A lower starting dose (5 mg/day) is not routinely indicated but should be considered for those 65 and over when clinical factors warrant (see also section 4.4). Renal and/or hepatic impairment: A lower starting dose (5 mg) should be considered for such patients. In cases of moderate hepatic insufficiency (cirrhosis, Child-Pugh Class A or B), the starting dose should be 5 mg and only increased with caution. Paediatric population: Olanzapine is not recommended for use in children and adolescents below 18 years of age due to a lack of data on safety and efficacy.'+(odtNote? ' Method of administration: '+odtNote : '');
   var adult=(String(DS.mode)==='adult');
   var big,items;
   if(adult){
@@ -15690,6 +15698,7 @@ function dsOlanzapineTabCard(row){
     'قصور كلوي و/أو كبدي: يُعتبر بداية ٥ مجم. قصور كبدي متوسط (تليف كبدي Child-Pugh A أو B): البداية ٥ مجم والزيادة بحذر.',
     'ممكن يتاخد مع أو بدون أكل (الامتصاص مش بيتأثر بالأكل). عند الإيقاف: سحب تدريجي.',
     'ملاحظة: الجرعة هنا للبالغين — والحالة محتاجة متابعة طبيب (دواء Rx).'];
+   if(isOdt) items.push('الشكل ده قرص بيتفكك في الفم (orodispersible): يتوضع على اللسان ويفضل يتفكك في اللعاب ويتبلع، أو يتفكك في كوب ماء/عصير/لبن/قهوة قبل التناول مباشرة — يفتح من البليستر فورًا لأن القرص هش.');
   } else {
    big='الأطفال أقل من ١٨ سنة: مش موصى به';
    items=['النشرة بتقول: أولانزابين مش موصى به للأطفال والمراهقين أقل من ١٨ سنة لنقص بيانات الأمان والفاعلية.',
