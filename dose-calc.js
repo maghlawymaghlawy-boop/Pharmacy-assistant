@@ -12970,6 +12970,8 @@ function dsFormFromName(r){ try{
   [/(^|[^a-z])sachet|sachets|أكياس|اكياس|ساشيه|(^|[^a-z])saq/,'أكياس'],
   [/(^|[^a-z])(amp|ampoule|ampoules|ampoul|nebule|nebules)(^|[^a-z])|(^|[\s\-])(أمبول|امبول)/,'أمبولات'],
   [/(^|[^a-z])vial|(^|[\s\-])فيال([\s\-]|$)/,'فيال'],
+  [/(^|[^a-z])i\.?\s?v\.?\s*inf|(^|[^a-z])infusion|(^|[^a-z])inf\.|(^|[^a-z])for\s+inf([^a-z]|$)/,'محلول'],
+  [/(^|[^a-z])i\.?\s?v\.?\s*inj|(^|[^a-z])iv\s*\/\s*im([^a-z]|$)|(^|[^a-z])i\.m\.?\s*\/\s*i\.v\.?\s*inj/,'فيال'],
   [/(^|[^a-z])(pen|pens|kwikpen|solostar|flextouch|juniorstar|novopen|cartridge|cartridges|syringe|syringes|prefilled syringe|prefilled pen|autoinjector|auto-?injector)([^a-z]|$)|(^|[\s\-])(قلم|سرنجة|سرنجه|خرطوشة|خرطوشه)/,'قلم/سرنجة معبأة'],
   [/(^|[^a-z])(tab|tabs|tablet|tablets|caplet|caplets)(^|[^a-z])|f\.c\.|(^|[\s\-])(قرص|أقراص|اقراص)([\s\-]|$)/,'أقراص'],
   [/(^|[^a-z])(cap|caps|capsule|capsules)(^|[^a-z])|(^|[\s\-])كبسول(ات)?([\s\-]|$)/,'كبسولات'],
@@ -13027,7 +13029,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _pl=dsParaLiquidHtml(r); if(_pl) return _pl; }catch(e){}
   const _core=_dsResultHtmlCore(r,who); let h=(String(_core).indexOf('<!--DSF-->')>=0)?_core:dsOralFormGate(r,_core); h=dsOddFormGate(r,h);
   try{ const H=String(h||'');
-   if(h && formBlank && !r.__formName && (/ds-dose-big|ds-quote/.test(H)||/\d+(?:\.\d+)?\s*(?:مجم|ميكروجرام|جم|مل|mg|mcg|ml|iu)/i.test(H.replace(/<[^>]+>/g,' ')))){
+   if(h && formBlank && !r.__formName && !String((r&&r.form)||'').trim() && (/ds-dose-big|ds-quote/.test(H)||/\d+(?:\.\d+)?\s*(?:مجم|ميكروجرام|جم|مل|mg|mcg|ml|iu)/i.test(H.replace(/<[^>]+>/g,' ')))){
     const plainTxt=H.replace(/<[^>]+>/g,' ');
     if(plainTxt.indexOf('تحت المراجعة')<0 && plainTxt.indexOf('مش مستحضر دوائي')<0 && plainTxt.indexOf('مفيش مادة فعالة')<0 && plainTxt.indexOf('مالوش جرعة دوائية')<0){
      if(/ds-dose-big|ds-quote/.test(H)){
