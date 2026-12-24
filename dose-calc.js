@@ -15657,6 +15657,18 @@ function dsTruncBadge(h){
       try{ var colc3=dsColchicineTabCard(row); if(colc3) return colc3; }catch(e){}
       try{ var palo3=dsPalonosetronCard(row); if(palo3) return palo3; }catch(e){}
       var _h=_dsR(row,who);
+      try{
+        var _nof=dsFormNotOral(row);
+        if(_nof && _h && _h.indexOf('<div class="ds-quote"')>=0){
+          var _q=(_h.match(/<div class="ds-quote"[^>]*>([\s\S]*?)<\/div>/)||[])[1]||'';
+          var _qt=_q.replace(/<[^>]+>/g,' ');
+          var _oral=/(by mouth|orally|swallow|tablespoon|teaspoon|empty stomach|take .{0,20}(tablet|capsule|solution|syrup)|oral (solution|suspension|drops)|tablet|capsule)/i.test(_qt);
+          var _top=/(apply|applied|rub|massage|skin|topical|affected area|lesion|scalp|nail)/i.test(_qt);
+          if(_oral && !_top){
+            _h=_h.replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g,'<div class="ds-quote" style="margin-top:6px;color:#8a6d3b;font-weight:700;">النص مش بيتعرض — الشكل مش فموي، راجع النشرة</div>');
+          }
+        }
+      }catch(e){}
       try{ _h=dsTruncBadge(_h); }catch(e){}
       return _h;
     };
