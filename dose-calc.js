@@ -16092,6 +16092,7 @@ function dsVitD4000TabCard(row){
   var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
   var nml=nm.toLowerCase();
   if(/كبسول|نقط|شراب|معلق|بخاخ|أمبول|امبول|caps|drop|syrup|susp|spray|amp/.test(formS+' '+nml)) return null;
+  if(/fizz|efferv|فوار|فوران|sachet|أكياس|اكياس/.test(nml)) return null;
   if(!/أقراص|اقراص|tab/.test(formS+' '+nml)) return null;
   var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
   if(!/4000iu|4,000iu|4\.000iu/.test(hay)) return null;
