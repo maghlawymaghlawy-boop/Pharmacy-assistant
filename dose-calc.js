@@ -7466,6 +7466,44 @@ function dsProgesteroneCap200Card(row){
 }
 
 
+function dsPentoxifyllineSR400Card(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('pentoxifylline')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(/أمبول|ampoul|فيال|vial|inject|حقن/.test(t)) return null;
+  if(!/أقراص|tab/.test(t)) return null;
+  if(!/(\bsr\b|s\.r\.|\bcr\b|c\.r\.|depotab|modified|ممتد|retard)/.test(t)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/);
+  var mg=m?Math.round(parseFloat(m[1].replace(',','.'))):0;
+  if(mg!==400){
+   var m2=nm.toLowerCase().match(/(\d+)\s*(?:mg|مجم)/);
+   if(!m2 || Math.round(parseFloat(m2[1]))!==400) return null;
+  }
+  var url='https://www.medicines.org.uk/emc/product/100292/smpc';
+  var src='Pentoxifylline 400 mg Modified-release tablets — SmPC 4.2 (emc، UK)';
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('بنتوكسيفيلين ٤٠٠ مجم ممتد المفعول', src, url, 'النشرة بتقول الدواء مش مناسب للأطفال.');
+  return '<div class="ds-rule" data-dev="pentoxsr"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">٤٠٠ مجم ٣ مرات يوميًا في البداية</div>'+
+   '<div class="ds-hint" style="margin-top:6px;">قرص واحد (٤٠٠ مجم) ٣ مرات يوميًا — وبعض المرضى بيكفيهم قرصين يوميًا (٨٠٠ مجم) كجرعة استمرار.</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">البداية: قرص ٤٠٠ مجم ٣ مرات يوميًا.</li>'+
+   '<li style="margin-bottom:4px;">الاستمرار: ممكن قرصين يوميًا (٨٠٠ مجم) يكفوا في بعض المرضى.</li>'+
+   '<li style="margin-bottom:4px;">كبار السن: مفيش تعديل مطلوب.</li>'+
+   '<li style="margin-bottom:4px;">القصور الكلوي (تصفية الكرياتينين أقل من ٣٠ مل/دقيقة): الجرعة تتقلل حوالي ٣٠–٥٠٪ حسب التحمل.</li>'+
+   '<li style="margin-bottom:4px;">الطريقة: مع الأكل أو بعده على طول، والقرص يُبلع كامل مع كمية مياه كافية.</li>'+
+   '<li style="margin-bottom:4px;">مش مناسب للأطفال.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('The recommended initial dose is 1 tablet (400 mg) three times daily; two tablets daily may prove sufficient in some patients, particularly for maintenance therapy. Elderly: No special dosage requirements. Paediatric population: Pentoxifylline is not suitable for use in children. Renal Impairment: In patients with impairment of renal function (creatinine clearance below 30ml/min) a dose reduction by approximately 30% to 50% may be necessary guided by individual tolerance. Method of administration: Oral administration. Tablets should be taken with or immediately after meals, and swallowed whole with plenty of water.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsParacetamolIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7531,6 +7569,7 @@ function dsResultHtml(row, who){
   try{ const _psp=dsParacetamolSusp120Card(row); if(_psp) return _psp; }catch(e){}
   try{ const _pp=dsProgesteronePessaryCard(row); if(_pp) return _pp; }catch(e){}
   try{ const _pc=dsProgesteroneCap200Card(row); if(_pc) return _pc; }catch(e){}
+  try{ const _pt=dsPentoxifyllineSR400Card(row); if(_pt) return _pt; }catch(e){}
   try{ const _pi=dsParacetamolIVCard(row); if(_pi) return _pi; }catch(e){}
   try{ const _ac=dsAcetylcysteineSachet600Card(row); if(_ac) return _ac; }catch(e){}
   try{ const _qx=dsQuetiapineXRCard(row); if(_qx) return _qx; }catch(e){}
@@ -11013,6 +11052,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _psp2=dsParacetamolSusp120Card(r||row); if(_psp2) return _psp2; }catch(e){}
   try{ const _pp2=dsProgesteronePessaryCard(r||row); if(_pp2) return _pp2; }catch(e){}
   try{ const _pc2=dsProgesteroneCap200Card(r||row); if(_pc2) return _pc2; }catch(e){}
+  try{ const _pt2=dsPentoxifyllineSR400Card(r||row); if(_pt2) return _pt2; }catch(e){}
   try{ const _pi2=dsParacetamolIVCard(r||row); if(_pi2) return _pi2; }catch(e){}
   try{ const _ac2=dsAcetylcysteineSachet600Card(r||row); if(_ac2) return _ac2; }catch(e){}
   try{ const _qx2=dsQuetiapineXRCard(r||row); if(_qx2) return _qx2; }catch(e){}
