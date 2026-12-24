@@ -2107,8 +2107,8 @@ function dsIsMeteredSalbutamol100(row){
   if(/nebuli|سائل|محلول|أمبول|امبول|vial|ampoule|nebuliser|nebulizer|diskus|accuhaler|turbuhaler|spray.*nasal|nasal/i.test(f+' '+n)) return false;
   const st=String(row&&row.strength||'').toLowerCase();
   if(!st.trim()) return true;                                  // مفيش تركيز مسجل — نفترض 100 ميكروجرام (الأشهر)
-  if(/100\s*(mcg|microgram|micrograms|µg|ug)/.test(st)) return true;
-  if(/0[.,]1\s*mg/.test(st)) return true;                      // 0.1 مجم = 100 ميكروجرام
+  if(/(^|[^0-9])100\s*(?:mcg|microgram|micrograms|µg|ug)/.test(st)) return true;
+  if(/(^|[^0-9])0[.,]1\s*mg/.test(st)) return true;                      // 0.1 مجم = 100 ميكروجرام
   return false;
 }
 function dsSalbInhalerHtml(row){
@@ -2143,7 +2143,7 @@ function dsIsAcetylcys200Sachet(row){
   let st=String(row&&row.strength||'').toLowerCase();
   if(!/\d/.test(st)) st=n.toLowerCase();
   if(!st.trim()) return false;
-  if(/200\s*mg/.test(st) && !/\d+\s*mg\s*\/\s*\d/.test(st)) return true;
+  if(/(^|[^0-9])200\s*mg/.test(st) && !/\d+\s*mg\s*\/\s*\d/.test(st)) return true;
   return false;
 }
 function dsAcetylcys200Html(row){
@@ -2699,7 +2699,7 @@ function dsIsAcetylcys600Oral(row){
   const t=f+' '+n;
   if(/nebuli|inhal|بخاخ|فيال|أمبول|امبول|vial|ampoule|i\.v\.?|\biv\b|i\.m\.?|\bim\b|inject|infusion|\binf\b|inf\.|وريد|حقن/i.test(t)) return false;
   const st=(String(row&&row.strength||'')+' '+n).toLowerCase();
-  if(!/600\s*mg/.test(st)) return false;
+  if(!/(^|[^0-9])600\s*mg/.test(st)) return false;
   // أقراص فوارة / أكياس / كبسولات فموية
   if(!/فوار|effervesc|أقراص|اقراص|\btabs?\b|tablet|sachet|أكياس|اكياس|كبسول|capsul/i.test(t)) return false;
   return true;
@@ -2840,7 +2840,7 @@ function dsIsTerb250Oral(row){
   if(!/أقراص|اقراص|\btabs?\b|tablet/i.test(t)) return false;
   let st=String(row&&row.strength||'').toLowerCase();
   if(!/\d/.test(st)) st=String(row&&row.en||'').toLowerCase();
-  return /250\s*mg/.test(st);
+  return /(^|[^0-9])250\s*mg/.test(st);
 }
 function dsTerb250Html(row){
   if(!dsIsTerb250Oral(row)) return null;
@@ -2922,7 +2922,7 @@ function dsIsFluc150(row){
   if(!/كبسول|capsul|\bcaps\b|أقراص|اقراص|\btabs?\b|tablet/i.test(t)) return false;
   let st=String(row&&row.strength||'').toLowerCase();
   if(!/\d/.test(st)) st=String(row&&row.en||'').toLowerCase();
-  return /150\s*mg/.test(st);
+  return /(^|[^0-9])150\s*mg/.test(st);
 }
 function dsFluc150Html(row){
   if(!dsIsFluc150(row)) return null;
@@ -4521,8 +4521,8 @@ function dsCephradineSuspHtml(row){try{
  }
  if(fam!=='liquid' && fam!=='sachet') return '';
  let C=null;
- if(/250\s*mg\s*\/\s*5\s*ml/.test(nm)) C=window.DS_CEFRADINE;
- else if(/125\s*mg\s*\/\s*5\s*ml/.test(nm)) C=window.DS_CEFRADINE125;
+ if(/(^|[^0-9])250\s*mg\s*\/\s*5\s*ml/.test(nm)) C=window.DS_CEFRADINE;
+ else if(/(^|[^0-9])125\s*mg\s*\/\s*5\s*ml/.test(nm)) C=window.DS_CEFRADINE125;
  if(!C) return '';
  if(DS.mode==='child'){
    return `<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال (أقل من 10 سنين)</div><div class="ds-dose-big">25–50 مجم/كجم/يوم مقسومة كل 6 أو 12 ساعة</div>
@@ -5529,7 +5529,7 @@ function dsMometasoneNasalHtml(row){
     if(!/(بخاخ|spray)/i.test(nm)) return '';
     if(/استنشاق|inhaler/i.test(nm)) return '';
     const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
-    if(!/50mcg|50µg|0\.05%/.test(st)) return '';
+    if(!/(^|[^0-9])(?:50mcg|50µg|0[.,]05%)/.test(st)) return '';
     const q='Seasonal Allergic or Perennial Rhinitis - Adults (including older patients) and children 12 years of age and older: The usual recommended dose is two actuations (50 micrograms/actuation) in each nostril once daily (total dose 200 micrograms). Once symptoms are controlled, dose reduction to one actuation in each nostril (total dose 100 micrograms) may be effective for maintenance.';
     return `<div data-dsgeneral="1"><div class="ds-dose-big" style="font-size:17px;">${esc(String(row.active||''))} 50 ميكروجرام/بخة — بخاخ أنف</div>
       <div class="ds-dose-big">بختين في كل فتحة أنف مرة واحدة يوميًا (200 ميكروجرام في اليوم)</div>
@@ -6174,9 +6174,9 @@ function dsCloperastineSyrupHtml(row){try{
  if(dsItemFamily(row)!=='liquid') return '';
  const nm=(String(row&&row.en||'')+' '+String(row&&row.st||'')).toLowerCase().replace(/\s+/g,' ');
  let ok=false;
- if(/20\s*mg\s*\/\s*5\s*ml/.test(nm)) ok=true;
+ if(/(^|[^0-9])20\s*mg\s*\/\s*5\s*ml/.test(nm)) ok=true;
  if(/4\s*mg\s*\/\s*ml/.test(nm)) ok=true;
- if(/708\s*mg\s*\/\s*100\s*ml/.test(nm)) ok=true;
+ if(/(^|[^0-9])708\s*mg\s*\/\s*100\s*ml/.test(nm)) ok=true;
  if(!ok) return '';
  const C=window.DS_CLOP_SYRUP;
  if(DS.mode==='child'){
@@ -6206,9 +6206,9 @@ function dsErdosteineSuspHtml(row){try{
  const fam=dsItemFamily(row); if(fam!=='liquid' && fam!=='sachet') return '';
  const nm=(String(row&&row.en||'')+' '+String(row&&row.st||'')).toLowerCase().replace(/\s+/g,' ');
  let ok=false;
- if(/175\s*mg\s*\/\s*5\s*ml/.test(nm)) ok=true;
+ if(/(^|[^0-9])175\s*mg\s*\/\s*5\s*ml/.test(nm)) ok=true;
  if(/35\s*mg\s*\/\s*ml/.test(nm)) ok=true;
- if(/3[.,]5\s*g\s*\/\s*100\s*ml/.test(nm)) ok=true;
+ if(/(^|[^0-9])3[.,]5\s*g\s*\/\s*100\s*ml/.test(nm)) ok=true;
  if(!ok) return '';
  const C=window.DS_ERDO_SUSP;
  const hdr = (DS.mode==='child') ? 'جرعة الأطفال — معلق 175 مجم/5 مل (بالوزن)' : 'جرعة الكبار';
@@ -6636,7 +6636,7 @@ function dsAmoxFlucloxSuspCard(row){
   var fm=String(row&&row.form||'');
   if(!/معلق|سائل|susp|liquid/i.test(fm)) return null;
   var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,'');
-  if(!/250(?:[.,]0+)?\s*(mg|مجم)\s*\/\s*5\s*(ml|مل)/.test(st) && !/^250(?:mg|مجم)$/.test(st)) return null;
+  if(!/(^|[^0-9])250(?:[.,]0+)?\s*(?:mg|مجم)\s*\/\s*5\s*(?:ml|مل)/.test(st) && !/^250(?:mg|مجم)$/.test(st)) return null;
   var adult=(String(DS.mode)==='adult');
   var lines=adult
    ? ['الجرعة للكبار: من ٢٥٠ مجم لحد ١ جم كل ٦–٨ ساعات.','الجرعة بتتقلل في القصور الكلوي الشديد.','ممنوع لو فيه حساسية من البنسلين.']
@@ -9796,7 +9796,7 @@ function dsOxyTetHtml(row){try{
  const st=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
  if(!/كبسول|كپسول/.test(form)) return '';
  if(act!=='oxytetracycline') return '';
- if(!/^250mg/.test(st) && !/250\s*mg/.test(String(row&&row.en||'').toLowerCase())) return '';
+ if(!/^250mg/.test(st) && !/(^|[^0-9])250\s*mg/.test(String(row&&row.en||'').toLowerCase())) return '';
  if(DS.mode==='child') return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div><div class="empty-state">الأوكسي تتراسيكلين ممنوع تحت 12 سنة — مفيش جرعة أطفال مسجّلة.</div><div class="ds-ref">النشرة بتقول الكبسولات ممنوعة تحت 12 سنة.</div><div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من NAFDAC product dossier 4.2 — Oxytetracycline capsule 250 mg · <a href="https://www.nafdac.gov.ng/wp-content/uploads/Files/SMPC/January_2022/FEST-OXYTETRACYCLINE-CAPSULES.pdf" target="_blank" rel="noopener">افتح المصدر</a></div>';
  return `<div class="ds-dose-big" style="font-size:18px;margin-top:4px;">250 مجم كل 6 ساعات (الحد الأدنى)</div>
   <div class="ds-hint" style="margin-top:6px;">جرعات أشد: 500 مجم كل 6 ساعات · يُبلع على معدة فاضية (ساعة قبل الأكل أو ساعتين بعده)، ولو حصل تهيّج في المعدة ياخده مع الأكل · كمّل العلاج 3 أيام بعد اختفاء الأعراض · ممنوع تحت 12 سنة · جرعات أقل في القصور الكلوي</div>
@@ -9993,7 +9993,7 @@ function dsDocusatePaedHtml(row){
     if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
     const nm=(String(row&&row.en||'')+' '+String(row&&row.form||'')).toLowerCase().replace(/\s+/g,'');
     if(!/syrup|solution|شراب/.test(nm)) return '';
-    if(!/12\.5mg\/5ml|12,5mg\/5ml/.test(nm)) return '';
+    if(!/(^|[^0-9])(?:12\.5mg\/5ml|12,5mg\/5ml)/.test(nm)) return '';
     const SRC='SmPC — Docusol Paediatric 12.5 mg/5 ml Oral Solution (emc, UK)';
     const URL='https://www.medicines.org.uk/emc/product/12341/smpc';
     if(DS.mode==='child'){
@@ -10471,7 +10471,7 @@ function dsVerapamilSr240Card(row){
   if(!/أقراص|اقراص|قرص|tablet|tab/i.test(nm)) return null;
   if(!/s\.?r\b|retard|ممتد|prolonged|slow release|sustained/i.test(nml)) return null;
   var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
-  if(!/240\s*(mg|مجم)/.test(st) && !/240\s*(mg|مجم)/.test(nml)) return null;
+  if(!/(^|[^0-9])240\s*(?:mg|مجم)/.test(st) && !/(^|[^0-9])240\s*(?:mg|مجم)/.test(nml)) return null;
   var url='https://assets.hpra.ie/products/Human/30065/Licence_PA23355-018-004_28062024205250.pdf';
   var src='SmPC — Isoptin SR 240 mg Prolonged-Release Tablets (verapamil) (HPRA، هيئة تنظيم الأدوية الأيرلندية)';
   var head='<div class="ds-rule" data-dev="verapamil240"></div>';
@@ -10509,7 +10509,7 @@ function dsPiroxicamDisp20Card(row){
   if(!/dispers|disp\.|flash|fast dissolv|قابل للذوبان|ذوبان سريع/.test(nml)) return null;
   if(!/أقراص|اقراص|قرص|tablet|tab/.test(nm)) return null;
   var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
-  if(!/20\s*(mg|مجم)/.test(st) && !/20\s*(mg|مجم)/.test(nml)) return null;
+  if(!/(^|[^0-9])20\s*(?:mg|مجم)/.test(st) && !/(^|[^0-9])20\s*(?:mg|مجم)/.test(nml)) return null;
   var url='https://www.medicines.org.uk/emc/product/112/smpc';
   var src='SmPC — Feldene Melt 20 mg Tablets (piroxicam، قرص سريع الذوبان) — emc، UK';
   var head='<div class="ds-rule" data-dev="piroxd20"></div>';
@@ -10548,7 +10548,7 @@ function dsMetronidazoleIvCard(row){
   if(!/i\.v|intraven|infusion|إنفوجن|انفوجن|وريدي|inf\./.test(nml)) return null;
   if(/gel|جل|كريم|cream|لبوس|suppos|vag|مهبل|أقراص|اقراص|tablet|كبسول|caps|شراب|syrup|معلق|susp/.test(nml)) return null;
   var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
-  var ok500=/500\s*(mg|مجم)\s*\/\s*100\s*ml/.test(st) || /500\s*(mg|مجم)\s*\/\s*100\s*ml/.test(nml) || /0[.,]5\s*%/.test(st) || /0[.,]5\s*%/.test(nml);
+  var ok500=/(^|[^0-9])500\s*(?:mg|مجم)\s*\/\s*100\s*ml/.test(st) || /(^|[^0-9])500\s*(?:mg|مجم)\s*\/\s*100\s*ml/.test(nml) || /(^|[^0-9])0[.,]5\s*%/.test(st) || /(^|[^0-9])0[.,]5\s*%/.test(nml);
   if(!ok500) return null;
   var url='https://www.medicines.org.uk/emc/product/1842/smpc';
   var src='SmPC — Metronidazole 500 mg/100 ml Intravenous Infusion (emc، UK)';
@@ -10621,7 +10621,7 @@ function dsMiconazoleOvule400Card(row){
   if(!/لبوس|suppos|ovule|ovul|vaginal|مهبل/.test(nml)) return null;
   if(/أقراص|اقراص|tablet|tab\b/.test(nml)) return null;
   var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
-  if(!/400\s*(mg|مجم)/.test(st) && !/400\s*(mg|مجم)/.test(nml)) return null;
+  if(!/(^|[^0-9])400\s*(?:mg|مجم)/.test(st) && !/(^|[^0-9])400\s*(?:mg|مجم)/.test(nml)) return null;
   var url='https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0204897.htm';
   var src='RCP — GYNO DAKTARIN 400 mg capsule molle vaginale (ANSM، وكالة الأدوية الفرنسية)';
   return '<div class="ds-rule" data-dev="micoovul"></div>'+
@@ -10648,7 +10648,7 @@ function dsAmisulprideCard(row){
   var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+String(row&&row.form||'');
   if(!/أقراص|اقراص|قرص|tablet|tab/.test(nm)) return null;
   var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
-  if(!/(50|100|200|400)\s*(mg|مجم)/.test(st) && !/(50|100|200|400)\s*(mg|مجم)/.test(nm)) return null;
+  if(!/(^|[^0-9])(?:50|100|200|400)\s*(?:mg|مجم)/.test(st) && !/(^|[^0-9])(?:50|100|200|400)\s*(?:mg|مجم)/.test(nm)) return null;
   var url='https://www.medicines.org.uk/emc/product/102319/smpc';
   var src='SmPC — Amisulpride 100 mg Tablets (emc، UK)';
   var warn='<div style="background:#FBEAE8;color:#8A2E24;font-size:12.5px;font-weight:800;border-radius:8px;padding:6px 10px;margin-bottom:6px;">⚠ مضاد ذهان — استخدام تحت إشراف طبيب نفسي · الاستطباب ضيق (اضطراب ذهاني) · ممنوع تحت سن البلوغ</div>';
@@ -10686,7 +10686,7 @@ function dsTamoxifenCard(row){
   var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+String(row&&row.form||'');
   if(!/أقراص|اقراص|قرص|tablet|tab/.test(nm)) return null;
   var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
-  if(!/(10|20|40)\s*(mg|مجم)/.test(st) && !/(10|20|40)\s*(mg|مجم)/.test(nm)) return null;
+  if(!/(^|[^0-9])(?:10|20|40)\s*(?:mg|مجم)/.test(st) && !/(^|[^0-9])(?:10|20|40)\s*(?:mg|مجم)/.test(nm)) return null;
   var sm=st.match(/(10|20|40)\s*(?:mg|مجم)/) || nm.toLowerCase().match(/(10|20|40)\s*(?:mg|مجم)/);
   var mg=sm?parseInt(sm[1],10):20;
   var warn='<div style="background:#FBEAE8;color:#8A2E24;font-size:12.5px;font-weight:800;border-radius:8px;padding:6px 10px;margin-bottom:6px;">⚠ دواء أورام/هرموني — تحت إشراف طبيب أونكولوجي · استطبابه ضيق · ممنوع في الحمل</div>';
@@ -11407,7 +11407,7 @@ function dsAlfacalcidolInjCard(row){
   if(!/أمبول|امبول|amp|inject|حقن/.test(nml)) return null;
   if(/نقط|drop|كبسول|caps|أقراص|اقراص|tablet|tab\b/.test(nml)) return null;
   if(/1\s*mcg\s*\/\s*ml|1\s*ميكروجرام\s*\/\s*مل/.test(nml)) return null;
-  if(!(/2\s*mcg\s*\/\s*ml|2\s*ميكروجرام\s*\/\s*مل/.test(nml)||/1\s*mcg\s*\/\s*0\.5\s*ml/.test(nml))) return null;
+  if(!(/(^|[^0-9])2\s*mcg\s*\/\s*ml/.test(nml)||/(^|[^0-9])2\s*ميكروجرام\s*\/\s*مل/.test(nml)||/(^|[^0-9])1\s*mcg\s*\/\s*0\.5\s*ml/.test(nml))) return null;
   var url='https://www.medicines.org.uk/emc/product/984/smpc';
   var src='SmPC — One-Alpha 2 microgram/ml injection (alfacalcidol) (emc، UK)';
   var warn='<div style="background:#FBEAE8;color:#8A2E24;font-size:12.5px;font-weight:800;border-radius:8px;padding:6px 10px;margin-bottom:6px;">⚠ نظير فيتامين د نشط — بروشتة · استخدام متخصص (أمراض العظام الكلوية · نقص جارات الدرق · هبوط كالسيوم حديثي الولادة) · بيتحسب على كالسيوم الدم · ممنوع في فرط كالسيوم الدم أو التكلس النقيلي · وريدي بس</div>';
@@ -11725,7 +11725,7 @@ function dsSodiumChlorideIVCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
-function dsResultHtmlInner(row, who){{ try{ const _rl=dsRingerLactateCard(row); if(_rl) return _rl; }catch(e){} } { try{ const _g2540=dsGlucose2540Card(row); if(_g2540) return _g2540; }catch(e){} } { try{ const _g510=dsGlucose510Card(row); if(_g510) return _g510; }catch(e){} } { try{ const _zs=dsZincSulphOralCard(row); if(_zs) return _zs; }catch(e){} } { try{ const _rm=dsRamiprilHtml(row); if(_rm) return _rm; }catch(e){} } { try{ const _mt=dsMannitol20Card(row); if(_mt) return _mt; }catch(e){} } { try{ const _vp240=dsVerapamilSr240Card(row); if(_vp240) return _vp240; }catch(e){} } { try{ const _px=dsPiroxicamDisp20Card(row); if(_px) return _px; }catch(e){} } { try{ const _mz=dsMetronidazoleIvCard(row); if(_mz) return _mz; }catch(e){} } { try{ const _mp=dsMiconazolePowderCard(row); if(_mp) return _mp; }catch(e){} } { try{ const _mo=dsMiconazoleOvule400Card(row); if(_mo) return _mo; }catch(e){} } { try{ const _am=dsAmisulprideCard(row); if(_am) return _am; }catch(e){} } { try{ const _tx=dsTamoxifenCard(row); if(_tx) return _tx; }catch(e){} } { try{ const _c25=dsClomipramine25TabCard(row); if(_c25) return _c25; }catch(e){} } { try{ const _csr=dsClomipramineSR75Card(row); if(_csr) return _csr; }catch(e){} } { try{ const _cc=dsClomipramineCapsCard(row); if(_cc) return _cc; }catch(e){} } { try{ const _pd=dsPerindoprilArgCard(row); if(_pd) return _pd; }catch(e){} } { try{ const _zo=dsZolmitriptanCard(row); if(_zo) return _zo; }catch(e){} } { try{ const _pr=dsPropranololTabCard(row); if(_pr) return _pr; }catch(e){} } { try{ const _ml=dsMilnacipranTabCard(row); if(_ml) return _ml; }catch(e){} } { try{ const _gb=dsGlibenclamide5Card(row); if(_gb) return _gb; }catch(e){} } { try{ const _gz=dsGliclazide80Card(row); if(_gz) return _gz; }catch(e){} } { try{ const _rz=dsRanolazineCard(row); if(_rz) return _rz; }catch(e){} } { try{ const _rb2=dsRybelsusCard(row); if(_rb2) return _rb2; }catch(e){} } { try{ const _tl=dsTolterodineERCapsCard(row); if(_tl) return _tl; }catch(e){} } { try{ const _rd=dsRisedronateCard(row); if(_rd) return _rd; }catch(e){} } { try{ const _am3=dsAmitriptylineTabCard(row); if(_am3) return _am3; }catch(e){} } { try{ const _pe=dsPerindoprilErbCard(row); if(_pe) return _pe; }catch(e){} } { try{ const _c50=dsClomipramine50TabCard(row); if(_c50) return _c50; }catch(e){} } { try{ const _a50=dsAmitriptyline50TabCard(row); if(_a50) return _a50; }catch(e){} } { try{ const _asol=dsAmitriptylineSolCard(row); if(_asol) return _asol; }catch(e){} } { try{ const _afi=dsAlfacalcidolInjCard(row); if(_afi) return _afi; }catch(e){} } { try{ const _aft=dsAlfacalcidolTabCard(row); if(_aft) return _aft; }catch(e){} } { try{ const _vd4=dsVitD400DropCard(row); if(_vd4) return _vd4; }catch(e){} } { try{ const _nivc=dsSodiumChlorideIVCard(row); if(_nivc) return _nivc; }catch(e){} } try{ const _ax=(window.DS_ACT_FIX||{})[String((row&&row.en)||'').toLowerCase().replace(/\s+/g,' ').trim()]; if(_ax && row && String(row.active||'').toLowerCase()!==String(_ax).toLowerCase()){ row=Object.assign({},row,{active:String(_ax)}); } }catch(e){} { try{ const _em=dsEmpaMetHtml(row); if(_em) return _em; }catch(e){} } { try{ const _pvg=dsPovidoneGargleHtml(row); if(_pvg) return _pvg; }catch(e){} } { try{ const _rps=dsRupatadineSyrHtml(row); if(_rps) return _rps; }catch(e){} } { try{ const _dsp=dsDocusatePaedHtml(row); if(_dsp) return _dsp; }catch(e){} } { try{ const _ds1=dsDocusate100Html(row); if(_ds1) return _ds1; }catch(e){} } { try{ const _sm=dsSmectiteHtml(row); if(_sm) return _sm; }catch(e){} } { try{ const _dps=dsDompSuppHtml(row); if(_dps) return _dps; }catch(e){} } { try{ const _mb2=dsMebeverine200Html(row); if(_mb2) return _mb2; }catch(e){} } { try{ const _vd=dsVitDDropCard(row); if(_vd) return _vd; }catch(e){} } { try{ const _tf=dsTelfastSuspCard(row); if(_tf) return _tf; }catch(e){} } { try{ const _mi=dsMetamizoleInjCard(row); if(_mi) return _mi; }catch(e){} } { try{ const _mm=dsMetamizoleTabCard(row); if(_mm) return _mm; }catch(e){} } { try{ const _ko=dsKetoOralCard(row); if(_ko) return _ko; }catch(e){} } { try{ const _kg=dsKetoGelCard(row); if(_kg) return _kg; }catch(e){} } { try{ const _nq=dsNaphconCard(row); if(_nq) return _nq; }catch(e){} } { try{ const _ez=dsEzSimvaCard(row); if(_ez) return _ez; }catch(e){} } { try{ const _oxd=dsOxymetaHtml(row); if(_oxd) return _oxd; }catch(e){} } { try{ const _cfs=dsCephradineSuspHtml(row); if(_cfs) return _cfs; }catch(e){} } { try{ const _ebs=dsEbastineSolHtml(row); if(_ebs) return _ebs; }catch(e){} } { try{ const _oes=dsOxyEarSuspHtml(row); if(_oes) return _oes; }catch(e){} } { try{ const _ct=dsCiticolineConcReason(row); if(_ct) return _ct; }catch(e){} } { try{ const _dx2=dsDexibuHtml(row); if(_dx2) return _dx2; }catch(e){} } { try{ const _k150=dsKeto150Reason(row); if(_k150) return _k150; }catch(e){} } { try{ const _dk=dsDexketoHtml(row); if(_dk) return _dk; }catch(e){} } { try{ const _dp=dsDicloKHtml(row); if(_dp) return _dp; }catch(e){} } { try{ const _ks=dsKetoSyrupHtml(row); if(_ks) return _ks; }catch(e){} } { try{ const _ki=dsKetorolacInjReason(row); if(_ki) return _ki; }catch(e){} } { try{ const _acc=dsAcetylcysHtml(row); if(_acc) return _acc; }catch(e){} } { try{ const _erd=dsErdosteineHtml(row); if(_erd) return _erd; }catch(e){} } { try{ const _cb=dsCarboHtml(row); if(_cb) return _cb; }catch(e){} } { try{ const _cl=dsCloperastineHtml(row); if(_cl) return _cl; }catch(e){} } { try{ const _cls=dsCloperastineSyrupHtml(row); if(_cls) return _cls; }catch(e){} } { try{ const _es=dsErdosteineSuspHtml(row); if(_es) return _es; }catch(e){} } { try{ const _cg=dsColdComboGuard(row); if(_cg) return _cg; }catch(e){} } { try{ const _rb=dsRibaHtml(row); if(_rb) return _rb; }catch(e){} } { try{ const _tt=dsTetraHtml(row); if(_tt) return _tt; }catch(e){} } { try{ const _it=dsIsotretHtml(row); if(_it) return _it; }catch(e){} } { try{ const _eh=dsEnaHctzHtml(row); if(_eh) return _eh; }catch(e){} } { try{ const _t3=dsTripleAceHtml(row); if(_t3) return _t3; }catch(e){} } { try{ const _as=dsArbAceSingleHtml(row); if(_as) return _as; }catch(e){} } { try{ const _cz=dsCilazaprilHtml(row); if(_cz) return _cz; }catch(e){} } { try{ const _fs=dsFosinoprilHtml(row); if(_fs) return _fs; }catch(e){} } { try{ const _pn=dsPhenobarbHtml(row); if(_pn) return _pn; }catch(e){} } { try{ const _en=dsEnalaprilHtml(row); if(_en) return _en; }catch(e){} } { try{ const _vp=dsValproHtml(row); if(_vp) return _vp; }catch(e){} } { try{ const _tr=dsTopRetHtml(row); if(_tr) return _tr; }catch(e){} } { try{ const _ox=dsOxyTetHtml(row); if(_ox) return _ox; }catch(e){} } { try{ const _py=dsPyleraHtml(row); if(_py) return _py; }catch(e){} } { try{ const _oe=dsOxyEyeHtml(row); if(_oe) return _oe; }catch(e){} } { try{ const _os=dsOxyEarSuspHtml(row); if(_os) return _os; }catch(e){} } { try{ const _ds=dsSolBandsHtml(row); if(_ds){ const _rg=dsRouteGate(row,_ds); return _rg||_ds; } }catch(e){} } { try{ const _sd=dsSolidAdultHtml(row); if(_sd && DS.mode==='adult'){ const _rg2=dsRouteGate(row,_sd); return _rg2||_sd; } }catch(e){} } { try{ const _dx=dsDexEyeHtml(row); if(_dx) return _dx; }catch(e){} } { try{ const _om=dsOloMomeNasalHtml(row); if(_om) return _om; }catch(e){} }{ try{ const _tc=dsTopComboHtml(row)||dsTopComboReasonHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _mn=dsMometasoneNasalHtml(row); if(_mn) return _mn; }catch(e){} }{ try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } { try{ const _vg=dsVagCreamHtml(row); if(_vg) return _vg; }catch(e){} } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsPovidoneHtml(row)||dsDicloEyeHtml(row)||dsDiclofenacHtml(row)||dsDicloSRCapsHtml(row)||dsUrsoTabsHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsKetoShampooHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsClotrimazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))));
+function dsResultHtmlInner(row, who){{ try{ const _vdg=dsVitDDropConcGate(row); if(_vdg) return _vdg; }catch(e){} }{ try{ const _rl=dsRingerLactateCard(row); if(_rl) return _rl; }catch(e){} } { try{ const _g2540=dsGlucose2540Card(row); if(_g2540) return _g2540; }catch(e){} } { try{ const _g510=dsGlucose510Card(row); if(_g510) return _g510; }catch(e){} } { try{ const _zs=dsZincSulphOralCard(row); if(_zs) return _zs; }catch(e){} } { try{ const _rm=dsRamiprilHtml(row); if(_rm) return _rm; }catch(e){} } { try{ const _mt=dsMannitol20Card(row); if(_mt) return _mt; }catch(e){} } { try{ const _vp240=dsVerapamilSr240Card(row); if(_vp240) return _vp240; }catch(e){} } { try{ const _px=dsPiroxicamDisp20Card(row); if(_px) return _px; }catch(e){} } { try{ const _mz=dsMetronidazoleIvCard(row); if(_mz) return _mz; }catch(e){} } { try{ const _mp=dsMiconazolePowderCard(row); if(_mp) return _mp; }catch(e){} } { try{ const _mo=dsMiconazoleOvule400Card(row); if(_mo) return _mo; }catch(e){} } { try{ const _am=dsAmisulprideCard(row); if(_am) return _am; }catch(e){} } { try{ const _tx=dsTamoxifenCard(row); if(_tx) return _tx; }catch(e){} } { try{ const _c25=dsClomipramine25TabCard(row); if(_c25) return _c25; }catch(e){} } { try{ const _csr=dsClomipramineSR75Card(row); if(_csr) return _csr; }catch(e){} } { try{ const _cc=dsClomipramineCapsCard(row); if(_cc) return _cc; }catch(e){} } { try{ const _pd=dsPerindoprilArgCard(row); if(_pd) return _pd; }catch(e){} } { try{ const _zo=dsZolmitriptanCard(row); if(_zo) return _zo; }catch(e){} } { try{ const _pr=dsPropranololTabCard(row); if(_pr) return _pr; }catch(e){} } { try{ const _ml=dsMilnacipranTabCard(row); if(_ml) return _ml; }catch(e){} } { try{ const _gb=dsGlibenclamide5Card(row); if(_gb) return _gb; }catch(e){} } { try{ const _gz=dsGliclazide80Card(row); if(_gz) return _gz; }catch(e){} } { try{ const _rz=dsRanolazineCard(row); if(_rz) return _rz; }catch(e){} } { try{ const _rb2=dsRybelsusCard(row); if(_rb2) return _rb2; }catch(e){} } { try{ const _tl=dsTolterodineERCapsCard(row); if(_tl) return _tl; }catch(e){} } { try{ const _rd=dsRisedronateCard(row); if(_rd) return _rd; }catch(e){} } { try{ const _am3=dsAmitriptylineTabCard(row); if(_am3) return _am3; }catch(e){} } { try{ const _pe=dsPerindoprilErbCard(row); if(_pe) return _pe; }catch(e){} } { try{ const _c50=dsClomipramine50TabCard(row); if(_c50) return _c50; }catch(e){} } { try{ const _a50=dsAmitriptyline50TabCard(row); if(_a50) return _a50; }catch(e){} } { try{ const _asol=dsAmitriptylineSolCard(row); if(_asol) return _asol; }catch(e){} } { try{ const _afi=dsAlfacalcidolInjCard(row); if(_afi) return _afi; }catch(e){} } { try{ const _aft=dsAlfacalcidolTabCard(row); if(_aft) return _aft; }catch(e){} } { try{ const _vd4=dsVitD400DropCard(row); if(_vd4) return _vd4; }catch(e){} } { try{ const _nivc=dsSodiumChlorideIVCard(row); if(_nivc) return _nivc; }catch(e){} } try{ const _ax=(window.DS_ACT_FIX||{})[String((row&&row.en)||'').toLowerCase().replace(/\s+/g,' ').trim()]; if(_ax && row && String(row.active||'').toLowerCase()!==String(_ax).toLowerCase()){ row=Object.assign({},row,{active:String(_ax)}); } }catch(e){} { try{ const _em=dsEmpaMetHtml(row); if(_em) return _em; }catch(e){} } { try{ const _pvg=dsPovidoneGargleHtml(row); if(_pvg) return _pvg; }catch(e){} } { try{ const _rps=dsRupatadineSyrHtml(row); if(_rps) return _rps; }catch(e){} } { try{ const _dsp=dsDocusatePaedHtml(row); if(_dsp) return _dsp; }catch(e){} } { try{ const _ds1=dsDocusate100Html(row); if(_ds1) return _ds1; }catch(e){} } { try{ const _sm=dsSmectiteHtml(row); if(_sm) return _sm; }catch(e){} } { try{ const _dps=dsDompSuppHtml(row); if(_dps) return _dps; }catch(e){} } { try{ const _mb2=dsMebeverine200Html(row); if(_mb2) return _mb2; }catch(e){} } { try{ const _vd=dsVitDDropCard(row); if(_vd) return _vd; }catch(e){} } { try{ const _tf=dsTelfastSuspCard(row); if(_tf) return _tf; }catch(e){} } { try{ const _mi=dsMetamizoleInjCard(row); if(_mi) return _mi; }catch(e){} } { try{ const _mm=dsMetamizoleTabCard(row); if(_mm) return _mm; }catch(e){} } { try{ const _ko=dsKetoOralCard(row); if(_ko) return _ko; }catch(e){} } { try{ const _kg=dsKetoGelCard(row); if(_kg) return _kg; }catch(e){} } { try{ const _nq=dsNaphconCard(row); if(_nq) return _nq; }catch(e){} } { try{ const _ez=dsEzSimvaCard(row); if(_ez) return _ez; }catch(e){} } { try{ const _oxd=dsOxymetaHtml(row); if(_oxd) return _oxd; }catch(e){} } { try{ const _cfs=dsCephradineSuspHtml(row); if(_cfs) return _cfs; }catch(e){} } { try{ const _ebs=dsEbastineSolHtml(row); if(_ebs) return _ebs; }catch(e){} } { try{ const _oes=dsOxyEarSuspHtml(row); if(_oes) return _oes; }catch(e){} } { try{ const _ct=dsCiticolineConcReason(row); if(_ct) return _ct; }catch(e){} } { try{ const _dx2=dsDexibuHtml(row); if(_dx2) return _dx2; }catch(e){} } { try{ const _k150=dsKeto150Reason(row); if(_k150) return _k150; }catch(e){} } { try{ const _dk=dsDexketoHtml(row); if(_dk) return _dk; }catch(e){} } { try{ const _dp=dsDicloKHtml(row); if(_dp) return _dp; }catch(e){} } { try{ const _ks=dsKetoSyrupHtml(row); if(_ks) return _ks; }catch(e){} } { try{ const _ki=dsKetorolacInjReason(row); if(_ki) return _ki; }catch(e){} } { try{ const _acc=dsAcetylcysHtml(row); if(_acc) return _acc; }catch(e){} } { try{ const _erd=dsErdosteineHtml(row); if(_erd) return _erd; }catch(e){} } { try{ const _cb=dsCarboHtml(row); if(_cb) return _cb; }catch(e){} } { try{ const _cl=dsCloperastineHtml(row); if(_cl) return _cl; }catch(e){} } { try{ const _cls=dsCloperastineSyrupHtml(row); if(_cls) return _cls; }catch(e){} } { try{ const _es=dsErdosteineSuspHtml(row); if(_es) return _es; }catch(e){} } { try{ const _cg=dsColdComboGuard(row); if(_cg) return _cg; }catch(e){} } { try{ const _rb=dsRibaHtml(row); if(_rb) return _rb; }catch(e){} } { try{ const _tt=dsTetraHtml(row); if(_tt) return _tt; }catch(e){} } { try{ const _it=dsIsotretHtml(row); if(_it) return _it; }catch(e){} } { try{ const _eh=dsEnaHctzHtml(row); if(_eh) return _eh; }catch(e){} } { try{ const _t3=dsTripleAceHtml(row); if(_t3) return _t3; }catch(e){} } { try{ const _as=dsArbAceSingleHtml(row); if(_as) return _as; }catch(e){} } { try{ const _cz=dsCilazaprilHtml(row); if(_cz) return _cz; }catch(e){} } { try{ const _fs=dsFosinoprilHtml(row); if(_fs) return _fs; }catch(e){} } { try{ const _pn=dsPhenobarbHtml(row); if(_pn) return _pn; }catch(e){} } { try{ const _en=dsEnalaprilHtml(row); if(_en) return _en; }catch(e){} } { try{ const _vp=dsValproHtml(row); if(_vp) return _vp; }catch(e){} } { try{ const _tr=dsTopRetHtml(row); if(_tr) return _tr; }catch(e){} } { try{ const _ox=dsOxyTetHtml(row); if(_ox) return _ox; }catch(e){} } { try{ const _py=dsPyleraHtml(row); if(_py) return _py; }catch(e){} } { try{ const _oe=dsOxyEyeHtml(row); if(_oe) return _oe; }catch(e){} } { try{ const _os=dsOxyEarSuspHtml(row); if(_os) return _os; }catch(e){} } { try{ const _ds=dsSolBandsHtml(row); if(_ds){ const _rg=dsRouteGate(row,_ds); return _rg||_ds; } }catch(e){} } { try{ const _sd=dsSolidAdultHtml(row); if(_sd && DS.mode==='adult'){ const _rg2=dsRouteGate(row,_sd); return _rg2||_sd; } }catch(e){} } { try{ const _dx=dsDexEyeHtml(row); if(_dx) return _dx; }catch(e){} } { try{ const _om=dsOloMomeNasalHtml(row); if(_om) return _om; }catch(e){} }{ try{ const _tc=dsTopComboHtml(row)||dsTopComboReasonHtml(row); if(_tc) return _tc; }catch(e){} } { try{ const _mn=dsMometasoneNasalHtml(row); if(_mn) return _mn; }catch(e){} }{ try{ const _st=dsSteroidTopHtml(row); if(_st) return _st; }catch(e){} } { const _tp=dsTopSingleHtml(row); if(_tp) return _tp; } { try{ const _vg=dsVagCreamHtml(row); if(_vg) return _vg; }catch(e){} } const _b1=(DS.mode!=='child')?(dsParaErHtml(row)||dsIbuRetardHtml(row)||dsSalbutamolHtml(row)||dsPanthenolHtml(row)||dsTramadolHtml(row)||dsZincHtml(row)||dsOndansetronHtml(row)||dsCalciumHtml(row)||dsPiracetamHtml(row)||dsGentamicinHtml(row)||dsLornoxicamHtml(row)||dsPovidoneHtml(row)||dsDicloEyeHtml(row)||dsDiclofenacHtml(row)||dsDicloSRCapsHtml(row)||dsUrsoTabsHtml(row)||dsMetforminHtml(row)||dsRabeprazoleHtml(row)||dsSolifenacinHtml(row)||dsVerapamilSrHtml(row)||dsVerapamilIrHtml(row)||dsLevothyroxineHtml(row)||dsMinoxidilTopHtml(row)||dsClindamycinTopHtml(row)||dsClindamycinVagHtml(row)||dsMethotrexateHtml(row)||dsAlendronateHtml(row)||dsMeloxicamHtml(row)||dsTerbinafineHtml(row)||dsKetoShampooHtml(row)||dsPiroxicamHtml(row)||dsBisacodylHtml(row)||dsGlycerinHtml(row)||dsMiconazoleVagHtml(row)||dsClotrimazoleVagHtml(row)||dsMetronidazoleSuppHtml(row)||dsIndomethacinSuppHtml(row)||dsPiroxicamSuppHtml(row)||dsMetoclopramideSuppHtml(row)||dsParacetamolIvHtml(row)||dsGlucoseIvHtml(row)||dsMethotrexateInjHtml(row)||dsVancomycinIvHtml(row)||dsAmpicillinInjHtml(row)||dsHydroxocobalaminInjHtml(row)||dsZoledronicIvHtml(row)||dsEsomeprazoleIvHtml(row)||dsMannitolIvHtml(row)||dsCefalexinHtml(row)||dsCiticolineHtml(row)||dsFerrousHtml(row)||dsVardenafilHtml(row)||dsBudesonideNebHtml(row)||dsLamotrigineHtml(row)||dsMoxiHtml(row)||dsLactuloseHtml(row)||dsKetorolacHtml(row)||dsOfloxacinHtml(row)||dsPrednisoloneHtml(row)||dsOxymetaHtml(row)||dsEpinastineHtml(row)||dsSecnidazoleHtml(row)||dsDexlansoHtml(row)||dsTobramycinHtml(row)||dsClindamycinHtml(row)||dsFusidicHtml(row)||dsAtomoxetineHtml(row)||dsVitDHtml(row)||dsDicloOralHtml(row)||dsDicloGelHtml(row)||dsDicloEyeHtml(row)||dsVitCHtml(row)||dsNaClNasalHtml(row)||dsPvpTopHtml(row)||dsPvpGargleHtml(row)||dsHAEyeHtml(row)||dsAmylaseTabHtml(row)||dsIronHtml(row)||dsSunHtml(row)||dsParaHtml(row)):''; if(_b1) return _b1; const _h=dsFormLeakGate(row, dsImpossibleUnitNote(dsDeviceGate(row, dsResultHtmlRaw(row, who))));
  try{ const _hs=String(_h); if(_hs.indexOf('ds-src')<0 && _hs.indexOf('\u062a\u062d\u062a')<0){ const _tu=dsTopUseCard(row); if(_tu) return _tu;  const _cs=dsCosmeticCard(row); if(_cs) return _cs;  const _tr=dsTetraReasonHtml(row); if(_tr) return _tr; const _aa=dsAceArbReasonHtml(row); if(_aa) return _aa; const _pb=dsPbCompoundReasonHtml(row); if(_pb) return _pb; const _pf=dsPhenobarbFormReason(row); if(_pf) return _pf; const _tr2=dsTopRetReasonHtml(row); if(_tr2) return _tr2; const _ah=dsAntihistReasonHtml(row); if(_ah) return _ah; const _cd=dsColdReasonHtml(row); if(_cd) return _cd; } }catch(e){} try{ const _tpf=dsTopicalShapeFix(row,_h); if(_tpf) return _tpf; }catch(e){} try{ const _cos=dsCosmeticCareCard(row,_h); if(_cos) return _cos; }catch(e){} if(_h && String(_h).indexOf('\u062a\u062d\u062a')<0) return dsUnitGate(row, dsFormFix(_h, row)); return _h; }
 // ===== بوابة الجهاز والمصدر: أي نص مرجع لجهاز مختلف أو بروتوكول تسمم = تحت المراجعة =====
 function dsAgeNeeded(row){
@@ -11771,6 +11771,27 @@ function dsQuoteDevices(txt){
 }
 const DS_FAM_COMPAT={ oral:['oral','liquid','sachet'], liquid:['oral','liquid'], sachet:['oral','sachet'], drops:['drops'], topical:['topical'], supp:['supp'], inhaler:['inhaler'], neb:['neb'], nasalspray:['nasalspray'], nasaldrops:['nasaldrops'], inj:['inj'], other:[] };
 const DS_FAM_AR={ oral:'أقراص/كبسولات', liquid:'شراب/معلق', sachet:'أكياس', drops:'نقط', topical:'كريم/مرهم/لوشن', supp:'لبوس', inhaler:'بخاخ استنشاق', neb:'نبولايزر', nasalspray:'بخاخ أنف', nasaldrops:'نقط أنف', inj:'حقن/وريد' };
+// بوابة تركيز نقط فيتامين د: الكارت مسموح بس لو كل تركيز في الاسم ٤٠٠ وحدة/مل أو ٤٠٠ وحدة/نقطة.
+// أي تركيز تاني (٢٤٠٠ · ١٠٠٠ · ٢٨٠٠ ...) = الكارت اللي عندنا مش بيخصه → تحت المراجعة.
+function dsVitDDropConcGate(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(!/vitamin d|cholecalciferol|colecalciferol/.test(a)) return null;
+  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return null;
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'')+' '+String(row&&row.form||'');
+  var nml=nm.toLowerCase();
+  if(!/drop|نقط|قطرة|spray|بخاخ/.test(nml)) return null;
+  var re=/(\d+(?:[.,]\d+)?)\s*(?:i\.?u\.?|iu)\s*(?:\/|per)\s*(\d+(?:[.,]\d+)?)?\s*(ml|drop|drops|نقطة|نقط|قطرة)/g, m, seen=false, bad=false;
+  while((m=re.exec(nml))){
+   seen=true;
+   var v=parseFloat(String(m[1]).replace(',','.'));
+   var per=parseFloat(String(m[2]||'1').replace(',','.'));
+   if(!(Math.abs(v-400)<1e-9 && Math.abs(per-1)<1e-9)) bad=true;
+  }
+  if(!seen || !bad) return null;
+  return dsUnderReviewCard(row,'تركيز الصنف بالوحدة الدولية مش زي اللي في الكارت (الكارت مبني على ٤٠٠ وحدة/مل أو ٤٠٠ وحدة/نقطة)، ومفيش عندنا مصدر بنفس التركيز بوحدة قابلة للتحقق. راجع النشرة.',null);
+ }catch(e){ return null; }
+}
 function dsUnderReviewCard(row, why, quote){
   const chip='<span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">تحت المراجعة</span>';
   return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">${chip}<span style="font-size:13px;font-weight:800;color:var(--primary-dark);">مش جرعة معتمدة للشكل ده</span></div>
@@ -13062,20 +13083,20 @@ function dsSalbutamolHtml(row){try{
  const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
  const _st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,'');
  const _isInjName=/inj|ampoul|أمبول|امبول|حقن|s\.c|i\.m|\bamp\b/i.test(nm);
- if(_isInjName && /0\.5\s*mg\s*\/\s*ml|500\s*(mcg|microgram|ميكروجرام)|0\.05\s*%/.test(nm)) return dsSalbInjCard(row);
- const _isNebule=/nebuli|nebule|نيبول|unit dose/i.test(nm) && /2\.5\s*ml|2\.5ml/.test(nm);
+ if(_isInjName && /(^|[^0-9])(?:0\.5\s*mg\s*\/\s*ml|500\s*(?:mcg|microgram|ميكروجرام)|0[.,]05\s*%)/.test(nm)) return dsSalbInjCard(row);
+ const _isNebule=/nebuli|nebule|نيبول|unit dose/i.test(nm) && /(^|[^0-9])(?:2\.5\s*ml|2\.5ml)/.test(nm);
  const _isRespir=/respirator|0\.5\s*%|5\s*mg\s*\/\s*ml/i.test(nm);
  if(_isNebule && /^2\.5\s*(mg|مجم)/.test(_st)) return dsSalbNebuleCard(row,2.5);
  if(_isNebule && /^5\s*(mg|مجم)/.test(_st)) return dsSalbNebuleCard(row,5);
  if(_isRespir && !_isNebule) return dsSalbRespirCard(row);
- if(/nebuli|respirator|inh\.? soln|inhalation solution|محلول استنشاق/i.test(nm) || (/أمبولات/.test(String(row&&row.form||''))&&/2\.5\s*ml/i.test(nm)))
+ if(/nebuli|respirator|inh\.? soln|inhalation solution|محلول استنشاق/i.test(nm) || (/أمبولات/.test(String(row&&row.form||''))&&/(^|[^0-9])2\.5\s*ml/i.test(nm)))
    return dsSalbRow(window.DS_SALB.neb,'سالبوتامول بالنيبوليزر');
  if(/inhaler|inhal\.|actuation|diskus|accuhaler|rotacaps|aerosol|بخاخ|spray/i.test(nm))
    return dsSalbRow(window.DS_SALB.inh,'سالبوتامول بالاستنشاق');
  if(/\bs\.?r\.?\b|\bc\.?r\.?\b|sustained|controlled|كبسول/i.test(nm))
    return dsUnderReviewCard(row,'الكبسولات ممتدة المفعول محتاجة مصدر بالتركيز والعدد الصح — مش هينفع كارت الأقراص العادية.','');
  if(/inj|ampoul|أمبول|حقن|s\.c|i\.m/i.test(nm)){
-   if(/0\.5\s*mg\s*\/\s*ml|500\s*(mcg|microgram|ميكروجرام)|0\.05\s*%/.test(nm)) return dsSalbInjCard(row);
+   if(/(^|[^0-9])(?:0\.5\s*mg\s*\/\s*ml|500\s*(?:mcg|microgram|ميكروجرام)|0[.,]05\s*%)/.test(nm)) return dsSalbInjCard(row);
    return dsUnderReviewCard(row,'جرعة الحقن بتتحدد في المستشفى — محتاجة مصدر مخصوص.','');
  }
  if(/syrup|شراب|oral solution/i.test(nm)) return dsSalbRow(window.DS_SALB.syr,'سالبوتامول شراب');
@@ -14114,7 +14135,7 @@ function dsChildRdaHtml(row){
   try{
    if(DS.mode!=='child') return 'none';
    const _a=String(row&&row.active||'').toLowerCase(), _n=String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+String(row&&row.strength||'');
-   if(/(^|[^a-z])(paracetamol|acetaminophen)([^a-z]|$)/.test(_a) && /لبوس|تحاميل|suppositor/i.test(_n) && /125\s*(mg|مجم)/i.test(_n)) return 'none';
+   if(/(^|[^a-z])(paracetamol|acetaminophen)([^a-z]|$)/.test(_a) && /لبوس|تحاميل|suppositor/i.test(_n) && /(^|[^0-9])125\s*(?:mg|مجم)/i.test(_n)) return 'none';
    if(typeof dsChildRdaKey==='function' && dsChildRdaKey(row)) return 'age';
    if(!window.dsChildHasDose(row)) return 'none';
    if(DS.__ciRow===row.i) return DS.__ciVal;
@@ -14302,8 +14323,8 @@ function dsParacetamolIvHtml(row){try{
  if(/قرص|كبسول|tablet|capsul|شراب|syrup|susp|معلق|نقط|drops|لبوس|supp|قطرة|eye|ear/.test(all)) return '';
  // نفس التركيز بس: 10 مجم/مل = 1 جم/100 مل = 500 مجم/50 مل = 1%
  const is10=/(^|[^0-9])10\s*(?:mg|مجم)\s*\/\s*ml/i.test(st)||/10\s*mg\s*\/\s*ml/i.test(en);
- const isG100=/1\s*(?:g|gm|جم)\s*\/\s*100\s*ml/i.test(st)||/1\s*(?:g|gm|جم)\s*\/\s*100\s*ml/i.test(en);
- const isM50=/500\s*(?:mg|مجم)\s*\/\s*50\s*ml/i.test(st)||/500\s*mg\s*\/\s*50\s*ml/i.test(en);
+ const isG100=/(^|[^0-9])1\s*(?:g|gm|جم)\s*\/\s*100\s*ml/i.test(st)||/(^|[^0-9])1\s*(?:g|gm|جم)\s*\/\s*100\s*ml/i.test(en);
+ const isM50=/(^|[^0-9])500\s*(?:mg|مجم)\s*\/\s*50\s*ml/i.test(st)||/(^|[^0-9])500\s*mg\s*\/\s*50\s*ml/i.test(en);
  const isPct=/(^|[^0-9])1\s*%/.test(st);
  const isG1=/(^|[^0-9])1\s*(?:g|gm|جم)(?![a-z])/i.test(st)&&/100\s*ml/i.test(en);
  if(!(is10||isG100||isM50||isPct||isG1)) return '';
@@ -14468,8 +14489,8 @@ function dsZoledronicIvHtml(row){try{
  const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
  const all=(en+' '+form+' '+st).toLowerCase();
  if(!/vial|فيال|amp|أمبول|امبول|infus|i\.v|inj|حقن|soln|concentrate/.test(all)) return '';
- const is4=/4\s*(?:mg|مجم)\s*\/\s*5\s*ml/.test(all)||(/4\s*(?:mg|مجم)/.test(all)&&/5\s*ml/.test(all));
- const is5=/5\s*(?:mg|مجم)\s*\/\s*100\s*ml/.test(all)||(/5\s*(?:mg|مجم)/.test(all)&&/100\s*ml/.test(all));
+ const is4=/(^|[^0-9])4\s*(?:mg|مجم)\s*\/\s*5\s*ml/.test(all)||(/(^|[^0-9])4\s*(?:mg|مجم)/.test(all)&&/(^|[^0-9])5\s*ml/.test(all));
+ const is5=/(^|[^0-9])5\s*(?:mg|مجم)\s*\/\s*100\s*ml/.test(all)||(/(^|[^0-9])5\s*(?:mg|مجم)/.test(all)&&/(^|[^0-9])100\s*ml/.test(all));
  const k=is4?'4':(is5?'5':null); if(!k) return '';
  const C=window.DS_ZOL[k];
  const big=is4?'4 مجم في الوريد كل 3–4 أسابيع (أورام) — أو جرعة واحدة 4 مجم لفرط كالسيوم الدم':'5 مجم في الوريد مرة واحدة في السنة — لهشاشة العظام';
