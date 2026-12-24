@@ -7584,6 +7584,49 @@ function dsFentanylPatchCard(row){
 }
 
 
+function dsAmoxicillinInjCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('amoxicillin')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  if(/clavulan|fluclox|cloxacillin|ampicillin/.test(a)) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(!/فيال|vial|أمبول|ampoul/.test(t)) return null;
+  if(/أقراص|tab|كبسول|caps|شراب|syrup|معلق|susp|نقط|drop|أكياس|sachet/.test(t)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var m=st.match(/(\d+(?:[.,]\d+)?)\s*(gm|g|mg|جم|مجم)/); if(!m) return null;
+  var val=parseFloat(m[1].replace(',','.'));
+  var mg=/gm|^g$|جم/.test(m[2])?Math.round(val*1000):Math.round(val);
+  if(mg!==250 && mg!==500 && mg!==1000) return null;
+  var url='https://www.medicines.org.uk/emc/product/8743/smpc';
+  var src='Amoxicillin 250 mg / 500 mg / 1 g powder for solution for injection or infusion — SmPC 4.2 (emc، UK)';
+  var quote='Adults and children >= 40 kg — Severe infections of the ear, nose and throat, acute exacerbations of chronic bronchitis, community acquired pneumonia, acute cystitis, acute pyelonephritis, severe dental abscess with spreading cellulitis: 750 mg to 2 g every 8 hours, or 2 g every 12 hours, maximum of 12 g/day. Prophylaxis of endocarditis: 2 g single dose 30 to 60 minutes before procedure. Treatment of endocarditis: 1 g to 2 g every 4 to 6 hours, maximum of 12 g/day. Bacterial meningitis: 1 g to 2 g every 4 to 6 hours, maximum of 12 g/day. Intramuscular: Maximum daily dosage: 4 g/day. Maximum single dose: 1 g. Paediatric population — Infants and toddlers >3 months and children <40 kg: 20 to 200 mg/kg/day given in 2 to 4 equally divided doses of up to 25 mg/kg or infusions of up to 50 mg/kg.';
+  if(String(DS.mode)!=='adult'){
+   return '<div class="ds-rule" data-dev="amoxinj"></div>'+
+    '<div class="ds-dose-big" style="font-size:18px;">أطفال: ٢٠–٢٠٠ مجم/كجم يوميًا على ٢–٤ جرعات</div>'+
+    '<div class="ds-hint" style="margin-top:6px;">الجرعة الواحدة لحد ٢٥ مجم/كجم (أو تسريب لحد ٥٠ مجم/كجم) — من ٣ شهور وفوق ووزن أقل من ٤٠ كجم.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote">'+esc(quote)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  return '<div class="ds-rule" data-dev="amoxinj-ad"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">وريد/عضل: من ٧٥٠ مجم لـ٢ جم كل ٨ ساعات — أقصى ١٢ جم/يوم</div>'+
+   '<div class="ds-hint" style="margin-top:6px;">ده للكبار وأي طفل وزنه ٤٠ كجم أو أكتر. الجرعة بتتحدد حسب نوع العدوى وشدتها.</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">عدوى شديدة في الأنف والأذن والحنجرة · تفاقم التهاب الشعب المزمن · التهاب رئة مكتسب من المجتمع · التهاب مثانة أو حويضة حاد · خراج سنّي شديد: ٧٥٠ مجم–٢ جم كل ٨ ساعات أو ٢ جم كل ١٢ ساعة، بحد أقصى ١٢ جم يوميًا.</li>'+
+   '<li style="margin-bottom:4px;">وقاية من التهاب الشغاف: ٢ جم جرعة واحدة قبل الإجراء بـ٣٠–٦٠ دقيقة.</li>'+
+   '<li style="margin-bottom:4px;">علاج التهاب الشغاف أو التهاب السحايا البكتيري: ١–٢ جم كل ٤–٦ ساعات بحد أقصى ١٢ جم يوميًا.</li>'+
+   '<li style="margin-bottom:4px;">الحقن العضلي: أقصى جرعة يومية ٤ جم، وأقصى جرعة واحدة ١ جم.</li>'+
+   '<li style="margin-bottom:4px;">الجرعة بتتظبط في القصور الكلوي — راجع النشرة.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsParacetamolIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7652,6 +7695,7 @@ function dsResultHtml(row, who){
   try{ const _pt=dsPentoxifyllineSR400Card(row); if(_pt) return _pt; }catch(e){}
   try{ const _rf=dsRifampicinCapCard(row); if(_rf) return _rf; }catch(e){}
   try{ const _fp=dsFentanylPatchCard(row); if(_fp) return _fp; }catch(e){}
+  try{ const _am=dsAmoxicillinInjCard(row); if(_am) return _am; }catch(e){}
   try{ const _pi=dsParacetamolIVCard(row); if(_pi) return _pi; }catch(e){}
   try{ const _ac=dsAcetylcysteineSachet600Card(row); if(_ac) return _ac; }catch(e){}
   try{ const _qx=dsQuetiapineXRCard(row); if(_qx) return _qx; }catch(e){}
@@ -11137,6 +11181,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _pt2=dsPentoxifyllineSR400Card(r||row); if(_pt2) return _pt2; }catch(e){}
   try{ const _rf2=dsRifampicinCapCard(r||row); if(_rf2) return _rf2; }catch(e){}
   try{ const _fp2=dsFentanylPatchCard(r||row); if(_fp2) return _fp2; }catch(e){}
+  try{ const _am2=dsAmoxicillinInjCard(r||row); if(_am2) return _am2; }catch(e){}
   try{ const _pi2=dsParacetamolIVCard(r||row); if(_pi2) return _pi2; }catch(e){}
   try{ const _ac2=dsAcetylcysteineSachet600Card(r||row); if(_ac2) return _ac2; }catch(e){}
   try{ const _qx2=dsQuetiapineXRCard(r||row); if(_qx2) return _qx2; }catch(e){}
