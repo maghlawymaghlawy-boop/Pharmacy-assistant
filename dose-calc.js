@@ -15602,21 +15602,23 @@ function dsTruncBadge(h){
  try{
   if(!h || typeof h!=='string') return h;
   if(h.indexOf('ds-trunc-badge')>=0) return h;
-  var m=h.match(/<div class="ds-dose-big"[^>]*>(جرعة الكبار[^<]*)<\/div>/);
-  if(!m) return h;
-  var _hdr=String(m[1]||'').replace(/<[^>]*>/g,'');
-  if(/[0-9\u0660-\u0669]/.test(_hdr)) return h;
-  var _rest=h.slice(m.index+m[0].length);
-  var _cut=_rest.search(/<button|<div class="ds-src"|<div class="ds-srcblock"/);
-  var _area=(_cut>=0)?_rest.slice(0,_cut):_rest;
-  _area=_area.replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g,' ')
-             .replace(/<div class="ds-src"[\s\S]*?<\/div>/g,' ')
-             .replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-  if(/[0-9\u0660-\u0669]/.test(_area)) return h;
-  var _ar=(_area.match(/[\u0600-\u06FF]/g)||[]).length;
-  if(_ar>=8) return h;
+  if(/مفيش جرعة معتادة|شكل مش فموي|مستحضر تجميلي|اكتب السن|اكتب الوزن/.test(h)) return h;
+  var _b=h
+    .replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g,' ')
+    .replace(/<div class="ds-src"[^>]*>[\s\S]*?<\/div>/g,' ')
+    .replace(/<div class="ds-srcblock"[^>]*>[\s\S]*?<\/div>/g,' ')
+    .replace(/<div class="dg-use-foot"[^>]*>[\s\S]*?<\/div>/g,' ')
+    .replace(/<div class="ds-ref"[^>]*>[\s\S]*?<\/div>/g,' ')
+    .replace(/<button[\s\S]*?<\/button>/g,' ')
+    .replace(/<[^>]+>/g,' ');
+  _b=_b.replace(/جرعة الكبار/g,' ').replace(/الحالة/g,' ').replace(/الفرع/g,' ').replace(/ملاحظات/g,' ').replace(/القائم بالإدخال/g,' ').replace(/طريقة الاستخدام/g,' ').replace(/جرعة الأطفال/g,' ');
+  if((_b.match(/[\u0600-\u06FF]/g)||[]).length>=8) return h;
   var badge='<span class="ds-trunc-badge" style="display:inline-block;margin:0 6px 0 0;padding:1px 7px;border-radius:9px;background:#FDE8E8;color:#9B1C1C;font-size:11px;font-weight:700;border:1px solid #F3B4B4;vertical-align:middle;">جرعة مختصرة — راجع النشرة</span>';
-  return h.replace(m[0], m[1]+badge+'</div>');
+  var m=h.match(/<div class="ds-dose-big"[^>]*>(جرعة الكبار[^<]*)<\/div>/);
+  if(m) return h.replace(m[0], m[1]+badge+'</div>');
+  var m2=h.match(/<div class="ds-dose-big"[^>]*>/);
+  if(m2) return h.replace(m2[0], m2[0]+badge);
+  return '<div style="margin:0 0 6px;">'+badge+'</div>'+h;
  }catch(e){ return h; }
 }
 
