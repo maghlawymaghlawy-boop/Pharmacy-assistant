@@ -7434,6 +7434,38 @@ function dsProgesteronePessaryCard(row){
 }
 
 
+function dsProgesteroneCap200Card(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('progesterone')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  if(/hydroxyprogesterone|medroxyprogesterone|dydrogesterone/.test(a)) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(!/كبسول|caps/.test(t)) return null;
+  if(/لبوس|pessar|أقراص|tab|\bgel\b|جل\b|أمبول|فيال|vial|inject/.test(t)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/); if(!m) return null;
+  if(Math.round(parseFloat(m[1].replace(',','.')))!==200) return null;
+  var url='https://www.medicines.org.uk/emc/product/3244/smpc';
+  var src='Utrogestan Vaginal 200mg Capsules — SmPC 4.2 (emc، UK)';
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('بروجستيرون ٢٠٠ مجم كبسولات', src, url, 'النشرة بتقول مفيش استخدام معتبر في الأطفال.');
+  return '<div class="ds-rule" data-dev="progcap"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">مهبلي: ٢٠٠ مجم مرة يوميًا — أو ٦٠٠ مجم يوميًا في التلقيح الصناعي</div>'+
+   '<div class="ds-hint" style="margin-top:6px;">الطريق في النشرة دي <b>مهبلي</b> — الكبسولة تُدخل عميق في المهبل. النشرة مش بتغطي الاستخدام الفموي.</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">دعم طور الجسم الأصفر في التلقيح الصناعي/أطفال الأنابيب: ٦٠٠ مجم يوميًا على ٣ جرعات (صباحًا · ظهرًا · وقت النوم)، ويبدأ في موعد أقصاه اليوم الثالث بعد سحب البويضات.</li>'+
+   '<li style="margin-bottom:4px;">لو الحمل اتأكد: يتكمل لحد الأسبوع السابع على الأقل ومش أكتر من الأسبوع ١٢.</li>'+
+   '<li style="margin-bottom:4px;">منع الولادة المبكرة (حمل فردي + عنق رحم قصير و/أو تاريخ ولادة مبكرة): ٢٠٠ مجم يوميًا مساءً وقت النوم، من حوالي الأسبوع ٢٠ لحد الأسبوع ٣٤.</li>'+
+   '<li style="margin-bottom:4px;">مفيش استخدام معتبر في الأطفال ولا كبار السن.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('For supplementation of the luteal phase during Assisted Reproductive Technology cycles - the recommended dose is 600 mg/day, given in three divided doses, one in the morning, one at midday and the third at bedtime. The treatment is started not later than the third day after oocyte retrieval. If pregnancy has been confirmed, continue treatment until at least the 7th week of pregnancy but no longer than the 12th week. For prevention of preterm birth in women with a singleton pregnancy who have a short cervix and/or a history of spontaneous preterm birth, the recommended dosage is 200 mg per day in the evening at bedtime from around week 20 to week 34 of pregnancy. Method of Administration: Vaginal. Each capsule of Utrogestan Vaginal 200mg must be inserted deep into the vagina.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsParacetamolIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7498,6 +7530,7 @@ function dsResultHtml(row, who){
   try{ const _cz=dsCarbamazepineCRCard(row); if(_cz) return _cz; }catch(e){}
   try{ const _psp=dsParacetamolSusp120Card(row); if(_psp) return _psp; }catch(e){}
   try{ const _pp=dsProgesteronePessaryCard(row); if(_pp) return _pp; }catch(e){}
+  try{ const _pc=dsProgesteroneCap200Card(row); if(_pc) return _pc; }catch(e){}
   try{ const _pi=dsParacetamolIVCard(row); if(_pi) return _pi; }catch(e){}
   try{ const _ac=dsAcetylcysteineSachet600Card(row); if(_ac) return _ac; }catch(e){}
   try{ const _qx=dsQuetiapineXRCard(row); if(_qx) return _qx; }catch(e){}
@@ -10979,6 +11012,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _cz2=dsCarbamazepineCRCard(r||row); if(_cz2) return _cz2; }catch(e){}
   try{ const _psp2=dsParacetamolSusp120Card(r||row); if(_psp2) return _psp2; }catch(e){}
   try{ const _pp2=dsProgesteronePessaryCard(r||row); if(_pp2) return _pp2; }catch(e){}
+  try{ const _pc2=dsProgesteroneCap200Card(r||row); if(_pc2) return _pc2; }catch(e){}
   try{ const _pi2=dsParacetamolIVCard(r||row); if(_pi2) return _pi2; }catch(e){}
   try{ const _ac2=dsAcetylcysteineSachet600Card(r||row); if(_ac2) return _ac2; }catch(e){}
   try{ const _qx2=dsQuetiapineXRCard(r||row); if(_qx2) return _qx2; }catch(e){}
