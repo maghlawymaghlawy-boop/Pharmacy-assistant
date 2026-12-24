@@ -15668,6 +15668,7 @@ function dsOlanzapineTabCard(row){
   var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
   var nml=nm.toLowerCase();
   if(/كبسول|كبسولة|caps|فيال|vial|أمبول|امبول|amp|حقن|inj|شراب|susp|syrup|فيال/.test(formS+' '+nml)) return null;
+  if(/orally disintegrating|disintegrating|\bodt\b|أوروديسبيرس|سريع الذوبان|يتفكك في الفم/.test(formS+' '+nml)) return null;
   if(!/أقراص|اقراص|tab/.test(formS+' '+nml)) return null;
   var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
   var st=null,url=null,src=null;
