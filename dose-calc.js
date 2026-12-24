@@ -7313,6 +7313,40 @@ function dsPiracetamInjCard(row){
 }
 
 
+function dsPiracetamSolidCard(row){
+ try{
+  var a=String(row&&row.active||'').toLowerCase();
+  if(a.indexOf('piracetam')<0) return null;
+  if(dsIngredientList(row&&row.active).length>1) return null;
+  var fm=String(row&&row.form||''), nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var t=(fm+' '+nm).toLowerCase();
+  if(/أمبول|ampoul|فيال|vial|inject|حقن|شراب|syrup|محلول|solution/.test(t)) return null;
+  if(!/كبسول|caps|أقراص|tab/.test(t)) return null;
+  var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
+  var m=st.match(/(\d+(?:[.,]\d+)?)\s*(mg|مجم)/); if(!m) return null;
+  if(Math.round(parseFloat(m[1].replace(',','.')))!==400) return null;
+  var url='https://dati.zva.gov.lv/zalu-registrs/info/95-0100/smpc';
+  var src='ZVA (لاتفيا) — Piracetam Olpha 400 mg cietās kapsulas، 4.2';
+  if(String(DS.mode)!=='adult') return dsChildNotEstablished('بيراسيتام ٤٠٠ مجم كبسولات/أقراص', src, url, 'النشرة دي للكبار — مفيش جرعة أطفال مسجلة للبيراسيتام في الشكل ده.');
+  return '<div class="ds-rule" data-dev="pirsolid"></div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">٢.٤–٤.٨ جم يوميًا — ٦ إلى ١٢ كبسولة (محسوب)</div>'+
+   '<div class="ds-hint" style="margin-top:6px;">الكبسولة ٤٠٠ مجم — الجرعة اليومية بتتقسم على ٢–٣ مرات.</div>'+
+   '<div style="margin-top:8px;font-size:12.5px;font-weight:800;color:#555;">ملخص عربي:</div>'+
+   '<ul style="margin:6px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">الأعراض الذهنية العضوية: ٢.٤–٤.٨ جم يوميًا على ٢–٣ مرات.</li>'+
+   '<li style="margin-bottom:4px;">بعد الجلطات الدماغية (خصوصًا فقدان الكلام): في الحالة الحادة ٩–١٢ جم يوميًا، وجرعة الاستمرار ٢.٤–٤.٨ جم يوميًا — ومدة العلاج ٣ أسابيع على الأقل.</li>'+
+   '<li style="margin-bottom:4px;">الدوار: ٢.٤–٤.٨ جم يوميًا على ٢–٣ مرات.</li>'+
+   '<li style="margin-bottom:4px;">سحب الكحول: لحد ٢.٤ جم يوميًا — واضطرابات الذاكرة المزمنة: جرعة بداية لحد ١٢ جم يوميًا.</li>'+
+   '<li style="margin-bottom:4px;">القصور الكلوي: ٥٠–٧٩ مل/دقيقة → تلتين الجرعة على ٢–٣ مرات؛ ٣٠–٤٩ → تلث الجرعة على مرتين.</li>'+
+   '<li style="margin-bottom:4px;">الكبسولة ٤٠٠ مجم مش مناسبة لعلاج الرمع العضلي القشري (الجرعة صغيرة في الكبسولة).</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote">'+esc('Pieaugušie Psihoorganiskā sindroma simptomātiska ārstēšana Ieteicamā dienas deva ir 2,4-4,8 g, dalot divās vai trīs reizes devās. Cerebrovaskulāru bojājumu seku, īpaši afāzijas ārstēšana: Akūtajā periodā dienas deva ir 9-12 g, uzturošā deva ir 2,4-4,8 g dienā. Ārstēšanas ilgums ir ne mazāks par 3 nedēļām. Vertigo un ar to saistītu līdzsvara traucējumu ārstēšana: Ieteicamā dienas deva ir 2,4-4,8 g, dalot divās vai trīs reizes devās. Alkohola abstinences un hroniska alkoholisma izraisītu kognitīvo traucējumu kompleksa ārstēšana: Alkoholisma izraisītu kognitīvo traucējumu ārstēšanai sākuma deva ir līdz 12 g dienā; abstinences ārstēšanai – līdz 2,4 g dienā. Pacienti ar nieru darbības traucējumiem: Dienas deva jāpielāgo individuāli atbilstoši nieru funkcijai. Piracetam Olpha 400 mg cietās kapsulas nav piemērotas kortikāla mioklonusa ārstēšanai mazās piracetāma devas vienā kapsulā dēļ.')+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+
 function dsParacetamolIVCard(row){
  try{
   var a=String(row&&row.active||'').toLowerCase();
@@ -7381,6 +7415,7 @@ function dsResultHtml(row, who){
   try{ const _og=dsOxybutyninGelCard(row); if(_og) return _og; }catch(e){}
   try{ const _ps=dsPiracetamSolutionCard(row); if(_ps) return _ps; }catch(e){}
   try{ const _pij=dsPiracetamInjCard(row); if(_pij) return _pij; }catch(e){}
+  try{ const _psd=dsPiracetamSolidCard(row); if(_psd) return _psd; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -10859,6 +10894,7 @@ dsResultHtml=function(row,who){ let r=dsNormRow(row);
   try{ const _og2=dsOxybutyninGelCard(r||row); if(_og2) return _og2; }catch(e){}
   try{ const _ps2=dsPiracetamSolutionCard(r||row); if(_ps2) return _ps2; }catch(e){}
   try{ const _pij2=dsPiracetamInjCard(r||row); if(_pij2) return _pij2; }catch(e){}
+  try{ const _psd2=dsPiracetamSolidCard(r||row); if(_psd2) return _psd2; }catch(e){}
   if(r&&r.__dupConflict) return dsUnderReviewCard(r,'نفس الاسم والشكل والتركيز مسجّلين في الكتالوج بمواد فعالة مختلفة — محتاج تصحيح في الكتالوج قبل أي جرعة.','');
   const formBlank=!String((row&&row.form)||'').trim();
   if(r && formBlank){ const f=dsFormFromName(r); if(f){ const c={}; for(const k in r) c[k]=r[k]; c.form=f; c.__formName=true; r=c; } }
