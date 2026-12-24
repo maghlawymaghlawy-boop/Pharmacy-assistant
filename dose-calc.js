@@ -1579,7 +1579,7 @@ window.dsPrePublish=function(){
   const N=(typeof DG_ROWS!=='undefined'&&DG_ROWS)?DG_ROWS.length:0;
   if(!N) return {ok:false, error:'catalogue-not-loaded', counts:{}, samples:{}};
   const prevNoLog=window.__DS_NOLOG; window.__DS_NOLOG=true; const prevMode=DS.mode;
-  const EMPTY=/مش متوفرة في المرجع|مفيش جرعة للكبار في المصادر|لسه مش متحققين من جرعة أطفال|مالوش جرعة أطفال موثقة|الشكل الصيدلي \([^)]*\) مش فموي/;
+  const EMPTY=/مش متوفرة في المرجع|مفيش جرعة للكبار في المصادر|لسه مش متحققين من جرعة الكبار|لسه مش متحققين من جرعة أطفال|مالوش جرعة أطفال موثقة|الشكل الصيدلي \([^)]*\) مش فموي/;
   const REVIEW=/تحت المراجعة/;
   const childMiss=[], adultMiss=[], ivOral=[], formM=[], review=[], eyeOral=[], devMis=[];
   for(let i=0;i<N;i++){
@@ -12257,7 +12257,7 @@ function dsResultHtmlRaw(row, who){
   try{ const _ri=dsRefIngHtml(row); if(_ri) return _ri; }catch(e){}
   if(DS.mode==='adult'){
     const ad=dsAdultFor(row.active);
-    if(!ad){ dsLogMiss(row,'adult'); return `<div class="empty-state">مفيش جرعة للكبار في المصادر للمادة: ${esc(row.activeRaw||row.active||'')}</div>
+    if(!ad){ dsLogMiss(row,'adult'); return `<div class="empty-state">لسه مش متحققين من جرعة الكبار للمادة: ${esc(row.activeRaw||row.active||'')}</div>
       <div class="ds-ref">ممنوع نعرض جرعة الأطفال على الكبار.</div>`; }
     if(!dsVerifiedAdult(row)) return dsTextOnly(ad, 'جرعة الكبار');
     const _il=(()=>{ const L=window.IND_LINES||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(L[k]) return L[k]; } return null; })();
