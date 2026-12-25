@@ -22298,3 +22298,47 @@ function dsCelecoxibCard(row){
    ref([q1,q2,q3,q4,q5]);
  }catch(e){ return null; }
 }
+
+
+/* __dsIvabradineWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsIvabradineCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsIvabradineCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='ivabradine') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|محلول|solution|أمبول|امبول|amp|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var url='https://www.medicines.org.uk/emc/product/9608/smpc';
+  var src='SmPC — Ivabradine 5mg film-coated tablets (emc, UK)';
+  var q1='The starting dose of ivabradine should not exceed 5 mg twice daily in patients aged below 75 years. … The maintenance dose should not exceed 7.5 mg twice daily.';
+  var q2='The usual recommended starting dose of ivabradine is 5 mg twice daily. After two weeks of treatment, the dose can be increased to 7.5 mg twice daily if resting heart rate is persistently above 60 bpm or decreased to 2.5 mg twice daily … if resting heart rate is persistently below 50 bpm';
+  var q3='If, during treatment, heart rate decreases below 50 beats per minute (bpm) at rest or the patient experiences symptoms related to bradycardia such as dizziness, fatigue or hypotension, the dose must be titrated downward including the lowest dose of 2.5 mg twice daily (one half 5 mg tablet twice daily).';
+  var q4='The safety and efficacy of ivabradine for the treatment of chronic heart failure in children aged below 18 years have not been established.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    return '<div class="ds-rule" data-dev="ivabchild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش معتمد تحت ١٨ سنة — راجع النشرة')+'</div>'+
+     ul(['النشرة: فاعلية وأمان إيفابرادين في قصور القلب المزمن عند الأطفال أقل من ١٨ سنة مش متأسسين.',
+         'مفيش جرعة أطفال محسوبة هنا — راجع طبيب القلب.'])+
+     ref([q4]);
+  }
+  return '<div class="ds-rule" data-dev="ivabradine" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٥ مجم مرتين يوميًا كبداية')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('أقصى جرعة صيانة ٧٫٥ مجم مرتين · أقل جرعة ٢٫٥ مجم مرتين')+'</div>'+
+   ul(['البداية ٥ مجم مرتين يوميًا (تحت ٧٥ سنة) — الذبحة المستقرة وقصور القلب المزمن.',
+       'بعد ٢–٤ أسابيع: ممكن تزيد لـ٧٫٥ مجم مرتين لو النبض لسه أعلى من ٦٠ ونفسه متحمل الجرعة.',
+       'لو النبض نزل أقل من ٥٠ أو حصل دوخة/إجهاد: الجرعة تنزل — وأقل جرعة ٢٫٥ مجم مرتين (نص قرص ٥ مجم).',
+       'لو النبض فضل أقل من ٥٠ أو الأعراض مستمرة بعد التخفيض: الدواء يتوقف.',
+       '⚠ ممنوع توقف الدواء من نفسك — القرار للطبيب مع قياس النبض.'])+
+   ref([q1,q2,q3]);
+ }catch(e){ return null; }
+}
