@@ -10871,7 +10871,7 @@ function dsRingerLactateCard(row){
   if(!/ringer\s*lactate|compound sodium lactate|hartmann|هارتمان|رينجر لاكتات/.test(nml)) return null;
   if(!/i\.v|intraven|infusion|inf\.|وريدي|إنفوجن|انفوجن/.test(nml)) return null;
   var nameOnly=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
-  if(!/محلول|solution/.test(nameOnly)) return null;
+  if(!/محلول|solution|(^|[^a-z])inf\.?([^a-z]|$)/.test(nameOnly)) return null;
   var act=String(row&&row.active||'').toLowerCase();
   if(/acetate|أسيتات|اسيتات/.test(act) && !/lactate/.test(act)) return null;
   if(/ringer\s*acetate/i.test(nameOnly) && !/lactate/.test(act)) return null;
@@ -10993,7 +10993,7 @@ function dsGlucose510Card(row){
   if(/eye|ophth|عين|nasal|أنف|انف|بخاخ|spray|قطرة|drops|peritoneal|dialysis|غسيل|irrig|oral|فموي|شراب|syrup|gel|cream|test|urine|powder|مسحوق/.test(nml)) return null;
   if(!/i\.v|intraven|infusion|إنفوجن|انفوجن|وريدي|inf\./.test(nml)) return null;
   var nameOnly=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
-  if(!/محلول|solution|infusion|إنفوجن|انفوجن/.test(nameOnly)) return null;
+  if(!/محلول|solution|infusion|إنفوجن|انفوجن|(^|[^a-z])inf\.?([^a-z]|$)/.test(nameOnly)) return null;
   var st=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,' ');
   var m=st.match(/(\d+(?:[.,]\d+)?)\s*%/) || nameOnly.match(/(\d+(?:[.,]\d+)?)\s*%/);
   if(!m) return null;
