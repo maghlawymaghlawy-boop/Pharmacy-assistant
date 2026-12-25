@@ -17362,7 +17362,8 @@ function dsFluconazoleOralCard(row){
   var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=737e0fac-a2d2-4053-a0d7-edbfb6248f69';
   var src='نشرة FDA — DIFLUCAN (fluconazole) أقراص ومعلق فموي ١٠ و٤٠ مجم/مل (DailyMed، الولايات المتحدة)';
   var f=function(mg){ var v=mg/conc; return (Math.round(v*100)/100); };
-  var warn='⚠ تحذيرات: حساسية للأزولات · تفاعلات دوائية خطيرة (وارفارين، ستاتينات، كينيدين، أميودارون، سلفونيل يوريا) · بيطوّل QT · جرعات عالية متكررة ممنوعة في الحمل · رج الزجاجة كويس · المعلق بعد التحضير صالح أسبوعين.';
+  var _isSyrup=/شراب|syrup/.test(formS+' '+nml) && !/pwd|powder|معلق|susp/.test(formS+' '+nml);
+  var warn='⚠ تحذيرات: حساسية للأزولات · تفاعلات دوائية خطيرة (وارفارين، ستاتينات، كينيدين، أميودارون، سلفونيل يوريا) · بيطوّل QT · جرعات عالية متكررة ممنوعة في الحمل · رج الزجاجة كويس قبل كل جرعة'+(_isSyrup?'': ' · المعلق بعد التحضير صالح أسبوعين')+'.';
   var items=['الكبار — كانديدا الفم والبلعوم: ٢٠٠ مجم أول يوم وبعدها ١٠٠ مجم يوميًا = '+f(200)+' مل أول يوم ثم '+f(100)+' مل يوميًا (محسوب).',
     'الكبار — كانديدا المريء: ٢٠٠ مجم أول يوم وبعدها ١٠٠ مجم يوميًا، ولحد ٤٠٠ مجم/يوم حسب الاستجابة.',
     'الكبار — الالتهاب السحائي الكريبتوكوكي: ٤٠٠ مجم أول يوم وبعدها ٢٠٠ مجم يوميًا = '+f(400)+' مل ثم '+f(200)+' مل (محسوب).',
@@ -17415,7 +17416,7 @@ function dsCefaclorCard(row){
     var caps250=Math.round(250/parseInt(st)*100)/100, caps500=Math.round(500/parseInt(st)*100)/100;
     if(String(DS.mode)!=='adult'){
       var wc=parseFloat(String(DS.weight||'').replace(',','.').replace(/[^0-9.]/g,''));
-      if(!(wc>0)) return '<div class="ds-rule" data-dev="cfcl" data-dsband="1"></div><div class="ds-dose-big" style="font-size:16px;">كبسولات سيفاكلور: ٢٠ مجم/كجم/يوم على ٣ جرعات (الشديد ٤٠ مجم/كجم/يوم بحد أقصى ١ جم/يوم)</div><div style="font-size:12.5px;color:#555;margin-top:2px;">اكتب الوزن عشان يطلع عدد الكبسولات — والمعلق أفضل للأطفال الصغار</div><div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div><div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+      if(!(wc>0)) return '<div class="ds-rule" data-dev="cfcl" data-dsband="1"></div><div class="ds-dose-big" style="font-size:16px;">كبسولات سيفاكلور: ٢٠ مجم/كجم/يوم على ٣ جرعات (الشديد ٤٠ مجم/كجم/يوم بحد أقصى ١ جم/يوم)</div><div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('= '+(Math.round((20/3/parseInt(st))*100)/100)+' كبسولة/كجم لكل جرعة (محسوب على '+st+' مجم) — اضرب في وزن الطفل · والمعلق أفضل للأطفال الصغار')+'</div><div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div><div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
       var d20=20*wc, d40=Math.min(40*wc,1000);
       var perDose=d20/3, perDoseS=d40/3;
       return '<div class="ds-rule" data-dev="cfcl" data-dsband="1"></div>'+
@@ -17457,7 +17458,7 @@ function dsCefaclorCard(row){
       if(!(wv>0)){
         return '<div class="ds-rule" data-dev="cfcl" data-dsband="1"></div>'+
          '<div class="ds-dose-big" style="font-size:17px;">جرعة الطفل: ٢٠ مجم/كجم/يوم على ٣ جرعات (الشديد ٤٠ مجم/كجم/يوم بحد أقصى ١ جم/يوم)</div>'+
-         '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('تركيز المنتج '+concTxt+' — اكتب الوزن عشان يطلع الرقم بالمل')+'</div>'+
+         '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('= '+f(20/3)+' مل/كجم كل ٨ ساعات (محسوب على '+concTxt+') — اضرب في وزن الطفل · الشديد: '+f(40/3)+' مل/كجم كل ٨ ساعات')+'</div>'+
          '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
          '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
       }
