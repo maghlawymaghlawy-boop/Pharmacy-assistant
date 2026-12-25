@@ -21370,6 +21370,32 @@ function dsOxybutyninSyrupCard(row){
           }
         }
       }catch(e){}
+      // 2i) a <span> label repeated at the start of the following <b> value -> strip only the label, keep the value
+      try{
+        for(var pass2=0; pass2<3; pass2++){
+          var before2=h;
+          h=h.replace(/<span>([^<>]{3,60})<\/span>(\s*)<b>\1\s*:\s*/g, '<span>$1</span>$2<b>');
+          if(h===before2) break;
+        }
+      }catch(e){}
+      // 2j) the big line's tail repeated as the sub line's head -> drop the repeat from the sub (never digits)
+      try{
+        var bigM=h.match(/<div class="ds-dose-big"[^>]*>([\s\S]*?)<\/div>/);
+        var subM=h.match(/<div class="ds-dose-sub"[^>]*>([\s\S]*?)<\/div>/);
+        if(bigM&&subM){
+          var bt=norm(bigM[1]), st2=norm(subM[1]);
+          var maxL=Math.min(60, bt.length, st2.length);
+          for(var L2=maxL; L2>=8; L2--){
+            var tail=bt.slice(bt.length-L2), head=st2.slice(0,L2);
+            if(tail===head && !/[0-9\u0660-\u0669]/.test(tail)){
+              var inner=subM[1];
+              var at4=inner.indexOf(head);
+              if(at4>=0){ h=h.replace(subM[0], subM[0].replace(head,'').replace(/^\s+/,'')); }
+              break;
+            }
+          }
+        }
+      }catch(e){}
       // 3) status phrases: first occurrence only, later ones get a short neutral wording
       h=collapseStatus(h);
       // 4) a phrase repeated back-to-back inside a text run
