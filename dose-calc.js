@@ -20992,3 +20992,75 @@ function dsDexamethasoneCard(row){
 
 /* __dsDexamethasoneWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _d=dsDexamethasoneCard(row); if(_d) return _d; }catch(e){} return _f.apply(this,arguments); }; })();
+function dsLosartanCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='losartan' && act!=='losartan potassium') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/\+|\/|&/.test(String(row&&row.active||''))) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var url='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=9949448f-c3b9-44ee-94ed-c1aca8c90f39&type=display';
+  var src='Prescribing Information — COZAAR (losartan potassium) tablets — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='The usual starting dose of COZAAR is 50 mg once daily. The dosage can be increased to a maximum dose of 100 mg once daily as needed to control blood pressure. A starting dose of 25 mg is recommended for patients with possible intravascular depletion (e.g., on diuretic therapy). ... In patients with mild-to-moderate hepatic impairment the recommended starting dose of COZAAR is 25 mg once daily.';
+  var pquote='The usual recommended starting dose is 0.7 mg per kg once daily (up to 50 mg total) administered as a tablet or a suspension. Dosage should be adjusted according to blood pressure response. Doses above 1.4 mg per kg (or in excess of 100 mg) daily have not been studied in pediatric patients. COZAAR is not recommended in pediatric patients less than 6 years of age or in pediatric patients with estimated glomerular filtration rate less than 30 mL/min/1.73 m2.';
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(per,dose,label,unit){ if(!(per>0)||!(dose>0)) return null; var out=Math.round(dose/per*100)/100; if(!(out>0)) return null; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+dose+'|per='+per+'|out='+out); return label+': '+fmt(out)+' '+unit+' — محسوب'; };
+  var head=function(big,sub,items,q){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="losartansingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc('⚠ تحذيرات: ممنوع في الحمل · راقب البوتاسيوم ووظايف الكلى · ممكن دوخة أول أيام العلاج · ممنوع مع أليسكيرين في مرضى السكر.')+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  var mode=String(DS&&DS.mode||'adult');
+  if(mode==='child'){
+    var w=parseFloat(String(DS&&DS.weight||'').replace(/[^0-9.]/g,''));
+    var age=parseFloat(String(DS&&DS.age||'').replace(/[^0-9.]/g,''));
+    if(age && age<6){
+      return head('مش معتمد تحت ٦ سنين','الملصق مش بينصح بلوسارتان أقل من ٦ سنين',
+        ['النشرة: «COZAAR is not recommended in pediatric patients less than 6 years of age».',
+         'برضه مش منصوح بيه لو معدل الترشيح أقل من ٣٠ مل/دقيقة/١٫٧٣ م².',
+         'راجع الطبيب.'],pquote);
+    }
+    if(!(w>0)){
+      return head('٠٫٧ مجم/كجم مرة يوميًا','أدخل الوزن عشان نحسب الجرعة',
+        ['جرعة الطفل ٠٫٧ مجم لكل كجم مرة يوميًا، وأقصى ٥٠ مجم.',
+         'الجرعات فوق ١٫٤ مجم/كجم (أو أكتر من ١٠٠ مجم) مش مدروسة في الأطفال.',
+         'عدد الأقراص بيتحدد بعد ما نعرف الوزن.'],pquote);
+    }
+    var mg=Math.round(0.7*w*100)/100;
+    if(mg>50) mg=50;
+    return head('٠٫٧ مجم/كجم مرة يوميًا (أقصى ٥٠ مجم)', 'وزن '+fmt(w)+' كجم → '+fmt(mg)+' مجم مرة يوميًا — محسوب',
+      ['الجرعة محسوبة من قاعدة النشرة: ٠٫٧ × الوزن، وبحد أقصى ٥٠ مجم.',
+       'أقصى جرعة مدروسة في الأطفال ١٫٤ مجم/كجم أو ١٠٠ مجم يوميًا.',
+       'عدد الأقراص بيتحدد على قوة القرص اللي معاك — راجع الطبيب.',
+       'مش معتمد تحت ٦ سنين أو لو معدل الترشيح أقل من ٣٠.'],pquote);
+  }
+  var tm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=tm? parseFloat(tm[1]) : 0;
+  if(!(cap===25||cap===50||cap===100)){
+    return head('القوة دي مش في النشرة','الأقراص المتاحة ٢٥ و٥٠ و١٠٠ مجم',['راجع علبة الصنف — القوة المكتوبة مش من قوى النشرة.'],quote);
+  }
+  var u='قرص '+cap+' مجم';
+  var l25=mk(cap,25,'جرعة ٢٥ مجم',u), l50=mk(cap,50,'جرعة ٥٠ مجم',u), l100=mk(cap,100,'جرعة ١٠٠ مجم',u);
+  return head('٥٠ مجم مرة يوميًا (البداية) — لحد ١٠٠ مجم', 'البداية ٥٠ مجم مرة يوميًا — العدد حسب قوة القرص',
+    [l25,l50,l100,
+     'البداية ٥٠ مجم مرة يوميًا، والزيادة لحد ١٠٠ مجم مرة يوميًا حسب الضغط.',
+     'نقص السوائل أو على مدر: ابدأ ٢٥ مجم مرة يوميًا.',
+     'قصور كبدي خفيف–متوسط: ابدأ ٢٥ مجم مرة يوميًا — مش مدروس في القصور الشديد.',
+     'لو الجرعة المطلوبة أصغر من قوة القرص، اطلب القرص الأصغر — راجع الطبيب قبل التقسيم.',
+     'الأطفال ≥٦ سنين: ٠٫٧ مجم/كجم مرة يوميًا (أقصى ٥٠ مجم).'],quote);
+ }catch(e){ return null; }
+}
+
+/* __dsLosartanWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){try{var _x=dsLosartanCard(row);if(_x)return _x;}catch(e){}return _f.apply(this,arguments);};})();
