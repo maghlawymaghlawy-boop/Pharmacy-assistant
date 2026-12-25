@@ -1973,7 +1973,7 @@ function dsLevoCetHtml(row){
     body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">${ml}</span> مل · مرة يوميًا مساءً</div>
       <div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;">${mg} مجم — التركيز ${Math.round(mPerMl*100)/100} مجم/مل</div>`;
   } else if(liquid){
-    body=`<div class="ds-dose-big" style="font-size:16px;">${mg} مجم · مرة يوميًا مساءً</div><div class="ds-hint">التركيز مش مسجل للصنف ده — راجع العلبة.</div>`;
+    body=`<div class="ds-dose-big" style="font-size:16px;">${mg} مجم · مرة يوميًا مساءً</div><div class="ds-hint">تحت المراجعة — التركيز مش مسجل، راجع النشرة.</div>`;
   } else {
     body=(mg===5)? `<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص 5 مجم · مرة يوميًا مساءً</div>`
                   : `<div class="ds-ml" style="margin-top:4px;">نصف قرص 5 مجم (= 2.5 مجم) · مرة يوميًا مساءً</div>`;
@@ -13193,11 +13193,12 @@ function dsRowConc(row){
   try{
     const cands=[String(row&&(row.strength||row.st)||''), String(row&&row.en||''), String(row&&row.ar||'')];
     for(const c of cands){
-      const m=String(c).match(/(\d+(?:\.\d+)?)\s*(mg|gm|g|مجم|ملجم|جم)\s*\/\s*(\d+(?:\.\d+)?)?\s*(ml|مل)/i);
+      const m=String(c).match(/(\d+(?:\.\d+)?)\s*(mcg|µg|ug|mg|gm|g|ميكروجرام|ميكروجرام|مجم|ملجم|جم)\s*\/\s*(\d+(?:\.\d+)?)?\s*(ml|مل)/i);
       if(m){
         let mgAmt=parseFloat(m[1]);
         const unit=String(m[2]||'').toLowerCase();
         if(unit==='g'||unit==='gm'||unit==='جم') mgAmt=mgAmt*1000;
+        else if(unit==='mcg'||unit==='µg'||unit==='ug'||unit==='ميكروجرام') mgAmt=mgAmt/1000;
         const mlAmt=m[3]?parseFloat(m[3]):1;
         if(mgAmt>0 && mlAmt>0) return Math.round((mgAmt/mlAmt)*1000)/1000;
       }
