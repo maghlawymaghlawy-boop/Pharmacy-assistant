@@ -15861,6 +15861,7 @@ function dsAspirinTabCard(row){
       try{ var fur3=dsFurosemideCard(row); if(fur3) return fur3; }catch(e){}
       try{ var flo3=dsFluconazoleOralCard(row); if(flo3) return flo3; }catch(e){}
       try{ var cfcl3=dsCefaclorCard(row); if(cfcl3) return cfcl3; }catch(e){}
+      try{ var lora3=dsLoratadineCard(row); if(lora3) return lora3; }catch(e){}
       var _h=_dsR(row,who);
       try{
         var _nof=dsFormNotOral(row);
@@ -17482,6 +17483,91 @@ function dsCefaclorCard(row){
      '</ul>'+
      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
      '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  return null;
+ }catch(e){ return null; }
+}
+
+function dsLoratadineCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])loratadine([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var nml=nm.toLowerCase();
+  if(/فيال|vial|حقن|inj|أمبول|امبول|amp|قطرة|نقط|drop|كريم|مرهم|جل\b|gel|بخاخ|spray/.test(formS+' '+nml)) return null;
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
+  var isTab=/أقراص|اقراص|tab/.test(formS+' '+nml);
+  var isSyr=/شراب|syrup|معلق|susp/.test(formS+' '+nml);
+  var warn='⚠ تحذيرات: مضاد هيستامين غير مهدّئ في الغالب · يُستخدم بحذر في القصور الكبدي الشديد (جرعة بداية أقل) · راجع الطبيب في الحمل والرضاعة · مفيش بيانات كفاية تحت سنتين.';
+  var wv=parseFloat(String(DS.weight||'').replace(',','.').replace(/[^0-9.]/g,''));
+  var child=(String(DS.mode)!=='adult');
+  if(isTab){
+    if(!/(^|[^0-9.,])10mg/.test(hay)) return null;
+    var Q="4.2 Posology and method of administration Adults: one tablet once daily Paediatric population Children 6 years of age and older with a body weight greater than 30 kg: One tablet once daily. For appropriate dosing in children younger than 6 years or with body weight of 30 kg or less, there are other formulations more suitable. Children under 2 years of age: Safety and efficacy of loratadine tablets have not been established. No data are available. Patients with hepatic impairment Patients with severe liver impairment should be administered a lower initial dose because they may have reduced clearance of loratadine. An initial dose of 10mg every other day is recommended for adults and children weighing more than 30kg. Patients with renal impairment No dosage adjustments are required in patients with renal insufficiency. Elderly No dosage adjustments are required in the elderly. Method of administration Oral use. The tablet may be taken without regard to mealtime. ", url='https://www.medicines.org.uk/emc/product/8911/smpc', src='SmPC — Loratadine 10 mg Tablets — emc، المملكة المتحدة';
+    if(child && wv>0 && wv<=30){
+      return '<div class="ds-rule" data-dev="lora" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:16px;">'+esc('الوزن '+wv+' كجم: الأقراص مش مناسبة')+'</div>'+
+       '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+       ['النشرة بتقول: القرص للأطفال ٦ سنين وأكبر ووزنهم أكثر من ٣٠ كجم.',
+        'أقل من ٦ سنين أو وزن ٣٠ كجم أو أقل: لازم شكل تاني أنسب — يعني الشراب.',
+        'الشراب بيتحسب بالوزن: أكثر من ٣٠ كجم ١٠ مل، و٣٠ كجم أو أقل ٥ مل مرة يوميًا.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+       '</ul>'+
+       '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+       '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+    }
+    return '<div class="ds-rule" data-dev="lora" data-dsband="1"></div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:19px;">قرص واحد (١٠ مجم) مرة واحدة يوميًا</div>'+
+     '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('للأطفال: ٦ سنين وأكبر ووزن أكثر من ٣٠ كجم — قرص واحد يوميًا')+'</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     ['البالغ: قرص واحد (١٠ مجم) مرة واحدة يوميًا.',
+      'الأطفال ٦ سنين وأكبر ووزنهم أكثر من ٣٠ كجم: قرص واحد مرة يوميًا.',
+      'أقل من ٦ سنين أو وزن ٣٠ كجم أو أقل: في أشكال تانية أنسب (الشراب).',
+      'أقل من سنتين: الأمان والفاعلية مش مثبتين.',
+      'القصور الكبدي الشديد: جرعة بداية أقل.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  } else if(isSyr){
+    if(!/(^|[^0-9.,])5mg/.test(hay)&&!/5ml/.test(hay)&&!/1mg\/ml/.test(hay)) return null;
+    var Qs="4.2 Posology and method of administration Posology Adults and children over 12 years of age: 10ml (10mg) of the syrup once daily. Paediatric population Children 2 to 12 years of age are dosed by weight: Body weight more than 30kg: 10ml (10mg) of the syrup once daily; Body weight 30kg or less: 5ml (5mg) of the syrup once daily. Efficacy and safety of Loratadine 5mg/5ml Syrup in children under 2 years of age has not been established. Patients with severe liver impairment Patients with severe liver impairment should be administered a lower initial dose because they may have reduced clearance of loratadine. An initial dose of 10mg every other day is recommended for adults and children weighing more than 30kg, and for children weighing 30kg or less, 5ml (5mg) every other day is recommended. Patients with severe renal impairment No dosage adjustments are required in the elderly or in patients with renal insufficiency. Elderly No dosage adjustments are required in the elderly. Method of administration For oral administration. ", urls='https://www.medicines.org.uk/emc/product/4567/smpc', srcs='SmPC — Loratadine 5 mg/5 ml Syrup — emc، المملكة المتحدة';
+    var big,sub2,items;
+    if(child && wv>0){
+      var ml=(wv>30)?10:5, mg=ml;
+      big='طفل '+wv+' كجم: '+ml+' مل (١٠ مجم) مرة واحدة يوميًا';
+      if(wv<=30) big='طفل '+wv+' كجم: ٥ مل (٥ مجم) مرة واحدة يوميًا';
+      sub2='من ٥ مجم/٥ مل (١ مجم/مل) — الجرعة حسب الوزن';
+      items=['الأطفال ٢–١٢ سنة: وزن أكثر من ٣٠ كجم → ١٠ مل (١٠ مجم) يوميًا · وزن ٣٠ كجم أو أقل → ٥ مل (٥ مجم) يوميًا.',
+        'البالغ وأكبر من ١٢ سنة: ١٠ مل (١٠ مجم) مرة واحدة يوميًا.',
+        'أقل من سنتين: الأمان والفاعلية مش مثبتين.',
+        'القصور الكبدي الشديد: جرعة بداية أقل.'];
+    } else if(child){
+      big='شراب لوراتادين ٥ مجم/٥ مل — الجرعة حسب الوزن';
+      sub2='وزن أكثر من ٣٠ كجم → ١٠ مل · ٣٠ كجم أو أقل → ٥ مل — مرة واحدة يوميًا';
+      items=['الأطفال ٢–١٢ سنة: أكثر من ٣٠ كجم → ١٠ مل (١٠ مجم) يوميًا · ٣٠ كجم أو أقل → ٥ مل (٥ مجم) يوميًا.',
+        'البالغ وأكبر من ١٢ سنة: ١٠ مل (١٠ مجم) مرة واحدة يوميًا.',
+        'أقل من سنتين: الأمان والفاعلية مش مثبتين.'];
+    } else {
+      big='١٠ مل (١٠ مجم) مرة واحدة يوميًا';
+      sub2='من ٥ مجم/٥ مل (١ مجم/مل)';
+      items=['البالغ وأكبر من ١٢ سنة: ١٠ مل (١٠ مجم) مرة واحدة يوميًا.',
+        'الأطفال ٢–١٢ سنة بالوزن: أكثر من ٣٠ كجم → ١٠ مل · ٣٠ كجم أو أقل → ٥ مل يوميًا.',
+        'أقل من سنتين: الأمان والفاعلية مش مثبتين.',
+        'القصور الكبدي الشديد: جرعة بداية أقل.'];
+    }
+    return '<div class="ds-rule" data-dev="lora" data-dsband="1"></div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+     '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc(sub2)+'</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+urls+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Qs)+'</div>'+
      '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
   }
   return null;
