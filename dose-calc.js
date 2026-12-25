@@ -21936,3 +21936,48 @@ function dsPhenoTabletCard(row){
    ref([qA,qS,qH]);
  }catch(e){ return null; }
 }
+
+
+/* __dsTamsulosinWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsTamsulosinCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsTamsulosinCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='tamsulosin') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(!/كبسول|caps/.test(all)) return null;
+  var st=String((row&&row.st)||(row&&row.strength)||'');
+  if(!/0\.4|٠٫٤/.test(st)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8cb27f78-2d5d-4640-b7b5-ed06973c8133';
+  var src='Prescribing Information — Tamsulosin Hydrochloride Capsules — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var q1='Tamsulosin hydrochloride capsules 0.4 mg once daily is recommended as the dose for the treatment of the signs and symptoms of BPH. It should be administered approximately one-half hour following the same meal each day. Tamsulosin hydrochloride capsules should not be crushed, chewed or opened.';
+  var q2='For those patients who fail to respond to the 0.4 mg dose after 2 to 4 weeks of dosing, the dose of tamsulosin hydrochloride capsules can be increased to 0.8 mg once daily.';
+  var q3='If tamsulosin hydrochloride capsules administration is discontinued or interrupted for several days at either the 0.4 mg or 0.8 mg dose, therapy should be started again with the 0.4 mg once-daily dose.';
+  var q4='Tamsulosin hydrochloride capsules are not indicated for use in pediatric populations.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    return '<div class="ds-rule" data-dev="tamsulosinchild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش معتمد للأطفال — راجع النشرة')+'</div>'+
+     ul(['الملصق بيقول صريح: الكبسولات مش مخصصة للاستخدام في الأطفال.',
+         'الدواء ده لعلامات تضخم البروستاتا عند الرجال — مفيش جرعة أطفال.'])+
+     ref([q4]);
+  }
+  return '<div class="ds-rule" data-dev="tamsulosin" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٠٫٤ مجم مرة واحدة يوميًا — بعد نفس الوجبة بنص ساعة')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('كبسولة ممتدة المفعول — ممنوع تفتحها أو تمضغها')+'</div>'+
+   ul(['الملصق: الجرعة ٠٫٤ مجم مرة يوميًا لعلامات تضخم البروستاتا.',
+       'لو مفيش استجابة بعد ٢–٤ أسابيع: الطبيب ممكن يزوّدها لـ٠٫٨ مجم مرة يوميًا.',
+       'لو وقفت الدواء كام يوم: ترجع تبدأ بـ٠٫٤ مجم مرة يوميًا من جديد.',
+       '⚠ بيقلل ضغط الوقوف — اقعد أو قوم بهدوء، ولو حسيت بدوخة اقعد فورًا.',
+       '⚠ ممنوع مع مثبطات قوية لإنزيم CYP3A4 (زي كيتوكونازول) في جرعة ٠٫٤ مجم.'])+
+   ref([q1,q2,q3]);
+ }catch(e){ return null; }
+}
