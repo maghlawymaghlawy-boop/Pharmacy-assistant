@@ -19987,3 +19987,71 @@ function dsVenlafaxineIRCard(row){
 
 /* __dsVenlafaxineIRWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _i=dsVenlafaxineIRCard(row); if(_i) return _i; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsRifaximinCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='rifaximin') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|فيال|vial|أمبول|حقن|inj|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=sm? parseFloat(sm[1]) : 0;
+  if(!(cap===200||cap===550)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c5e8e2fd-7087-4b78-9181-cc259c0be2f1';
+  var src='Prescribing Information — XIFAXAN (rifaximin) tablets — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='2.1 Dosage for Travelers Diarrhea The recommended dosage of XIFAXAN is 200 mg taken orally three times a day for 3 days. 2.2 Dosage for Hepatic Encephalopathy The recommended dosage of XIFAXAN is 550 mg taken orally two times a day. 2.3 Dosage for Irritable Bowel Syndrome with Diarrhea The recommended dosage of XIFAXAN is 550 mg taken orally three times a day for 14 days. Patients who experience a recurrence of symptoms can be retreated up to two times with the same dosage regimen. 2.4 Administration XIFAXAN can be taken with or without food [...] 8.4 Pediatric Use The safety and effectiveness of XIFAXAN has not been established in pediatric patients less than 12 years of age with TD or in patients less than 18 years of age for HE and IBS-D.';
+  var warn='⚠ تحذيرات: مضاد حيوي ريفاميسين — مش للعدوى الجهازية · إسهال المسافرين ٣ أيام بس · اعتلال دماغي كبدي ومتلازمة القولون العصبي الإسهالي بالجرعة ٥٥٠ بس.';
+  var age=null; try{ var a=String(DS.age||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}); if(a&&parseFloat(a)>0) age=parseFloat(a); }catch(e){}
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){ if(!(mg>0)) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' قرص '+cap+' مجم — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="rifaximinsingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(String(DS.mode)!=='adult'){
+    if(cap===200 && age!==null && age>=12){
+      var c1=mk(200,'كل جرعة'), c3=mk(600,'إجمالي اليوم');
+      return head('٢٠٠ مجم ٣ مرات يوميًا — ٣ أيام', c1||'قرص ٢٠٠ مجم كل جرعة',
+        [c3,'من ١٢ سنة وأكثر: نفس جرعة الكبار في إسهال المسافرين (٣ أيام).',
+         'اعتلال دماغي كبدي أو قولون عصبي إسهالي: مش معتمدين تحت ١٨ سنة.',
+         'مع أو من غير أكل.']);
+    }
+    return head('مفيش جرعة معتمدة لهذا السن','الجرعة مش معتمدة تحت السن دي',
+      [cap===550? 'اعتلال دماغي كبدي وقولون عصبي إسهالي: مش معتمدين تحت ١٨ سنة.'
+                 : 'إسهال المسافرين: مش معتمد تحت ١٢ سنة.',
+       'أي استخدام في السن ده لازم يكون بقرار طبيب.']);
+  }
+  if(cap===200){
+    var d1=mk(200,'كل جرعة'), d3=mk(600,'إجمالي اليوم');
+    return head('٢٠٠ مجم ٣ مرات يوميًا — ٣ أيام', d1||'قرص ٢٠٠ مجم كل جرعة',
+      [d3,'إسهال المسافرين (غير معقّد) — ٣ أيام بس.',
+       'الاعتلال الدماغي الكبدي: ٥٥٠ مجم مرتين — محتاج قرص ٥٥٠ مجم (القرص مايتقسمش).',
+       'القولون العصبي الإسهالي: ٥٥٠ مجم ٣ مرات ١٤ يوم — محتاج قرص ٥٥٠ مجم.',
+       'مع أو من غير أكل · كلى: مفيش دراسات · كبد: مفيش تعديل جرعة موصى به.']);
+  }
+  var h1=mk(550,'اعتلال دماغي كبدي: كل جرعة'), h2=mk(1100,'إجمالي اليوم (مرتين)'), i1=mk(1650,'إجمالي اليوم (٣ مرات)');
+  return head('٥٥٠ مجم مرتين يوميًا (اعتلال دماغي كبدي)', h1||'قرص ٥٥٠ مجم كل جرعة',
+    [h2,'اعتلال دماغي كبدي: ٥٥٠ مجم مرتين يوميًا — مستمر.',
+     i1,'القولون العصبي الإسهالي: ٥٥٠ مجم ٣ مرات يوميًا لمدة ١٤ يوم — وإعادة العلاج مرتين كتير بنفس الجرعة.',
+     'إسهال المسافرين: ٢٠٠ مجم ٣ مرات ٣ أيام — محتاج قرص ٢٠٠ مجم (القرص مايتقسمش).',
+     'مع أو من غير أكل · كلى: مفيش دراسات · كبد: مفيش تعديل جرعة موصى به.']);
+ }catch(e){ return null; }
+}
+
+/* __dsRifaximinWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _r=dsRifaximinCard(row); if(_r) return _r; }catch(e){} return _f.apply(this,arguments); }; })();
