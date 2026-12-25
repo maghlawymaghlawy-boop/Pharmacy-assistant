@@ -19738,3 +19738,126 @@ try{
 
 /* __dsCancelledWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _c=dsCancelledCard(row); if(_c) return _c; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsLacosamideCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='lacosamide') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  var isVial=/فيال|vial|أمبول|amp|حقن|inj/.test(all);
+  var isSyrup=!isVial&&/شراب|syr|susp|معلق|محلول|solution/.test(all);
+  var isTab=!isVial&&!isSyrup&&/أقراص|اقراص|tab/.test(all);
+  if(!isVial&&!isSyrup&&!isTab) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e79b42c-38a3-4b2c-a196-a5a1948250e2';
+  var src='Prescribing Information — VIMPAT (lacosamide) tablets, oral solution, injection — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='2.1 Dosage Information Adults (17 years and older) Monotherapy Monotherapy for partial-onset seizures only : 100 mg twice daily (200 mg per day) Adjunctive Therapy: 50 mg twice daily (100 mg per day) Increase by 50 mg twice daily (100 mg per day) every week Monotherapy : 150 mg to 200 mg twice daily (300 mg to 400 mg per day) Adjunctive Therapy: 100 mg to 200 mg twice daily (200 mg to 400 mg per day) [...] In adjunctive clinical trials in adult patients with partial-onset seizures, a dosage higher than 200 mg twice daily (400 mg per day) was not more effective and was associated with a substantially higher rate of adverse reactions. [...] Pediatric patients weighing at least 50 kg 50 mg twice daily (100 mg per day) Increase by 50 mg twice daily (100 mg per day) every week Monotherapy : 150 mg to 200 mg twice daily (300 mg to 400 mg per day) Adjunctive Therapy: 100 mg to 200 mg twice daily (200 mg to 400 mg per day) Pediatric patients weighing 30 kg to less than 50 kg 1 mg/kg twice daily (2 mg/kg/day) Increase by 1 mg/kg twice daily (2 mg/kg/day) every week 2 mg/kg to 4 mg/kg twice daily (4 mg/kg/day to 8 mg/kg/day) Pediatric patients weighing 11 kg to less than 30 kg 1 mg/kg twice daily (2 mg/kg/day) Increase by 1 mg/kg twice daily (2 mg/kg/day) every week 3 mg/kg to 6 mg/kg twice daily (6 mg/kg/day to 12 mg/kg/day)';
+  var warn='⚠ تحذيرات: دواء صرع — ممنوع التوقف فجأة (سحب تدريجي على أسبوع على الأقل) · دوخة وترنح · كبار السن والكلى والكبد: قلل أقصى جرعة · تغيرات في ضربات القلب (اعمل ECG لو فيه عوامل خطر).';
+  var cap=0, conc=0;
+  if(isSyrup){
+    var m5=stx.match(/(\d+(?:\.\d+)?)\s*mg\s*\/\s*5\s*ml/);
+    var m1=stx.match(/(\d+(?:\.\d+)?)\s*mg(?:\s*\/\s*ml)?/);
+    conc = m5 ? parseFloat(m5[1])/5 : (m1? parseFloat(m1[1]) : 0);
+    if(!(Math.abs(conc-10)<0.001)) return null;
+  } else if(isTab){
+    var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+    cap=sm? parseFloat(sm[1]) : 0;
+    if(!(cap===50||cap===100||cap===150||cap===200)) return null;
+  }
+  var age=null; try{ var a=String(DS.age||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}); if(a&&parseFloat(a)>0) age=parseFloat(a); }catch(e){}
+  var wt=null; try{ var w=String(DS.weight||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}); if(w&&parseFloat(w)>0) wt=parseFloat(w); }catch(e){}
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){
+    if(!(mg>0)) return null;
+    if(isTab){ if(!cap) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' قرص '+cap+' مجم — محسوب'; }
+    if(isSyrup){ if(!conc) return null; var ml=Math.round(mg/conc*100)/100; if(!(ml>0)) return null; gate.push('count|dose='+mg+'|per='+conc+'|out='+ml); return label+': '+fmt(ml)+' مل — محسوب'; }
+    return null;
+  };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="lacosamidesingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(String(DS.mode)==='adult'){
+    if(isVial){
+      return head('٥٠ مجم مرتين يوميًا (بداية)','فيال وريد — نفس جرعة الفم بالظبط',
+        ['مساعد: ابدأ ٥٠ مجم مرتين، وزوّد ٥٠ مجم مرتين كل أسبوع · الاستمرار ١٠٠–٢٠٠ مجم مرتين.',
+         'منفرد (نوبات جزئية): ابدأ ١٠٠ مجم مرتين · الاستمرار ١٥٠–٢٠٠ مجم مرتين.',
+         'أقصى جرعة ٢٠٠ مجم مرتين يوميًا (٤٠٠/يوم).',
+         'تسريب ٣٠–٦٠ دقيقة (ممكن ١٥ دقيقة للكبار) · خبرة الاستخدام الوريد مش أكتر من ٥ أيام متتالية.',
+         'حجم السحب من الفيال من ملصق الفيال نفسه — مش محسوب هنا.']);
+    }
+    var s50=mk(50,'جرعة البداية (مساعد)'), s100=mk(100,'جرعة ١٠٠ مجم مرتين'), s200=mk(200,'جرعة ٢٠٠ مجم مرتين');
+    var big, sub;
+    if(s50){ big='٥٠ مجم مرتين يوميًا (بداية)'; sub=s50; }
+    else if(s100){ big='١٠٠ مجم مرتين يوميًا (استمرار)'; sub=s100; }
+    else if(s200){ big='٢٠٠ مجم مرتين يوميًا (أقصى جرعة)'; sub=s200; }
+    else { big='القوة دي مش من مضاعفات الجرعات المعتمدة'; sub='الجرعات المعتمدة ٥٠ و١٠٠ و٢٠٠ مجم مرتين — استخدم أقراص ٥٠ مجم.'; }
+    var items=[
+      'مساعد (إضافة): ابدأ ٥٠ مجم مرتين يوميًا، وزوّد ٥٠ مجم مرتين كل أسبوع — الاستمرار ١٠٠–٢٠٠ مجم مرتين.',
+      'منفرد (نوبات جزئية): ابدأ ١٠٠ مجم مرتين يوميًا — الاستمرار ١٥٠–٢٠٠ مجم مرتين.',
+      'أقصى جرعة ٢٠٠ مجم مرتين يوميًا (٤٠٠/يوم) — الزيادة مش أنفع وبتزود الأعراض.',
+      'بديل أسرع: تحميل ٢٠٠ مجم مرة واحدة، وبعد ١٢ ساعة ابدأ ١٠٠ مجم مرتين — تحت إشراف طبي.',
+      'كلى: قصور شديد (CrCl أقل من ٣٠) أو غسيل → قلل أقصى جرعة ٢٥٪ · بعد جلسة غسيل ٤ ساعات ممكن تزوّد لحد ٥٠٪.',
+      'كبد: متوسط → قلل أقصى جرعة ٢٥٪ · شديد → مش مستحسن.',
+      'الوقف: اسحب تدريجي على أسبوع على الأقل.'
+    ];
+    if(s100&&s50) items.push(s100);
+    if(s200&&s50) items.push(s200);
+    if(isSyrup) items.push('الشراب ١٠ مجم/مل — استخدم السرنجة المدرجة، مش معلقة البيت.');
+    else items.push('القرص يتاخد كامل مع مياه — ممنوع القسم.');
+    return head(big,sub,items);
+  }
+  if(age!==null && age<0.09){
+    return head('غير مناسب لهذا السن','الكارت من شهر واحد وأكثر',
+      ['النشرة بتدي لاكوساميد من عمر شهر واحد — مفيش رقم معتمد تحت شهر.']);
+  }
+  var items2=[], big2='الجرعة بالوزن — ١ مجم/كجم مرتين يوميًا', sub2=null;
+  if(wt===null){
+    sub2='اكتب الوزن في الحاسبة عشان نحسب الجرعة';
+    items2=['١–<١٧ سنة بالوزن: ٦–<١١ كجم ١ مجم/كجم مرتين (جزئي بس) · ١١–<٣٠ كجم ١ مجم/كجم مرتين · ٣٠–<٥٠ كجم ١ مجم/كجم مرتين · ٥٠ كجم وأكثر ٥٠ مجم مرتين.',
+      'الاستمرار: ١١–<٣٠ كجم ٣–٦ مجم/كجم مرتين · ٣٠–<٥٠ كجم ٢–٤ مجم/كجم مرتين · ٥٠ كجم وأكثر ١٠٠–٢٠٠ مجم مرتين.',
+      'أقل من ٦ كجم: وريد بس ٠٫٦٦ مجم/كجم ٣ مرات — الفم مش معتمد.',
+      'نوبات عامة (PGTC): مساعد من ٤ سنين وأكثر بس.',
+      'الوقف: اسحب تدريجي على أسبوع على الأقل.'];
+  } else if(wt<6){
+    big2='أقل من ٦ كجم — وريد بس';
+    sub2='٠٫٦٦ مجم/كجم ٣ مرات يوميًا (٢ مجم/كجم/يوم)';
+    items2=['الفم مش معتمد تحت ٦ كجم — الوريد بس.',
+      'الاستمرار: ٢٫٥–٥ مجم/كجم ٣ مرات يوميًا.',
+      'تسريب ٣٠–٦٠ دقيقة — مش أقل من ٣٠ دقيقة للأطفال.',
+      'حجم السحب من الفيال من ملصق الفيال نفسه.'];
+  } else {
+    var mgInit, maintTxt;
+    if(wt>=50){ mgInit=50; maintTxt='الاستمرار: ١٠٠–٢٠٠ مجم مرتين يوميًا.'; }
+    else if(wt>=30){ mgInit=Math.round(wt*10)/10; maintTxt='الاستمرار: ٢–٤ مجم/كجم مرتين ('+fmt(Math.round(wt*2*10)/10)+'–'+fmt(Math.round(wt*4*10)/10)+' مجم مرتين).'; }
+    else if(wt>=11){ mgInit=Math.round(wt*10)/10; maintTxt='الاستمرار: ٣–٦ مجم/كجم مرتين ('+fmt(Math.round(wt*3*10)/10)+'–'+fmt(Math.round(wt*6*10)/10)+' مجم مرتين).'; }
+    else { mgInit=Math.round(wt*10)/10; maintTxt='الاستمرار: ٣٫٧٥–٧٫٥ مجم/كجم مرتين (نوبات جزئية بس).'; }
+    var initLine=mk(mgInit,'جرعة البداية');
+    sub2=initLine;
+    if(!initLine) sub2='جرعة البداية بالوزن '+fmt(mgInit)+' مجم مرتين — محتاجة شراب ١٠ مجم/مل (الأقراص مش من مضاعفاتها).';
+    items2=[maintTxt,
+      'زوّد ١ مجم/كجم مرتين كل أسبوع (٥٠ كجم وأكثر: ٥٠ مجم مرتين كل أسبوع).',
+      'نوبات عامة (PGTC): مساعد من ٤ سنين وأكثر بس.',
+      'الوقف: اسحب تدريجي على أسبوع على الأقل.'];
+    if(isSyrup) items2.push('الشراب ١٠ مجم/مل — استخدم السرنجة المدرجة.');
+    else if(isTab) items2.push('القرص يتاخد كامل — ممنوع القسم.');
+  }
+  return head(big2,sub2,items2);
+ }catch(e){ return null; }
+}
+
+/* __dsLacosamideWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _l=dsLacosamideCard(row); if(_l) return _l; }catch(e){} return _f.apply(this,arguments); }; })();
