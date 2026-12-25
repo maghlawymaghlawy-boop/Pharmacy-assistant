@@ -15863,6 +15863,7 @@ function dsAspirinTabCard(row){
       try{ var cfcl3=dsCefaclorCard(row); if(cfcl3) return cfcl3; }catch(e){}
       try{ var lora3=dsLoratadineCard(row); if(lora3) return lora3; }catch(e){}
       try{ var furiv3=dsFurosemideIvCard(row); if(furiv3) return furiv3; }catch(e){}
+      try{ var toriv3=dsTorsemideIvCard(row); if(toriv3) return toriv3; }catch(e){}
       var _h=_dsR(row,who);
       try{
         var _nof=dsFormNotOral(row);
@@ -17620,6 +17621,52 @@ function dsFurosemideIvCard(row){
     'الجرعات ٢٥ مل (٢٥٠ مجم) وأكثر: تتاخد بمضخة سرنجة.',
     'لو الجرعة كبيرة: ممكن يتخفف — ورديعة الحقن العضلي بس لو الوريد والفم مش ممكنين، ومش في الحالات الحادة.',
     'الأفضل التسريب المستمر بدل الحقن المتكرر، ويرجع للفم في أسرع وقت.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+function dsTorsemideIvCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])torsemide([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var nml=nm.toLowerCase();
+  if(!/أمبول|امبول|فيال|vial|حقن|inj|amp/.test(formS+' '+nml)) return null;
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
+  if(!/10mg\/ml|20mg\/2ml/.test(hay)) return null;
+  var Q="## General DEMADEX tablets may be given at any time in relation to a meal, as convenient. Special dosage adjustment in the elderly is not necessary. Because of the high bioavailability of DEMADEX, oral and intravenous doses are therapeutically equivalent, so patients may be switched to and from the intravenous form with no change in dose. DEMADEX intravenous injection should be administered either slowly as a bolus over a period of 2 minutes or administered as a continuous infusion. If DEMADEX is administered through an IV line, it is recommended that, as with other IV injections, the IV line be flushed with Normal Saline (Sodium Chloride Injection, USP) before and after administration. DEMADEX injection is formulated above pH 8.3. Flushing the line is recommended to avoid the potential for incompatibilities caused by differences in pH which could be indicated by color change, haziness or the formation of a precipitate in the solution. If DEMADEX is administered as a continuous infusion, stability has been demonstrated through 24 hours at room temperature in plastic containers for the following fluids and concentrations: 200 mg DEMADEX (10 mg/mL) added to: 250 mL Dextrose 5% in water 250 mL 0.9% Sodium Chloride 500 mL 0.45% Sodium Chloride 50 mg DEMADEX (10 mg/mL) added to: 500 mL Dextrose 5% in water 500 mL 0.9% Sodium Chloride 500 mL 0.45% Sodium Chloride Before administration, the solution of DEMADEX should be visually inspected for discoloration and particulate matter. If either is found, the ampul should not be used. ## Congestive Heart Failure The usual initial dose is 10 mg or 20 mg of once-daily oral or intravenous DEMADEX. If the diuretic response is inadequate, the dose should be titrated upward by approximately doubling until the desired diuretic response is obtained. Single doses higher than 200 mg have not been adequately studied. ## Chronic Renal Failure The usual initial dose of DEMADEX is 20 mg of once-daily oral or intravenous DEMADEX. If the diuretic response is inadequate, the dose should be titrated upward by approximately doubling until the desired diuretic response is obtained. Single doses higher than 200 mg have not been adequately studied. ## Hepatic Cirrhosis The usual initial dose is 5 mg or 10 mg of once-daily oral or intravenous DEMADEX, administered together with an aldosterone antagonist or a potassium-sparing diuretic. If the diuretic response is inadequate, the dose should be titrated upward by approximately doubling until the desired diuretic response is obtained. Single doses higher than 40 mg have not been adequately studied. Chronic use of any diuretic in hepatic disease has not been studied in adequate and well-controlled trials. ";
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cf288ad5-d4e7-4b0b-bfd0-41c5327e6984';
+  var src='نشرة FDA — DEMADEX (torsemide) أمبولات ١٠ مجم/مل (DailyMed، الولايات المتحدة)';
+  var warn='⚠ تحذيرات: مدرّ عروي قوي — فقد سوائل وبوتاسيوم · راقب الضغط والكرياتينين والبوتاسيوم · ممنوع في انقطاع البول، الغيبوبة الكبدية، هبوط الضغط، نقص حجم الدم، واضطراب نظم القلب · ممنوع مع الأمينوجليكوزيدات أو السيفالوسبورينات · حساسية للسلفوناميدات · الحقن ببطء على دقيقتين.';
+  if(String(DS.mode)!=='adult'){
+    return '<div class="ds-rule" data-dev="toriv" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:16px;">أمبولات توراسيميد: مفيش بيانات أطفال</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     ['مفيش خبرة كفاية في استخدام التوراسيميد الوريد للأطفال.',
+      'الجرعات المكتوبة في الكارت ده للبالغين بس.',
+      'القرار للطبيب — مش من الكارت ده.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+  }
+  return '<div class="ds-rule" data-dev="toriv" data-dsband="1"></div>'+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">١–٢ مل (١٠–٢٠ مجم) وريد مرة واحدة يوميًا</div>'+
+   '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('من ١٠ مجم/مل — أمبول ٢ مل (٢٠ مجم) أو ٥ مل (٥٠ مجم) · حقن ببطء على دقيقتين · الجرعة الواحدة لا تزيد عن ٢٠٠ مجم')+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   ['فشل القلب الاحتقاني: بداية ١٠ أو ٢٠ مجم مرة يوميًا وريد أو فم، وتزيد بالتدريج (مضاعفة) لحد الاستجابة.',
+    'الفشل الكلوي المزمن: بداية ٢٠ مجم مرة يوميًا.',
+    'تليّف الكبد: بداية ٥ أو ١٠ مجم مع مضاد ألدوستيرون أو مدرّ موفّر للبوتاسيوم؛ والجرعات فوق ٤٠ مجم مش مدروسة كفاية.',
+    'الضغط: بداية ٥ مجم مرة يوميًا، وتزيد لـ١٠ مجم بعد ٤–٦ أسابيع لو محتاج.',
+    'الفم والوريد متكافئين — التحويل بينهم من غير تغيير الجرعة.',
+    'الوريد: حقن بطيء على دقيقتين أو تسريب مستمر، ويُغسل الخط بمحلول ملح قبل وبعد الحقن.',
+    'المحلول pH أعلى من ٨.٣ — الغسل مهم لتجنب تعارضات وتكوّن راسب.',
+    'التسريب المستمر: ٢٠٠ مجم في ٢٥٠ مل (دكستروز ٥٪ أو ملح ٠.٩٪) أو ٥٠ مجم في ٥٠٠ مل — ثابت ٢٤ ساعة.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
    '</ul>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
