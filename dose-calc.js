@@ -15862,6 +15862,7 @@ function dsAspirinTabCard(row){
       try{ var flo3=dsFluconazoleOralCard(row); if(flo3) return flo3; }catch(e){}
       try{ var cfcl3=dsCefaclorCard(row); if(cfcl3) return cfcl3; }catch(e){}
       try{ var lora3=dsLoratadineCard(row); if(lora3) return lora3; }catch(e){}
+      try{ var furiv3=dsFurosemideIvCard(row); if(furiv3) return furiv3; }catch(e){}
       var _h=_dsR(row,who);
       try{
         var _nof=dsFormNotOral(row);
@@ -17500,7 +17501,7 @@ function dsLoratadineCard(row){
   if(/فيال|vial|حقن|inj|أمبول|امبول|amp|قطرة|نقط|drop|كريم|مرهم|جل\b|gel|بخاخ|spray/.test(formS+' '+nml)) return null;
   var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
   var isTab=/أقراص|اقراص|tab/.test(formS+' '+nml);
-  var isSyr=/شراب|syrup|معلق|susp/.test(formS+' '+nml);
+  var isSyr=/شراب|syrup|معلق|susp|محلول فموي|oral solution|محلول/.test(formS+' '+nml) && !/حقن|inj|فيال|vial|أمبول|امبول/.test(formS);
   var warn='⚠ تحذيرات: مضاد هيستامين غير مهدّئ في الغالب · يُستخدم بحذر في القصور الكبدي الشديد (جرعة بداية أقل) · راجع الطبيب في الحمل والرضاعة · مفيش بيانات كفاية تحت سنتين.';
   var wv=parseFloat(String(DS.weight||'').replace(',','.').replace(/[^0-9.]/g,''));
   var child=(String(DS.mode)!=='adult');
@@ -17571,5 +17572,57 @@ function dsLoratadineCard(row){
      '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
   }
   return null;
+ }catch(e){ return null; }
+}
+
+function dsFurosemideIvCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])furosemide([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var nml=nm.toLowerCase();
+  if(!/أمبول|امبول|فيال|vial|حقن|inj|amp|محلول للحقن/.test(formS+' '+nml)) return null;
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
+  var conc=0;
+  if(/10mg\/ml/.test(hay)) conc=10;
+  else if(/20mg\/2ml/.test(hay)) conc=10;
+  else if(/40mg\/4ml/.test(hay)) conc=10;
+  if(!conc) return null;
+  var Q="4.2 Posology and method of administration The dosage should be individually established, mainly depending on the success of therapy. The lowest dose at which the desired effect is obtained should always be used. Posology Adults Oedemas and/or ascites secondary to cardiac or hepatic disorders Initial dose 2-4 ml (equivalent to 20-40 mg furosemide) IV. For oedemas that are difficult to mobilise, this dose can be repeated at appropriate intervals until the onset of diuresis. Oedemas secondary to renal disorders Initial dose 2-4 ml (equivalent to 20-40 mg furosemide) IV. For oedemas that are difficult to mobilise, this dose can be repeated at appropriate intervals until the onset of diuresis. In nephrotic syndrome, the dose must be cautiously determined due to the risk of an increase in adverse reactions. Pulmonary oedema (e.g. in acute heart failure) Use in conjunction with other therapeutic measures. Initial dose 2-4 ml (equivalent to 20-40 mg furosemide) IV. If there is still no increase in diuresis, repeat after 30-60 minutes, if necessary at twice the dose. Hypertensive crisis The dose is 2-4 ml (equivalent to 20-40 mg furosemide) in addition to other therapeutic measures. In adults, the maximum daily dose of furosemide should not exceed 1500 mg. Paediatric population Infants and children under 15 years should be given furosemide via the parenteral route only as an exception in threatening situations. The mean daily dose is 0.5 mg furosemide/kg body weight. Exceptionally, up to 1 mg furosemide/kg body weight can be injected IV. Elderly The recommended initial dose is 20 mg daily, increasing gradually until the required response is achieved. Renal impairment In patients with advanced renal failure (serum creatinine > 442 micromol/l [> 5 mg/dl]), the injection/infusion rate should not exceed 0.25 ml solution per minute (equivalent to 2.5 mg furosemide per minute). Method of administration Intravenous or intramuscular administration. As a rule, Furosemide 10 mg/ml solution for injection/infusion is administered intravenously. In exceptional cases where neither oral nor intravenous administration is possible, Furosemide 10 mg/ml solution for injection/infusion can be administered intramuscularly, but not in acute situations (e.g. not in pulmonary oedema) and not at higher doses. Parenteral administration of furosemide is indicated only in cases where oral administration is not feasible or not efficient (e.g. in patients with poor intestinal absorption) or when a quick effect is required. In order to achieve optimum efficacy and suppress counter-regulation, a continuous furosemide infusion should be preferred to the repeated injections. Parenteral use of furosemide, as soon as treatment permits, should be switched to oral administration. With intravenous use, furosemide should be injected slowly. The injection rate of 0.4 ml solution for injection (equivalent to 4 mg furosemide) per minute must not be exceeded. In cases where a dose increase to 25 ml is required (equivalent to 250 mg furosemide), this dose should be administered via a syringe pump. If necessary, the solution can be diluted (see section 6.6). Furosemide 10 mg/ml solution for injection/infusion must not be given with other medicinal products in a mixed syringe. Care must be taken to ensure that the pH of in-use solution is in the weakly alkaline to neutral range (pH not lower than 7). Acid solutions must not be used, as the active substance may precipitate. Duration of use The duration of use depends on the nature and severity of the disease. ";
+  var url='https://www.medicines.org.uk/emc/product/101893/smpc';
+  var src='SmPC — Furosemide 20mg/2ml Solution for infusion/injection ampoules (10mg/ml) — emc، المملكة المتحدة';
+  var warn='⚠ تحذيرات: مدرّ عروي قوي — فقد سوائل وبوتاسيوم · راقب الضغط والكرياتينين والبوتاسيوم · ممنوع في انقطاع البول، الغيبوبة الكبدية، نقص البوتاسيوم والصوديوم، نقص حجم الدم · بيتفاعل مع الأمينوجليكوزيدات والليثيوم والديجوكسين · التسريب ببطء إجباري.';
+  if(String(DS.mode)!=='adult'){
+    return '<div class="ds-rule" data-dev="furiv" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:16px;">أمبولات فيوروسيميد: للأطفال استثناء فقط</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     ['النشرة: الأطفال أقل من ١٥ سنة يتاخدوا الوريد استثناءً في الحالات المهددة بس.',
+      'الجرعة اليومية المتوسطة ٠.٥ مجم/كجم، واستثناءً لحد ١ مجم/كجم وريد.',
+      'يعني لطفل ٢٠ كجم: ١٠ مجم (١ مل) في اليوم — والقرار والإشراف للطبيب.',
+      'الكارت ده مش بيحسب جرعة أطفال جاهزة — الأمبولات مش شكل بيتصرف من الكارت.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+  }
+  return '<div class="ds-rule" data-dev="furiv" data-dsband="1"></div>'+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">٢–٤ مل (٢٠–٤٠ مجم) وريد ببطء</div>'+
+   '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('من ١٠ مجم/مل — أمبول ٢٠ مجم/٢ مل أو ٤٠ مجم/٤ مل · سرعة الحقن لا تزيد عن ٠.٤ مل/دقيقة (٤ مجم/دقيقة)')+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   ['الوذمة أو الاستسقاء بسبب القلب أو الكبد أو الكلى: ٢–٤ مل (٢٠–٤٠ مجم) وريد، وتتكرر على فترات مناسبة لحد ما الإدرار يبدأ.',
+    'وذمة الرئة (فشل قلب حاد): ٢–٤ مل وريد؛ لو مفيش استجابة كرر بعد ٣٠–٦٠ دقيقة وبضعف الجرعة لو لزم.',
+    'أزمة ضغط: ٢–٤ مل وريد مع باقي العلاج.',
+    'الحد الأقصى اليومي للبالغ ١٥٠٠ مجم.',
+    'كبار السن: بداية ٢٠ مجم يوميًا وتزيد بالتدريج.',
+    'القصور الكلوي المتقدم (كرياتينين >٥ مجم/دل): سرعة الحقن لا تزيد عن ٠.٢٥ مل/دقيقة (٢.٥ مجم/دقيقة).',
+    'الجرعات ٢٥ مل (٢٥٠ مجم) وأكثر: تتاخد بمضخة سرنجة.',
+    'لو الجرعة كبيرة: ممكن يتخفف — ورديعة الحقن العضلي بس لو الوريد والفم مش ممكنين، ومش في الحالات الحادة.',
+    'الأفضل التسريب المستمر بدل الحقن المتكرر، ويرجع للفم في أسرع وقت.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
