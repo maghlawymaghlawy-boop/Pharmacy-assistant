@@ -13204,7 +13204,7 @@ function dsRowConc(row){
       }
     }
     const form=String(row&&row.form||'');
-    const oralLiq=/شراب|معلق|نقط|قطرة|drops|syrup|susp/i.test(form) && !/عين|أذن|اذن|أنف|انف|موضعي|topical|ophthalmic|otic|nasal/i.test(form+' '+String(row&&row.en||''));
+    const oralLiq=/شراب|معلق|نقط|قطرة|drops|syrup|susp/i.test(form) && !/عين|أذن|اذن|أنف|انف|موضعي|topical|ophthalmic|otic|nasal|eye|ear\b/i.test(form+' '+String(row&&row.en||''));
     if(oralLiq){
       for(const c of cands){
         const p=String(c).match(/(\d+(?:\.\d+)?)\s*%/);
@@ -13218,7 +13218,7 @@ function dsRowConcPct(row){
   try{
     const form=String(row&&row.form||'');
     if(!/شراب|معلق|نقط|قطرة|drops|syrup|susp/i.test(form)) return false;
-    if(/عين|أذن|اذن|أنف|انف|موضعي|topical|ophthalmic|otic|nasal/i.test(form+' '+String(row&&row.en||''))) return false;
+    if(/عين|أذن|اذن|أنف|انف|موضعي|topical|ophthalmic|otic|nasal|eye|ear\b/i.test(form+' '+String(row&&row.en||''))) return false;
     const cands=[String(row&&(row.strength||row.st)||''), String(row&&row.en||''), String(row&&row.ar||'')];
     for(const c of cands){ if(/(\d+(?:\.\d+)?)\s*%/.test(String(c)) && !/mg|مجم|mcg|µg/i.test(String(c))) return true; }
     return false;
