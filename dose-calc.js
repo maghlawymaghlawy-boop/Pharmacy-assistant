@@ -20818,3 +20818,89 @@ function dsBrivaracetamCard(row){
 
 /* __dsBrivaracetamWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _b=dsBrivaracetamCard(row); if(_b) return _b; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsBudesonideCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='budesonide') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/بخاخ|spray|nasal|أنف/.test(all)) return null;
+  var isTab=/أقراص|اقراص|tab/.test(all);
+  var isCap=/كبسول|caps/.test(all);
+  var isAmp=/أمبول|amp|فيال|vial|nebule/.test(all);
+  if(!isTab && !isCap && !isAmp) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(per,dose,label,unit){ if(!(per>0)||!(dose>0)) return null; var out=Math.round(dose/per*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+dose+'|per='+per+'|out='+out); return label+': '+fmt(out)+' '+unit+' — محسوب'; };
+  var head=function(big,sub,items,src,url){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="budesonidesingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc('⚠ تحذيرات: كورتيزون — ممنوع التوقف المفاجئ بعد فترة طويلة · راقب السكر والضغط والعظام · أمبولات الاستنشاق للجهاز بس مش حقن · اشطف الفم بعد كل جلسة استنشاق.')+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc('UCERIS: 2.1 Mild to Moderate Ulcerative Colitis The recommended dosage for the induction of remission in adult patients with active, mild to moderate ulcerative colitis is 9 mg taken orally once daily in the morning with or without food for up to 8 weeks. Budesonide extended-release tablets should be swallowed whole and not chewed or crushed. [...] ENTOCORT EC: Mild to moderate active Crohn disease: Adults: 9 mg once daily for up to 8 weeks [...] Pediatrics 8 to 17 years who weigh more than 25 kg: 9 mg once daily for up to 8 weeks, followed by 6 mg once daily in the morning for 2 weeks. Maintenance of clinical remission of mild to moderate Crohn disease: Adults: 6 mg once daily for up to 3 months; taper to complete cessation after 3 months. [...] PULMICORT RESPULES: 2.1 Dosing Recommendations Dosing recommendations based on previous therapy are as follows: Bronchodilators alone: 0.5 mg once daily or 0.25 mg twice daily Inhaled corticosteroids: 0.5 mg once daily or 0.25 mg twice daily up to 0.5 mg twice daily Oral corticosteroids: 0.5 mg twice daily or 1 mg once daily')+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  var uTab='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a12b2e99-c8b3-4d08-9af0-8c4a4376ebf1';
+  var uCap='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a18d5a7-04c5-4137-8155-70a8adc0a48b';
+  var uAmp='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33cd9834-76df-4f26-3fa2-aab6b9eee8f2';
+  var sTab='Prescribing Information — UCERIS (budesonide) extended-release tablets — FDA / DailyMed';
+  var sCap='Prescribing Information — ENTOCORT EC (budesonide) capsules — FDA / DailyMed';
+  var sAmp='Prescribing Information — PULMICORT RESPULES (budesonide inhalation suspension) — FDA / DailyMed';
+  if(isTab){
+    if(!/9\s*mg/.test(stx)) return head('القوة دي مش في النشرة','بيديسونيد أقراص ممتدة ٩ مجم بس',['النشرة الأمريكية بتدي أقراص ٩ مجم للتهاب القولون التقرحي.'],sTab,uTab);
+    var t9=mk(9,9,'الجرعة اليومية','قرص 9 مجم');
+    return head('٩ مجم مرة واحدة صباحًا', t9||'قرص ٩ مجم صباحًا',
+      ['التهاب القولون التقرحي الخفيف–المتوسط: ٩ مجم صباحًا لحد ٨ أسابيع.',
+       'القرص يتاخد كامل — ممنوع يقسم أو يتطحن.',
+       'مع مثبطات CYP3A4 (كيتوكونازول وغيره): الجرعة بتتظبط.'],sTab,uTab);
+  }
+  if(isCap){
+    var m=stx.match(/(\d+(?:\.\d+)?)\s*(mg|mcg)/);
+    if(!m) return head('القوة مش مسجلة في الكتالوج','مش ممكن نحسب العدد',['الصنف مكتوب من غير تركيز واضح — راجع العلبة.'],sCap,uCap);
+    var val=parseFloat(m[1]) * (m[2]==='mcg'?0.001:1);
+    if(Math.abs(val-3)<0.001){
+      var c9=mk(3,9,'جرعة كرون النشطة (٩ مجم)','كبسولة 3 مجم'), c6=mk(3,6,'جرعة الاستمرار (٦ مجم)','كبسولة 3 مجم');
+      return head('٩ مجم مرة واحدة صباحًا (كرون)', c9||'٣ كبسولات ٣ مجم صباحًا',
+        [c6,'كرون النشط خفيف–متوسط (كبار): ٩ مجم صباحًا لحد ٨ أسابيع.',
+         'أطفال ٨–١٧ سنة وأكثر من ٢٥ كجم: ٩ مجم ٨ أسابيع ثم ٦ مجم أسبوعين.',
+         'الاستمرار (كبار): ٦ مجم يوميًا لحد ٣ شهور وبعدها سحب تدريجي.',
+         'الكبسولة كاملة — ممكن تفتحها على معلقة تفاح مهروس لو مش قادر تبلع.',
+         'ممنوع عصير جريب فروت.'],sCap,uCap);
+    }
+    return head('كبسولات استنشاق بالجهاز','الجرعة حسب جهاز الاستنشاق',
+      ['الكبسولات دي بتتحط في جهاز استنشاق جاف — الجرعة بتتحدد بالجهاز والحالة.',
+       'مفيش رقم معتمد نقدر نحسبه من غير جهاز محدد — راجع نشرة الجهاز.'],sCap,uCap);
+  }
+  var ma=stx.match(/(\d+(?:\.\d+)?)\s*mg\s*\/\s*(\d+(?:\.\d+)?)\s*ml/);
+  var perAmp=ma? parseFloat(ma[1]) : (function(){ var s2=stx.match(/(\d+(?:\.\d+)?)\s*mg/); return s2? parseFloat(s2[1]) : 0; })();
+  if(!(perAmp===0.25||perAmp===0.5||perAmp===1)){
+    return head('القوة مكتوبة غلط في الكتالوج','راجع علبة الأمبول',
+      ['خانة القوة في الكتالوج «'+stx+'» — دي مش من قوى بخاخ بيديسونيد (٠٫٢٥ · ٠٫٥ · ١ مجم/٢ مل).',
+       'غالبًا مكتوبة .25 أو .5 من غير النقطة — محتاجين نتأكد من العلبة قبل أي حساب.',
+       'الجرعات المعتمدة ٠٫٢٥–١ مجم مرة أو مرتين يوميًا حسب العلاج السابق.'],sAmp,uAmp);
+  }
+  var d025=mk(perAmp,0.25,'٠٫٢٥ مجم','أمبول '+perAmp+' مجم'), d05=mk(perAmp,0.5,'٠٫٥ مجم','أمبول '+perAmp+' مجم'), d1=mk(perAmp,1,'١ مجم','أمبول '+perAmp+' مجم');
+  var big, sub;
+  if(d025){ big='٠٫٢٥ مجم مرة أو مرتين يوميًا (بخاخ)'; sub=d025; }
+  else if(d05){ big='٠٫٥ مجم مرة أو مرتين يوميًا (بخاخ)'; sub=d05; }
+  else { big='١ مجم مرة يوميًا (بخاخ)'; sub=d1||'أمبول ١ مجم'; }
+  return head(big,sub,
+    [d05,d1,
+     'الجرعة حسب العلاج السابق: موسّعات شعب بس ٠٫٥ مجم مرة أو ٠٫٢٥ مرتين · كورتيزون استنشاق ٠٫٥ مرة أو ٠٫٢٥ مرتين لحد ٠٫٥ مرتين · كورتيزون بالفم ٠٫٥ مرتين أو ١ مجم مرة.',
+     'بتتحط في جهاز نيبولايزر — مش حقن.',
+     'خفّض لأقل جرعة فعّالة لما الحالة تستقر.',
+     'اشطف الفم بعد كل جلسة.'],sAmp,uAmp);
+ }catch(e){ return null; }
+}
+
+/* __dsBudesonideWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _b=dsBudesonideCard(row); if(_b) return _b; }catch(e){} return _f.apply(this,arguments); }; })();
