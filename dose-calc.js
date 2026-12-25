@@ -21438,3 +21438,52 @@ function dsOxybutyninSyrupCard(row){
     return dedupeText(h);
   };
 })();
+/* __dsLansoprazoleWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){try{var _x=dsLansoprazoleCapCard(row);if(_x)return _x;}catch(e){}return _f.apply(this,arguments);};})();
+function dsLansoprazoleCapCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])lansoprazole([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/oro|orodispers|dispers|أقراص|اقراص|tab\b|tablet|sachet|كيس|أكياس|اكياس|syrup|susp|شراب|معلق|vial|amp|فيال|أمبول|امبول|iv\b|i\.v/.test(all)) return null;
+  if(!/كبسول|capsule|caps\b|cap\b|delayed|gastro/.test(all)) return null;
+  var stx=(String(row&&(row.st||row.strength)||'')+' '+nm).toLowerCase();
+  var mg=0, m=stx.match(/(\d+(?:[.,]\d+)?)\s*mg/);
+  if(m) mg=parseFloat(m[1].replace(',','.'));
+  if(!(mg===15 || mg===30)) return null;
+  var is15=(mg===15);
+  var url=is15?'https://www.medicines.org.uk/emc/product/14550/smpc':'https://www.medicines.org.uk/emc/product/14551/smpc';
+  var src='SmPC — Lansoprazole '+(is15?'15':'30')+' mg gastro-resistant capsules, hard (emc، UK)';
+  var adult=(String(DS.mode)==='adult');
+  if(!adult){
+    return '<div class="ds-rule" data-dev="lansocap" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:16px;">الأطفال: النشرة مش بتوصي بالاستخدام</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     '<li style="margin-bottom:4px;">النشرة بتقول إن الاستخدام في الأطفال مش موصى به لأن البيانات الإكلينيكية محدودة.</li>'+
+     '<li style="margin-bottom:4px;">الأطفال أقل من سنة: يفضل تجنب العلاج — البيانات المتاحة ماوضحتش فايدة في ارتجاع المريء عندهم.</li>'+
+     '<li style="margin-bottom:4px;">لو الطبيب قرر استخدامه: الجرعة بتتحدد على الوزن (اللي أقل من ٣٠ كجم ليهم تعرّض مشابه لجرعة ١٥ مجم، واللي أكتر لجرعة ٣٠ مجم) — والقرار للطبيب.</li>'+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+     '<div class="ds-quote">'+esc('The use of Lansoprazole is not recommended in children as clinical data are limited (see also section 5.2). Treatment of small children below one year of age should be avoided as available data have not shown beneficial effects in the treatment of gastro-oesophageal reflux disease.')+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  var quote='For optimal effect, Lansoprazole should be taken once daily in the morning, except when used for H. pylori eradication when treatment should be twice a day, once in the morning and once in the evening. Treatment of duodenal ulcer: The recommended dose is 30 mg once daily for 2 weeks. In patients not fully healed within this time, the medication is continued at the same dose for another two weeks. Treatment of gastric ulcer: The recommended dose is 30 mg once daily for 4 weeks. The ulcer usually heals within 4 weeks, but in patients not fully healed within this time, the medication may be continued at the same dose for another 4 weeks. Reflux oesophagitis: The recommended dose is 30 mg once daily for 4 weeks. In patients not fully healed within this time, the treatment may be continued at the same dose for another 4 weeks. Prophylaxis of reflux oesophagitis: 15 mg once daily. The dose may be increased up to 30 mg daily as necessary.';
+  return '<div class="ds-rule" data-dev="lansocap" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:17px;">٣٠ مجم مرة واحدة يوميًا في الصباح — قبل الأكل بنص ساعة</div>'+
+   '<div class="ds-dose-sub">قرحة الاثني عشر: ٣٠ مجم يوميًا لمدة أسبوعين · قرحة المعدة والارتجاع: ٣٠ مجم يوميًا لمدة ٤ أسابيع · الوقاية من الارتجاع: ١٥ مجم يوميًا</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">قرحة الاثني عشر: ٣٠ مجم مرة يوميًا لمدة أسبوعين — ولو مش بتلتئم تمامًا، نفس الجرعة أسبوعين كمان.</li>'+
+   '<li style="margin-bottom:4px;">قرحة المعدة: ٣٠ مجم مرة يوميًا لمدة ٤ أسابيع — ولو مش بتلتئم، نفس الجرعة ٤ أسابيع كمان.</li>'+
+   '<li style="margin-bottom:4px;">ارتجاع المرئ: ٣٠ مجم مرة يوميًا لمدة ٤ أسابيع — ولو مش بتلتئم، ٤ أسابيع كمان.</li>'+
+   '<li style="margin-bottom:4px;">الوقاية من ارتجاع المرئ: ١٥ مجم مرة يوميًا، وتقدر تزوّد لحد ٣٠ مجم يوميًا لو محتاج.</li>'+
+   '<li style="margin-bottom:4px;">جرثومة المعدة (H. pylori): ٣٠ مجم مرتين يوميًا لمدة ٧ أيام مع المضادين الحيويين اللي بيحددهم البروتوكول المحلي.</li>'+
+   '<li style="margin-bottom:4px;">كلى: مفيش تعديل في الجرعة. كبد متوسط أو شديد: تقليل الجرعة اليومية ٥٠٪ ومتابعة منتظمة. كبار السن: ماتزيدش عن ٣٠ مجم يوميًا إلا لو فيه سبب قوي.</li>'+
+   '<li style="margin-bottom:4px;">الكبسولة تتاخد كاملة بسائل — ولو فيه صعوبة في البلع ممكن تفتحها، بس ممنوع تمضغ أو تطحن المحتوى.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+   '<div class="ds-quote">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
