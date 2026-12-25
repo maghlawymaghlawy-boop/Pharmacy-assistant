@@ -13277,6 +13277,30 @@ function dsComboBaseIng(act){
     return {name:'amoxicillin', nm:'(?:amoxicill?in|amoxycillin|اموكسيسيلين|أموكسيسيلين|اموكسيسلين|أموكسيسلين)'};
   return null;
 }
+// تركيز مكوّن الأساس لكل قوة — كل رقم من نشرة نفس التركيب (emc)
+window.DS_COMBO_BASE_CONC = window.DS_COMBO_BASE_CONC || {
+  'amoxicillin|clavulanic acid|312/5': {mg:250, label:'Augmentin 250 mg/62.5 mg/5 ml powder for oral suspension', url:'https://www.medicines.org.uk/emc/product/279/smpc'},
+  'amoxicillin|clavulanic acid|156/5': {mg:125, label:'Augmentin 125 mg/31.25 mg/5 ml powder for oral suspension', url:'https://www.medicines.org.uk/emc/product/278/smpc'},
+  'trimethoprim|sulfamethoxazole|40/200': {mg:40, label:'Co-Trimoxazole 40 mg/200 mg per 5 ml Paediatric Suspension', url:'https://www.medicines.org.uk/emc/product/6994/smpc'}
+};
+function dsComboBaseConcMap(row){
+  try{
+    const C=window.DS_COMBO_BASE_CONC||{};
+    const k=dsComboKeyOf(row&&row.active);
+    if(!k) return null;
+    const st=dsConcKey(row);
+    const rawSt=String((row&&(row.strength||row.st))||'').toLowerCase().replace(/\s+/g,'');
+    const alt=(function(){ const m=rawSt.match(/(\d+(?:[.,]\d+)?)mg\/(\d+(?:[.,]\d+)?)ml/); return m? (m[1]+'/'+m[2]) : null; })();
+    for(const key in C){
+      const parts=key.split('|'); const s2=parts.pop();
+      if(parts.join('|')!==k) continue;
+      if(s2!==st && s2!==alt) continue;
+      const e=C[key];
+      if(e && e.mg>0) return e;
+    }
+  }catch(e){}
+  return null;
+}
 function dsComboBaseConc(row){
   const act=String(row&&row.active||'').toLowerCase();
   if(!/[+,]/.test(act)) return null;
@@ -13285,6 +13309,10 @@ function dsComboBaseConc(row){
   try{
     const d=dsComboConcFor(row);
     if(d && !d.__blocked && d.baseConc>0) return {perMl:Math.round((d.baseConc/5)*1000)/1000, mg:d.baseConc, per:5, name:b.name};
+  }catch(e){}
+  try{
+    const m=dsComboBaseConcMap(row);
+    if(m) return {perMl:Math.round((m.mg/5)*1000)/1000, mg:m.mg, per:5, name:b.name, src:m.label, url:m.url};
   }catch(e){}
   const txt=dsArDigits(String(row&&(row.strength||row.st)||'')+' '+String(row&&row.en||'')+' '+String(row&&row.ar||''));
   const unit='(mg|مجم|ملجم|gm|g|جم)';
@@ -13320,7 +13348,7 @@ function dsProductsHtml(row, mg, times, mgLo){
     const bc=dsComboBaseConc(row);
     if(!bc) return dsComboConcRefuseHtml(row);
     own=bc.perMl;
-    _baseNote='<div class="ds-hint" style="font-size:12px;">المل محسوب على تركيز '+esc(bc.name==='amoxicillin'?'الأموكسيسيلين':(bc.name==='trimethoprim'?'التريميثوبريم':bc.name))+' ('+esc(String(bc.mg))+' مجم لكل '+esc(String(bc.per))+' مل = '+esc(String(bc.perMl))+' مجم/مل) — مش على التركيز المركّب.</div>';
+    _baseNote='<div class="ds-hint" style="font-size:12px;">المل محسوب على تركيز '+esc(bc.name==='amoxicillin'?'الأموكسيسيلين':(bc.name==='trimethoprim'?'التريميثوبريم':bc.name))+' ('+esc(String(bc.mg))+' مجم لكل '+esc(String(bc.per))+' مل = '+esc(String(bc.perMl))+' مجم/مل) — مش على التركيز المركّب.</div>'+(bc.src? '<div class="ds-hint" style="font-size:12px;">تركيب النشرة: '+esc(bc.src)+(bc.url? ' · <a href="'+esc(bc.url)+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a>':'')+'</div>':'');
   } else {
     own=dsRowConc(row);
     if(!(own>0)) return dsConcRefuseHtml(row);
