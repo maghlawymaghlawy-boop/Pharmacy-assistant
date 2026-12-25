@@ -20418,3 +20418,60 @@ function dsCilostazolCard(row){
 
 /* __dsCilostazolWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _c=dsCilostazolCard(row); if(_c) return _c; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsCabergolineCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='cabergoline') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|فيال|vial|أمبول|حقن|inj|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=sm? parseFloat(sm[1]) : 0;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e497366b-a124-4d7f-bd45-a883c392d4bb';
+  var src='Prescribing Information — CABERGOLINE (DOSTINEX) tablets — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='2.2 Recommended Dosage The recommended starting dosage of CABERGOLINE is 0.25 mg orally twice weekly. Titrate CABERGOLINE to achieve normal serum prolactin levels by increasing CABERGOLINE by 0.25 mg orally twice weekly at intervals of no less than 4 weeks. The maximum recommended dosage is 1 mg orally, twice weekly. [...] 2.1 Recommended Evaluation Before Initiating CABERGOLINE Before initiating CABERGOLINE evaluate for valvular heart disease, including with an echocardiogram. If valvular disease is detected, do not administer CABERGOLINE. [...] Tablets: 0.5 mg, white, with functional score. [...] 8.4 Pediatric Use Safety and effectiveness of CABERGOLINE in pediatric patients have not been established.';
+  var warn='⚠ تحذيرات: اعمل إيكو على القلب قبل البدء — ممنوع لو فيه مرض صمامي · متابعة الصمامات أثناء العلاج · دوخة وهبوط ضغط · ممنوع في الحمل للعلاج الطويل.';
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){ if(!(mg>0)) return null; var out=Math.round(mg/cap*100)/100; if(!(out>0)) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); var txt=(Math.abs(out-0.5)<0.001? 'نص قرص':fmt(out)+' قرص'); return label+': '+txt+' '+cap+' مجم — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="cabergolinesingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(cap!==0.5){
+    return head('القوة دي مش في النشرة','مش ممكن نحسب جرعة بالقوة دي',
+      ['النشرة الأمريكية بتدي أقراص ٠٫٥ مجم بس (القرص له خط قسمة).',
+       'راجع بيانات الصنف على العلبة — لو التركيز مختلف، محتاجين نشرة بالتركيز ده.']);
+  }
+  if(String(DS.mode)!=='adult'){
+    return head('مفيش جرعة معتمدة للأطفال','الاستخدام تحت ١٨ سنة مش معتمد',
+      ['النشرة الأمريكية: الفاعلية والأمان في الأطفال مش معتمدين.',
+       'أي استخدام في الأطفال لازم يكون بقرار طبيب غدد صماء.']);
+  }
+  var s025=mk(0.25,'جرعة البداية'), s1=mk(1,'أقصى جرعة');
+  return head('٠٫٢٥ مجم مرتين في الأسبوع (بداية)', s025||'نص قرص ٠٫٥ مجم مرتين أسبوعيًا',
+    [s1,
+     'الهدف: رجوع البرولاكتين للمعدل الطبيعي — الزيادة ٠٫٢٥ مجم مرتين أسبوعيًا وبفاصل ٤ أسابيع على الأقل.',
+     'أقصى جرعة ١ مجم مرتين في الأسبوع.',
+     'القرص ٠٫٥ مجم له خط قسمة — النص = ٠٫٢٥ مجم.',
+     'اعمل إيكو قلب قبل البدء، ومتابعة الصمامات أثناء العلاج.',
+     'ممنوع لو فيه مرض صمامي.']);
+ }catch(e){ return null; }
+}
+
+/* __dsCabergolineWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _c=dsCabergolineCard(row); if(_c) return _c; }catch(e){} return _f.apply(this,arguments); }; })();
