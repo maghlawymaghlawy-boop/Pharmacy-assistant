@@ -13188,6 +13188,17 @@ function dsLiquidFirst(html, isLiquid){
   }
   return out;
 }
+// خريطة تركيزات موثّقة لكل براند (مرحلة ٢ب) — كل مدخل لازم يكون له مصدر مكتوب
+const DS_CONC_MAP={
+ 'cetafen-n':{c:20, label:'Cetafen-N 100 مجم/٥ مل (سيجما)', url:'https://www.lotusonline.com/ar/products/cetafen-n-100mg-5ml-ibuprofen-antipyretic-analgesic-anti-inflammatory-suspension-120-ml'}
+};
+function dsConcMapLookup(row){
+  try{
+    const n=' '+String(row&&row.en||'').toLowerCase().replace(/[^a-z0-9\- ]+/g,' ').replace(/\s+/g,' ')+' ';
+    for(const k in DS_CONC_MAP){ if(n.indexOf(' '+k+' ')>=0 || n.indexOf(' '+k)===0) return {key:k, ...DS_CONC_MAP[k]}; }
+    return null;
+  }catch(e){ return null; }
+}
 function dsRowConc(row){
   // تركيز المنتج نفسه فقط: من خانة القوة في الكتالوج، وإلا من اسم/اسم عربي — ممنوع أي منتج تاني
   try{
@@ -13211,6 +13222,8 @@ function dsRowConc(row){
         if(p){ const pct=parseFloat(p[1]); if(pct>0 && pct<=100) return Math.round(pct*10*1000)/1000; }
       }
     }
+    const hit=dsConcMapLookup(row);
+    if(hit && hit.c>0) return hit.c;
     return null;
   }catch(e){ return null; }
 }
@@ -13265,7 +13278,7 @@ function dsProductsHtml(row, mg, times, mgLo){
   return `<div class="ds-prod">
     <div class="ds-prod-h">كام مل من الشراب — بتركيز الصنف نفسه</div>
     <div class="ds-ml"><span dir="ltr" style="unicode-bidi:isolate;">${mlTxt}</span> مل${_timesTxt? ' · '+_timesTxt:''} </div>
-    ${dsConcLine(own, ml, mg, mlLo, mgLo)}${dsRowConcPct(row)? '<div class="ds-hint" style="font-size:12px;">التركيز محسوب من النسبة المئوية (١٪ = ١٠ مجم/مل) — راجع العلبة.</div>':''}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(ml)*_t*10)/10} مل في اليوم</div>`:''}
+    ${dsConcLine(own, ml, mg, mlLo, mgLo)}${dsConcMapLookup(row)? '<div class="ds-hint" style="font-size:12px;">التركيز من صفحة المنتج: '+esc(dsConcMapLookup(row).label)+' · <a href="'+dsConcMapLookup(row).url+'" target="_blank" rel="noopener">افتح المصدر</a></div>':''}${dsRowConcPct(row)? '<div class="ds-hint" style="font-size:12px;">التركيز محسوب من النسبة المئوية (١٪ = ١٠ مجم/مل) — راجع العلبة.</div>':''}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(ml)*_t*10)/10} مل في اليوم</div>`:''}
   </div>`;
 }
 
