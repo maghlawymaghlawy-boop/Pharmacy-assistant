@@ -13193,6 +13193,7 @@ function dsLiquidFirst(html, isLiquid){
 }
 // خريطة تركيزات موثّقة لكل براند (مرحلة ٢ب) — كل مدخل لازم يكون له مصدر مكتوب
 const DS_CONC_MAP={
+ 'panadol baby infant':{c:24, label:'Panadol Baby & Infant 120 مجم/٥ مل (هاليون)', url:'https://pharonline.com/dawa/panadol-baby-infant-2048'},
  'cetafen-n':{c:20, label:'Cetafen-N 100 مجم/٥ مل (سيجما)', url:'https://www.lotusonline.com/ar/products/cetafen-n-100mg-5ml-ibuprofen-antipyretic-analgesic-anti-inflammatory-suspension-120-ml'}
 };
 function dsConcMapLookup(row){
@@ -13281,6 +13282,7 @@ function dsComboBaseIng(act){
 window.DS_COMBO_BASE_CONC = window.DS_COMBO_BASE_CONC || {
   'amoxicillin|clavulanic acid|312/5': {mg:250, label:'Augmentin 250 mg/62.5 mg/5 ml powder for oral suspension', url:'https://www.medicines.org.uk/emc/product/279/smpc'},
   'amoxicillin|clavulanic acid|156/5': {mg:125, label:'Augmentin 125 mg/31.25 mg/5 ml powder for oral suspension', url:'https://www.medicines.org.uk/emc/product/278/smpc'},
+  'trimethoprim|sulfamethoxazole|200/40': {mg:40, label:'Co-Trimoxazole 40 mg/200 mg per 5 ml Paediatric Suspension', url:'https://www.medicines.org.uk/emc/product/6994/smpc'},
   'trimethoprim|sulfamethoxazole|40/200': {mg:40, label:'Co-Trimoxazole 40 mg/200 mg per 5 ml Paediatric Suspension', url:'https://www.medicines.org.uk/emc/product/6994/smpc'}
 };
 function dsComboBaseConcMap(row){
