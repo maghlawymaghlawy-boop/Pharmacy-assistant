@@ -21312,7 +21312,7 @@ function dsOxybutyninSyrupCard(row){
       }catch(e){}
       // 2d) any Latin sentence repeated in the card -> drop the earlier copy
       try{
-        var lre=/(?:^|[-–(]\s?)?[A-Z][A-Za-z0-9 ,;:()\/%.\-–]{29,400}?\./g, lm, seenL={};
+        var lre=/(?:[-–(]\s?[A-Za-z]|[A-Z])[A-Za-z0-9 ,;:()\/%.\-–]{19,400}?\./g, lm, seenL={};
         var found=[];
         while((lm=lre.exec(h))!==null){ found.push(lm[0]); }
         for(var li=0; li<found.length; li++){
@@ -21326,44 +21326,6 @@ function dsOxybutyninSyrupCard(row){
           }
         }
       }catch(e){}
-      // 2e) any Arabic sentence repeated in the card -> drop the earlier copy
-      try{
-        var are=/[\u0600-\u06FF][^<>]{14,300}/g, am, seenA={}, afound=[];
-        while((am=are.exec(h))!==null){ afound.push(am[0]); }
-        for(var ai=0; ai<afound.length; ai++){
-          var aseg=afound[ai];
-          var keyA=aseg.replace(/\s+/g,' ').trim();
-          if(keyA.length<15 || seenA[keyA]) continue;
-          seenA[keyA]=1;
-          if(h.split(aseg).length-1>1){
-            var at3=h.indexOf(aseg);
-            if(at3>=0){ h=h.slice(0,at3)+h.slice(at3+aseg.length); }
-          }
-        }
-      }catch(e){}
-      // 2f) any Arabic phrase (split on the separator) repeated in the card -> keep the last copy
-      try{
-        var runs=h.match(/[\u0600-\u06FF][^<>]{9,400}/g)||[];
-        var pcs={};
-        for(var ri=0;ri<runs.length;ri++){
-          var bits=runs[ri].split(/[\u00B7\u2022]/);
-          for(var bi2=0;bi2<bits.length;bi2++){
-            var kk=bits[bi2].replace(/\s+/g,' ').trim();
-            if(kk.length>=12) pcs[kk]=1;
-          }
-        }
-        var keysP=Object.keys(pcs);
-        for(var pi=0;pi<keysP.length;pi++){
-          var kp=keysP[pi];
-          var cntP=h.split(kp).length-1;
-          while(cntP>1){
-            var atP=h.indexOf(kp);
-            if(atP<0) break;
-            h=h.slice(0,atP)+h.slice(atP+kp.length);
-            cntP--;
-          }
-        }
-      }catch(e){}
       // 3) status phrases: first occurrence only, later ones get a short neutral wording
       h=collapseStatus(h);
       // 4) a phrase repeated back-to-back inside a text run
@@ -21373,6 +21335,9 @@ function dsOxybutyninSyrupCard(row){
         if(h===before) break;
       }
       h=h.replace(/(\s*·\s*){2,}/g,' · ');
+      h=h.replace(/\.(\s*\.)+/g,'.');
+      h=h.replace(/>\s*[.·]\s*</g,'><');
+      h=h.replace(/\s{2,}/g,' ');
     }catch(e){}
     return h;
   }
