@@ -20919,12 +20919,16 @@ function dsDexamethasoneCard(row){
   var isSyr=/شراب|syr|susp|معلق|محلول|solution|elixir/.test(all);
   if(!isTab && !isAmp && !isSyr) return null;
   var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
-  var url='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=a5609df4-4933-4f85-a7b8-bc54a70a2bac&type=display';
-  var src='Prescribing Information — Dexamethasone tablets USP — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var urlTab='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=a5609df4-4933-4f85-a7b8-bc54a70a2bac&type=display';
+  var srcTab='Prescribing Information — Dexamethasone tablets USP — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var qTab='For Oral Administration The initial dosage varies from 0.75 mg to 9 mg a day depending on the disease being treated. It Should Be Emphasized That Dosage Requirements Are Variable And Must Be Individualized On The Basis Of The Disease Under Treatment And The Response Of The Patient. After a favorable response is noted, the proper maintenance dosage should be determined by decreasing the initial drug dosage in small decrements at appropriate time intervals until the lowest dosage that maintains an adequate clinical response is reached.';
+  var urlInj='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=c464ffde-f64e-4716-92d2-720a10793248&type=display';
+  var srcInj='Prescribing Information — Dexamethasone Sodium Phosphate injection, USP — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var qInj='A. Intravenous and Intramuscular Injection: The initial dosage of dexamethasone sodium phosphate injection varies from 0.5 to 9 mg a day depending on the disease being treated. In less severe diseases doses lower than 0.5 mg may suffice, while in severe diseases doses higher than 9 mg may be required. When the intravenous route of administration is used, dosage usually should be the same as the oral dosage.';
   var gate=[];
   var fmt=function(v){ return String(Math.round(v*100)/100); };
   var mk=function(per,dose,label,unit){ if(!(per>0)||!(dose>0)) return null; var out=Math.round(dose/per*100)/100; if(!(out>0)) return null; if(isTab && Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+dose+'|per='+per+'|out='+out); return label+': '+fmt(out)+' '+unit+' — محسوب'; };
-  var head=function(big,sub,items){
+  var head=function(big,sub,items,src,url,quote){
     var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
     return '<div class="ds-rule" data-dev="dexamethasonesingle" data-dsband="1">'+g+'</div>'+
      '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc('⚠ تحذيرات: كورتيزون قوي — الجرعة بتتحدد بالمرض والاستجابة · ممنوع التوقف المفاجئ بعد فترة طويلة · راقب السكر والضغط والعدوى والعظام · مش للاستخدام العشوائي في الالتهابات البسيطة.')+'</div>'+
@@ -20934,14 +20938,14 @@ function dsDexamethasoneCard(row){
      items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
      '</ul>'+
      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
-     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc('For Oral Administration The initial dosage varies from 0.75 mg to 9 mg a day depending on the disease being treated. It Should Be Emphasized That Dosage Requirements Are Variable And Must Be Individualized On The Basis Of The Disease Under Treatment And The Response Of The Patient. After a favorable response is noted, the proper maintenance dosage should be determined by decreasing the initial drug dosage in small decrements at appropriate time intervals until the lowest dosage that maintains an adequate clinical response is reached.')+'</div>'+
+     (quote? '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>':'')+
      '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
   };
   if(isTab){
     var tm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
     var cap=tm? parseFloat(tm[1]) : 0;
     if(!(cap===0.5||cap===0.75||cap===1.5||cap===4||cap===6||cap===8)){
-      return head('القوة دي مش في النشرة','الأقراص المتاحة ٠٫٥ و٠٫٧٥ و١٫٥ و٤ و٦ مجم',['راجع علبة الصنف — القوة المكتوبة مش من قوى النشرة.'],'');
+      return head('القوة دي مش في النشرة','الأقراص المتاحة ٠٫٥ و٠٫٧٥ و١٫٥ و٤ و٦ مجم',['راجع علبة الصنف — القوة المكتوبة مش من قوى النشرة.'],srcTab,urlTab,qTab);
     }
     var u='قرص '+cap+' مجم';
     var l1=mk(cap,0.75,'جرعة ٠٫٧٥ مجم',u), l2=mk(cap,4,'جرعة ٤ مجم',u), l3=mk(cap,9,'جرعة ٩ مجم',u), l4=mk(cap,cap,'قرص واحد',u);
@@ -20950,7 +20954,7 @@ function dsDexamethasoneCard(row){
        'الجرعة الابتدائية ٠٫٧٥–٩ مجم يوميًا حسب المرض — والفروق الفردية كبيرة.',
        'بعد التحسن: قلل بالتدريج لأقل جرعة فعّالة.',
        'الوقف بعد فترة طويلة يكون تدريجي — ممنوع فجأة.',
-       'القرص ٨ مجم للجرعات العالية بس — مش للبداية الصغيرة.'],'');
+       'القرص ٨ مجم للجرعات العالية بس — مش للبداية الصغيرة.'],srcTab,urlTab,qTab);
   }
   if(isAmp){
     var am=stx.match(/(\d+(?:\.\d+)?)\s*mg\s*\/\s*(\d+(?:\.\d+)?)\s*ml/);
@@ -20960,31 +20964,29 @@ function dsDexamethasoneCard(row){
     else if(am1) conc=parseFloat(am1[1]);
     if(!(conc>0)){
       var anyMg=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
-      return head('حجم السحب من ملصق الأمبول', anyMg? ('الأمبول '+anyMg[1]+' مجم — التركيز مش مكتوب في الكتالوج') : 'التركيز مش مكتوب في الكتالوج',
-        ['الجرعة ٠٫٧٥–٩ مجم يوميًا حسب الحالة (نفس قاعدة الأقراص).',
+      return head('حجم السحب محتاج تركيز الأمبول', anyMg? ('الأمبول '+anyMg[1]+' مجم — التركيز مش مكتوب في الكتالوج') : 'التركيز مش مكتوب في الكتالوج',
+        ['الجرعة الابتدائية للحقن ٠٫٥–٩ مجم يوميًا حسب المرض (نشرة حقن الديكساميثازون).',
          'حجم السحب بيتحسب من تركيز الأمبول نفسه — مش بنستلف تركيز من منتج تاني.',
-         'الاستخدام الوريدي/العضلي بقرار الطبيب.'],'');
+         'الاستخدام الوريدي/العضلي بقرار الطبيب.'],srcInj,urlInj,qInj);
     }
-    var v4=mk(conc,4,'٤ مجم'), v8=mk(conc,8,'٨ مجم'), v075=mk(conc,0.75,'٠٫٧٥ مجم');
-    return head('٤–٨ مجم بالحقن (حسب الحالة)', v4||'حجم السحب من تركيز الأمبول',
-      [v8,v075,
-       'الجرعة الابتدائية ٠٫٧٥–٩ مجم يوميًا حسب المرض.',
+    var au='مل من أمبول '+fmt(conc)+' مجم/مل';
+    var a05=mk(conc,0.5,'جرعة ٠٫٥ مجم',au), a4=mk(conc,4,'جرعة ٤ مجم',au), a8=mk(conc,8,'جرعة ٨ مجم',au), a9=mk(conc,9,'جرعة ٩ مجم',au);
+    return head('٠٫٥–٩ مجم يوميًا بالحقن (حسب الحالة)', 'حجم السحب من أمبول '+fmt(conc)+' مجم/مل',
+      [a05,a4,a8,a9,
+       'الجرعة الابتدائية للحقن ٠٫٥–٩ مجم يوميًا حسب المرض — الأمراض الأخف ممكن تحتاج أقل من ٠٫٥ مجم، والشديدة أكتر من ٩ مجم.',
+       'الوريد بياخد نفس جرعة الفم عادةً — والعضل امتصاصه أبطأ.',
        'الحقن بقرار الطبيب — وريد أو عضل.',
-       'الوقف بعد فترة طويلة تدريجي.'],'');
+       'الوقف بعد فترة طويلة تدريجي.'],srcInj,urlInj,qInj);
   }
-  var sm2=stx.match(/(\d+(?:\.\d+)?)\s*mg\s*\/\s*(\d+(?:\.\d+)?)\s*ml/);
-  var sm1=stx.match(/(\d+(?:\.\d+)?)\s*mg\s*\/\s*ml/);
-  var sconc=0;
-  if(sm2) sconc=parseFloat(sm2[1])/parseFloat(sm2[2]);
-  else if(sm1) sconc=parseFloat(sm1[1]);
-  if(!(sconc>0)){
-    return head('التركيز مش مقروء في الكتالوج','مش ممكن نحسب المل',['خانة القوة «'+stx+'» مش مكتوبة كتركيز واضح.','محتاجين العلبة بتاعة الشراب — مفيش استلاف تركيز.'],'');
-  }
-  var y05=mk(sconc,0.5,'٠٫٥ مجم'), y1=mk(sconc,1,'١ مجم');
-  return head('٠٫٥–١ مجم يوميًا (شراب)', y05||'حسب تركيز الشراب',
-    [y1,'الجرعة الابتدائية ٠٫٧٥–٩ مجم يوميًا حسب المرض — وشراب الأطفال بيوصفه الطبيب بالوزن.',
-     'استخدم السرنجة المدرجة مش معلقة البيت.',
-     'الوقف بعد فترة طويلة تدريجي.'],'');
+  return '<div class="ds-rule" data-dev="dexamethasonesingle" data-dsband="1"></div>'+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc('⚠ الشراب لسه من غير نشرة متحققة عندنا')+'</div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('تحت المراجعة')+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   ['التركيز المكتوب «'+stx+'» مش عليه نشرة شراب متحققة عندنا.',
+    'مش بنحسب مل من ملصق الأقراص — الأقراص شكل تاني ومينفعش نستلف منه تركيز.',
+    'محتاجين نشرة الشراب نفسه قبل أي رقم.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">'+esc('مفيش مصدر متحقق لشكل الشراب — الرقم بيتوقف لحد ما النشرة تيجي.')+'</div>';
  }catch(e){ return null; }
 }
 
