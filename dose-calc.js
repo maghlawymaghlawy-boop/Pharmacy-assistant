@@ -13239,7 +13239,7 @@ function dsProductsHtml(row, mg, times, mgLo){
   if(!(own>0)) return dsConcRefuseHtml(row);
   const ml=dsVolume(mg, own+' mg/ml');
   const mlLo=(mgLo&&mgLo!==mg)? dsVolume(mgLo, own+' mg/ml') : null;
-  if(ml===null) return dsConcRefuseHtml(row);
+  if(!(ml>0) || !isFinite(ml)) return '';
   const mlTxt=(mlLo!==null && mlLo!==ml)? (Number(mlLo)<Number(ml)? (mlLo+'–'+ml) : (ml+'–'+mlLo)) : String(ml);
   return `<div class="ds-prod">
     <div class="ds-prod-h">كام مل من الشراب — بتركيز الصنف نفسه</div>
