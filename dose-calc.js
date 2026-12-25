@@ -398,6 +398,18 @@ function dsLoadData(){
         }
         window.__dsFormFixed=n; window.__dsFormFixedLog=log.slice(0,80);
       }catch(e){}})();
+      /* __dsFormFillEnema — شكل فاضي والاسم بيقول حقنة شرجية */
+      (function(){try{
+        var n=0;
+        var ENM=/enema|حقنة شرجية|حقنه شرجيه/i;
+        for(var i=0;i<DG_ROWS.length;i++){
+          var r=DG_ROWS[i]; if(!r) continue;
+          if(String(r[4]||'').trim()) continue;
+          var nm=String(r[0]||'')+' '+String(r[1]||'');
+          if(ENM.test(nm)){ r[4]='حقنة شرجية'; n++; }
+        }
+        window.__dsFormFilled=n;
+      }catch(e){}})();
       DG_IDX=null;
       if(window.DG_DOSE_VIEW||window.DS_PREVIEW){ dsRender(); return; }
       try{ const f=document.querySelector('.dg-foot'); if(f&&typeof dgFoot==='function') f.outerHTML=dgFoot(); }catch(e){}
@@ -21550,3 +21562,32 @@ function dsPioglitazoneCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+
+
+/* __dsRouteClash */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  var h=_f.apply(this,arguments);
+  try{
+    if(!h||typeof h!=='string') return h;
+    if(h.indexOf('data-dsroute')>=0) return h;
+    var form=String(row&&row.form||'').toLowerCase();
+    if(!form.trim()) return h;
+    var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+    var formAll=form+' '+nm;
+    var q='';
+    var m=h.match(/<div class="ds-quote"[^>]*>([\s\S]*?)<\/div>/);
+    if(m) q+=m[1];
+    var s2=h.match(/<div class="ds-src"[^>]*>([\s\S]*?)<\/div>/);
+    if(s2) q+=' '+s2[1];
+    var t=q.replace(/<[^>]+>/g,' ').toLowerCase();
+    var clash=null;
+    if(/nostril|nasal|أنف|انف/.test(t) && !/nasal|أنف|انف/.test(formAll)) clash='أنف';
+    else if(/ophthalmic|eye drop|conjunctiv|عين/.test(t) && !/eye|ophthalmic|عين/.test(formAll)) clash='عين';
+    else if(/\botic\b|ear drop|أذن|اذن/.test(t) && !/otic|ear|أذن|اذن/.test(formAll)) clash='أذن';
+    else if(/rectum|rectal|enema|شرج/.test(t) && !/rectal|rectum|enema|شرج|لبوس|تحاميل/.test(formAll)) clash='شرج';
+    if(!clash) return h;
+    return '<div class="ds-rule" data-dsroute="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:16px;">مصدر بشكل مخالف — راجع النشرة</div>'+
+     '<div class="empty-state">مفيش جرعة معتمدة للشكل ده</div>'+
+     '<div class="ds-ref">المصدر اللي عندنا لمسار مختلف ('+clash+') — مش بننقل جرعة مسار لمسار تاني. راجع نشرة الشكل ده.</div>';
+  }catch(e){ return h; }
+};})();
