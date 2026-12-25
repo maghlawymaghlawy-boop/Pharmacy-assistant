@@ -21438,7 +21438,21 @@ function dsOxybutyninSyrupCard(row){
     return dedupeText(h);
   };
 })();
-/* __dsLansoprazoleWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){try{var _x=dsLansoprazoleCapCard(row);if(_x)return _x;}catch(e){}return _f.apply(this,arguments);};})();
+/* __dsLansoprazoleWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){try{var _x=dsLansoprazoleCapCard(row);if(_x)return _x;var _y=dsLansoprazoleOdtRefusal(row);if(_y)return _y;}catch(e){}return _f.apply(this,arguments);};})();
+function dsLansoprazoleOdtRefusal(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase();
+  if(!/(^|[^a-z])lansoprazole([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var all=(String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  if(/كبسول|capsule|caps\b|cap\b|delayed rel|gastro-resistant/.test(all)) return null;
+  if(!/oro|dispers|soluble|أقراص|اقراص|tab\b|tablet/.test(all)) return null;
+  return '<div class="ds-rule" data-dev="lansoodt" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:16px;">مفيش مصدر مطابق للشكل — راجع النشرة</div>'+
+   '<div class="empty-state">مفيش جرعة معتمدة للشكل ده</div>'+
+   '<div class="ds-ref">القرص اللي بيتفك في الماية شكل مختلف عن الكبسولة — اللي عندنا نشرة كبسولة، وممنوع ننقل جرعتها للشكل ده. راجع نشرة الشكل نفسه.</div>';
+ }catch(e){ return null; }
+}
 function dsLansoprazoleCapCard(row){
  try{
   var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
