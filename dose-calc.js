@@ -15718,7 +15718,58 @@ function dsOlanzapineTabCard(row){
 }
 
       try{ var palo3=dsPalonosetronCard(row); if(palo3) return palo3; }catch(e){}
+function dsCeftazidimeInjCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])ceftazidime([^a-z]|$)/.test(act)) return null;
+  if(/[+,&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var nml=nm.toLowerCase();
+  if(!/فيال|vial|حقن|inj|amp|أمبول|امبول/.test(formS+' '+nml)) return null;
+  if(/أقراص|اقراص|tab|شراب|susp|syrup|كبسول/.test(formS)) return null;
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,' ');
+  var hayN=hay.replace(/\s+/g,'');
+  var st=null,url=null,src=null,quote=null;
+  var Q='4.2 Posology and method of administration — Posology — Table 1: Adults and children ≥ 40 kg — Intermittent Administration — Broncho-pulmonary infections in cystic fibrosis: 100 to 150 mg/kg/day every 8 h, maximum 9 g per day. Febrile neutropenia: 2 g every 8 h. Nosocomial pneumonia: 2 g every 8 h. Bacterial meningitis: 2 g every 8 h. Bacteraemia: 2 g every 8 h. Bone and joint infections: 1-2 g every 8 h. Complicated skin and soft tissue infections: 1-2 g every 8 h. Complicated intra-abdominal infections: 1-2 g every 8 h. Peritonitis associated with dialysis in patients on CAPD: 1-2 g every 8 h. Complicated urinary tract infections: 1-2 g every 8 h or 12 h. Peri-operative prophylaxis for transurethral resection of prostate (TURP): 1 g at induction of anaesthesia, and a second dose at catheter removal. Chronic suppurative otitis media: 1 g to 2 g every 8 h. Malignant otitis externa: 1 g to 2 g every 8 h. Continuous infusion — Febrile neutropenia: Loading dose of 2 g followed by a continuous infusion of 4 to 6 g every 24 h. Nosocomial pneumonia: Loading dose of 2 g followed by a continuous infusion of 4 to 6 g every 24 h. Renal impairment: An initial loading dose of 1 g should be given. Maintenance doses should be based on creatinine clearance: Creatinine clearance 50-31 ml/min: 1 g every 12 h. 30-16 ml/min: 1 g every 24 h. 15-6 ml/min: 0.5 g every 24 h. <5 ml/min: 0.5 g every 48 h. Elderly: In view of the reduced clearance of ceftazidime in acutely ill elderly patients, the daily dosage should not normally exceed 3 g, especially in those over 80 years of age.';
+  if(/(^|[^0-9.,])2gm/.test(hayN)||/(^|[^0-9.,])2g\b/.test(hay)){ st='2'; url='https://www.medicines.org.uk/emc/product/101531/smpc'; src='SmPC — Ceftazidime 2 g powder for solution for injection/infusion — emc، المملكة المتحدة'; quote=Q; }
+  else if(/(^|[^0-9.,])1gm/.test(hayN)||/(^|[^0-9.,])1g\b/.test(hay)){ st='1'; url='https://www.medicines.org.uk/emc/product/101952/smpc'; src='SmPC — Ceftazidime, 1 g, powder for solution for injection/infusion — emc، المملكة المتحدة'; quote=Q; }
+  else if(/(^|[^0-9.,])500mg/.test(hayN)){ st='500'; url='https://www.medicines.org.uk/emc/product/8764/smpc'; src='SmPC — Ceftazidime 500mg powder for solution for injection vials — emc، المملكة المتحدة'; quote=Q; }
+  else if(/(^|[^0-9.,])0\.5gm/.test(hayN)||/(^|[^0-9.,])0\.5g\b/.test(hay)){ st='500'; url='https://www.medicines.org.uk/emc/product/8764/smpc'; src='SmPC — Ceftazidime 500mg powder for solution for injection vials — emc، المملكة المتحدة'; quote=Q; }
+  else if(/(^|[^0-9.,])250mg/.test(hayN)){ st='250'; url='https://assets.hpra.ie/products/Human/16993/LicenseSPC_PA0361-033-004_08062011100024.pdf'; src='SmPC — Ceftazidime 250 mg Powder for solution for injection — HPRA (هيئة الأدوية الأيرلندية)'; quote='4.2 Posology and method of administration — Posology — With normal renal function — Adults — Most indications: 1 g every 8 hours (3 g/day) or 2 g every 12 hours (4 g/day). Nosocomial pneumonia and infections in patients with neutropaenia: 2 g every 8 hours (6 g/day). Bronchopulmonary infections in cystic fibrosis caused by Pseudomonas aeruginosa: 100-150 mg/kg/day, divided into 3 doses; 9 g/day must not be exceeded. Infants and children aged over two months — Most indications: 30-100 mg/kg/day, divided into 2 or 3 doses. Infected neutropenic paediatric patients, paediatric patients with cystic fibrosis or paediatric patients with meningitis: Up to 150 mg/kg/day (a maximum of 6 g total per day) divided into 3 doses. Neonates and children up to 2 months of age: Most indications: 25-60 mg/kg/day divided into 2 doses. Elderly: In view of the reduced clearance of Ceftazidime in acutely ill elderly patients, the daily dosage should not normally exceed 3g, especially in those over 80 years of age. Impaired renal function: A loading dose of 1000 mg of ceftazidime may be given, followed by a suitable maintenance dose.'; }
+  if(!st) return null;
+  var adult=(String(DS.mode)==='adult');
+  var big,items;
+  if(adult){
+   big='حقن/وريد: ١–٢ جم كل ٨ ساعات لمعظم الالتهابات · ٢ جم كل ٨ ساعات في الالتهاب الرئوي المكتسب من المستشفى والحُمّى المتعادلة والبكتيريا في الدم والتهاب السحايا';
+   items=['معظم الالتهابات: ١–٢ جم كل ٨ ساعات (أو ١–٢ جم كل ١٢ ساعة في التهاب المسالك البولية المعقّد).',
+    'الحُمّى المتعادلة (febrile neutropenia) والالتهاب الرئوي المكتسب من المستشفى والتهاب السحايا والبكتيريا في الدم: ٢ جم كل ٨ ساعات.',
+    'التليف الكيسي (عدوى الشعب الهوائية): ١٠٠–١٥٠ مجم/كجم/يوم مقسّمة كل ٨ ساعات، بحد أقصى ٩ جم/يوم.',
+    'وقاية أثناء استئصال البروستاتا بالمنظار (TURP): ١ جم عند بدء التخدير وجرعة تانية عند سحب القسطرة.',
+    'القصور الكلوي: جرعة تحميل ١ جم، وبعدها حسب تصفية الكرياتينين — ٥٠–٣١ مل/د: ١ جم كل ١٢ ساعة · ٣٠–١٦: ١ جم كل ٢٤ ساعة · ١٥–٦: ٠.٥ جم كل ٢٤ ساعة · أقل من ٥: ٠.٥ جم كل ٤٨ ساعة.',
+    'كبار السن: الجرعة اليومية عادةً ما تزيدش عن ٣ جم، خصوصًا فوق ٨٠ سنة.',
+    'تحذيرات: حساسية البنسلين/السيفالوسبورين (تأقب شديد ممكن) · الإسهال المصحوب بـC. difficile · متابعة وظائف الكلى · كل فيال فيه صوديوم (٠.٥٧ مليمول/١٣ مجم في فيال ٢٥٠ مجم).',
+    'ملاحظة: الجرعة هنا للبالغين — دواء حقن Rx تحت إشراف طبيب.'];
+  } else {
+   big='الأطفال أقل من ٤٠ كجم: ١٠٠–١٥٠ مجم/كجم/يوم على ٣ جرعات (بحد أقصى ٦ جم/يوم)';
+   items=['الأطفال أقل من ٤٠ كجم: ١٠٠–١٥٠ مجم/كجم/يوم مقسّمة على ٣ جرعات، بحد أقصى ٦ جم/يوم.',
+    'الأطفال المتعادلين (neutropenic) والتليف الكيسي والتهاب السحايا: ١٥٠ مجم/كجم/يوم على ٣ جرعات، بحد أقصى ٦ جم/يوم.',
+    'حديثي الولادة وأقل من شهرين: ٢٥–٦٠ مجم/كجم/يوم على جرعتين (نشرة ٢٥٠ مجم).',
+    'القصور الكلوي عند الأطفال: الجرعة حسب تصفية الكرياتينين المعدّلة لمساحة الجسم — ٢٥ مجم/كجم كل ١٢ أو ٢٤ ساعة، و١٢.٥ مجم/كجم كل ٢٤ أو ٤٨ ساعة حسب الحالة.'];
+  }
+  return '<div class="ds-rule" data-dev="ceftaz" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
       try{ var olz3=dsOlanzapineTabCard(row); if(olz3) return olz3; }catch(e){}
+      try{ var cfz3=dsCeftazidimeInjCard(row); if(cfz3) return cfz3; }catch(e){}
       var _h=_dsR(row,who);
       try{
         var _nof=dsFormNotOral(row);
