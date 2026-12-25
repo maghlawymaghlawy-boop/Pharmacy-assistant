@@ -17687,9 +17687,9 @@ function dsCeftriaxoneCard(row){
   var hay=(String(row&&(row.strength||row.st)||'')+' '+nml).toLowerCase().replace(/\s+/g,'');
   var st=0;
   if(/(^|[^0-9])250mg/.test(hay)) st=250;
-  else if(/(^|[^0-9])500mg|0\.5gm|0\.5g\b/.test(hay)) st=500;
-  else if(/(^|[^0-9])1000mg|1gm|1g\b|1\.0gm/.test(hay)) st=1000;
-  else if(/(^|[^0-9])2000mg|2gm|2g\b/.test(hay)) st=2000;
+  else if(/(^|[^0-9])500mg|(^|[^0-9])0\.5g/.test(hay)) st=500;
+  else if(/(^|[^0-9])1000mg|(^|[^0-9])1\.0gm|(^|[^0-9])1gm|(^|[^0-9])1g(?![0-9])/.test(hay)) st=1000;
+  else if(/(^|[^0-9])2000mg|(^|[^0-9])2gm|(^|[^0-9])2g(?![0-9])/.test(hay)) st=2000;
   if(!st) return null;
   var Q,url,src;
   if(st===500){
