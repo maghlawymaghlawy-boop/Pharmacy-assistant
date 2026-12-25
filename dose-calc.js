@@ -22142,3 +22142,65 @@ function dsParoxetineCard(row){
    ref([q1,q2,q3,q4]);
  }catch(e){ return null; }
 }
+
+
+/* __dsFluoxetineWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsFluoxetineCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsFluoxetineCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='fluoxetine') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(!/كبسول|caps/.test(all)) return null;
+  if(/90|delayed|أسبوع|weekly|week/.test(all)) return null;
+  var st=String((row&&row.st)||(row&&row.strength)||'');
+  if(/90/.test(st)) return null;
+  if(!/(10|20|40)/.test(st)) return null;
+  var url='https://www.medicines.org.uk/emc/product/10658/smpc';
+  var src='SmPC — Fluoxetine 20 mg hard capsules (emc, UK)';
+  var q1='Adults and the elderly: The recommended dose is 20 mg daily. … in some patients, with insufficient response to 20 mg, the dose may be increased gradually up to a maximum of 60 mg.';
+  var q2='Obsessive-compulsive disorder — Adults and the elderly: 20 mg/day to 60 mg/day. A dose of 20 mg/day is recommended as the initial dose.';
+  var q3='Bulimia nervosa: Adults and the elderly: A dose of 60mg/day is recommended.';
+  var q4='Elderly: Caution is recommended when increasing the dose and the daily dose should generally not exceed 40mg. Maximum recommended dose is 60mg/day.';
+  var q5='Paediatric population - Children and adolescents aged 8 and above (Moderate to severe major depressive episode): … The starting dose is 10 mg. … After one to two weeks, the dose may be increased to 20 mg/day.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    var age=parseFloat(String(DS.age||'').replace(',','.'));
+    if(age>0 && age<8){
+      return '<div class="ds-rule" data-dev="fluoxchildref" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش معتمد تحت ٨ سنين — راجع النشرة')+'</div>'+
+       ul(['النشرة بتتكلم عن الأطفال من ٨ سنين وأكثر بس — تحت السن ده مفيش جرعة معتمدة.',
+           'راجع طبيب الأطفال أو الطبيب النفسي.'])+
+       ref([q5]);
+    }
+    return '<div class="ds-rule" data-dev="fluoxchild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('١٠ مجم كبداية — من ٨ سنين وأكثر')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('بعد أسبوع أو اتنين ممكن تزيد لـ٢٠ مجم/يوم')+'</div>'+
+     ul(['البداية ١٠ مجم مرة يوميًا — لحالة اكتئاب متوسط أو شديد عند الأطفال من ٨ سنين.',
+         'بعد أسبوع إلى اتنين ممكن الجرعة تزيد لـ٢٠ مجم/يوم.',
+         'الأطفال الأقل وزنًا ممكن يستجيبوا لجرعات أقل — المتابعة مع طبيب متخصص.',
+         'لو مفيش تحسّن في ٩ أسابيع: راجع الخطة العلاجية.',
+         '⚠ راقب تغيّر المزاج أو أي أفكار لإيذاء النفس في أول العلاج.'])+
+     ref([q5]);
+  }
+  return '<div class="ds-rule" data-dev="fluoxetine" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٢٠ مجم مرة واحدة يوميًا — اكتئاب')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('وسواس قهري: ٢٠–٦٠ مجم · بوليميا: ٦٠ مجم · أقصى ٦٠ مجم/يوم (كبار السن ٤٠)')+'</div>'+
+   ul(['اكتئاب: ٢٠ مجم يوميًا، والزيادة تدريجيًا لحد ٦٠ مجم لو مفيش استجابة كافية.',
+       'وسواس قهري: ٢٠ مجم بداية، والمدى ٢٠–٦٠ مجم في اليوم.',
+       'بوليميا: ٦٠ مجم في اليوم.',
+       'كبار السن: ما يزيدوش عن ٤٠ مجم في اليوم عمومًا (الأقصى ٦٠).',
+       'ضعف الكبد: جرعة أقل أو أقل تكرارًا (مثلًا ٢٠ مجم كل يومين).',
+       'الوقف تدريجي على أسبوع أو اتنين على الأقل — ممنوع قطع مفاجئ.',
+       '⚠ راقب تغيّر المزاج أو أي أفكار لإيذاء النفس في أول العلاج — وكلّم الطبيب فورًا لو حصل.'])+
+   ref([q1,q2,q3,q4]);
+ }catch(e){ return null; }
+}
