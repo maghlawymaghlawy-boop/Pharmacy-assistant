@@ -21877,3 +21877,62 @@ function dsClotriSolnCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+
+
+/* __dsPhenoTabletWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsPhenoTabletCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsPhenoTabletCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='phenobarbital' && act!=='phenobarbitone') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|أمبول|امبول|amp|فيال|vial|حقن|inj|لبوس|supp|نقط|drop|محلول|solution/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var st=String((row&&row.st)||(row&&row.strength)||'');
+  if(!/(15|30|60|100)/.test(st)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1805bc08-e870-4373-b290-bed1eed87df6';
+  var src='Prescribing Information — Phenobarbital Tablets USP — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var qA='Oral Anticonvulsant Dose, Adults: 50 to 100 mg 2 or 3 times daily.';
+  var qS='Oral Sedative Dose, Adults: 30 to 120 mg daily in 2 or 3 divided doses.';
+  var qH='Oral Hypnotic Dose, Adults: 100 to 320 mg.';
+  var qC1='Children: 6 mg/kg of body weight daily in 3 divided doses.';
+  var qC2='Children: 15 to 50 mg 2 or 3 times daily.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var warn='⚠ فينوباربيتون: يُتجنّب في الحمل (خصوصًا أول وتالت تلت) إلا لو الطبيب شايف إنه ضروري.';
+  if(String(DS.mode)==='child'){
+    var w=parseFloat(String(DS.weight||'').replace(',','.'));
+    var sub='';
+    if(w>0){
+      var tot=Math.round(6*w*100)/100;
+      sub='بالوزن ('+w+' كجم) — المهدئ: '+tot+' مجم/يوم على ٣ جرعات (محسوب من ٦ مجم/كجم/يوم)';
+    } else {
+      sub='اكتب الوزن عشان نحسب المهدئ (٦ مجم/كجم/يوم على ٣ جرعات)';
+    }
+    return '<div class="ds-rule" data-dev="phenochild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('مضاد تشنجات للأطفال: ١٥–٥٠ مجم ٢–٣ مرات يوميًا')+'</div>'+
+     '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+     ul(['الجرعة المهدئة للأطفال في الملصق: ٦ مجم/كجم/يوم على ٣ جرعات — التحويل لعدد أقراص بيتحدد على تركيز القرص مع الطبيب.',
+         'الجرعة المضادة للتشنجات للأطفال: ١٥–٥٠ مجم مرتين أو ٣ مرات يوميًا حسب الملصق.',
+         'فينوباربيتون دواء مهدئ قوي — ممنوع تزويد الجرعة بدون طبيب، والوقف يكون تدريجي.',
+         warn])+
+     ref([qC1,qC2,qA]);
+  }
+  return '<div class="ds-rule" data-dev="phenotab" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('مضاد تشنجات: ٥٠–١٠٠ مجم ٢–٣ مرات يوميًا')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('مهدئ: ٣٠–١٢٠ مجم/يوم على ٢–٣ جرعات · منوّم: ١٠٠–٣٢٠ مجم')+'</div>'+
+   ul(['الجرعة بتتحدد على الاستخدام: تشنجات / تهدئة / تنويم — والملصق بيحدد كل واحدة.',
+       'فينوباربيتون دواء مهدئ قوي وممكن يعمل نعاس — ممنوع السواقة أو تشغيل ماكينات بعد الجرعة.',
+       'ممنوع الوقف المفاجئ بعد استخدام طويل — لازم تقليل تدريجي بإشراف الطبيب.',
+       'ممنوع مع الكحول — بيزوّد التهدئة.',
+       warn])+
+   ref([qA,qS,qH]);
+ }catch(e){ return null; }
+}
