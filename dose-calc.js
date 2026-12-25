@@ -20722,3 +20722,99 @@ function dsSimvastatinCard(row){
 
 /* __dsSimvastatinWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _s=dsSimvastatinCard(row); if(_s) return _s; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsBrivaracetamCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='brivaracetam') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  var isTab=/أقراص|اقراص|tab/.test(all);
+  var isLiq=/شراب|syr|susp|معلق|محلول|solution/.test(all);
+  var isInj=/فيال|vial|أمبول|amp|حقن|inj/.test(all);
+  if(!isTab && !isLiq && !isInj) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var cap=0, conc=0;
+  if(isTab){
+    var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+    cap=sm? parseFloat(sm[1]) : 0;
+    if(!(cap===10||cap===25||cap===50||cap===75||cap===100)) return null;
+  } else {
+    var m2=stx.match(/(\d+(?:\.\d+)?)\s*mg\s*\/\s*(\d+(?:\.\d+)?)\s*ml/);
+    if(m2){ conc=parseFloat(m2[1])/parseFloat(m2[2]); }
+    else { var m1=stx.match(/(\d+(?:\.\d+)?)\s*mg\s*\/\s*1\s*ml/); if(m1) conc=parseFloat(m1[1]); }
+    if(!(Math.abs(conc-10)<0.001)) conc=0;
+  }
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3cf2f439-0e97-443e-8e33-25ecef616f6c';
+  var src='Prescribing Information — BRIVIACT (brivaracetam) tablets, oral solution, injection — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='2.1 Dosage Information Monotherapy or Adjunctive Therapy [...] Table 1: Recommended Dosage for Patients 1 Month of Age and Older [...] Adults (16 years and older) 50 mg twice daily (100 mg per day) 25 mg to 100 mg twice daily (50 mg to 200 mg per day) Pediatric patients weighing 50 kg or more 25 mg to 50 mg twice daily (50 mg to 100 mg per day) 25 mg to 100 mg twice daily (50 mg to 200 mg per day) Pediatric patients weighing 20 kg to less than 50 kg 0.5 mg/kg to 1 mg/kg twice daily [...] 0.5 mg/kg to 2 mg/kg twice daily [...] Pediatric patients weighing 11 kg to less than 20 kg 0.5 mg/kg to 1.25 mg/kg twice daily [...] Pediatric patients weighing less than 11 kg 0.75 mg/kg to 1.5 mg/kg twice daily [...] BRIVIACT injection should be administered intravenously at the same dosage and same frequency as BRIVIACT tablets and oral solution. [...] Table 2: Recommended Dosage for Patients with Hepatic Impairment [...] Adults (16 years and older) 25 mg twice daily (50 mg per day) 75 mg twice daily (150 mg per day)';
+  var warn='⚠ تحذيرات: دواء صرع — ممنوع التوقف فجأة (سحب تدريجي) · أفكار انتحارية — راقب · نعاس ودوخة · الكبد: جرعة أقل · الوريد لحد ٤ أيام متتالية.';
+  var age=null; try{ var a=String(DS.age||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}); if(a&&parseFloat(a)>0) age=parseFloat(a); }catch(e){}
+  var wt=null; try{ var w=String(DS.weight||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}); if(w&&parseFloat(w)>0) wt=parseFloat(w); }catch(e){}
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){
+    if(!(mg>0)) return null;
+    if(isTab){ if(!cap) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' قرص '+cap+' مجم — محسوب'; }
+    if(conc){ var ml=Math.round(mg/conc*100)/100; if(!(ml>0)) return null; gate.push('count|dose='+mg+'|per='+conc+'|out='+ml); return label+': '+fmt(ml)+' مل — محسوب'; }
+    return null;
+  };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="brivaracetamsingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(String(DS.mode)!=='adult'){
+    if(age!==null && age<0.09){
+      return head('مفيش جرعة معتمدة لهذا السن','الكارت من شهر واحد وأكثر',
+        ['النشرة بتدي بريفاراسيتام من عمر شهر — مفيش رقم معتمد تحت شهر.']);
+    }
+    if(wt===null){
+      return head('الجرعة بالوزن','اكتب الوزن في الحاسبة عشان نحسب الجرعة',
+        ['١ شهر–<١٦ سنة بالوزن: <١١ كجم ٠٫٧٥–١٫٥ مجم/كجم مرتين · ١١–<٢٠ كجم ٠٫٥–١٫٢٥ · ٢٠–<٥٠ كجم ٠٫٥–١ · ≥٥٠ كجم ٢٥–٥٠ مجم مرتين.',
+         'الاستمرار: <١١ كجم ٠٫٧٥–٣ · ١١–<٢٠ كجم ٠٫٥–٢٫٥ · ٢٠–<٥٠ كجم ٠٫٥–٢ · ≥٥٠ كجم ٢٥–١٠٠ مجم مرتين.',
+         'مفيش حاجة لتصعيد تدريجي عند البداية.']);
+    }
+    var initMg = wt>=50? 25 : Math.round(wt*(wt<11?0.75:0.5)*10)/10;
+    var l1=mk(initMg,'جرعة البداية'), l2=mk(wt>=50?50:Math.round(wt*1*10)/10,'الجرعة التالية');
+    return head('الجرعة بالوزن — مرتين يوميًا', l1||('جرعة البداية بالوزن '+fmt(initMg)+' مجم مرتين'),
+      [l2,'وزن '+fmt(wt)+' كجم: ابدأ من أقل جرعة في الشريحة، وزوّد حسب الاستجابة والتحمل.',
+       'الشريحة: <١١ كجم ٠٫٧٥–١٫٥ · ١١–<٢٠ كجم ٠٫٥–١٫٢٥ · ٢٠–<٥٠ كجم ٠٫٥–١ · ≥٥٠ كجم ٢٥–٥٠ مجم مرتين.',
+       'الاستمرار بحد أقصى ٣ مجم/كجم مرتين (<١١ كجم) و٢ مجم/كجم مرتين (٢٠–<٥٠ كجم).',
+       'ممنوع التوقف فجأة.']);
+  }
+  if(isInj){
+    return head('٥٠ مجم مرتين يوميًا (وريد)', conc? 'الجرعة زي الفم بالظبط — تسريب ١٥ دقيقة' : 'حجم السحب من ملصق الفيال',
+      ['الوريد بنفس جرعة الفم ونفس عدد المرات — تسريب ١٥ دقيقة.',
+       'مش أكتر من ٤ أيام متتالية وريد.',
+       'كبد: ابدأ ٢٥ مجم مرتين وأقصى ٧٥ مجم مرتين.',
+       'ممنوع التوقف فجأة.']);
+  }
+  if(!conc && !isTab){
+    return head('التركيز مش مكتوب بوضوح','مش ممكن نحسب المل',
+      ['خانة القوة في الكتالوج مكتوبة «'+stx+'» — مش واضح إنها ١٠ مجم/مل.',
+       'محتاجين الشراب ١٠ مجم/مل عشان نحسب المل — مفيش استلاف تركيز من منتج تاني.',
+       'جرعة الكبار ٥٠ مجم مرتين يوميًا.']);
+  }
+  var a50=mk(50,'الجرعة المعتادة'), a25=mk(25,'كبد/جرعة أقل'), a100=mk(100,'أقصى جرعة للكبار');
+  return head('٥٠ مجم مرتين يوميًا', a50||'الجرعة المعتادة ٥٠ مجم مرتين',
+    [a25,a100,
+     'كبار ١٦ سنة وأكثر: ٥٠ مجم مرتين يوميًا، والمدى ٢٥–١٠٠ مجم مرتين.',
+     'كبد (أي مرحلة): ابدأ ٢٥ مجم مرتين وأقصى ٧٥ مجم مرتين.',
+     'مفيش حاجة لتصعيد تدريجي عند البداية.',
+     'ممنوع التوقف فجأة.'].filter(function(x){return !!x;}));
+ }catch(e){ return null; }
+}
+
+/* __dsBrivaracetamWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _b=dsBrivaracetamCard(row); if(_b) return _b; }catch(e){} return _f.apply(this,arguments); }; })();
