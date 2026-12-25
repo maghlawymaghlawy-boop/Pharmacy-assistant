@@ -16663,10 +16663,10 @@ function dsZoledronicIvHtml(row){try{
  const is5=/(^|[^0-9])5\s*(?:mg|مجم)\s*\/\s*100\s*ml/.test(all)||(/(^|[^0-9])5\s*(?:mg|مجم)/.test(all)&&/(^|[^0-9])100\s*ml/.test(all));
  const k=is4?'4':(is5?'5':null); if(!k) return '';
  const C=window.DS_ZOL[k];
- const big=is4?'4 مجم في الوريد كل 3–4 أسابيع (أورام) — أو جرعة واحدة 4 مجم لفرط كالسيوم الدم':'5 مجم في الوريد مرة واحدة في السنة — لهشاشة العظام';
+ const big=is4?'4 مجم في الوريد كل 3–4 أسابيع (أورام) — أو جرعة واحدة 4 مجم لفرط كالسيوم الدم':'5 مجم في الوريد مرة واحدة في السنة';
  const sub=is4?'الأورام: 4 مجم كل 3–4 أسابيع لمنع مضاعفات العظام في السرطانات المتقدمة<br>فرط كالسيوم الدم: جرعة واحدة 4 مجم<br>يُخفف في 100 مل ويُنقل في مدة لا تقل عن 15 دقيقة<br>معاه كالسيوم 500 مجم وفيتامين د 400 وحدة يوميًا · راقب الكرياتينين قبل كل جرعة · ترطيب كويس'
   :'هشاشة العظام (بعد سن اليأس، الرجال، والهشاشة من الكورتيزون): 5 مجم مرة واحدة في السنة<br>النقل في مدة لا تقل عن 15 دقيقة · جرعة واحدة ما تزيدش عن 5 مجم<br>ترطيب كويس قبل النقل (مهم لكبار السن ومدرات البول) · كالسيوم وفيتامين د باستمرار · راقب الكرياتينين قبل كل جرعة';
- return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">حمض زوليدرونيك وريد ${is4?'4 مجم/5 مل':'5 مجم/100 مل'} — ${is4?'مضاعفات العظام في الأورام / فرط كالسيوم':'هشاشة العظام'}</div>
+ return '<!--DSF-->'+`<div class="ds-dose-big" style="font-size:17px;">حمض زوليدرونيك وريد ${is4?'4 مجم/5 مل — مضاعفات العظام في الأورام / فرط كالسيوم':'5 مجم/100 مل'}</div>
  <div class="ds-dose-big">${esc(big)}</div>
  <div class="ds-dose-sub">${sub}</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
@@ -17255,7 +17255,7 @@ function dsAspirinTabCard(row){
           var _oral=/(by mouth|orally|swallow|tablespoon|teaspoon|empty stomach|take .{0,20}(tablet|capsule|solution|syrup)|oral (solution|suspension|drops)|tablet|capsule)/i.test(_qt);
           var _top=/(apply|applied|rub|massage|skin|topical|affected area|lesion|scalp|nail)/i.test(_qt);
           if(_oral && !_top){
-            _h=_h.replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g,'<div class="ds-quote" style="margin-top:6px;color:#8a6d3b;font-weight:700;">النص مش بيتعرض — الشكل مش فموي، راجع النشرة</div>');
+            _h=_h.replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g,'<div class="ds-quote" style="margin-top:6px;color:#8a6d3b;font-weight:700;">النص مش بيتعرض — الشكل مش فموي</div>');
           }
         }
       }catch(e){}
