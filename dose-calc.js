@@ -13398,6 +13398,19 @@ function dsFebuxostatCard(row){
   var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
   var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
   var tab=sm? parseFloat(sm[1]) : 0;
+  if(tab===120){
+   return '<div class="ds-rule" data-dev="febuxostat120" data-dsband="1"></div>'+
+    '<div class="ds-hint" style="color:#b8443a;font-weight:700;margin-bottom:6px;">مفيش جرعة ١٢٠ مجم في النشرة الأمريكية</div>'+
+    '<div class="ds-dose-big" style="font-size:16px;">النشرة بتحدد ٤٠ أو ٨٠ مجم مرة واحدة يوميًا — والحد الأقصى ٨٠ مجم</div>'+
+    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    '<li style="margin-bottom:4px;">قرص ١٢٠ مجم مش من القوى المعتمدة في النشرة الأمريكية (٤٠ و٨٠ بس) — مفيش رقم جرعة بيتعرض هنا.</li>'+
+    '<li style="margin-bottom:4px;">ممنوع نستلف جرعة ٨٠ مجم ونحسبها على قرص ١٢٠، وممنوع نقسم القرص.</li>'+
+    '<li style="margin-bottom:4px;">راجع نشرة الصنف المحلي للشكل ١٢٠ مجم قبل أي استخدام.</li>'+
+    '</ul>'+
+    '<div class="ds-src" style="margin-top:8px;">المصدر: Prescribing Information — ULORIC (febuxostat) — FDA / DailyMed · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc('Recommended dosage is 40 mg or 80 mg once daily. The recommended starting dosage is 40 mg once daily. For patients who do not achieve a serum uric acid (sUA) less than 6 mg/dL after 2 weeks, the recommended dosage is 80 mg once daily.')+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مفيش رقم جرعة لشكل ١٢٠ مجم — راجع النشرة</span></div>';
+  }
   if(!(tab===40||tab===80)) return null;
   var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=54de10ef-fe5f-4930-b91d-6bbb04c664bd';
   var src='Prescribing Information — ULORIC (febuxostat) tablets — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
