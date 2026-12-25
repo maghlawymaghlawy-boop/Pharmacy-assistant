@@ -7796,7 +7796,7 @@ function dsParacetamolIVCard(row){
  }catch(e){ return null; }
 }
 function dsResultHtml(row, who){
-  try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}{ try{ const _pb0=dsPedBandTopGate(row); if(_pb0) return _pb0; }catch(e){} }
+  try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
   try{ const _cyc=dsCycloCard(row); if(_cyc) return _cyc; }catch(e){}
   try{ const _ismn=dsIsmnCard(row); if(_ismn) return _ismn; }catch(e){}
@@ -18866,3 +18866,15 @@ function dsAzithromycinCapCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+
+/* ===== بوابة السن الأدنى — الغلاف الأخير: أي كارت أطفال لباند سن أدنى ما يعرضش رقم تحت السن ===== */
+(function(){
+  try{
+    const _prevPB=dsResultHtml;
+    if(typeof _prevPB!=='function' || typeof dsPedBandTopGate!=='function') return;
+    dsResultHtml=function(row,who){
+      try{ const _pb=dsPedBandTopGate(row); if(_pb) return _pb; }catch(e){}
+      return _prevPB(row,who);
+    };
+  }catch(e){}
+})();
