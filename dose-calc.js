@@ -21068,7 +21068,7 @@ function dsLosartanCard(row){
 /* __dsReviewDupWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){var h=_f.apply(this,arguments);try{if(typeof h==='string'){var K='تحت المراجعة';var i=h.indexOf(K);if(i>=0){var head=h.slice(0,i+K.length),tail=h.slice(i+K.length);if(tail.indexOf(K)>=0){tail=tail.split(K).join('مفيش جرعة معتمدة من المصدر الحالي');h=head+tail;}}}}catch(e){}return h;};})();
 
 /* __dsFormDataGate */ (function(){
-  var LIST={"adcocycline 3% oint. 15 gm": {"pf": "topical", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "budecort 400 dp 30 caps inhaler": {"pf": "inhaled", "sf": "oral_solid", "fam": "I: other"}, "budelizer 400mcg 60 inh. caps. inhaler device": {"pf": "inhaled", "sf": "oral_solid", "fam": "I: other"}, "candistan 1% solution 20 ml": {"pf": "oral_liquid", "sf": "topical", "fam": "E: clotrimazole solution -> cream"}, "contimax 100mg/100ml 120ml syrup": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "A: oxybutynin syrup -> Ditropan tablets"}, "detronin 0.1% syrup 120ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "A: oxybutynin syrup -> Ditropan tablets"}, "detrusan 100mg/100ml 100ml syrup": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "A: oxybutynin syrup -> Ditropan tablets"}, "dry tropan 2.5mg/5ml elixir 120 ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "A: oxybutynin syrup -> Ditropan tablets"}, "epicophylline phenobarbitone syrup 125ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "etaphylline phenobarbital 10 supp": {"pf": "rectal", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "etaphylline phenobarbital syrup 120ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "etaphylline phenobarbital syrup 60ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "halnide 400 mcg 60 inhalation caps. inhaler": {"pf": "inhaled", "sf": "oral_solid", "fam": "I: other"}, "locasten 1% top. solution 20 ml": {"pf": "oral_liquid", "sf": "topical", "fam": "E: clotrimazole solution -> cream"}, "miflonide breezhaler 400mcg 60 inhalation caps. inhaler": {"pf": "inhaled", "sf": "oral_solid", "fam": "I: other"}, "oxurate 1mg/ml syrup 120ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "A: oxybutynin syrup -> Ditropan tablets"}, "oxybin 5mg/5ml syrup 120ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "A: oxybutynin syrup -> Ditropan tablets"}, "sedamol 5 rectal pediatric supp": {"pf": "rectal", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "sominaletta 15mg/5ml elixir 120 ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "sominaletta 40mg/ml 10 i.m.amp": {"pf": "injectable", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "supracycline 3% oint. 15 gm": {"pf": "topical", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "terracortril eye / ear oint. 5 gm n/a": {"pf": "ophthalmic", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "terracortril eye / ear susp. 10 ml": {"pf": "ophthalmic", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "terracortril topical oint. 5 gm": {"pf": "topical", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "terramycin top. oint. 14 gm": {"pf": "topical", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "tetracort oint. 20 gm": {"pf": "topical", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "tetramexin topical cream 15 gm": {"pf": "topical", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "uripan 0.1% syrup 120 gm": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "A: oxybutynin syrup -> Ditropan tablets"}, "vegaskine compound 5 rectal supp": {"pf": "rectal", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "vegaskine paediatric 5 rectal supp": {"pf": "rectal", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "epicophylline 2.5g/100ml syrup 125 ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "miflonide 400mcg 60 inhalation capsule inhaler": {"pf": "inhaled", "sf": "oral_solid", "fam": "I: other"}, "spasmotal inf mouth drops 10 ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "uripan 0.1% syrup 120 ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "A: oxybutynin syrup -> Ditropan tablets"}, "terracortril eye / ear oint. 5 gm": {"pf": "ophthalmic", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "co avazir 5mg oint": {"pf": "topical", "sf": "ophthalmic+oral_liquid", "fam": "I: other"}, "adcoclindace 10mg/ml top. sol.": {"pf": "oral_liquid", "sf": "topical", "fam": "G: clindamycin topical -> lotion"}, "arnya antiseptic spray 60 ml": {"pf": "oral_liquid", "sf": "topical", "fam": "I: other"}, "babylyte oral rehydration sol. 240 ml": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "depo medrol 40mg/ml vial n/a": {"pf": "injectable", "sf": "oral_liquid", "fam": "F: FALSE POSITIVE (injectable suspension)"}, "dexaprof 25mg 20 f.c. tabs": {"pf": "oral_solid", "sf": "oral_liquid+oral_powder", "fam": "B: dexketoprofen tablets -> Keral granules"}, "dexketo care 25 mg 30 f.c.tab": {"pf": "oral_solid", "sf": "oral_liquid+oral_powder", "fam": "B: dexketoprofen tablets -> Keral granules"}, "dexketoprofen 25 mg 20 scored f.c.tab": {"pf": "oral_solid", "sf": "oral_liquid+oral_powder", "fam": "B: dexketoprofen tablets -> Keral granules"}, "dextrafast 25mg 20 f.c. tabs": {"pf": "oral_solid", "sf": "oral_liquid+oral_powder", "fam": "B: dexketoprofen tablets -> Keral granules"}, "epizolone depot 40mg/ml 1 ml i.m. vial": {"pf": "injectable", "sf": "oral_liquid", "fam": "F: FALSE POSITIVE (injectable suspension)"}, "geskaprofen 25mg 20 f.c. tabs": {"pf": "oral_solid", "sf": "oral_liquid+oral_powder", "fam": "B: dexketoprofen tablets -> Keral granules"}, "intraperitoneal dialysis sol. acetate with anhydrous dextrose 1.7%": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "intraperitoneal dialysis sol. acetate with anhydrous dextrose 4.25%": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "klendabioticam 1 % top. solution": {"pf": "oral_liquid", "sf": "topical", "fam": "G: clindamycin topical -> lotion"}, "lumiere hair solution 100 ml": {"pf": "oral_liquid", "sf": "topical", "fam": "I: other"}, "m.p.a 40mg/ml vial": {"pf": "injectable", "sf": "oral_liquid", "fam": "F: FALSE POSITIVE (injectable suspension)"}, "metopronad 5mg/5ml 3 i.v. amps": {"pf": "injectable", "sf": "oral_solid", "fam": "I: other"}, "nasopharm 0.05% spray": {"pf": "oral_liquid", "sf": "nasal", "fam": "I: other"}, "neo ketadex 25 mg 20 f.c. tabs": {"pf": "oral_solid", "sf": "oral_liquid+oral_powder", "fam": "B: dexketoprofen tablets -> Keral granules"}, "nisaprofen 25 mg 30 f.c.tab": {"pf": "oral_solid", "sf": "oral_liquid+oral_powder", "fam": "B: dexketoprofen tablets -> Keral granules"}, "peritoneal dialysis solution acetate in glucose 1.7% 1000ml": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "peritoneal dialysis solution lactate in glucose 4.25 % 1000ml": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "rheumisolone 40mg i.m intra articular amp. n/a": {"pf": "injectable", "sf": "oral_liquid", "fam": "F: FALSE POSITIVE (injectable suspension)"}, "saltylite oral rehydration solution 200ml": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "sfn 10 nail mycosis solution 3.3 ml": {"pf": "oral_liquid", "sf": "otic", "fam": "I: other"}, "depo medrol 40mg/ml vial": {"pf": "injectable", "sf": "oral_liquid", "fam": "F: FALSE POSITIVE (injectable suspension)"}, "intraperitoneal dialysis sol. anhydrous dextrose 4.25% acetate": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "intraperitoneal dialysis sol. acetate with 1.7% anhydrous dextrose": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "peritoneal dialysis sol. with glucose 1.36 % w/v": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "peritoneal dialysis sol. with glucose 3.86 % w/v": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "peritoneal dialysis sol. with glucose 2.27 % w/w": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "peritoneal dialysis solution acetate in 1.7% glucose 1000ml": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "rheumisolone 40mg/ml i.m amp.": {"pf": "injectable", "sf": "oral_liquid", "fam": "F: FALSE POSITIVE (injectable suspension)"}, "cornere 5./. 5g eye gel": {"pf": "ophthalmic", "sf": "topical", "fam": "I: other"}};
+  var LIST={"adcocycline 3% oint. 15 gm": {"pf": "topical", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "budecort 400 dp 30 caps inhaler": {"pf": "inhaled", "sf": "oral_solid", "fam": "I: other"}, "budelizer 400mcg 60 inh. caps. inhaler device": {"pf": "inhaled", "sf": "oral_solid", "fam": "I: other"}, "candistan 1% solution 20 ml": {"pf": "oral_liquid", "sf": "topical", "fam": "E: clotrimazole solution -> cream"}, "epicophylline phenobarbitone syrup 125ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "etaphylline phenobarbital 10 supp": {"pf": "rectal", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "etaphylline phenobarbital syrup 120ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "etaphylline phenobarbital syrup 60ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "halnide 400 mcg 60 inhalation caps. inhaler": {"pf": "inhaled", "sf": "oral_solid", "fam": "I: other"}, "locasten 1% top. solution 20 ml": {"pf": "oral_liquid", "sf": "topical", "fam": "E: clotrimazole solution -> cream"}, "miflonide breezhaler 400mcg 60 inhalation caps. inhaler": {"pf": "inhaled", "sf": "oral_solid", "fam": "I: other"}, "oxypol eye oint. 5 gm": {"pf": "ophthalmic", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "sedamol 5 rectal pediatric supp": {"pf": "rectal", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "sominaletta 15mg/5ml elixir 120 ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "sominaletta 40mg/ml 10 i.m.amp": {"pf": "injectable", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "supracycline 3% oint. 15 gm": {"pf": "topical", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "terracortril eye / ear oint. 5 gm n/a": {"pf": "ophthalmic", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "terracortril eye / ear susp. 10 ml": {"pf": "ophthalmic", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "terracortril topical oint. 5 gm": {"pf": "topical", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "terramycin eye oint. 5 gm": {"pf": "ophthalmic", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "terramycin top. oint. 14 gm": {"pf": "topical", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "tetra eye oint. 5 gm": {"pf": "ophthalmic", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "tetracort oint. 20 gm": {"pf": "topical", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "tetramexin topical cream 15 gm": {"pf": "topical", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "vegaskine compound 5 rectal supp": {"pf": "rectal", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "vegaskine paediatric 5 rectal supp": {"pf": "rectal", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "epicophylline 2.5g/100ml syrup 125 ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "miflonide 400mcg 60 inhalation capsule inhaler": {"pf": "inhaled", "sf": "oral_solid", "fam": "I: other"}, "spasmotal inf mouth drops 10 ml": {"pf": "oral_liquid", "sf": "oral_solid", "fam": "C: phenobarbital -> tablets sec 4.6"}, "terracortril eye / ear oint. 5 gm": {"pf": "ophthalmic", "sf": "oral_solid", "fam": "D: tetracycline topical/eye -> oral capsules"}, "co avazir 5mg oint": {"pf": "topical", "sf": "ophthalmic+oral_liquid", "fam": "I: other"}, "adcoclindace 10mg/ml top. sol.": {"pf": "oral_liquid", "sf": "topical", "fam": "G: clindamycin topical -> lotion"}, "arnya antiseptic spray 60 ml": {"pf": "oral_liquid", "sf": "topical", "fam": "I: other"}, "babylyte oral rehydration sol. 240 ml": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "depo medrol 40mg/ml vial n/a": {"pf": "injectable", "sf": "oral_liquid", "fam": "F: FALSE POSITIVE (injectable suspension)"}, "dexaprof 25mg 20 f.c. tabs": {"pf": "oral_solid", "sf": "oral_liquid+oral_powder", "fam": "B: dexketoprofen tablets -> Keral granules"}, "dexketo care 25 mg 30 f.c.tab": {"pf": "oral_solid", "sf": "oral_liquid+oral_powder", "fam": "B: dexketoprofen tablets -> Keral granules"}, "dexketoprofen 25 mg 20 scored f.c.tab": {"pf": "oral_solid", "sf": "oral_liquid+oral_powder", "fam": "B: dexketoprofen tablets -> Keral granules"}, "dextrafast 25mg 20 f.c. tabs": {"pf": "oral_solid", "sf": "oral_liquid+oral_powder", "fam": "B: dexketoprofen tablets -> Keral granules"}, "epizolone depot 40mg/ml 1 ml i.m. vial": {"pf": "injectable", "sf": "oral_liquid", "fam": "F: FALSE POSITIVE (injectable suspension)"}, "geskaprofen 25mg 20 f.c. tabs": {"pf": "oral_solid", "sf": "oral_liquid+oral_powder", "fam": "B: dexketoprofen tablets -> Keral granules"}, "intraperitoneal dialysis sol. acetate with anhydrous dextrose 1.7%": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "intraperitoneal dialysis sol. acetate with anhydrous dextrose 4.25%": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "klendabioticam 1 % top. solution": {"pf": "oral_liquid", "sf": "topical", "fam": "G: clindamycin topical -> lotion"}, "lumiere hair solution 100 ml": {"pf": "oral_liquid", "sf": "topical", "fam": "I: other"}, "m.p.a 40mg/ml vial": {"pf": "injectable", "sf": "oral_liquid", "fam": "F: FALSE POSITIVE (injectable suspension)"}, "metopronad 5mg/5ml 3 i.v. amps": {"pf": "injectable", "sf": "oral_solid", "fam": "I: other"}, "nasopharm 0.05% spray": {"pf": "oral_liquid", "sf": "nasal", "fam": "I: other"}, "neo ketadex 25 mg 20 f.c. tabs": {"pf": "oral_solid", "sf": "oral_liquid+oral_powder", "fam": "B: dexketoprofen tablets -> Keral granules"}, "nisaprofen 25 mg 30 f.c.tab": {"pf": "oral_solid", "sf": "oral_liquid+oral_powder", "fam": "B: dexketoprofen tablets -> Keral granules"}, "peritoneal dialysis solution acetate in glucose 1.7% 1000ml": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "peritoneal dialysis solution lactate in glucose 4.25 % 1000ml": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "rheumisolone 40mg i.m intra articular amp. n/a": {"pf": "injectable", "sf": "oral_liquid", "fam": "F: FALSE POSITIVE (injectable suspension)"}, "saltylite oral rehydration solution 200ml": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "sfn 10 nail mycosis solution 3.3 ml": {"pf": "oral_liquid", "sf": "otic", "fam": "I: other"}, "depo medrol 40mg/ml vial": {"pf": "injectable", "sf": "oral_liquid", "fam": "F: FALSE POSITIVE (injectable suspension)"}, "intraperitoneal dialysis sol. anhydrous dextrose 4.25% acetate": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "intraperitoneal dialysis sol. acetate with 1.7% anhydrous dextrose": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "peritoneal dialysis sol. with glucose 1.36 % w/v": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "peritoneal dialysis sol. with glucose 3.86 % w/v": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "peritoneal dialysis sol. with glucose 2.27 % w/w": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "peritoneal dialysis solution acetate in 1.7% glucose 1000ml": {"pf": "oral_liquid", "sf": "injectable", "fam": "H: oral/PD -> IV text"}, "rheumisolone 40mg/ml i.m amp.": {"pf": "injectable", "sf": "oral_liquid", "fam": "F: FALSE POSITIVE (injectable suspension)"}, "cornere 5./. 5g eye gel": {"pf": "ophthalmic", "sf": "topical", "fam": "I: other"}};
   function nm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9%.\/ ]/g,' ').replace(/\s+/g,' ').trim();}
 
   function dedupe(h){
@@ -21160,3 +21160,157 @@ function dsTetraEyeOintCard(row){
 }
 
 /* __dsTetraEyeWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){try{var _x=dsTetraEyeOintCard(row);if(_x)return _x;}catch(e){}return _f.apply(this,arguments);};})();
+function dsOxybutyninSyrupCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='oxybutynin' && act!=='oxybutynin chloride') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/tab|cap\b|كبسول|أقراص|اقراص|gel|جل|sachet|كيس|أكياس|اكياس|patch|لاصق/.test(all)) return null;
+  if(!/syrup|elixir|susp|شراب|معلق|محلول|solution|oral/.test(all)) return null;
+  var stx=(String(row&&(row.st||row.strength)||'')+' '+nm).toLowerCase();
+  var conc=0, m;
+  m=stx.match(/(\d+(?:\.\d+)?)\s*mg\s*\/\s*(\d+(?:\.\d+)?)\s*ml/);
+  if(m) conc=parseFloat(m[1])/parseFloat(m[2]);
+  if(!(conc>0)){
+    m=stx.match(/(\d+(?:\.\d+)?)\s*mg\s*\/\s*ml/);
+    if(m) conc=parseFloat(m[1]);
+  }
+  if(!(conc>0)){
+    m=stx.match(/(\d+(?:\.\d+)?)\s*%/);
+    if(m) conc=parseFloat(m[1])*10;
+  }
+  var url='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=17d61203-a462-4393-b261-72bf48d51942&type=display';
+  var src='Prescribing Information — Oxybutynin Chloride Syrup, USP 5 mg/5 mL — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='The usual dose is one teaspoonful (5 mg/5 mL) syrup two to three times a day. The maximum recommended dose is one teaspoonful (5 mg/5 mL) syrup four times a day. ... Children over 5 years of age: The usual dose is one teaspoonful (5 mg/5 mL) two times a day. The maximum recommended dose is one teaspoonful (5 mg/5 mL) three times a day.';
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var ml=function(dose,label){ if(!(conc>0)||!(dose>0)) return null; var out=Math.round(dose/conc*100)/100; if(!(out>0)) return null; gate.push('ml|dose='+dose+'|per='+conc+'|out='+out); return label+': '+fmt(out)+' مل — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="oxybutyninsyr" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc('⚠ مضاد كوليني — جفاف فم وإمساك ودوخة · ممنوع في الجلوكوما (ضغط العين) واحتباس البول · راجع الطبيب لو الطفل أقل من ٥ سنين.')+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(!(conc>0)){
+    return head('التركيز مش مقروء','مش ممكن نحسب المل من غير تركيز واضح',
+      ['القوة المكتوبة «'+String(row&&(row.st||row.strength)||'')+'» مش تركيز واضح (مجم/مل أو نسبة).',
+       'مش بنستلف تركيز من منتج تاني — راجع العلبة.'],'');
+  }
+  var mode=String(DS&&DS.mode||'adult');
+  var age=parseFloat(String(DS&&DS.age||'').replace(/[^0-9.]/g,''));
+  if(mode==='child' && age && age<5){
+    return head('مش منصوح بيه تحت ٥ سنين','الملصق مش عنده بيانات كفاية تحت ٥ سنين',
+      ['الملصق: البيانات السريرية تحت ٥ سنين مش كفاية — مش منصوح بيه.',
+       'لو الطبيب وصفه، الجرعة بتبقى قراره هو مش قرار الحاسبة.',
+       'راجع الطبيب.'],'');
+  }
+  var u='مل';
+  if(mode==='child'){
+    var c5=ml(5,'٥ مجم مرتين يوميًا'), c15=ml(15,'أقصى ١٥ مجم في اليوم (٣ مرات)');
+    return head('٥ مجم مرتين يوميًا (فوق ٥ سنين)','التركيز '+fmt(conc)+' مجم/مل — المل محسوب على تركيز العلبة',
+      [c5,c15,
+       'الملصق: ٥ مجم (ملعقة صغيرة) مرتين يوميًا للأطفال فوق ٥ سنين، وأقصى ٣ مرات يوميًا.',
+       'الملعقة الصغيرة = ٥ مل.',
+       'التركيز هنا '+fmt(conc)+' مجم/مل — المل محسوب على تركيز العلبة نفسها.'],'');
+  }
+  var a5=ml(5,'٥ مجم (٢–٣ مرات)'), a10=ml(10,'١٠ مجم'), a15=ml(15,'١٥ مجم'), a20=ml(20,'أقصى ٢٠ مجم (٤ مرات)');
+  return head('٥ مجم ٢–٣ مرات يوميًا — أقصى ٤ مرات','التركيز '+fmt(conc)+' مجم/مل — المل محسوب على تركيز العلبة',
+    [a5,a10,a15,a20,
+     'الملصق: الجرعة المعتادة ملعقة صغيرة (٥ مجم) مرتين لـ٣ مرات يوميًا، وأقصى ٤ مرات يوميًا.',
+     'الملعقة الصغيرة = ٥ مل.',
+     'التركيز هنا '+fmt(conc)+' مجم/مل — المل محسوب على تركيز العلبة نفسها.'],'');
+ }catch(e){ return null; }
+}
+
+/* __dsOxybutyninWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){try{var _x=dsOxybutyninSyrupCard(row);if(_x)return _x;}catch(e){}return _f.apply(this,arguments);};})();
+
+/* __dsDupTextGate */ (function(){
+  function norm(s){ return String(s||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); }
+  var STATUS=[
+    ['مالوش جرعة دوائية','مفيش جرعة'],
+    ['مفيش مصدر مطابق للشكل','مفيش جرعة للشكل ده'],
+    ['مفيش جرعة معتمدة للشكل ده','مفيش رقم'],
+    ['مفيش جرعة معتمدة من المصدر الحالي','مفيش رقم'],
+    ['تحت المراجعة','مفيش جرعة معتمدة']
+  ];
+  function collapseStatus(h){
+    for(var s=0;s<STATUS.length;s++){
+      var ph=STATUS[s][0], alt=STATUS[s][1];
+      var i=h.indexOf(ph);
+      if(i<0) continue;
+      var head=h.slice(0,i+ph.length), tail=h.slice(i+ph.length);
+      if(tail.indexOf(ph)>=0) h=head+tail.split(ph).join(alt);
+    }
+    return h;
+  }
+  function dedupeText(h){
+    try{
+      // 1) an <li> that repeats the dose-sub line verbatim
+      var sub=h.match(/<div class="ds-dose-sub"[^>]*>([\s\S]*?)<\/div>/);
+      if(sub){
+        var st=norm(sub[1]);
+        if(st.length>8){
+          h=h.replace(/<li[^>]*>([\s\S]*?)<\/li>/g, function(all,inner){
+            return norm(inner)===st ? '' : all;
+          });
+        }
+      }
+      // 2) identical <li> / hint / big / sub / ref repeated -> keep the first
+      var seen={};
+      h=h.replace(/<li[^>]*>([\s\S]*?)<\/li>/g, function(all,inner){
+        var k=norm(inner);
+        if(k.length<8) return all;
+        if(seen[k]) return '';
+        seen[k]=1; return all;
+      });
+      ['ds-hint','ds-dose-big','ds-dose-sub','ds-ref','empty-state'].forEach(function(cls){
+        var s2={};
+        var re=new RegExp('<div class="'+cls+'"[^>]*>([\\s\\S]*?)<\\/div>','g');
+        h=h.replace(re, function(all,inner){
+          var k=norm(inner);
+          if(k.length<8) return all;
+          if(s2[k]) return '';
+          s2[k]=1; return all;
+        });
+      });
+      // 2b) a dose-big label repeated as a prefix of the following text ("الجرعة" + "الجرعة: ...")
+      var big=h.match(/<div class="ds-dose-big"[^>]*>([\s\S]*?)<\/div>/);
+      if(big){
+        var bt=norm(big[1]);
+        if(bt.length>=4){
+          var at=h.indexOf(big[0])+big[0].length;
+          var head=h.slice(0,at), tail=h.slice(at);
+          var esc=bt.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+          var re=new RegExp(esc+'\\s*:');
+          if(re.test(tail)) tail=tail.replace(re,'');
+          h=head+tail;
+        }
+      }
+      // 3) status phrases: first occurrence only, later ones get a short neutral wording
+      h=collapseStatus(h);
+      // 4) a phrase repeated back-to-back inside a text run
+      for(var pass=0;pass<3;pass++){
+        var before=h;
+        h=h.replace(/([^\s<>][^<>\n]{4,120}?)(\s+\1)+/g, '$1');
+        if(h===before) break;
+      }
+      h=h.replace(/(\s*·\s*){2,}/g,' · ');
+    }catch(e){}
+    return h;
+  }
+  var _f=dsResultHtml;
+  dsResultHtml=function(row,who){
+    var h=_f.apply(this,arguments);
+    if(typeof h!=='string'||!h) return h;
+    return dedupeText(h);
+  };
+})();
