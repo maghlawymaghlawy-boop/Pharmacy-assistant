@@ -22250,3 +22250,51 @@ function dsAtenololCard(row){
    ref([q1,q2,q3,q4]);
  }catch(e){ return null; }
 }
+
+
+/* __dsCelecoxibWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsCelecoxibCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsCelecoxibCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='celecoxib') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(!/كبسول|caps/.test(all)) return null;
+  var st=String((row&&row.st)||(row&&row.strength)||'');
+  if(!/200/.test(st)) return null;
+  var url='https://www.medicines.org.uk/emc/product/2945/smpc';
+  var src='SmPC — Celebrex 200 mg capsule (celecoxib, emc, UK)';
+  var q1='Osteoarthritis — The usual recommended daily dose is 200 mg taken once daily or in two divided doses. In some patients, with insufficient relief from symptoms, an increased dose of 200 mg twice daily may increase efficacy.';
+  var q2='Rheumatoid arthritis — The initial recommended daily dose is 200 mg taken in two divided doses. The dose may, if needed, later be increased to 200 mg twice daily.';
+  var q3='Ankylosing spondylitis — The recommended daily dose is 200 mg taken once daily or in two divided doses.';
+  var q4='The maximum recommended daily dose is 400 mg for all indications.';
+  var q5='Elderly — As in younger adults, 200 mg per day should be used initially.';
+  var q6='Celecoxib is not indicated for use in children.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    return '<div class="ds-rule" data-dev="celechild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش معتمد للأطفال — راجع النشرة')+'</div>'+
+     ul(['النشرة بتقول صريح: سيليكوكسيب مش مخصص للأطفال.',
+         'مفيش جرعة أطفال محسوبة هنا — راجع الطبيب.'])+
+     ref([q6]);
+  }
+  return '<div class="ds-rule" data-dev="celecoxib" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٢٠٠ مجم مرة واحدة يوميًا — خشونة المفاصل')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('أو ٢٠٠ مجم على جرعتين · أقصى ٤٠٠ مجم في اليوم')+'</div>'+
+   ul(['خشونة المفاصل: ٢٠٠ مجم يوميًا مرة واحدة أو على جرعتين — وممكن ٢٠٠ مجم مرتين يوميًا لو الاستجابة ضعيفة.',
+       'التهاب المفاصل الروماتويدي: ٢٠٠ مجم يوميًا على جرعتين، وممكن تزيد لـ٢٠٠ مجم مرتين يوميًا.',
+       'الروماتويد الفقاري (أنكيلوزينج): ٢٠٠ مجم يوميًا، وممكن ٤٠٠ مجم يوميًا.',
+       'أقصى جرعة في اليوم ٤٠٠ مجم لكل الاستخدامات — وأقل جرعة فعّالة لأقصر مدة.',
+       'كبار السن: يبدأوا بـ٢٠٠ مجم يوميًا — وحذر خاص لو الوزن أقل من ٥٠ كجم.',
+       '⚠ مسكن من عيلة NSAID: بيزود خطر مشاكل القلب والمعدة مع الاستخدام الطويل — راجع الطبيب لو عندك ضغط أو قلب أو قرحة.'])+
+   ref([q1,q2,q3,q4,q5]);
+ }catch(e){ return null; }
+}
