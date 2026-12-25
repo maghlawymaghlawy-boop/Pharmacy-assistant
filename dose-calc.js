@@ -20247,3 +20247,58 @@ function dsLeflunomideCard(row){
 
 /* __dsLeflunomideWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _l=dsLeflunomideCard(row); if(_l) return _l; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsDoxazosinCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='doxazosin') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|فيال|vial|أمبول|حقن|inj|كبسول|caps|ext|er\b|s\.r/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=sm? parseFloat(sm[1]) : 0;
+  if(!(cap===1||cap===2||cap===4||cap===8)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2e524986-7903-416f-b2b8-d27295103e75';
+  var src='Prescribing Information — CARDURA (doxazosin) tablets — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='2.2 Benign Prostatic Hyperplasia The recommended initial dosage of Doxazosin tablet is 1 mg given once daily either in the morning or evening. Depending on the individual patient urodynamics and BPH symptomatology, the dose may be titrated at 1 to 2 week intervals to 2 mg, and thereafter to 4 mg and 8 mg once daily. The maximum recommended dose for BPH is 8 mg once daily. [...] 2.3 Hypertension The initial dosage of Doxazosin tablet is 1 mg given once daily. Daily dosage may be doubled up 16 mg once daily, as needed, to achieve the desired reduction in blood pressure. [...] 2.1 Dosing Information Following the initial dose and with each dose increase of Doxazosin, monitor blood pressure for at least 6 hours following administration. If Doxazosin tablet administration is discontinued for several days, therapy should be restarted using the initial dosing regimen. [...] 8.4 Pediatric Use The safety and effectiveness of Doxazosin have not been established in children.';
+  var warn='⚠ تحذيرات: هبوط ضغط عند الوقوف (خصوصًا أول جرعة وأول زيادة) — خد الجرعة قبل النوم · راقب الضغط ٦ ساعات بعد أول جرعة وكل زيادة · لو وقفت الدواء كام يوم ارجع للجرعة الأولى من جديد · ممنوع في حساسية الكينازولينات (برازوسين/تيرازوسين).';
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){ if(!(mg>0)) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' قرص '+cap+' مجم — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="doxazosinsingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(String(DS.mode)!=='adult'){
+    return head('مفيش جرعة معتمدة للأطفال','الاستخدام تحت ١٨ سنة مش معتمد',
+      ['النشرة الأمريكية: الفاعلية والأمان في الأطفال مش معتمدين.',
+       'أي استخدام في الأطفال لازم يكون بقرار طبيب.']);
+  }
+  var s1=mk(1,'جرعة البداية'), s2=mk(2,'الجرعة التالية'), s4=mk(4,'جرعة ٤ مجم'), s8=mk(8,'أقصى جرعة للبروستاتا'), s16=mk(16,'أقصى جرعة للضغط');
+  var big, sub;
+  if(s1){ big='١ مجم مرة واحدة يوميًا (بداية)'; sub=s1; }
+  else { big='القرص ده أكبر من جرعة البداية'; sub='ابدأ بقرص ١ مجم مرة واحدة يوميًا، وبعدها اطلع للقوة دي.'; }
+  var items=[s2,s4,s8,s16,
+    'البروستاتا (تضخم حميد): ابدأ ١ مجم، وزوّد كل ١–٢ أسبوع لـ٢ ثم ٤ ثم ٨ — أقصى ٨ مجم/يوم.',
+    'الضغط: ابدأ ١ مجم، والزيادة لحد ١٦ مجم/يوم لو محتاج.',
+    'خد الجرعة قبل النوم وراقب الضغط ٦ ساعات بعد أول جرعة وكل زيادة.',
+    'لو وقفت الدواء كام يوم — ارجع للجرعة الأولى من جديد.'].filter(function(x){return !!x;});
+  return head(big,sub,items);
+ }catch(e){ return null; }
+}
+
+/* __dsDoxazosinWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _d=dsDoxazosinCard(row); if(_d) return _d; }catch(e){} return _f.apply(this,arguments); }; })();
