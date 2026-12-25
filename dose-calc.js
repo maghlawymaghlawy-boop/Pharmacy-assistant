@@ -21321,12 +21321,16 @@ function dsOxybutyninSyrupCard(row){
         for(var li=0; li<found.length; li++){
           var sent=found[li];
           if(seenL[sent]) continue;
-          if(/[0-9\u0660-\u0669]/.test(sent)) continue;
           seenL[sent]=1;
           var cnt=h.split(sent).length-1;
           if(cnt>1){
+            var atFirst=h.indexOf(sent);
+            var atSrc=h.indexOf('ds-srcblock')>=0 ? h.indexOf('ds-srcblock') : h.length;
+            var firstVisible = atFirst>=0 && atFirst < atSrc;
+            var hasDigit=/[0-9\u0660-\u0669]/.test(sent);
+            if(hasDigit && !firstVisible) continue;
             var at2=h.lastIndexOf(sent);
-            if(at2>=0){ h=h.slice(0,at2)+h.slice(at2+sent.length); }
+            if(at2>=0 && at2!==atFirst){ h=h.slice(0,at2)+h.slice(at2+sent.length); }
           }
         }
       }catch(e){}
@@ -21387,7 +21391,8 @@ function dsOxybutyninSyrupCard(row){
           var maxL=Math.min(60, bt.length, st2.length);
           for(var L2=maxL; L2>=8; L2--){
             var tail=bt.slice(bt.length-L2), head=st2.slice(0,L2);
-            if(tail===head && !/[0-9\u0660-\u0669]/.test(tail)){
+            var tail2=tail.replace(/^[لبوف]/, '');
+            if((tail===head || tail2===head) && !/[0-9\u0660-\u0669]/.test(head)){
               var inner=subM[1];
               var at4=inner.indexOf(head);
               if(at4>=0){ h=h.replace(subM[0], subM[0].replace(head,'').replace(/^\s+/,'')); }
