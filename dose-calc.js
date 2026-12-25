@@ -18191,31 +18191,39 @@ function dsAzithromycinCapCard(row){
   if(/أقراص|اقراص|tabs|tablet|فيال|vial|أمبول|امبول|amp|حقن|inj|معلق|susp|شراب|syrup|محلول|solution|نقط|drops/.test(formS)) return null;
   if(/أقراص|اقراص|tabs|tablet|فيال|vial|amp|inject|inf\.|i\.v\.|susp|syrup|solution|drops|granul/.test(nmen)) return null;
   var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
-  if(!/(^|[^0-9])250mg/.test(hay)) return null;
+  var st=0;
+  if(/(^|[^0-9])250mg/.test(hay)) st=250;
+  else if(/(^|[^0-9])500mg/.test(hay)) st=500;
+  if(!st) return null;
   var Q="4.2 Posology and method of administration Posology Azithromycin should be administered as a single daily dose. Table 1: Dosing recommendations for adults and adolescents weighing at least 45 kg Indication Azithromycin dosing regimen Acute streptococcal tonsillitis and pharyngitis Acute bacterial sinusitis Acute bacterial otitis media Acute exacerbation of chronic bronchitis* Community-acquired pneumonia<sup>#</sup> Acute bacterial skin and skin structure infections 500 mg/day for 3 days or 500 mg on day 1, followed by 250 mg/day on days 2-5 Urethritis and cervicitis caused by Chlamydia trachomatis 1000 mg as a single dose Urethritis and cervicitis caused by Neisseria gonorrhoeae, in combination with another appropriate antibacterial agent (e.g. ceftriaxone) 1000 mg or 2000 mg* as a single dose * for treatment of adults only <sup>#</sup> in adults, oral treatment may also follow intravenous treatment, if clinically indicated to complete a 7- to 10-day total course of treatment (for details refer to the Summary of Product Characteristics of azithromycin IV formulations). Consideration should be given to the treatment regimens, doses and duration of treatment as recommended in updated treatment guidelines for each indication. Missed dose If 12 hours or less have passed since the missed dose, the patient should be advised to take it as soon as possible and then take the next dose at the regularly scheduled time. If more than 12 hours have passed since the time the dose is usually taken, the patient should be advised to wait until the next scheduled dose. Special populations Renal impairment No dose adjustment is necessary in patients with GFR ≥ 10 ml/min. In patients with GFR < 10 ml/min azithromycin should be administered with caution (see section 5.2). Hepatic impairment No dose adjustment is required in patients with mild (Child-Pugh Class A) or moderate hepatic impairment (Child-Pugh Class B) (see section 5.2). No data is available in patients with severe hepatic impairment (Child-Pugh Class C). Therefore, azithromycin should be administered with caution in these patients (see section 4.4). Elderly No dose adjustment is required in elderly patients (see section 5.2). Since the elderly are more likely to experience proarrhythmic conditions, particular caution is recommended due to the risk of developing cardiac arrhythmia and torsades de pointes (see section 4.4). Paediatric population There is no relevant use of Zithromax for the treatment of acute exacerbations of chronic bronchitis in paediatric patients. Other pharmaceutical forms are available that may be more appropriate to treat patients unable to swallow capsules as well as paediatric patients weighing less than 45 kg. Method of administration For oral use. Capsules should be swallowed whole, as a single daily dose, either at least one hour before or two hours after a meal. 4.3 Contraindications";
   var url='https://www.medicines.org.uk/emc/product/1073/smpc';
-  var srcs='SmPC — Zithromax 250 mg Capsules — emc، المملكة المتحدة';
+  var srcs='SmPC — Zithromax 250 mg Capsules — emc، المملكة المتحدة (النشرة للـ٢٥٠ مجم؛ عدد الكبسولات محسوب على قوة الكبسولة في الكتالوج)';
   var warn='⚠ تحذيرات: مضاد حيوي ماكروليدي — بيطوّل QT · ممنوع في حساسية الماكروليدات · حذر في القصور الكبدي الشديد · إسهال شديد محتمل (C. difficile) · الكبسولة تُبلع كاملة قبل الأكل بساعة على الأقل أو بعده بساعتين.';
+  function ar(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];}); }
+  function caps(mg){ var n=mg/st; return (Math.abs(n-Math.round(n))<1e-9)? Math.round(n) : 0; }
+  function capstxt(mg){ var n=caps(mg); if(!n) return ''; if(n===1) return 'كبسولة واحدة'; if(n===2) return 'كبسولتين'; if(n<=10) return ar(n)+' كبسولات'; return ar(n)+' كبسولة'; }
   if(String(DS.mode)!=='adult'){
     return '<div class="ds-rule" data-dev="azic" data-dsband="1"></div>'+
      '<div class="ds-dose-big" style="font-size:16px;">كبسولات أزيثرومايسين: ٤٥ كجم أو أكثر</div>'+
      '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
      ['النشرة بتقول الكبسولات للبالغين والمراهقين اللي وزنهم ٤٥ كجم أو أكثر.',
-      'أقل من ٤٥ كجم أو مش قادر يبلع كبسولة: فيه أشكال تانية أنسب (المعلق).',
+      'أقل من ٤٥ كجم أو مش قادر يبلع كبسولة: فيه أشكال تانية أنسب (المعلق) — والنشرة مش بتوصي بالكبسولات للأطفال.',
       'الجرعة في الفئة دي زي البالغين: ٥٠٠ مجم يوميًا ٣ أيام، أو ٥٠٠ مجم يوم ١ وبعدها ٢٥٠ مجم من يوم ٢ لـ٥.',
-      'الكارت ده مش بيطلع جرعة بالوزن — القرار للطبيب.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+      'الكارت مش بيعرض عدد كبسولات في وضع الطفل — القرار للطبيب.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
      '</ul>'+
      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
      '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
   }
+  var c500=capstxt(500), c1000=capstxt(1000), c2000=capstxt(2000);
   return '<div class="ds-rule" data-dev="azic" data-dsband="1"></div>'+
    '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
-   '<div class="ds-dose-big" style="font-size:19px;">٥٠٠ مجم مرة يوميًا لمدة ٣ أيام</div>'+
-   '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('أو ٥٠٠ مجم يوم ١ ثم ٢٥٠ مجم من يوم ٢ لـ٥ — كبسولة كاملة قبل الأكل بساعة أو بعده بساعتين')+'</div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">٥٠٠ مجم مرة يوميًا لمدة ٣ أيام = '+esc(c500)+'</div>'+
+   '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('كبسولة '+ar(st)+' مجم — العدد محسوب على قوة الكبسولة · تُبلع كاملة قبل الأكل بساعة أو بعده بساعتين')+'</div>'+
    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
-   ['التهاب اللوزتين والجيوب والأذن الوسطى، تفاقم bronchitis المزمن، الالتهاب الرئوي المكتسب من المجتمع، الجلد والأنسجة الرخوة: ٥٠٠ مجم/يوم ٣ أيام أو ٥٠٠ ثم ٢٥٠ (يوم ٢–٥).',
-    'التهاب الإحليل وعنق الرحم بالكلاميديا: ١٠٠٠ مجم جرعة واحدة (٤ كبسولات).',
-    'السيلان: ١٠٠٠ أو ٢٠٠٠ مجم جرعة واحدة مع مضاد حيوي تاني مناسب (زي سيفترياكسون).',
+   ['٥٠٠ مجم مرة يوميًا ٣ أيام = '+c500+' يوميًا · أو ٥٠٠ مجم يوم ١ ثم ٢٥٠ مجم من يوم ٢ لـ٥'+(st===500? ' (نص الكبسولة ٥٠٠ مش ممكن — استخدم كبسولة ٢٥٠ أو المعلق لو الجرعة ٢٥٠ مطلوبة)' : ' = '+c500+' ثم '+capstxt(250))+' .',
+    '١ جم (١٠٠٠ مجم) جرعة واحدة — كلاميديا: = '+c1000+'.',
+    'السيلان: ١٠٠٠ أو ٢٠٠٠ مجم جرعة واحدة مع مضاد حيوي تاني مناسب = '+c1000+(c2000? ' أو '+c2000 : '')+'.',
+    'التهاب اللوزتين والجيوب والأذن الوسطى وتفاقم bronchitis والالتهاب الرئوي والجلد: ٥٠٠ مجم/يوم ٣ أيام أو ٥٠٠ ثم ٢٥٠.',
     'لو فاتته جرعة: لو عدّى ١٢ ساعة أو أقل ياخدها فورًا وبعدها الجرعة اللي بعدها في وقتها؛ لو أكثر من كده يسيبها ويكمّل عادي.',
     'القصور الكلوي: مفيش تعديل لو الترشيح ١٠ مل/دقيقة أو أكثر؛ أقل من كده بحذر · الكبد الخفيف والمتوسط والكبار: مفيش تعديل.',
     'الكبسولة تُبلع كاملة قبل الأكل بساعة على الأقل أو بعده بساعتين — وده فرق عن الأقراص اللي تاخد مع أو من غير أكل.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
