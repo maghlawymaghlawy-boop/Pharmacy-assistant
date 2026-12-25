@@ -20362,3 +20362,59 @@ function dsRepaglinideCard(row){
 
 /* __dsRepaglinideWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _r=dsRepaglinideCard(row); if(_r) return _r; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsCilostazolCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='cilostazol') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|فيال|vial|أمبول|حقن|inj|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=sm? parseFloat(sm[1]) : 0;
+  if(!(cap===50||cap===100)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7c841eed-a98f-43c3-baaf-bf5502207a69';
+  var src='Prescribing Information — cilostazol tablets — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='2.1 Recommended dosage The recommended dosage of cilostazol tablets is 100 mg twice daily taken at least half an hour before or two hours after breakfast and dinner. Patients may respond as early as 2 to 4 weeks after the initiation of therapy, but treatment for up to 12 weeks may be needed before a beneficial effect is experienced. If symptoms are unimproved after 3 months, discontinue cilostazol tablets. 2.2 Dose Reduction with CYP3A4 and CYP2C19 Inhibitors Reduce dose to 50 mg twice daily when coadministered with strong or moderate inhibitors of CYP3A4 (e.g., ketoconazole, itraconazole, erythromycin, and diltiazem) or inhibitors of CYP2C19 (e.g., ticlopidine, fluconazole, and omeprazole). [...] 8.4 Pediatric Use Safety and effectiveness of cilostazol tablets in pediatric patients have not been established.';
+  var warn='⚠ تحذيرات: ممنوع في قصور القلب (أي درجة) · مش بيقلل خطر الوفاة أو الجلطات — للعرج المتقطع بس · وقف لو مفيش تحسن بعد ٣ شهور · حذر مع مضادات التجلط (نزيف) · راجع التفاعلات قبل الجرعة.';
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){ if(!(mg>0)) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' قرص '+cap+' مجم — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="cilostazolsingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(String(DS.mode)!=='adult'){
+    return head('مفيش جرعة معتمدة للأطفال','الاستخدام تحت ١٨ سنة مش معتمد',
+      ['النشرة الأمريكية: الفاعلية والأمان في الأطفال مش معتمدين.',
+       'أي استخدام في الأطفال لازم يكون بقرار طبيب أوعية دموية.']);
+  }
+  var m100=mk(100,'الجرعة المعتادة'), m50=mk(50,'الجرعة المخفضة');
+  var big, sub;
+  if(m100){ big='١٠٠ مجم مرتين يوميًا'; sub=m100; }
+  else { big='٥٠ مجم مرتين يوميًا'; sub=m50||'قرص ٥٠ مجم مرتين يوميًا'; }
+  var items=[m50,
+    '١٠٠ مجم مرتين يوميًا — قبل الفطار والعشاء بنص ساعة على الأقل أو بعدهم بساعتين.',
+    'مع مثبطات CYP3A4 (كيتوكونازول، إيتراكونازول، إريثروميسين، ديلتيازيم) أو CYP2C19 (تيكلوبيدين، فلوكونازول، أوميبرازول): قلل لـ٥٠ مجم مرتين.',
+    'المفعول ممكن يبدأ بعد ٢–٤ أسابيع، وممكن يحتاج لحد ١٢ أسبوع.',
+    'لو مفيش تحسن بعد ٣ شهور — وقفه.',
+    'ممنوع في قصور القلب · مش بيقلل الوفاة أو الجلطات.'].filter(function(x){return !!x;});
+  return head(big,sub,items);
+ }catch(e){ return null; }
+}
+
+/* __dsCilostazolWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _c=dsCilostazolCard(row); if(_c) return _c; }catch(e){} return _f.apply(this,arguments); }; })();
