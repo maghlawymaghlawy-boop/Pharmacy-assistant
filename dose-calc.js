@@ -18957,3 +18957,14 @@ try{
    q:'Children and adolescents Olanzapine is not for patients who are under 18 years.'}
  );
 }catch(e){}
+
+/* ===== DS_PED_BAND_6: rupatadine 12 ===== */
+try{
+ (window.DS_PED_BAND=window.DS_PED_BAND||[]).push(
+  {re:/(^|[^a-z])rupatadine([^a-z]|$)/, form:/أقراص|اقراص|tab/, notForm:/شراب|معلق|susp|syr|نقط|drop/, min:12,
+   why:'أقراص روباتادين ١٠ مجم للمراهقين من ١٢ سنة وأكثر — مش للاستخدام تحت ١٢ سنة.',
+   src:'نشرة المريض (PIL) — Rupatadine 10 mg tablets — emc، المملكة المتحدة',
+   url:'https://www.medicines.org.uk/emc/files/pil.2501.pdf',
+   q:'Children This medicine is not for use in children under 12 years of age. … Rupatadine is for adolescents (from 12 years and older) and adults. The usual dose is one tablet (10mg of rupatadine) once daily with or without food.'}
+ );
+}catch(e){}
