@@ -13120,7 +13120,7 @@ function dsCefadroxilCard(row){
   var warn='⚠ تحذيرات: سيفالوسبورين — حساسية (طفح، تورم، صعوبة تنفس) · إسهال · التهاب معوي بـC. difficile · نزلة معوية بعد المضاد · راجع الحساسية قبل أول جرعة.';
   var wv=null; try{ var w=dsWeight(); if(w&&w.kg>0) wv=w.kg; }catch(e){}
   var big='', sub='', items=[];
-  var ml=function(mg){ return Math.round(mg/conc*5*10)/10; };
+  var ml=function(mg){ return Math.round(mg/conc*10)/10; };
   if(String(DS.mode)!=='adult' && wv && wv<40 && liquid){
    var d=(wv*30/2), dMl=ml(d), onceMl=ml(wv*30);
    big=dMl+' مل كل ١٢ ساعة';
