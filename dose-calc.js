@@ -21346,6 +21346,24 @@ function dsOxybutyninSyrupCard(row){
           }
         }
       }catch(e){}
+      // 2h) plain-text sentences repeated -> drop the earlier copy (skip sentences that contain tags)
+      try{
+        var plain2=h.replace(/<[^>]+>/g,' ');
+        var ss=plain2.split(/(?<=[.\u061F!])\s+/);
+        var seenS={};
+        for(var ssi=0; ssi<ss.length; ssi++){
+          var sen=ss[ssi].replace(/\s+/g,' ').trim();
+          if(sen.length<15 || sen.length>240) continue;
+          if(sen.indexOf('<')>=0 || sen.indexOf('>')>=0) continue;
+          if(seenS[sen]) continue;
+          seenS[sen]=1;
+          var cntS=h.split(sen).length-1;
+          if(cntS>1){
+            var atS=h.indexOf(sen);
+            if(atS>=0){ h=h.slice(0,atS)+h.slice(atS+sen.length); }
+          }
+        }
+      }catch(e){}
       // 3) status phrases: first occurrence only, later ones get a short neutral wording
       h=collapseStatus(h);
       // 4) a phrase repeated back-to-back inside a text run
