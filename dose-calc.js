@@ -20302,3 +20302,63 @@ function dsDoxazosinCard(row){
 
 /* __dsDoxazosinWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _d=dsDoxazosinCard(row); if(_d) return _d; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsRepaglinideCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='repaglinide') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|فيال|vial|أمبول|حقن|inj|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=sm? parseFloat(sm[1]) : 0;
+  if(!(cap===0.5||cap===1||cap===2)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=813f781f-7db8-49ed-b4ed-a829c37eddb7';
+  var src='Prescribing Information — PRANDIN (repaglinide) tablets — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='2.1 Recommended Dosage and Administration The recommended starting dose for patients whose HbA1c is less than 8% is 0.5 mg orally before each meal. For patients whose HbA1c is 8% or greater the starting dose is 1 or 2 mg orally before each meal. The recommended dose range is 0.5 mg to 4 mg before meals, with a maximum daily dose of 16 mg. The patient dose should be doubled up to 4 mg with each meal until satisfactory glycemic control is achieved. At least one week should elapse to assess response after each dose adjustment. Instruct patients to take PRANDIN within 30 minutes before meals. PRANDIN may be dosed 2, 3, or 4 times a day in response to changes in the patient meal pattern. In patients who skip meals, instruct patients to skip the scheduled dose of PRANDIN to reduce the risk of hypoglycemia. [...] 2.2 Patients with Severe Renal Impairment In patients with severe renal impairment (CrCl = 20 - 40 mL/min) initiate PRANDIN 0.5 mg orally before each meal. [...] 8.4 Pediatric Use Safety and effectiveness have not been established in pediatric patients.';
+  var warn='⚠ تحذيرات: هبوط سكر — خد القرص قبل الأكل بـ٣٠ دقيقة بس · لو الوجبة اتلغت الغي الجرعة · ممنوع مع جيمفيبروزيل · راجع الجرعة مع كل تغيير في الأدوية.';
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){ if(!(mg>0)) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' قرص '+cap+' مجم — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="repaglinidesingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(String(DS.mode)!=='adult'){
+    return head('مفيش جرعة معتمدة للأطفال','الاستخدام تحت ١٨ سنة مش معتمد',
+      ['النشرة الأمريكية: الفاعلية والأمان في الأطفال مش معتمدين.',
+       'أي استخدام في الأطفال لازم يكون بقرار طبيب غدد صماء.']);
+  }
+  var s05=mk(0.5,'جرعة البداية'), s1=mk(1,'جرعة ١ مجم'), s2=mk(2,'جرعة ٢ مجم'), s4=mk(4,'أقصى جرعة في الوجبة');
+  var big, sub;
+  if(s05){ big='٠٫٥ مجم قبل كل وجبة (بداية)'; sub=s05; }
+  else if(s2){ big='٢ مجم قبل كل وجبة'; sub=s2; }
+  else { big='١ مجم قبل كل وجبة'; sub=s1; }
+  var items=[s4,
+    'ابدأ ٠٫٥ مجم قبل كل وجبة لو HbA1c أقل من ٨٪ — و١ أو ٢ مجم لو ٨٪ أو أكتر.',
+    'المدى ٠٫٥–٤ مجم قبل كل وجبة، وأقصى جرعة يومية ١٦ مجم.',
+    'ضاعف الجرعة لحد ٤ مجم مع الوجبة، وبفاصل أسبوع على الأقل بين كل زيادة.',
+    'خد القرص خلال ٣٠ دقيقة قبل الأكل — و٢ أو ٣ أو ٤ مرات في اليوم حسب عدد الوجبات.',
+    'لو الوجبة اتلغت — الغي الجرعة (هبوط السكر).',
+    'كلى شديد (CrCl ٢٠–٤٠): ابدأ ٠٫٥ مجم قبل كل وجبة.',
+    'ممنوع مع جيمفيبروزيل.'].filter(function(x){return !!x;});
+  if(!s05) items.unshift('القرص ده أكبر من جرعة البداية ٠٫٥ مجم — ابدأ بقرص ٠٫٥ مجم.');
+  return head(big,sub,items);
+ }catch(e){ return null; }
+}
+
+/* __dsRepaglinideWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _r=dsRepaglinideCard(row); if(_r) return _r; }catch(e){} return _f.apply(this,arguments); }; })();
