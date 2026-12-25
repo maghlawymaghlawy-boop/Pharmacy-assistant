@@ -398,6 +398,21 @@ function dsLoadData(){
         }
         window.__dsFormFixed=n; window.__dsFormFixedLog=log.slice(0,80);
       }catch(e){}})();
+      /* __dsFormFillName — شكل فاضي في الكتالوج والاسم بيقول الشكل صريح: املأه من الاسم */
+      (function(){try{
+        var n=0, log=[];
+        var INH=/turbuhaler|turbohaler|metered|mdi\b|aerosphere|ellipse|inhaler|inhalation|بخاخ استنشاق/i;
+        var CAPS=/كبسول|capsule|caps\b|cap\b/i;
+        var ENM=/enema|حقنة شرجية|حقنه شرجيه/i;
+        for(var i=0;i<DG_ROWS.length;i++){
+          var r=DG_ROWS[i]; if(!r) continue;
+          if(String(r[4]||'').trim()) continue;
+          var nm=String(r[0]||'')+' '+String(r[1]||'');
+          if(INH.test(nm) && !CAPS.test(nm)){ r[4]='بخاخ استنشاق'; n++; if(log.length<40) log.push(String(r[0]||'').slice(0,50)+' → بخاخ استنشاق'); continue; }
+          if(ENM.test(nm)){ r[4]='حقنة شرجية'; n++; if(log.length<40) log.push(String(r[0]||'').slice(0,50)+' → حقنة شرجية'); }
+        }
+        window.__dsFormFilled=n; window.__dsFormFilledLog=log;
+      }catch(e){}})();
       DG_IDX=null;
       if(window.DG_DOSE_VIEW||window.DS_PREVIEW){ dsRender(); return; }
       try{ const f=document.querySelector('.dg-foot'); if(f&&typeof dgFoot==='function') f.outerHTML=dgFoot(); }catch(e){}
