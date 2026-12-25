@@ -17263,7 +17263,7 @@ function dsFurosemideCard(row){
   var hayN=hay.replace(/\s+/g,'');
   var isTab=/أقراص|اقراص|tab/.test(formS+' '+nml);
   var isSol=/شراب|محلول فموي|معلق|susp|syrup|oral solution|sol/.test(formS+' '+nml);
-  var big='',sub='',items=[],warn='',Q='',url='',src='';
+  var big='',sub='',items=[],warn='',Q='',url='',src='',concML=0;
   warn='⚠ تحذيرات: مدرّ عروي قوي — فقد سوائل وبوتاسيوم وصوديوم (تشنجات عضلية، دوخة، هبوط ضغط) · راقب الكرياتينين والبوتاسيوم · ممنوع في انقطاع البول وقصور كلوي شديد ونقص البوتاسيوم وهبوط الضغط · بيقلل مفعول أدوية الضغط والسكر لو مظبوطة، وبيزود سمية الأمينوجليكوزيدات والليثيوم.';
   if(isTab){
     if(/(^|[^0-9.,])20mg/.test(hayN)){ Q="4.2 Posology and method of administration Posology Adults and children over 12 years: Oedema: Initially 40mg daily in the morning; ordinarily a prompt diuresis ensues and the starting dose can then be maintained or even reduced. Diuresis lasts for approximately four hours following administration and hence the time of administration can be adjusted to suit the patient's requirements. Maintenance dose is 20mg daily or 40mg on alternate days, increased in resistant oedema to 80mg daily. Hypertension: 20-40mg twice daily; if 40mg twice daily does not lead to a clinically satisfactory response, the addition of other antihypertensive agents, rather than an increase in the dose of furosemide should be considered. Children under 12 years: A more suitable dosage form should be used in this age group. Elderly: Furosemide is generally eliminated more slowly. The dosage should be titrated until the required response is achieved. Method of Administration For oral administration. Dosage adjustment may be required (see also section 4.4) Dosage adjustment may be necessary in patients with • hypoproteinaemia • liver congestion/dysfunction Concomitant administration of the following with furosemide should be considered (see section 4.4): Colestyramine and colestipol - Administer 2 to 3 hours apart. "; url='https://www.medicines.org.uk/emc/product/14911/smpc'; src='SmPC — Furosemide 20mg tablets — emc، المملكة المتحدة'; big='قرص ٢٠ مجم — جرعة الصيانة'; sub='البداية ٤٠ مجم الصبح، وبعدها صيانة ٢٠ مجم يوميًا أو ٤٠ مجم يوم بعد يوم'; }
@@ -17275,8 +17275,8 @@ function dsFurosemideCard(row){
       'كبار السن: الجرعة حسب الوظيفة الكلوية والاستجابة.',
       'الأطفال: الجرعة بالمجم/كجم حسب الوزن — مش من الكارت ده.'];
   } else if(isSol){
-    if(/(^|[^0-9.,])20mg/.test(hayN)&&/5ml/.test(hayN)){ Q="4.2 Posology and method of administration Posology Furosemide 20mg/5ml has an exceptionally wide therapeutic range, the effect being proportional to the dosage. Furosemide 20mg/5ml is best given as a single dose either daily or on alternate days. The recommended initial daily dose is 40mg. This may require adjustment until the effective dose is achieved as a maintenance dose. In mild cases, 20mg daily or 40mg on alternate days may be sufficient, whereas in cases of resistant oedema, daily doses of 80mg and above may be used as one or two dose daily, or intermittently. Severe cases may require gradual titration of the furosemide dosage up to 600mg daily. The recommended maximum daily dose of furosemide administration is 1500mg. Elderly: The dosage recommendations for adults apply, but in the elderly, furosemide is generally eliminated more slowly. Dosage should be titrated until the required response is achieved. Children: Oral doses for children range from 1 to 3 mg/Kg body weight daily up to a maximum total dose of 40 mg/day. "; url='https://www.medicines.org.uk/emc/product/4576/smpc'; src='SmPC — Furosemide 20 mg/5 ml Oral Solution — emc، المملكة المتحدة'; big='٢٠ مجم/٥ مل — الجرعة على حسب الاستجابة'; }
-    else if(/(^|[^0-9.,])40mg/.test(hayN)&&/5ml/.test(hayN)){ Q="4.2 Posology and method of administration Posology Furosemide 40mg/5ml has an exceptionally wide therapeutic range, the effect being proportional to the dosage. Furosemide 40mg/5ml is best given as a single dose either daily or on alternate days. The recommended initial daily dose is 40mg. This may require adjustment until the effective dose is achieved as a maintenance dose. In mild cases, 20mg daily or 40mg on alternate days may be sufficient, whereas in cases of resistant oedema, daily doses of 80mg and above may be used as one or two dose daily, or intermittently. Severe cases may require gradual titration of the furosemide dosage up to 600mg daily. The recommended maximum daily dose of furosemide administration is 1500mg. Elderly: The dosage recommendations for adults apply, but in the elderly, furosemide is generally eliminated more slowly. Dosage should be titrated until the required response is achieved. Children: Oral doses for children range from 1 to 3 mg/Kg body weight daily up to a maximum total dose of 40 mg/day. "; url='https://www.medicines.org.uk/emc/product/4575/smpc'; src='SmPC — Furosemide 40 mg/5 ml Oral Solution — emc، المملكة المتحدة'; big='٤٠ مجم/٥ مل — الجرعة على حسب الاستجابة'; }
+    if(/(^|[^0-9.,])20mg/.test(hayN)&&/5ml/.test(hayN)){ Q="4.2 Posology and method of administration Posology Furosemide 20mg/5ml has an exceptionally wide therapeutic range, the effect being proportional to the dosage. Furosemide 20mg/5ml is best given as a single dose either daily or on alternate days. The recommended initial daily dose is 40mg. This may require adjustment until the effective dose is achieved as a maintenance dose. In mild cases, 20mg daily or 40mg on alternate days may be sufficient, whereas in cases of resistant oedema, daily doses of 80mg and above may be used as one or two dose daily, or intermittently. Severe cases may require gradual titration of the furosemide dosage up to 600mg daily. The recommended maximum daily dose of furosemide administration is 1500mg. Elderly: The dosage recommendations for adults apply, but in the elderly, furosemide is generally eliminated more slowly. Dosage should be titrated until the required response is achieved. Children: Oral doses for children range from 1 to 3 mg/Kg body weight daily up to a maximum total dose of 40 mg/day. "; url='https://www.medicines.org.uk/emc/product/4576/smpc'; src='SmPC — Furosemide 20 mg/5 ml Oral Solution — emc، المملكة المتحدة'; big='٢٠ مجم/٥ مل — الجرعة على حسب الاستجابة'; concML=4; }
+    else if(/(^|[^0-9.,])40mg/.test(hayN)&&/5ml/.test(hayN)){ Q="4.2 Posology and method of administration Posology Furosemide 40mg/5ml has an exceptionally wide therapeutic range, the effect being proportional to the dosage. Furosemide 40mg/5ml is best given as a single dose either daily or on alternate days. The recommended initial daily dose is 40mg. This may require adjustment until the effective dose is achieved as a maintenance dose. In mild cases, 20mg daily or 40mg on alternate days may be sufficient, whereas in cases of resistant oedema, daily doses of 80mg and above may be used as one or two dose daily, or intermittently. Severe cases may require gradual titration of the furosemide dosage up to 600mg daily. The recommended maximum daily dose of furosemide administration is 1500mg. Elderly: The dosage recommendations for adults apply, but in the elderly, furosemide is generally eliminated more slowly. Dosage should be titrated until the required response is achieved. Children: Oral doses for children range from 1 to 3 mg/Kg body weight daily up to a maximum total dose of 40 mg/day. "; url='https://www.medicines.org.uk/emc/product/4575/smpc'; src='SmPC — Furosemide 40 mg/5 ml Oral Solution — emc، المملكة المتحدة'; big='٤٠ مجم/٥ مل — الجرعة على حسب الاستجابة'; concML=8; }
     else return null;
     sub='الشكل الفموي السائل — الجرعة اليومية بتتظبط على الاستجابة';
     items=['الجرعة بتتظبط على حسب استجابة المريض — النشرة بتقول إن المدى العلاجي واسع جدًا والتأثير بيتناسب مع الجرعة.',
@@ -17284,6 +17284,48 @@ function dsFurosemideCard(row){
       'الجرعة الكاملة والتفاصيل في الاقتباس تحت.',
       'لو المدرّ بولي مش كفاية أو بيحصل دوخة: راجع الطبيب قبل ما تزوّد الجرعة.'];
   } else return null;
+  if(String(DS.mode)!=='adult'){
+    if(isTab){
+      return '<div class="ds-rule" data-dev="furo" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">أقراص فيوروسيميد: للبالغين وأكبر من ١٢ سنة</div>'+
+       '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+       ['النشرة بتقول: الجرعة المكتوبة للبالغين والأطفال أكبر من ١٢ سنة.',
+        'أقل من ١٢ سنة: النشرة بتقول لازم شكل صيدلاني أنسب — يعني الشراب، مش الأقراص.',
+        'جرعة الطفل بالمل موجودة في كارت شراب الفيوروسيميد.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+       '</ul>'+
+       '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+       '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+    }
+    var wv=parseFloat(String(DS.weight||'').replace(',','.').replace(/[^0-9.]/g,''));
+    if(!(wv>0)){
+      return '<div class="ds-rule" data-dev="furo" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">جرعة الطفل: ١–٣ مجم/كجم/يوم بحد أقصى ٤٠ مجم</div>'+
+       '<div style="font-size:12.5px;color:#555;margin-top:2px;">= ٠.٢٥–٠.٧٥ مل/كجم يوميًا من ٢٠ مجم/٥ مل (٤ مجم/مل) — محسوب</div>'+
+       '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+       ['اكتب وزن الطفل بالكيلوجرام في الخانة فوق عشان يطلع الرقم بالمل.',
+        'الحد الأقصى ٤٠ مجم في اليوم = ١٠ مل من ٢٠ مجم/٥ مل.',
+        'الجرعة مرة واحدة الصبح.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+       '</ul>'+
+       '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+       '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+    }
+    var mgLo=1*wv, mgHi=Math.min(3*wv,40);
+    var mLlo=Math.round((mgLo/concML)*10)/10, mLhi=Math.round((mgHi/concML)*10)/10;
+    var mLmax=Math.round((40/concML)*10)/10;
+    return '<div class="ds-rule" data-dev="furo" data-dsband="1"></div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:19px;">'+esc(mLlo+'–'+mLhi+' مل مرة واحدة يوميًا')+'</div>'+
+     '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('= '+Math.round(mgLo*10)/10+'–'+Math.round(mgHi*10)/10+' مجم لطفل '+wv+' كجم (١–٣ مجم/كجم/يوم بحد أقصى ٤٠ مجم) — محسوب من '+concML+' مجم/مل')+'</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     ['مثال محسوب: طفل '+wv+' كجم → '+Math.round(mgLo*10)/10+'–'+Math.round(mgHi*10)/10+' مجم في اليوم = '+mLlo+'–'+mLhi+' مل من ٢٠ مجم/٥ مل.',
+      'الحد الأقصى ٤٠ مجم في اليوم = '+mLmax+' مل — أي وزن أكبر من ١٣ كجم بيفضل على الحد الأقصى.',
+      'الجرعة مرة واحدة الصبح (الإدرار بيستمر حوالي ٤ ساعات).',
+      'الجرعة بتتظبط على استجابة الطفل — والتعديل قرار الطبيب.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
   if(!Q) return null;
   return '<div class="ds-rule" data-dev="furo" data-dsband="1"></div>'+
    '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
