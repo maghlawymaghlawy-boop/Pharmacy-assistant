@@ -381,6 +381,23 @@ function dsLoadData(){
   const next=(k)=>{
     if(k>=files.length){ window.__dsLoading=false;
       DG_ROWS=(window.DRUGS_DATA&&window.DRUGS_DATA.rows)?window.DRUGS_DATA.rows.concat(window.DRUGS_EXTRA||[]):DG_ROWS;
+      /* __dsFormFromName — الاسم يقول وريدي بالتقطير وعمود الشكل بيقول شكل صلب/موضعي: الاسم يكسب (شكل مصحح من الاسم) */
+      (function(){try{
+        var n=0, log=[];
+        var IV=/(^|[^a-z])i\.?\s?v\.?\s*(inf|infusion)|intravenous\s+infusion|solution\s+for\s+infusion|(^|[^a-z])inf\.?\s*(soln|solution)/i;
+        var WRONG=/كبسول|اقراص|أقراص|tab\b|tablet|caps|cap\b|شراب|susp|معلق|مرهم|كريم|لبوس|تحاميل|قطرة|نقط|بخاخ|سبراي|شامبو|غسول|gel|cream|ointment/i;
+        for(var i=0;i<DG_ROWS.length;i++){
+          var r=DG_ROWS[i]; if(!r) continue;
+          var nm=String(r[0]||'')+' '+String(r[1]||'');
+          if(!IV.test(nm)) continue;
+          var form=String(r[4]||'');
+          if(!form || !WRONG.test(form)) continue;
+          log.push(String(r[0]||'').slice(0,60)+' :: '+form+' → محلول وريدي بالتقطير');
+          r[4]='محلول وريدي بالتقطير';
+          n++;
+        }
+        window.__dsFormFixed=n; window.__dsFormFixedLog=log.slice(0,80);
+      }catch(e){}})();
       DG_IDX=null;
       if(window.DG_DOSE_VIEW||window.DS_PREVIEW){ dsRender(); return; }
       try{ const f=document.querySelector('.dg-foot'); if(f&&typeof dgFoot==='function') f.outerHTML=dgFoot(); }catch(e){}
@@ -12425,7 +12442,7 @@ function dsSodiumChlorideIVCard(row){
       'راقب ميزان السوائل والأملاح وتوازن الحمض والقاعدة قبل وأثناء الإعطاء — وانتبه للصوديوم في حالات SIADH وأدوية فازوبريسين (خطر نقص صوديوم مكتسب بالمستشفى).',
       'محسوب: ١ جم كلوريد صوديوم = ٣٩٤ مجم صوديوم ≈ ١٧.١ ملي مكافئ · والأسمولية ~٣٠٨ ملي أوسمول/لتر.',
       'الطريق: وريدي بالتقطير بمجموعة معقمة بس — مش للفم ولا للحقن المباشر.']
-   : ['أطفال: ٢٠–١٠٠ مل/كجم/٢٤ ساعة حسب السن ووزن الجسم الكلي.',
+   : ['محسوب: لطفل ١٠ كجم → ٢٠٠–١٠٠٠ مل في ٢٤ ساعة (٢٠–١٠٠ مل/كجم × ١٠ كجم).',
       'الجرعة دي من نص الأطفال في النشرة — الكبار ليهم تبويب تاني.',
       'كمذيب/حامل لدواء تاني: ٥٠–٢٥٠ مل لكل جرعة من الدواء.',
       'معدل التقطير والحجم بيتحددوا حسب السن والوزن والحالة — قرار طبيب خبير بالسوائل الوريدية.',
@@ -17505,7 +17522,7 @@ function dsClindaTopChildNote(row){
   var items=vag
    ? ['الكريم المهبلي بيتحط موضعيًا في المهبل — ومفيش جرعة جهازية تتعرض على مستحضر موضعي.',
       'الجرعة الجهازية للكليندامايسين ليها أشكالها (كبسولات/حقن) في تاب الكبار.']
-   : ['الاستخدام على الجلد — ومفيش جرعة جهازية تتعرض على مستحضر موضعي.',
+   : ['مفيش جرعة جهازية تتعرض على مستحضر موضعي — بيتحط على الجلد بس.',
       'الجرعة الجهازية للكليندامايسين ليها أشكالها (كبسولات/حقن) في تاب الكبار.'];
   return '<div class="ds-rule" data-dev="clindatop" data-dsband="1"></div>'+
    '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
