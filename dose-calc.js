@@ -20588,3 +20588,66 @@ function dsEszopicloneCard(row){
 
 /* __dsEszopicloneWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _e=dsEszopicloneCard(row); if(_e) return _e; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsCarvedilolCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='carvedilol') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|فيال|vial|أمبول|حقن|inj|كبسول|caps|ext|er\b|s\.r/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=sm? parseFloat(sm[1]) : 0;
+  if(!(cap===3.125||cap===6.25||cap===12.5||cap===25)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07c619c6-4a0c-445e-94fa-664a54f68a39';
+  var src='Prescribing Information — COREG (carvedilol) tablets — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='2.1 Heart Failure DOSAGE MUST BE INDIVIDUALIZED AND CLOSELY MONITORED BY A PHYSICIAN DURING UP-TITRATION. [...] The recommended starting dose of COREG is 3.125 mg twice daily for 2 weeks. If tolerated, patients may have their dose increased to 6.25, 12.5, and 25 mg twice daily over successive intervals of at least 2 weeks. Patients should be maintained on lower doses if higher doses are not tolerated. A maximum dose of 50 mg twice daily has been administered to patients with mild-to-moderate heart failure weighing over 85 kg [...] Left ventricular dysfunction following myocardial infarction. Start at 6.25 mg twice daily and increase to 12.5 mg then 25 mg twice daily after intervals of 3 to 10 days. [...] 2.3 Hypertension The recommended starting dose of COREG is 6.25 mg twice daily. If this dose is tolerated [...] the dose should be maintained for 7 to 14 days, and then increased to 12.5 mg twice daily if needed [...] 8.4 Pediatric Use Effectiveness of COREG in patients younger than 18 years has not been established.';
+  var warn='⚠ تحذيرات: بيتا بلوكر — ممنوع التوقف فجأة · دوخة وإغماء في أول ساعة بعد الجرعة وأول زيادة · ممنوع في الربو الشعبي وقصور القلب غير المستقر والكبد الشديد · بيتفاعل مع أدوية كتير.';
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){ if(!(mg>0)) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' قرص '+cap+' مجم — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="carvedilolsingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(String(DS.mode)!=='adult'){
+    return head('مفيش جرعة معتمدة للأطفال','الاستخدام تحت ١٨ سنة مش معتمد',
+      ['النشرة الأمريكية: فاعلية الدواء في الأطفال تحت ١٨ سنة مش معتمدة.',
+       'أي استخدام في الأطفال لازم يكون بقرار طبيب قلب متخصص.']);
+  }
+  var s3125=mk(3.125,'بداية قصور القلب'), s625=mk(6.25,'٦٫٢٥ مجم'), s125=mk(12.5,'١٢٫٥ مجم'), s25=mk(25,'٢٥ مجم'), s50=mk(50,'أقصى جرعة (وزن > ٨٥ كجم)');
+  var big, sub;
+  if(s3125){ big='٣٫١٢٥ مجم مرتين يوميًا (بداية)'; sub=s3125; }
+  else if(s625){ big='٦٫٢٥ مجم مرتين يوميًا'; sub=s625; }
+  else if(s125){ big='١٢٫٥ مجم مرتين يوميًا'; sub=s125; }
+  else { big='٢٥ مجم مرتين يوميًا'; sub=s25; }
+  var items=[s625,s125,s25];
+  if(s50) items.push(s50);
+  if(s50 && cap<25) items.push('أقصى جرعة ٥٠ مجم مرتين = '+fmt(50/cap)+' قرص من '+cap+' مجم — عمليًا استخدم قوة أعلى بدل العدد ده.');
+  items=items.concat([
+    'قصور القلب: ابدأ ٣٫١٢٥ مجم مرتين لمدة أسبوعين، وبعدها ٦٫٢٥ ثم ١٢٫٥ ثم ٢٥ مجم مرتين — كل خطوة أسبوعين على الأقل.',
+    'بعد جلطة قلبية (ضعف البطين): ابدأ ٦٫٢٥ مجم مرتين، وارفع لـ١٢٫٥ ثم ٢٥ بعد ٣–١٠ أيام.',
+    'الضغط: ابدأ ٦٫٢٥ مجم مرتين، وثبّت ٧–١٤ يوم، وبعدها ١٢٫٥ ثم ٢٥ مرتين لو محتاج.',
+    'أقصى جرعة ٥٠ مجم مرتين في اليوم للوزن أكتر من ٨٥ كجم في قصور القلب الخفيف–المتوسط.',
+    'خد الجرعة مع الأكل، وخد بالك من الدوخة أول ساعة — متسوقش.',
+    'ممنوع التوقف فجأة.']).filter(function(x){return !!x;});
+  if(!s3125) items.unshift('القرص ده أكبر من جرعة بداية قصور القلب ٣٫١٢٥ مجم — ابدأ بقرص ٣٫١٢٥ مجم.');
+  return head(big,sub,items);
+ }catch(e){ return null; }
+}
+
+/* __dsCarvedilolWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _c=dsCarvedilolCard(row); if(_c) return _c; }catch(e){} return _f.apply(this,arguments); }; })();
