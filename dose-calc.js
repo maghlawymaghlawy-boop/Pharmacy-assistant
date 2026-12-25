@@ -21080,7 +21080,7 @@ function dsLosartanCard(row){
       var rf=h.match(/<div class="ds-ref">([\s\S]*?)<\/div>/);
       if(kv&&rf){
         var kt=kv[1].replace(/<[^>]+>/g,' '), rt=rf[1].replace(/<[^>]+>/g,' ');
-        var bands=kt.match(/\d+\s*[–-]\s*\d+\s*كجم/g)||[];
+        var bands=kt.match(/\d+\s*[–\-]\s*\d+\s*كجم/g)||[];
         var dc=0; for(var bi=0;bi<bands.length;bi++) if(rt.indexOf(bands[bi])>=0) dc++;
         if(bands.length && dc>=Math.min(2,bands.length)) h=h.replace(rf[0],'');
       }
