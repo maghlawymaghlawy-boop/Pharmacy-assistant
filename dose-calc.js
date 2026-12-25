@@ -21326,6 +21326,26 @@ function dsOxybutyninSyrupCard(row){
           }
         }
       }catch(e){}
+      // 2g) a whole Arabic segment (between separators / block edges) repeated -> keep one
+      try{
+        var plain=h.replace(/<[^>]+>/g,'\u0001');
+        var segs=plain.split(/[\u00B7\u2022]|\u0001/);
+        var seenSeg={};
+        for(var si=0; si<segs.length; si++){
+          var sg=segs[si].replace(/\s+/g,' ').trim();
+          if(sg.length<10 || sg.length>160) continue;
+          if(!/[\u0600-\u06FF]/.test(sg)) continue;
+          if(seenSeg[sg]) continue;
+          seenSeg[sg]=1;
+          // remove later standalone occurrences bounded by separators or tags
+          var pat=new RegExp('(?:[\u00B7\u2022]\s*)?'+sg.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\s*(?:[\u00B7\u2022]\s*)?','g');
+          var hits=h.match(pat)||[];
+          if(hits.length>1){
+            var first=true;
+            h=h.replace(pat, function(all){ if(first){first=false; return all;} return ''; });
+          }
+        }
+      }catch(e){}
       // 3) status phrases: first occurrence only, later ones get a short neutral wording
       h=collapseStatus(h);
       // 4) a phrase repeated back-to-back inside a text run
