@@ -7796,7 +7796,7 @@ function dsParacetamolIVCard(row){
  }catch(e){ return null; }
 }
 function dsResultHtml(row, who){
-  try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
+  try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}{ try{ const _pb0=dsPedBandTopGate(row); if(_pb0) return _pb0; }catch(e){} }
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
   try{ const _cyc=dsCycloCard(row); if(_cyc) return _cyc; }catch(e){}
   try{ const _ismn=dsIsmnCard(row); if(_ismn) return _ismn; }catch(e){}
