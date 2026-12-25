@@ -13203,8 +13203,26 @@ function dsRowConc(row){
         if(mgAmt>0 && mlAmt>0) return Math.round((mgAmt/mlAmt)*1000)/1000;
       }
     }
+    const form=String(row&&row.form||'');
+    const oralLiq=/شراب|معلق|نقط|قطرة|drops|syrup|susp/i.test(form) && !/عين|أذن|اذن|أنف|انف|موضعي|topical|ophthalmic|otic|nasal/i.test(form+' '+String(row&&row.en||''));
+    if(oralLiq){
+      for(const c of cands){
+        const p=String(c).match(/(\d+(?:\.\d+)?)\s*%/);
+        if(p){ const pct=parseFloat(p[1]); if(pct>0 && pct<=100) return Math.round(pct*10*1000)/1000; }
+      }
+    }
     return null;
   }catch(e){ return null; }
+}
+function dsRowConcPct(row){
+  try{
+    const form=String(row&&row.form||'');
+    if(!/شراب|معلق|نقط|قطرة|drops|syrup|susp/i.test(form)) return false;
+    if(/عين|أذن|اذن|أنف|انف|موضعي|topical|ophthalmic|otic|nasal/i.test(form+' '+String(row&&row.en||''))) return false;
+    const cands=[String(row&&(row.strength||row.st)||''), String(row&&row.en||''), String(row&&row.ar||'')];
+    for(const c of cands){ if(/(\d+(?:\.\d+)?)\s*%/.test(String(c)) && !/mg|مجم|mcg|µg/i.test(String(c))) return true; }
+    return false;
+  }catch(e){ return false; }
 }
 function dsConcAudit(){
   try{
@@ -13246,7 +13264,7 @@ function dsProductsHtml(row, mg, times, mgLo){
   return `<div class="ds-prod">
     <div class="ds-prod-h">كام مل من الشراب — بتركيز الصنف نفسه</div>
     <div class="ds-ml"><span dir="ltr" style="unicode-bidi:isolate;">${mlTxt}</span> مل${_timesTxt? ' · '+_timesTxt:''} </div>
-    ${dsConcLine(own, ml, mg, mlLo, mgLo)}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(ml)*_t*10)/10} مل في اليوم</div>`:''}
+    ${dsConcLine(own, ml, mg, mlLo, mgLo)}${dsRowConcPct(row)? '<div class="ds-hint" style="font-size:12px;">التركيز محسوب من النسبة المئوية (١٪ = ١٠ مجم/مل) — راجع العلبة.</div>':''}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(ml)*_t*10)/10} مل في اليوم</div>`:''}
   </div>`;
 }
 
