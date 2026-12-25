@@ -21791,3 +21791,51 @@ function dsDexketoTabletCard(row){
    ul(items)+ ref(quote);
  }catch(e){ return null; }
 }
+
+
+/* __dsClindaGelWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsClindaGelCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsClindaGelCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='clindamycin') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/مرهم|كريم|cream|لبوس|مهبل|vag|foam|رغو|sachet|كيس|أمبول|امبول|amp|كبسول|caps|tab|قرص|محلول|soln|solution|lotion|لوشن|ريتينويد|tretin|retin/.test(all)) return null;
+  if(!/جل|gel/.test(all)) return null;
+  var st=String((row&&row.st)||(row&&row.strength)||'')+' '+nm;
+  if(!/(1\s*%|10\s*mg\/g)/.test(st)) return null;
+  var url='https://www.medicines.org.uk/emc/product/101155/smpc';
+  var src='SmPC — Zindaclin 1% Gel (clindamycin phosphate, emc, UK)';
+  var qAdult='Apply a thin film of ZINDACLIN once daily to the affected area.';
+  var qChild='ZINDACLIN is not indicated for use in children below the age of 12 years.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(q){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var age=parseFloat(String(DS.age||'').replace(',','.'));
+  if(String(DS.mode)==='child' && age>0 && age<12){
+    return '<div class="ds-rule" data-dev="clindagelchild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش مخصص تحت ١٢ سنة — راجع النشرة')+'</div>'+
+     ul(['النشرة بتمنع استخدام الجل ده للأطفال أقل من ١٢ سنة — مفيش جرعة أطفال معتمدة تحت السن ده.',
+         'لو الطفل عنده حبوب: راجع طبيب الجلدية لبديل مناسب لسنه.'])+
+     ref(qChild);
+  }
+  var items=[
+    'جل كليندامايسين ١٪ للاستخدام على الجلد بس — مش للفم ولا للعين ولا للأغشية المخاطية.',
+    'طبقة رقيقة على المكان المصاب مرة واحدة في اليوم — من غير فرك قوي.',
+    'الاستخدام الزيادة ممكن يعمل التهاب جلد تهيّجي — لو حصل، قلّل الكمية أو وقّف واستخدم مرطب مناسب.',
+    'لو مفيش تحسن بعد ٦–٨ أسابيع، راجع الطبيب.',
+    '⚠ ممنوع لو فيه حساسية من كليندامايسين أو لينكومايسين.'
+  ];
+  var head=(String(DS.mode)==='child')?'مرة واحدة يوميًا — طبقة رقيقة (١٢ سنة وأكثر)':'مرة واحدة يوميًا — طبقة رقيقة على المكان المصاب';
+  return '<div class="ds-rule" data-dev="clindagel" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc(head)+'</div>'+
+   '<div class="ds-dose-sub">'+esc('جل ١٪ — للجلد فقط')+'</div>'+
+   ul(items)+ ref(qAdult);
+ }catch(e){ return null; }
+}
