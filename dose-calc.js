@@ -13283,7 +13283,9 @@ window.DS_COMBO_BASE_CONC = window.DS_COMBO_BASE_CONC || {
   'amoxicillin|clavulanic acid|312/5': {mg:250, label:'Augmentin 250 mg/62.5 mg/5 ml powder for oral suspension', url:'https://www.medicines.org.uk/emc/product/279/smpc'},
   'amoxicillin|clavulanic acid|156/5': {mg:125, label:'Augmentin 125 mg/31.25 mg/5 ml powder for oral suspension', url:'https://www.medicines.org.uk/emc/product/278/smpc'},
   'trimethoprim|sulfamethoxazole|200/40': {mg:40, label:'Co-Trimoxazole 40 mg/200 mg per 5 ml Paediatric Suspension', url:'https://www.medicines.org.uk/emc/product/6994/smpc'},
-  'trimethoprim|sulfamethoxazole|40/200': {mg:40, label:'Co-Trimoxazole 40 mg/200 mg per 5 ml Paediatric Suspension', url:'https://www.medicines.org.uk/emc/product/6994/smpc'}
+  'trimethoprim|sulfamethoxazole|40/200': {mg:40, label:'Co-Trimoxazole 40 mg/200 mg per 5 ml Paediatric Suspension', url:'https://www.medicines.org.uk/emc/product/6994/smpc'},
+  'sulfamethoxazole|trimethoprim|200/40': {mg:40, label:'Co-Trimoxazole 40 mg/200 mg per 5 ml Paediatric Suspension', url:'https://www.medicines.org.uk/emc/product/6994/smpc'},
+  'sulfamethoxazole|trimethoprim|40/200': {mg:40, label:'Co-Trimoxazole 40 mg/200 mg per 5 ml Paediatric Suspension', url:'https://www.medicines.org.uk/emc/product/6994/smpc'}
 };
 function dsComboBaseConcMap(row){
   try{
