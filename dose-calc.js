@@ -21607,6 +21607,16 @@ function dsDexamethasoneChildCard(row){
   var all=formS+' '+nm;
   if(/مرهم|cream|ointment|نقط|قطرة|drop|eye|ophth|بخاخ|spray/.test(all)) return null;
   if(!/أقراص|اقراص|tab|أمبول|امبول|amp|فيال|vial|حقن|inj|شراب|syr|susp|معلق|محلول|solution|elixir/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)){
+    /* مش أقراص: ملصق الشكل ده مالوش قسم أطفال — ممنوع نعرض مدى الكبار لطفل */
+    return '<div class="ds-rule" data-dev="dexamethasonechild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('الجرعة في الأطفال بالمجم/كجم — راجع النشرة')+'</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     '<li style="margin-bottom:4px;">'+esc('الملصق اللي عندنا للشكل ده مش فيه قسم أطفال، ومش بننقل مدى جرعة الكبار لطفل.')+'</li>'+
+     '<li style="margin-bottom:4px;">'+esc('جرعة الأطفال بتتحسب على الوزن (مجم/كجم) من نشرة الشكل نفسه — راجع النشرة أو الطبيب.')+'</li>'+
+     '</ul>'+
+     '<div class="ds-ref">'+esc('مفيش رقم أطفال معتمد للشكل ده عندنا — راجع النشرة.')+'</div>';
+  }
   var src='Prescribing Information — Dexamethasone tablets USP — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
   var url='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=a5609df4-4933-4f85-a7b8-bc54a70a2bac&type=display';
   var quote='In pediatric patients, the initial dose of dexamethasone may vary depending on the specific disease entity being treated. The range of initial doses is 0.02 mg/kg/day to 0.3 mg/kg/day in three or four divided doses (0.6 mg/m2 bsa/day to 9 mg/m2 bsa/day).';
