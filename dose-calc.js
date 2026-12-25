@@ -15869,6 +15869,7 @@ function dsAspirinTabCard(row){
       try{ var ceft3=dsCeftriaxoneCard(row); if(ceft3) return ceft3; }catch(e){}
       try{ var esoc3=dsEsomeprazoleCapCard(row); if(esoc3) return esoc3; }catch(e){}
       try{ var esot3=dsEsomeprazoleTabCard(row); if(esot3) return esot3; }catch(e){}
+      try{ var esos3=dsEsomeprazoleSachCard(row); if(esos3) return esos3; }catch(e){}
       try{ var esoi3=dsEsomeprazoleIvCard(row); if(esoi3) return esoi3; }catch(e){}
       var _h=_dsR(row,who);
       try{
@@ -18037,6 +18038,78 @@ function dsAzithromycinTabCard(row){
     'التهاب البروستاتا المزمن بالكلاميديا: ٥٠٠ مجم/يوم ٣ أيام في الأسبوع لمدة ٣ أسابيع (إجمالي ٤٥٠٠ مجم).',
     'القرحة اللينة (chancroid): ١٠٠٠ مجم جرعة واحدة.',
     'القصور الكلوي: مفيش تعديل لو الترشيح ١٠ مل/دقيقة أو أكثر؛ أقل من كده بحذر · الكبد الخفيف والمتوسط والكبار: مفيش تعديل.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+function dsEsomeprazoleSachCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])esomeprazole([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nmen=String(row&&row.en||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  if(!/أكياس|اكياس|sachet|sach/.test(formS+' '+nmen)) return null;
+  if(/كبسول|caps|أقراص|اقراص|tabs|tablet|فيال|vial|أمبول|امبول|amp|حقن|inj|محلول|solution/.test(formS)) return null;
+  if(/كبسول|caps|أقراص|اقراص|tabs|tablet|فيال|vial|amp|inject|i\.v\.|syrup|solution/.test(nmen)) return null;
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
+  var st=0;
+  if(/(^|[^0-9])2\.5mg/.test(hay)) st=2.5;
+  else if(/(^|[^0-9])5mg/.test(hay)) st=5;
+  else if(/(^|[^0-9])10mg/.test(hay)) st=10;
+  else if(/(^|[^0-9])20mg/.test(hay)) st=20;
+  else if(/(^|[^0-9])40mg/.test(hay)) st=40;
+  if(!st) return null;
+  function cnt(t){ var n=t/st; return (n>=1 && Math.abs(n-Math.round(n))<1e-9)? Math.round(n) : 0; }
+  function ar(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];}); }
+  function kis(n){ var a=ar(n); if(n===1) return 'كيس واحد'; if(n===2) return 'كيسين'; if(n<=10) return a+' أكياس'; return a+' كيس'; }
+  var c10=cnt(10), c20=cnt(20);
+  var Q="4.2 Posology and method of administration Posology Paediatric population Children 1 – 11 years with a bodyweight of ≥10 kg Gastroesophageal Reflux Disease (GERD) | - Treatment of endoscopically proven erosive reflux esophagitis | | | --- | --- | | | - Weight ≥10 - <20 kg: 10 mg once daily for 8 weeks. | | | - Weight ≥20 kg: 10 mg or 20 mg once daily for 8 weeks. | | - Symptomatic treatment of gastroesophageal reflux disease (GERD) | | | | - 10 mg once daily for up to 8 weeks. | Doses over 1 mg/kg/day have not been studied. Children over 4 years of age Treatment of duodenal ulcer caused by Helicobacter pylori When selecting appropriate combination therapy, consideration should be given to official national, regional and local guidance regarding bacterial resistance, duration of treatment (most commonly 7 days but sometimes up to 14 days), and appropriate use of antibacterial agents. The treatment should be supervised by a specialist. The posology recommendation is: Weight Posology < 30 kg Combination with two antibiotics: Nexium 10 mg, amoxicillin 25 mg/kg body weight and clarithromycin 7.5 mg/kg body weight are all administered together twice daily for one week. 30 - 40 kg Combination with two antibiotics: Nexium 20 mg, amoxicillin 750 mg and clarithromycin 7.5 mg/kg body weight are all administered together twice daily for one week. > 40 kg Combination with two antibiotics: Nexium 20 mg, amoxicillin 1 g and clarithromycin 500 mg are all administered together twice daily for one week. Children below the age of 1 year The experience of treatment with esomeprazole in infants < 1 year is limited and treatment is therefore not recommended (see section 5.1). Adults and adolescents from the age of 12 years For posology in patients from the age of 12 years reference is made to the Nexium gastro-resistant tablet SmPC. Special populations Renal impairment Dose adjustment is not required in patients with impaired renal function. Due to limited experience in patients with severe renal insufficiency, such patients should be treated with caution (see section 5.2). Hepatic impairment Dose adjustment is not required in patients with mild to moderate liver impairment. For patients ≥12 years with severe liver impairment, a maximum dose of 20 mg Nexium should not be exceeded. For children 1-11 years with severe liver impairment, a maximum dose of 10 mg should not be exceeded (see section 5.2). Elderly Dose adjustment is not required in the elderly. Method of administration For a 10 mg dose empty the contents of a 10 mg sachet into a glass containing 15 ml water. For a 20 mg dose empty the contents of two 10 mg sachets into a glass containing 30 ml water. Do not use carbonated water. Stir the contents until the granulate has been dispersed and leave for a few minutes to thicken. Stir again and drink within 30 minutes. The granules must not be chewed or crushed. Rinse with 15 ml water to obtain all granules. For patients who have a nasogastric or gastric tube in place: see section 6.6 for preparation and administration instructions. 4.3 Contraindications";
+  var url='https://www.medicines.org.uk/emc/product/6674/smpc';
+  var srcs='SmPC — Nexium 10 mg Granules for gastro-resistant oral suspension in sachet — emc، المملكة المتحدة';
+  var warn='⚠ تحذيرات: مثبط مضخة البروتون — الاستخدام الطويل بيقلل الماغنسيوم وفيتامين ب١٢ · ممنوع في حساسية البنزيميدازولات · مش موصى به لأقل من سنة · جرعات أكبر من ١ مجم/كجم/يوم مش مدروسة.';
+  if(!c10 && !c20){
+    return '<div class="ds-rule" data-dev="esos" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:16px;">أكياس '+esc(ar(st))+' مجم: مش بتدي جرعة الأطفال</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     ['النشرة بتدي الأطفال ١–١١ سنة جرعة ١٠ مجم أو ٢٠ مجم مرة يوميًا — والكيس '+esc(ar(st))+' مجم مش بيطلع الجرعة دي بكيس كامل.',
+      'استخدم كيس ١٠ مجم (١٠ مجم = كيس واحد، و٢٠ مجم = كيسين) أو كيس ٢٠ مجم (٢٠ مجم = كيس واحد).',
+      'مش صح نقسم الكيس — الجرعة لازم تكون بعدد أكياس كاملة.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+  }
+  if(String(DS.mode)==='adult'){
+    return '<div class="ds-rule" data-dev="esos" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:16px;">الأكياس دي للأطفال ١–١١ سنة</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     ['النشرة بتخصص الأكياس للأطفال ١–١١ سنة بوزن ١٠ كجم أو أكثر.',
+      'من ١٢ سنة وأكثر: النشرة بتحوّل لنشرة أقراص إيزوميبرازول.',
+      'الكارت ده مش بيطلع جرعة كبار من الأكياس.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+  }
+  var big,c10txt,c20txt;
+  if(c10){ big=kis(c10)+' ('+ar(10)+' مجم) مرة واحدة يوميًا'; } else { big=kis(c20)+' ('+ar(20)+' مجم) مرة واحدة يوميًا — لوزن ٢٠ كجم أو أكثر بس'; }
+  c10txt=(c10? kis(c10) : 'مش ممكن بكيس '+ar(st)+' مجم — استخدم كيس ١٠ مجم');
+  c20txt=(c20? kis(c20) : 'مش ممكن بكيس '+ar(st)+' مجم — استخدم كيس ١٠ أو ٢٠ مجم');
+  return '<div class="ds-rule" data-dev="esos" data-dsband="1"></div>'+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+   '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('كيس '+ar(st)+' مجم — يتفك في شوية مية ويُشرب فورًا · الحساب من جرعة النشرة على قوة الكيس (محسوب)')+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   ['التهاب المريء التآكلي — وزن ١٠ كجم لأقل من ٢٠ كجم: ١٠ مجم مرة يوميًا ٨ أسابيع = '+c10txt+'.',
+    'التهاب المريء التآكلي — وزن ٢٠ كجم أو أكثر: ١٠ أو ٢٠ مجم مرة يوميًا ٨ أسابيع = '+c10txt+' أو '+c20txt+'.',
+    'علاج أعراض الارتجاع: ١٠ مجم مرة يوميًا لحد ٨ أسابيع = '+c10txt+'.',
+    'جرثومة المعدة (أكبر من ٤ سنين، مع مضادين حيويين): أقل من ٣٠ كجم → ١٠ مجم؛ ٣٠–٤٠ كجم → ٢٠ مجم؛ أكبر من ٤٠ كجم → ٢٠ مجم، مرتين يوميًا أسبوع.',
+    'الأطفال لازم يكون وزنهم ١٠ كجم أو أكثر (ده اللي النشرة بتتكلم عنه).',
+    'أقل من سنة: مش موصى به · جرعات أكبر من ١ مجم/كجم/يوم مش مدروسة.',
+    'من ١٢ سنة وأكثر: النشرة بتحوّل لنشرة الأقراص.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
    '</ul>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
