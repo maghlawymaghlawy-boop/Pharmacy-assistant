@@ -21269,6 +21269,7 @@ function dsOxybutyninSyrupCard(row){
       h=h.replace(/<li[^>]*>([\s\S]*?)<\/li>/g, function(all,inner){
         var k=norm(inner);
         if(k.length<8) return all;
+        if(/[0-9\u0660-\u0669]/.test(k)) return all;
         if(seen[k]) return '';
         seen[k]=1; return all;
       });
@@ -21278,6 +21279,7 @@ function dsOxybutyninSyrupCard(row){
         h=h.replace(re, function(all,inner){
           var k=norm(inner);
           if(k.length<8) return all;
+          if(/[0-9\u0660-\u0669]/.test(k)) return all;
           if(s2[k]) return '';
           s2[k]=1; return all;
         });
@@ -21302,10 +21304,11 @@ function dsOxybutyninSyrupCard(row){
         for(var qi=0; qi<quotes.length; qi++){
           var qt=quotes[qi].txt;
           if(qt.length<25) continue;
+          if(/[0-9\u0660-\u0669]/.test(qt)) continue;
           var plainAll=norm(h);
           var c1=plainAll.split(qt).length-1;
           if(c1>1){
-            var at=h.indexOf(quotes[qi].full);
+            var at=h.lastIndexOf(quotes[qi].full);
             if(at>=0){ h=h.slice(0,at)+h.slice(at+quotes[qi].full.length); }
           }
         }
@@ -21318,10 +21321,11 @@ function dsOxybutyninSyrupCard(row){
         for(var li=0; li<found.length; li++){
           var sent=found[li];
           if(seenL[sent]) continue;
+          if(/[0-9\u0660-\u0669]/.test(sent)) continue;
           seenL[sent]=1;
           var cnt=h.split(sent).length-1;
           if(cnt>1){
-            var at2=h.indexOf(sent);
+            var at2=h.lastIndexOf(sent);
             if(at2>=0){ h=h.slice(0,at2)+h.slice(at2+sent.length); }
           }
         }
@@ -21334,6 +21338,7 @@ function dsOxybutyninSyrupCard(row){
         for(var si=0; si<segs.length; si++){
           var sg=segs[si].replace(/\s+/g,' ').trim();
           if(sg.length<10 || sg.length>160) continue;
+          if(/[0-9\u0660-\u0669]/.test(sg)) continue;
           if(!/[\u0600-\u06FF]/.test(sg)) continue;
           if(seenSeg[sg]) continue;
           seenSeg[sg]=1;
@@ -21341,8 +21346,8 @@ function dsOxybutyninSyrupCard(row){
           var pat=new RegExp('(?:[\u00B7\u2022]\s*)?'+sg.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\s*(?:[\u00B7\u2022]\s*)?','g');
           var hits=h.match(pat)||[];
           if(hits.length>1){
-            var first=true;
-            h=h.replace(pat, function(all){ if(first){first=false; return all;} return ''; });
+            var keep=true;
+            h=h.replace(pat, function(all){ if(keep){keep=false; return all;} return ''; });
           }
         }
       }catch(e){}
@@ -21354,12 +21359,13 @@ function dsOxybutyninSyrupCard(row){
         for(var ssi=0; ssi<ss.length; ssi++){
           var sen=ss[ssi].replace(/\s+/g,' ').trim();
           if(sen.length<15 || sen.length>240) continue;
+          if(/[0-9\u0660-\u0669]/.test(sen)) continue;
           if(sen.indexOf('<')>=0 || sen.indexOf('>')>=0) continue;
           if(seenS[sen]) continue;
           seenS[sen]=1;
           var cntS=h.split(sen).length-1;
           if(cntS>1){
-            var atS=h.indexOf(sen);
+            var atS=h.lastIndexOf(sen);
             if(atS>=0){ h=h.slice(0,atS)+h.slice(atS+sen.length); }
           }
         }
