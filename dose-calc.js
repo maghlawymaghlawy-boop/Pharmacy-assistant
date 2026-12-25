@@ -20185,3 +20185,65 @@ function dsOrlistatCard(row){
 
 /* __dsOrlistatWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _o=dsOrlistatCard(row); if(_o) return _o; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsLeflunomideCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='leflunomide') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|فيال|vial|أمبول|حقن|inj|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=sm? parseFloat(sm[1]) : 0;
+  if(!(cap===10||cap===20||cap===100)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=320f63f2-fac3-4aee-aff8-85724e00ef52';
+  var src='Prescribing Information — ARAVA (leflunomide) tablets — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='2.1 Recommended Dosage The recommended dosage of ARAVA is 20 mg once daily. Treatment may be initiated with or without a loading dose, depending upon the patient risk of ARAVA-associated hepatotoxicity and ARAVA-associated myelosuppression. [...] For patients who are at low risk for ARAVA-associated hepatotoxicity and ARAVA-associated myelosuppression, the recommended ARAVA loading dose is 100 mg once daily for 3 days. Subsequently administer 20 mg once daily. For patients at high risk for ARAVA-associated hepatotoxicity (e.g., those taking concomitant methotrexate) or ARAVA-associated myelosuppression (e.g., patients taking concomitant immunosuppressants), the recommended ARAVA dosage is 20 mg once daily without a loading dose. The maximum recommended daily dose is 20 mg once per day. Consider dosage reduction to 10 mg once daily for patients who are not able to tolerate 20 mg daily. [...] 8.4 Pediatric Use The safety and effectiveness of ARAVA in pediatric patients have not been established.';
+  var warn='⚠ تحذيرات (صندوق أسود): سُمّية كبدية ومشاكل نخاع عظمي — تحليل كبد ودم قبل البدء ومتابعة مستمرة · ممنوع في الحمل (تشوهات) — لازم اختبار حمل ومنع حمل · ممنوع في قصور كبدي شديد · لو حصل حمل: بروتوكول غسيل بالكوليسترامين.';
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){ if(!(mg>0)) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' قرص '+cap+' مجم — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="leflunomidesingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(String(DS.mode)!=='adult'){
+    return head('مفيش جرعة معتمدة للأطفال','الاستخدام تحت ١٨ سنة مش معتمد',
+      ['النشرة الأمريكية: الفاعلية والأمان في الأطفال مش معتمدين.',
+       'أي استخدام في الأطفال لازم يكون بقرار طبيب روماتيزم متخصص.']);
+  }
+  if(cap===100){
+    var l=mk(100,'جرعة التحميل');
+    return head('١٠٠ مجم مرة يوميًا — ٣ أيام بس (تحميل)', l||'قرص ١٠٠ مجم يوميًا',
+      ['التحميل للبالغين قليلي خطر سُمّية الكبد/النخاع فقط — وبعدها ٢٠ مجم يوميًا.',
+       'الاستمرار ٢٠ مجم محتاج قرص ٢٠ مجم (قرص ١٠٠ مايتقسمش).',
+       'لو المريض بياخد ميثوتريكسات أو مثبطات مناعة: ابدأ ٢٠ مجم من غير تحميل.',
+       'أقصى جرعة يومية ٢٠ مجم · تحاليل كبد ودم قبل وأثناء العلاج.',
+       'ممنوع في الحمل — اختبار حمل ومنع حمل إلزامي.']);
+  }
+  var m1=mk(20,'الجرعة اليومية'), m2=mk(10,'لو ٢٠ مجم مش متحملة'), l100=mk(100,'جرعة التحميل (٣ أيام)');
+  var items=[m1,
+    l100? l100+' — للبالغين قليلي الخطر بس، وبعدها ٢٠ مجم يوميًا.':'',
+    m2,
+    'أقصى جرعة يومية ٢٠ مجم — مفيش فايدة من زيادة.',
+    'مع ميثوتريكسات أو مثبطات مناعة: ابدأ ٢٠ مجم من غير تحميل.',
+    'تحاليل كبد ودم وضغط قبل البدء ومتابعة مستمرة · ممنوع في الحمل (اختبار حمل ومنع حمل إلزامي).'].filter(function(x){return !!x;});
+  return head('٢٠ مجم مرة واحدة يوميًا', m1||'قرص ٢٠ مجم يوميًا', items);
+ }catch(e){ return null; }
+}
+
+/* __dsLeflunomideWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _l=dsLeflunomideCard(row); if(_l) return _l; }catch(e){} return _f.apply(this,arguments); }; })();
