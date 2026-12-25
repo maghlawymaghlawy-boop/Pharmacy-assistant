@@ -21501,3 +21501,52 @@ function dsLansoprazoleCapCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+
+
+/* __dsPioglitazoneWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){try{var _x=dsPioglitazoneCard(row);if(_x)return _x;}catch(e){}return _f.apply(this,arguments);};})();
+function dsPioglitazoneCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])pioglitazone([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/كبسول|capsule|caps\b|شراب|susp|معلق|syrup|vial|amp|فيال|أمبول|امبول|i\.v|infusion|قطرة|نقط|مرهم|كريم|gel|جل/.test(all)) return null;
+  if(!/أقراص|اقراص|tab\b|tablet/.test(all)) return null;
+  var stx=(String(row&&(row.st||row.strength)||'')+' '+nm).toLowerCase();
+  var mg=0, m=stx.match(/(\d+(?:[.,]\d+)?)\s*mg/);
+  if(m) mg=parseFloat(m[1].replace(',','.'));
+  if(!(mg===15 || mg===30 || mg===45)) return null;
+  var pid=(mg===15?'7407':(mg===30?'101047':'101048'));
+  var url='https://www.medicines.org.uk/emc/product/'+pid+'/smpc';
+  var src='SmPC — Pioglitazone '+mg+' mg Tablets (emc، UK)';
+  var adult=(String(DS.mode)==='adult');
+  if(!adult){
+    return '<div class="ds-rule" data-dev="pioglit" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:16px;">الأطفال وأقل من ١٨ سنة: مفيش بيانات</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     '<li style="margin-bottom:4px;">أمان وفاعلية البيوجليتازون في الأطفال والمراهقين أقل من ١٨ سنة مش متأسسين — النشرة بتقول مفيش بيانات متاحة.</li>'+
+     '<li style="margin-bottom:4px;">القرار للطبيب — ومفيش جرعة أطفال نعرضها من المصدر ده.</li>'+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+     '<div class="ds-quote">'+esc('The safety and efficacy of pioglitazone in children and adolescents under 18 years of age have not been established. No data are available.')+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  var quote='Pioglitazone treatment may be initiated at 15 mg or 30 mg once daily. The dose may be increased in increments up to 45 mg once daily. … After initiation of therapy with pioglitazone, patients should be reviewed after 3 to 6 months to assess adequacy of response to treatment (e.g. reduction in HbA1c). In patients who fail to show an adequate response, pioglitazone should be discontinued.';
+  return '<div class="ds-rule" data-dev="pioglit" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:17px;">١٥ أو ٣٠ مجم مرة واحدة يوميًا — وتقدر تزوّد لحد ٤٥ مجم يوميًا</div>'+
+   '<div class="ds-dose-sub">القرص يتاخد مع الأكل أو من غيره، مع كوباية مياه — والمراجعة بعد ٣ لـ٦ شهور</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   '<li style="margin-bottom:4px;">البداية: ١٥ أو ٣٠ مجم مرة واحدة يوميًا، والزيادة بخطوات لحد ٤٥ مجم مرة واحدة يوميًا.</li>'+
+   '<li style="margin-bottom:4px;">المراجعة بعد ٣ لـ٦ شهور من البداية (مثلًا HbA1c) — ولو الاستجابة مش كافية، الدواء يتوقف.</li>'+
+   '<li style="margin-bottom:4px;">مع الإنسولين: كمّل جرعة الإنسولين الحالية في البداية، ولو حصل هبوط سكر قلل الإنسولين.</li>'+
+   '<li style="margin-bottom:4px;">كبار السن: مفيش تعديل، بس ابدأ بأقل جرعة وزوّد بالتدريج — خصوصًا مع الإنسولين.</li>'+
+   '<li style="margin-bottom:4px;">كلى: مفيش تعديل (تصفية كرياتينين أكبر من ٤ مل/دقيقة). الغسيل الكلوي: ممنوع — مفيش بيانات.</li>'+
+   '<li style="margin-bottom:4px;">كبد: ممنوع الاستخدام في أي قصور كبدي.</li>'+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+   '<div class="ds-quote">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
