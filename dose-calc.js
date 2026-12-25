@@ -21981,3 +21981,72 @@ function dsTamsulosinCard(row){
    ref([q1,q2,q3]);
  }catch(e){ return null; }
 }
+
+
+/* __dsSertralineWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsSertralineCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsSertralineCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='sertraline') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|محلول|solution|concentrate|أمبول|امبول|amp|كبسول|caps|لبوس|supp/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var url='https://www.medicines.org.uk/emc/product/1070/smpc';
+  var src='SmPC — Lustral 50mg film coated tablets (sertraline, emc, UK)';
+  var q1='Depression and OCD — Sertraline treatment should be started at a dose of 50 mg/day.';
+  var q2='Panic Disorder, PTSD, and Social Anxiety Disorder — Therapy should be initiated at 25 mg/day. After one week, the dose should be increased to 50 mg once daily.';
+  var q3='Patients not responding to a 50 mg dose may benefit from dose increases. Dose changes should be made in steps of 50 mg at intervals of at least one week, up to a maximum of 200 mg/day.';
+  var q4='Sertraline should not be used in the treatment of children and adolescents under the age of 18 years, except for patients with obsessive compulsive disorder aged 6-17 years old.';
+  var q5='Age 13-17 years: Initially 50 mg once daily.';
+  var q6='Age 6-12 years: Initially 25 mg once daily. The dosage may be increased to 50 mg once daily after one week.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var mood='⚠ راقب تغيّر المزاج أو أي أفكار لإيذاء النفس في أول العلاج — وكلّم الطبيب فورًا لو حصل.';
+  if(String(DS.mode)==='child'){
+    var age=parseFloat(String(DS.age||'').replace(',','.'));
+    if(age>0 && age<6){
+      return '<div class="ds-rule" data-dev="sertchildref" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش معتمد تحت ٦ سنين — راجع النشرة')+'</div>'+
+       ul(['النشرة: سيرترالين ممنوع تحت ١٨ سنة إلا حالات الوسواس القهري من ٦ لـ١٧ سنة.',
+           'تحت ٦ سنين مفيش جرعة معتمدة — راجع طبيب الأطفال أو النفسية.'])+
+       ref([q4]);
+    }
+    if(age>=6 && age<=12){
+      return '<div class="ds-rule" data-dev="sertchild" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:18px;">'+esc('٢٥ مجم مرة يوميًا كبداية (٦–١٢ سنة)')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('الوسواس القهري — ممكن تزيد لـ٥٠ مجم بعد أسبوع')+'</div>'+
+       ul(['البداية ٢٥ مجم مرة يوميًا، وبعد أسبوع ممكن ٥٠ مجم مرة يوميًا.',
+           'الزيادة بعد كده بخطوات ٥٠ مجم وبفاصل أسبوع على الأقل، وأقصى جرعة ٢٠٠ مجم/يوم — والوزن الأقل بيتحسب.',
+           'الاستخدام في الأطفال للوسواس القهري بس — مش للاكتئاب.',
+           mood])+
+       ref([q6,q4]);
+    }
+    if(age>12 && age<18){
+      return '<div class="ds-rule" data-dev="sertteen" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:18px;">'+esc('٥٠ مجم مرة يوميًا كبداية (١٣–١٧ سنة)')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('الوسواس القهري — الزيادة بخطوات ٥٠ مجم وفاصل أسبوع')+'</div>'+
+       ul(['البداية ٥٠ مجم مرة يوميًا في الوسواس القهري.',
+           'أقصى جرعة ٢٠٠ مجم/يوم — الزيادة بخطوات ٥٠ مجم وبفاصل أسبوع على الأقل.',
+           'الاستخدام تحت ١٨ سنة للوسواس القهري بس — مش للاكتئاب.',
+           mood])+
+       ref([q5,q4]);
+    }
+  }
+  return '<div class="ds-rule" data-dev="sertraline" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٥٠ مجم مرة يوميًا كبداية — اكتئاب ووسواس قهري')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('هلع / PTSD / رهاب اجتماعي: ٢٥ مجم أول أسبوع وبعدها ٥٠ مجم · أقصى ٢٠٠ مجم/يوم')+'</div>'+
+   ul(['لو مفيش استجابة على ٥٠ مجم: الزيادة بخطوات ٥٠ مجم وبفاصل أسبوع على الأقل، وأقصى ٢٠٠ مجم/يوم.',
+       'التحسّن ممكن يبدأ في أول أسبوع، لكن الاستجابة الكاملة بتاخد وقت أطول — خصوصًا في الوسواس القهري.',
+       'الوقف يكون تدريجي — ممنوع قطع مفاجئ.',
+       mood])+
+   ref([q1,q2,q3]);
+ }catch(e){ return null; }
+}
