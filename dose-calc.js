@@ -21730,7 +21730,7 @@ function dsDorzChildCard(row){
   var form=String(row&&row.form||'').toLowerCase();
   var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
   var all=form+' '+nm;
-  if(!/(قطر|نقط|drop|eye|عين)/.test(all)) return null;
+  if(!/(قطر|نقط|drop|eye|عين|ophth|opth|ocular|conjunct)/.test(all)) return null;
   var items=[
     'الجرعة اللي في تاب الكبار مبنية على جدول البالغين في النشرة — مفيش جدول جرعة أطفال فيه.',
     'قسم الأطفال في النشرة (SmPC 4.2) بيقول حرفيًا: «Limited clinical data in paediatric patients with administration of dorzolamide three times a day are available.»',
