@@ -22095,3 +22095,50 @@ function dsCitalopramCard(row){
    ref([q1,q2,q3,q5]);
  }catch(e){ return null; }
 }
+
+
+/* __dsParoxetineWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsParoxetineCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsParoxetineCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='paroxetine') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/نقط|drop|شراب|syr|susp|معلق|محلول|solution|أمبول|امبول|amp|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var url='https://www.medicines.org.uk/emc/product/7593/smpc';
+  var src='SmPC — Seroxat 20mg tablets (paroxetine, emc, UK)';
+  var q1='Major depressive episode — The recommended dose is 20 mg daily. … In some patients, with insufficient response to 20 mg, the dose may be increased gradually up to a maximum of 50 mg a day in 10 mg steps according to the patient\u2019s response.';
+  var q2='Obsessive compulsive disorder (OCD) — The recommended dose is 40 mg daily. Patients should start on 20 mg/day and the dose may be increased gradually in 10 mg increments to the recommended dose. … up to a maximum of 60 mg/day.';
+  var q3='Panic disorder — The recommended dose is 40 mg daily. Patients should be started on 10 mg/day and the dose gradually increased in 10 mg steps … up to a maximum of 60 mg/day.';
+  var q4='Social anxiety disorder/social phobia — The recommended dose is 20 mg daily. … up to a maximum of 50 mg/day.';
+  var q5='Paroxetine should not be used in the treatment of children and adolescents under the age of 18 years.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    return '<div class="ds-rule" data-dev="paroxchild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش معتمد تحت ١٨ سنة — راجع النشرة')+'</div>'+
+     ul(['النشرة: باروكستين ممنوع في الأطفال والمراهقين أقل من ١٨ سنة.',
+         'التجارب في الأطفال لقت زيادة في السلوك الانتحاري والعدوانية — مفيش جرعة أطفال هنا.',
+         'راجع الطبيب النفسي أو طبيب الأطفال لبديل مناسب.'])+
+     ref([q5]);
+  }
+  return '<div class="ds-rule" data-dev="paroxetine" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٢٠ مجم مرة واحدة يوميًا — اكتئاب')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('وسواس قهري/هلع: بداية ٢٠ أو ١٠ مجم والهدف ٤٠ · أقصى ٦٠ مجم/يوم')+'</div>'+
+   ul(['اكتئاب: ٢٠ مجم يوميًا، والزيادة بخطوات ١٠ مجم لحد ٥٠ مجم في اليوم لو مفيش استجابة.',
+       'وسواس قهري: بداية ٢٠ مجم والهدف ٤٠ مجم — وأقصى ٦٠ مجم في اليوم.',
+       'هلع: بداية ١٠ مجم والهدف ٤٠ مجم — وأقصى ٦٠ مجم في اليوم.',
+       'رهاب اجتماعي: ٢٠ مجم يوميًا وأقصى ٥٠ مجم في اليوم.',
+       'الوقف يكون تدريجي — ممنوع قطع مفاجئ.',
+       '⚠ راقب تغيّر المزاج أو أي أفكار لإيذاء النفس في أول العلاج — وكلّم الطبيب فورًا لو حصل.'])+
+   ref([q1,q2,q3,q4]);
+ }catch(e){ return null; }
+}
