@@ -22050,3 +22050,48 @@ function dsSertralineCard(row){
    ref([q1,q2,q3]);
  }catch(e){ return null; }
 }
+
+
+/* __dsCitalopramWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsCitalopramCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsCitalopramCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='citalopram') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/نقط|drop|شراب|syr|susp|معلق|محلول|solution|أمبول|امبول|amp|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var url='https://www.medicines.org.uk/emc/product/992/smpc';
+  var src='SmPC — Cipramil 20 mg film-coated tablets (citalopram, emc, UK)';
+  var q1='Citalopram should be administered as a single oral dose of 20 mg daily. Dependent on individual patient response, the dose may be increased to a maximum of 40 mg daily.';
+  var q2='PANIC DISORDER — A single oral dose of 10 mg is recommended for the first week before increasing the dose to 20 mg daily.';
+  var q3='For elderly patients the dose should be decreased to half of the recommended dose, e,g, 10-20 mg daily. The recommended maximum dose for the elderly is 20 mg daily.';
+  var q4='Citalopram should not be used in the treatment of children and adolescents under the age of 18 years.';
+  var q5='An initial dose of 10 mg daily for the first two weeks of treatment is recommended in patients with mild or moderate hepatic impairment. Depending on individual patient response, the dose may be increased to a maximum of 20 mg daily.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    return '<div class="ds-rule" data-dev="citalchild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش معتمد تحت ١٨ سنة — راجع النشرة')+'</div>'+
+     ul(['النشرة: سيتالوبرام ممنوع في الأطفال والمراهقين أقل من ١٨ سنة.',
+         'مفيش جرعة أطفال محسوبة هنا — راجع الطبيب النفسي أو طبيب الأطفال.'])+
+     ref([q4]);
+  }
+  return '<div class="ds-rule" data-dev="citalopram" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٢٠ مجم مرة واحدة يوميًا — اكتئاب')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('هلع: ١٠ مجم أول أسبوع وبعدها ٢٠ · أقصى ٤٠ مجم/يوم · كبار السن أقصى ٢٠')+'</div>'+
+   ul(['الزيادة لحد ٤٠ مجم/يوم حسب الاستجابة — والمراجعة بعد ٣–٤ أسابيع من البداية.',
+       'كبار السن (أكبر من ٦٥ سنة): الجرعة النصف (١٠–٢٠ مجم) وأقصى ٢٠ مجم في اليوم.',
+       'ضعف كبد خفيف إلى متوسط: بداية ١٠ مجم يوميًا أول أسبوعين وأقصى ٢٠ مجم في اليوم.',
+       'الوقف يكون تدريجي — ممنوع قطع مفاجئ.',
+       '⚠ راقب تغيّر المزاج أو أي أفكار لإيذاء النفس في أول العلاج — وكلّم الطبيب فورًا لو حصل.'])+
+   ref([q1,q2,q3,q5]);
+ }catch(e){ return null; }
+}
