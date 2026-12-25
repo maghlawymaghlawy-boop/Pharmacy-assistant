@@ -12513,10 +12513,13 @@ function dsAtorvastatinCard(row){
      'مع مضادات فيروسية معينة (ساكوينافير/ريتونافير، دارونافير/ريتونافير، فوسامبرينافير، إلباسفير/جرازوبريفير، ليتيرموفير): أقصى ٢٠ مجم/يوم — راجع النشرة.',
      'عصير جريب فروت أكتر من ١.٢ لتر في اليوم: مش موصى به مع الدواء.'];
   } else {
+   var _am=dsPedMonthsNow();
+   if(_am!=null && _am<120) return dsPedBandRefuse(10,'الليبيتور مسجل للأطفال من ١٠ سنين وأكبر بس — فرط كوليسترول وراثي متغاير (HeFH) أو متماثل (HoFH)، ومفيش جرعة معتمدة تحت السن ده.',src,url,'2.3 Recommended Dosage in Pediatric Patients 10 Years of Age and Older with HeFH ... 2.4 Recommended Dosage in Pediatric Patients 10 Years of Age and Older with HoFH');
    big='أطفال من ١٠ سنين: ١٠–٢٠ مجم مرة واحدة يوميًا';
    items=['فرط كوليسترول وراثي متغاير (HeFH) من ١٠ سنين: البداية ١٠ مجم، والمدى ١٠–٢٠ مجم مرة يوميًا.',
      'فرط كوليسترول وراثي متماثل (HoFH) من ١٠ سنين: البداية ١٠–٢٠ مجم، والمدى ١٠–٨٠ مجم مرة يوميًا.',
      'القرص مرة واحدة في اليوم، في أي وقت، مع الأكل أو من غيره.'];
+   if(_am==null) items=['اكتب السن فوق — الكارت للأطفال من ١٠ سنين بس، ومش بنعرض رقم قبل ما نتأكد من السن.'].concat(items);
   }
   return '<div class="ds-rule" data-dev="atorva" data-dsband="1"></div>'+
    '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
@@ -12554,11 +12557,16 @@ function dsRosuvastatinCard(row){
      'قصور كلوي شديد (تصفية كرياتينين أقل من ٣٠ مل/دقيقة) ومش على غسيل: ابدأ ٥ مجم، وأقصى جرعة ١٠ مجم/يوم.',
      'مع جيمفيبروزيل أو مضادات فيروسية معينة: ممنوع أو أقصى جرعة ٥–١٠ مجم — راجع النشرة.'];
   } else {
+   var _am=dsPedMonthsNow();
+   if(_am!=null && _am<84) return dsPedBandRefuse(7,'كريستور مسجل للأطفال من ٧ سنين (فرط كوليسترول وراثي متماثل HoFH) ومن ٨ سنين (متغاير HeFH) — مفيش جرعة معتمدة تحت السن ده.',src,url,'Dosage in Pediatric Patients 8 Years of Age and Older with HeFH ... Dosage in Pediatric Patients 7 Years of Age and Older with HoFH: The recommended dosage is 20 mg orally once daily.');
    big='أطفال: ٥–٢٠ مجم مرة واحدة يوميًا (حسب السن والاستطباب)';
-   items=['فرط كوليسترول وراثي متغاير (HeFH) من ٨ لـ١٠ سنين: ٥–١٠ مجم مرة يوميًا.',
-     'HeFH من ١٠ سنين وأكبر: ٥–٢٠ مجم مرة يوميًا.',
-     'فرط كوليسترول وراثي متماثل (HoFH) من ٧ سنين وأكبر: ٢٠ مجم مرة يوميًا.',
-     'القرص يتبلع كامل مرة واحدة في اليوم، مع الأكل أو من غيره.'];
+   items=[];
+   if(_am==null || _am>=84) items.push('فرط كوليسترول وراثي متماثل (HoFH) من ٧ سنين وأكبر: ٢٠ مجم مرة يوميًا.');
+   if(_am==null || (_am>=96 && _am<120)) items.push('فرط كوليسترول وراثي متغاير (HeFH) من ٨ لـ١٠ سنين: ٥–١٠ مجم مرة يوميًا.');
+   if(_am==null || _am>=120) items.push('HeFH من ١٠ سنين وأكبر: ٥–٢٠ مجم مرة يوميًا.');
+   items.push('القرص يتبلع كامل مرة واحدة في اليوم، مع الأكل أو من غيره.');
+   if(_am!=null && _am<120) big='أطفال من ٧ سنين: ٢٠ مجم مرة يوميًا (HoFH) — ومن ٨ سنين: ٥–١٠ مجم (HeFH)';
+   if(_am==null) items.unshift('اكتب السن فوق — الكارت للأطفال من ٧ سنين، ومش بنعرض رقم قبل ما نتأكد من السن.');
   }
   return '<div class="ds-rule" data-dev="rosu" data-dsband="1"></div>'+
    '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
@@ -12749,7 +12757,7 @@ function dsAripiprazoleCard(row){
   if(!/أقراص|اقراص|tab|محلول|soln|solution|oral/.test(formS+' '+nm)) return null;
   var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c040bd1d-45b7-49f2-93ea-aed7220b30ac';
   var src='Prescribing Information — ABILIFY (aripiprazole) — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
-  var quote='2.1 Schizophrenia Adults The recommended starting and target dose for ABILIFY is 10 or 15 mg/day administered on a once-a-day schedule without regard to meals. ABILIFY has been systematically evaluated and shown to be effective in a dose range of 10 to 30 mg/day, when administered as the tablet formulation; however, doses higher than 10 or 15 mg/day were not more effective than 10 or 15 mg/day. Dosage increases should generally not be made before 2 weeks, the time needed to achieve steady-state. Highlights — Schizophrenia adults: starting 10 to 15 mg/day, target 10 to 15 mg/day, maximum 30 mg/day. Schizophrenia adolescents: starting 2 mg/day, target 10 mg/day, maximum 30 mg/day. Bipolar mania adults monotherapy: 15 mg/day, 15 mg/day, maximum 30 mg/day. Bipolar mania adults adjunct to lithium or valproate: starting 10 to 15 mg/day, target 15 mg/day, maximum 30 mg/day. Bipolar mania pediatric: starting 2 mg/day, target 10 mg/day, maximum 30 mg/day. Major Depressive Disorder adults adjunct to antidepressants: starting 2 to 5 mg/day, target 5 to 10 mg/day, maximum 15 mg/day. Irritability associated with autistic disorder pediatric: starting 2 mg/day, target 5 to 10 mg/day, maximum 15 mg/day. Tourette\u2019s Disorder patients <50 kg: starting 2 mg/day, target 5 mg/day, maximum 10 mg/day; patients \u226550 kg: starting 2 mg/day, target 10 mg/day, maximum 20 mg/day. Known CYP2D6 poor metabolizers: Half of the usual dose.';
+  var quote='2.1 Schizophrenia Adults The recommended starting and target dose for ABILIFY is 10 or 15 mg/day administered on a once-a-day schedule without regard to meals. ABILIFY has been systematically evaluated and shown to be effective in a dose range of 10 to 30 mg/day, when administered as the tablet formulation; however, doses higher than 10 or 15 mg/day were not more effective than 10 or 15 mg/day. Dosage increases should generally not be made before 2 weeks, the time needed to achieve steady-state. Highlights — Schizophrenia adults: starting 10 to 15 mg/day, target 10 to 15 mg/day, maximum 30 mg/day. Schizophrenia adolescents: starting 2 mg/day, target 10 mg/day, maximum 30 mg/day. Bipolar mania adults monotherapy: 15 mg/day, 15 mg/day, maximum 30 mg/day. Bipolar mania adults adjunct to lithium or valproate: starting 10 to 15 mg/day, target 15 mg/day, maximum 30 mg/day. Bipolar mania pediatric: starting 2 mg/day, target 10 mg/day, maximum 30 mg/day. Major Depressive Disorder adults adjunct to antidepressants: starting 2 to 5 mg/day, target 5 to 10 mg/day, maximum 15 mg/day. Irritability associated with autistic disorder pediatric: starting 2 mg/day, target 5 to 10 mg/day, maximum 15 mg/day. Tourette\u2019s Disorder patients <50 kg: starting 2 mg/day, target 5 mg/day, maximum 10 mg/day; patients \u226550 kg: starting 2 mg/day, target 10 mg/day, maximum 20 mg/day. Known CYP2D6 poor metabolizers: Half of the usual dose. 2.4 Irritability Associated with Autistic Disorder Pediatric Patients (6 to 17 years) The recommended dosage range for the treatment of pediatric patients with irritability associated with autistic disorder is 5 to 15 mg/day. 2.5 Tourette’s Disorder Pediatric Patients (6 to 18 years) The recommended dosage range for Tourette’s Disorder is 5 to 20 mg/day. Aripiprazole was studied in adolescent patients 13 to 17 years of age with schizophrenia at daily doses of 10 and 30 mg. The recommended starting dose in pediatric patients (10 to 17 years) as monotherapy is 2 mg/day, with titration to 5 mg/day after 2 days, and a target dose of 10 mg/day after 2 additional days.';
   var adult=(String(DS.mode)==='adult');
   var big, items;
   if(adult){
@@ -12762,12 +12770,16 @@ function dsAripiprazoleCard(row){
      'الزيادة عادةً مش قبل أسبوعين (وقت الوصول للثبات في الدم).',
      'المعروف إنهم CYP2D6 poor metabolizers: نص الجرعة المعتادة.'];
   } else {
+   var _am=dsPedMonthsNow();
+   if(_am!=null && _am<72) return dsPedBandRefuse(6,'أبيليفاي مسجل للأطفال من ٦ سنين (عصبية التوحد ومتلازمة توريت) — الفصام من ١٣ سنة والهوس ثنائي القطب من ١٠ سنين.',src,url,'2.4 Irritability Associated with Autistic Disorder Pediatric Patients (6 to 17 years) ... 2.5 Tourette\u2019s Disorder Pediatric Patients (6 to 18 years)');
    big='أطفال: البداية ٢ مجم مرة واحدة يوميًا';
-   items=['الفصام (مراهقين): بداية ٢ مجم، الهدف ١٠ مجم، أقصى ٣٠ مجم يوميًا.',
-     'الهوس ثنائي القطب (أطفال): بداية ٢ مجم، الهدف ١٠ مجم، أقصى ٣٠ مجم يوميًا.',
-     'عصبية مصاحبة لاضطراب التوحد: بداية ٢ مجم، الهدف ٥–١٠ مجم، أقصى ١٥ مجم يوميًا.',
-     'متلازمة توريت — أقل من ٥٠ كجم: بداية ٢ والهدف ٥ وأقصى ١٠ مجم · ٥٠ كجم وأكثر: بداية ٢ والهدف ١٠ وأقصى ٢٠ مجم.',
-     'المعروف إنهم CYP2D6 poor metabolizers: نص الجرعة المعتادة.'];
+   items=[];
+   if(_am==null || _am>=156) items.push('الفصام (مراهقين ١٣–١٧ سنة): بداية ٢ مجم، الهدف ١٠ مجم، أقصى ٣٠ مجم يوميًا.');
+   if(_am==null || _am>=120) items.push('الهوس ثنائي القطب (١٠–١٧ سنة): بداية ٢ مجم، الهدف ١٠ مجم، أقصى ٣٠ مجم يوميًا.');
+   if(_am==null || _am>=72) items.push('عصبية مصاحبة لاضطراب التوحد (٦–١٧ سنة): بداية ٢ مجم، الهدف ٥–١٠ مجم، أقصى ١٥ مجم يوميًا.');
+   if(_am==null || _am>=72) items.push('متلازمة توريت (٦–١٨ سنة) — أقل من ٥٠ كجم: بداية ٢ والهدف ٥ وأقصى ١٠ مجم · ٥٠ كجم وأكثر: بداية ٢ والهدف ١٠ وأقصى ٢٠ مجم.');
+   items.push('المعروف إنهم CYP2D6 poor metabolizers: نص الجرعة المعتادة.');
+   if(_am==null) items.unshift('اكتب السن فوق — الكارت للأطفال من ٦ سنين، وكل استطباب ليه سن أدنى.');
   }
   return '<div class="ds-rule" data-dev="aripi" data-dsband="1"></div>'+
    '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
@@ -12831,7 +12843,7 @@ function dsRisperidoneCard(row){
   if(!/أقراص|اقراص|tab|محلول|soln|solution|oral/.test(formS+' '+nm)) return null;
   var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e117c7e-02fc-4343-92a1-230061dfc5e0';
   var src='Prescribing Information — RISPERDAL (risperidone) — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
-  var quote='Recommended daily dosage — Schizophrenia: adults — Initial Dose 2 mg, Target Dose 4 to 8 mg, Effective Dose Range 4 to 16 mg. Schizophrenia: adolescents — Initial Dose 0.5 mg, Target Dose 3 mg, Effective Dose Range 1 to 6 mg. Bipolar mania: adults — Initial Dose 2 to 3 mg, Target Dose 1 to 6 mg, Effective Dose Range 1 to 6 mg. Bipolar mania: in children and adolescents — Initial Dose 0.5 mg, Target Dose 1 to 2.5 mg, Effective Dose Range 1 to 6 mg. Irritability associated with autistic disorder — Initial Dose 0.25 mg (Weight < 20 kg) / 0.5 mg (Weight \u226520 kg), Target Dose 0.5 mg (<20 kg) / 1 mg (\u226520 kg), Effective Dose Range 0.5 to 3 mg. Severe Renal or Hepatic Impairment in Adults: Use a lower starting dose of 0.5 mg twice daily. May increase to dosages above 1.5 mg twice daily at intervals of at least one week. Oral Solution: Can be administered directly from calibrated oral dosing syringe.';
+  var quote='Recommended daily dosage — Schizophrenia: adults — Initial Dose 2 mg, Target Dose 4 to 8 mg, Effective Dose Range 4 to 16 mg. Schizophrenia: adolescents — Initial Dose 0.5 mg, Target Dose 3 mg, Effective Dose Range 1 to 6 mg. Bipolar mania: adults — Initial Dose 2 to 3 mg, Target Dose 1 to 6 mg, Effective Dose Range 1 to 6 mg. Bipolar mania: in children and adolescents — Initial Dose 0.5 mg, Target Dose 1 to 2.5 mg, Effective Dose Range 1 to 6 mg. Irritability associated with autistic disorder — Initial Dose 0.25 mg (Weight < 20 kg) / 0.5 mg (Weight \u226520 kg), Target Dose 0.5 mg (<20 kg) / 1 mg (\u226520 kg), Effective Dose Range 0.5 to 3 mg. Severe Renal or Hepatic Impairment in Adults: Use a lower starting dose of 0.5 mg twice daily. May increase to dosages above 1.5 mg twice daily at intervals of at least one week. Oral Solution: Can be administered directly from calibrated oral dosing syringe. 1.1 Schizophrenia RISPERDAL (risperidone) is indicated for the treatment of schizophrenia. Efficacy was established in 4 short-term trials in adults, 2 short-term trials in adolescents (ages 13 to 17 years), and one long-term maintenance trial in adults. 1.2 Bipolar Mania Monotherapy RISPERDAL is indicated for the treatment of acute manic or mixed episodes associated with Bipolar I Disorder. Efficacy was established in 2 short-term trials in adults and one short-term trial in children and adolescents (ages 10 to 17 years). 1.3 Irritability Associated with Autistic Disorder RISPERDAL is indicated for the treatment of irritability associated with autistic disorder, including symptoms of aggression towards others, deliberate self-injuriousness, temper tantrums, and quickly changing moods. Efficacy was established in 3 short-term trials in children and adolescents (ages 5 to 17 years).';
   var adult=(String(DS.mode)==='adult');
   var big, items;
   if(adult){
@@ -12841,11 +12853,15 @@ function dsRisperidoneCard(row){
      'قصور كلوي أو كبدي شديد: بداية أقل ٠٫٥ مجم مرتين يوميًا، والزيادة فوق ١٫٥ مجم مرتين يوميًا بفاصل أسبوع على الأقل.',
      'المحلول الفموي بيتاخد بسرنجة معايرة مباشرة.'];
   } else {
+   var _am=dsPedMonthsNow();
+   if(_am!=null && _am<60) return dsPedBandRefuse(5,'ريسبيريدال مسجل للأطفال من ٥ سنين (عصبية التوحد) — الفصام من ١٣ سنة والهوس ثنائي القطب من ١٠ سنين، ومفيش جرعة معتمدة تحت ٥ سنين.',src,url,'1.3 Irritability Associated with Autistic Disorder ... Efficacy was established in 3 short-term trials in children and adolescents (ages 5 to 17 years)');
    big='أطفال ومراهقين: بداية ٠٫٥ مجم — والهدف حسب الاستطباب';
-   items=['الفصام (مراهقين): بداية ٠٫٥ مجم، الهدف ٣ مجم، والمدى ١–٦ مجم يوميًا.',
-     'الهوس ثنائي القطب (أطفال ومراهقين): بداية ٠٫٥ مجم، الهدف ١–٢٫٥ مجم، والمدى ١–٦ مجم.',
-     'عصبية مصاحبة للتوحد: بداية ٠٫٢٥ مجم لو الوزن أقل من ٢٠ كجم أو ٠٫٥ مجم لو ٢٠ كجم وأكثر، والمدى ٠٫٥–٣ مجم.',
-     'المحلول الفموي بيتاخد بسرنجة معايرة مباشرة.'];
+   items=[];
+   if(_am==null || _am>=156) items.push('الفصام (مراهقين ١٣–١٧ سنة): بداية ٠٫٥ مجم، الهدف ٣ مجم، والمدى ١–٦ مجم يوميًا.');
+   if(_am==null || _am>=120) items.push('الهوس ثنائي القطب (١٠–١٧ سنة): بداية ٠٫٥ مجم، الهدف ١–٢٫٥ مجم، والمدى ١–٦ مجم.');
+   if(_am==null || _am>=60) items.push('عصبية مصاحبة للتوحد (٥–١٧ سنة): بداية ٠٫٢٥ مجم لو الوزن أقل من ٢٠ كجم أو ٠٫٥ مجم لو ٢٠ كجم وأكثر، والمدى ٠٫٥–٣ مجم.');
+   items.push('المحلول الفموي بيتاخد بسرنجة معايرة مباشرة.');
+   if(_am==null) items.unshift('اكتب السن فوق — الكارت للأطفال من ٥ سنين، وكل استطباب ليه سن أدنى.');
   }
   return '<div class="ds-rule" data-dev="risp" data-dsband="1"></div>'+
    '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
@@ -12855,6 +12871,23 @@ function dsRisperidoneCard(row){
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+function dsPedMonthsNow(){
+ try{ const a=parseFloat(DS.age); if(!(a>0)) return null; return (DS.ageUnit==='month')? a : a*12; }catch(e){ return null; }
+}
+function dsArNum(n){
+ try{ const d='٠١٢٣٤٥٦٧٨٩'; return String(n).split('').map(function(c){ return d[+c]||c; }).join(''); }catch(e){ return String(n); }
+}
+function dsPedBandRefuse(minYears, why, src, url, q){
+ try{
+  return '<div class="ds-rule" data-dev="pedband" data-dsband="1"></div>'+
+   '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">غير مناسب لهذا السن</span></div>'+
+   '<div class="empty-state" style="font-size:14px;">غير مناسب لهذا السن — الكارت للأطفال من '+esc(dsArNum(minYears))+' سنة.</div>'+
+   '<div class="ds-ref">'+esc(why)+'</div>'+
+   (src? '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+(url? ' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a>':'')+'</div>':'')+
+   (q? '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>':'');
  }catch(e){ return null; }
 }
 function dsVitDDropConcGate(row){
