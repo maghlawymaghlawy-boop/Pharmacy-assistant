@@ -18878,3 +18878,24 @@ function dsAzithromycinCapCard(row){
     };
   }catch(e){}
 })();
+
+/* ===== DS_PED_BAND_2: باندات سن إضافية بمصادرها ===== */
+try{
+ (window.DS_PED_BAND=window.DS_PED_BAND||[]).push(
+  {re:/(^|[^a-z])fexofenadine([^a-z]|$)/, form:/أقراص|اقراص|tab/, notForm:/شراب|معلق|susp|syr|نقط|drop/, st:/(^|[^0-9.])120\s*mg/, min:12,
+   why:'أقراص فيكسوفينادين ١٢٠ مجم للبالغين والأطفال من ١٢ سنة وأكثر — تحت السن ده مفيش جرعة معتمدة للقرص ده.',
+   src:'نشرة المريض (PIL) — TELFAST 120 mg film-coated tablets — emc، المملكة المتحدة',
+   url:'https://www.medicines.org.uk/emc/files/pil.1433.pdf',
+   q:'For adults and children aged 12 years and over The recommended dose is one tablet (120 mg) daily.'},
+  {re:/(^|[^a-z])desloratadine([^a-z]|$)/, form:/أقراص|اقراص|tab/, notForm:/شراب|معلق|susp|syr|نقط|drop|reditable|orally dis/, st:/(^|[^0-9.])5\s*mg/, min:12,
+   why:'أقراص ديسلوراتادين ٥ مجم للمراهقين من ١٢ سنة وأكثر — من ٦ لـ١١ سنة الجرعة أقراص ٢.٥ مجم أو شراب.',
+   src:'Prescribing Information — CLARINEX (desloratadine) — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)',
+   url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c671342e-69a2-4ca5-abc2-8166ed4240d4',
+   q:'Dosage (by age): Adults and Adolescents 12 Years of Age and Over: CLARINEX Tablets - one 5 mg tablet once daily'},
+  {re:/acetylsalicylic acid|(^|[^a-z])aspirin([^a-z]|$)/, form:/أقراص|اقراص|tab/, notForm:/فوار|eff|sachet|كيس|أكياس/, st:/(^|[^0-9.])75\s*mg/, min:16,
+   why:'أقراص أسبرين ٧٥ مجم للبالغين فقط — مش مخصصة للأطفال والشباب أقل من ١٦ سنة (خطر متلازمة راي).',
+   src:'SmPC — Aspirin 75mg Gastro-Resistant Tablets — emc، المملكة المتحدة',
+   url:'https://www.medicines.org.uk/emc/product/2614/smpc',
+   q:'Children: Aspirin 75mg tablets is not indicated for use in children and young people less than 16 years of age. Method of administration: Aspirin 75 mg tablets is for oral administration to adults only.'}
+ );
+}catch(e){}
