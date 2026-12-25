@@ -19924,3 +19924,66 @@ function dsVenlafaxineCard(row){
 
 /* __dsVenlafaxineWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _v=dsVenlafaxineCard(row); if(_v) return _v; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsVenlafaxineIRCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='venlafaxine') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/كبسول|caps|er\b|e\.r|xr|شراب|syr|susp|معلق|فيال|vial|أمبول|حقن|inj/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=sm? parseFloat(sm[1]) : 0;
+  if(!(cap===37.5||cap===75||cap===100)) return null;
+  var url='https://www.medicines.org.uk/emc/product/764/smpc';
+  var src='هيئة الأدوية البريطانية (MHRA) — SmPC: Venlafaxine 75 mg tablets (emc)';
+  var quote='4.2 Posology and method of administration Posology Major depressive episodes The recommended starting dose of immediate-release venlafaxine is 75 mg/day in two divided doses taken with food. Patients not responding to the initial 75 mg/day dose may benefit from dose increases up to a maximum dose of 375 mg/day. Dosage increases can be made at intervals of 2 weeks or more. If clinically warranted due to symptom severity, dose increases can be made at more frequent intervals, but not less than 4 days. [...] Patients with hepatic impairment In patients with mild and moderate hepatic impairment, in general a 50% dose reduction should be considered. [...] Withdrawal symptoms seen on discontinuation of venlafaxine Abrupt discontinuation should be avoided. When stopping treatment with venlafaxine, the dose should be gradually reduced over a period of at least one to two weeks [...] Venlafaxine is not recommended for use in children and adolescents.';
+  var warn='⚠ تحذيرات: أفكار انتحارية في الشباب — راقب · ضغط الدم · ممنوع التوقف فجأة · كبد/كلى: قلل الجرعة.';
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){ if(!(mg>0)) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' قرص '+cap+' مجم — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="venlafaxineir" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(String(DS.mode)!=='adult'){
+    return head('مش موصى به للأطفال','أقراص فينلافاكسين الفورية للكبار بس',
+      ['النشرة الأوروبية بتقول صريح: مش موصى به للأطفال والمراهقين تحت ١٨ سنة.',
+       'أي استخدام تحت ١٨ سنة لازم يكون بقرار طبيب نفسي/أعصاب متخصص.']);
+  }
+  var s375=mk(37.5,'الجرعة المعتادة لكل مرة'), s75=mk(75,'جرعة ٧٥ مجم لكل مرة'), s100=mk(100,'جرعة ١٠٠ مجم لكل مرة'), s150=mk(150,'جرعة ١٥٠ مجم لكل مرة');
+  var big, sub;
+  if(s375){ big='٣٧٫٥ مجم مرتين يوميًا'; sub=s375; }
+  else if(s75){ big='٧٥ مجم مرتين يوميًا'; sub=s75; }
+  else if(s100){ big='١٠٠ مجم مرتين يوميًا'; sub=s100; }
+  else { big='القوة دي مش من مضاعفات الجرعات المعتمدة'; sub='الجرعات لكل مرة: ٣٧٫٥ · ٧٥ · ١٠٠ · ١٥٠ مجم — استخدم قوة تناسبها.'; }
+  var items=[
+    'ابدأ ٧٥ مجم/يوم مقسومة على مرتين (٣٧٫٥ مجم مرتين) مع الأكل.',
+    'أقصى جرعة ٣٧٥ مجم/يوم — الزيادة بفاصل أسبوعين، أو ٤ أيام على الأقل لو الحالة شديدة.',
+    'الجرعة بالملجم — النشرة دي لأقراص فينلافاكسين الفورية؛ القوى ٣٧٫٥ و١٠٠ مجم نفس المادة والشكل.',
+    'كبد متوسط: فكر في تقليل الجرعة ٥٠٪ · كلى شديد أو غسيل: لازم تعديل الجرعة.',
+    'الوقف: قلل تدريجي على أسبوع–أسبوعين على الأقل — ممنوع التوقف فجأة.',
+    'مش موصى به تحت ١٨ سنة.'
+  ];
+  if(s75) items.push(s75);
+  if(s100) items.push(s100);
+  if(s150) items.push(s150);
+  return head(big,sub,items);
+ }catch(e){ return null; }
+}
+
+/* __dsVenlafaxineIRWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _i=dsVenlafaxineIRCard(row); if(_i) return _i; }catch(e){} return _f.apply(this,arguments); }; })();
