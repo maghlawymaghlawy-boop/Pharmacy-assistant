@@ -21064,3 +21064,5 @@ function dsLosartanCard(row){
 }
 
 /* __dsLosartanWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){try{var _x=dsLosartanCard(row);if(_x)return _x;}catch(e){}return _f.apply(this,arguments);};})();
+
+/* __dsReviewDupWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){var h=_f.apply(this,arguments);try{if(typeof h==='string'){var K='تحت المراجعة';var i=h.indexOf(K);if(i>=0){var head=h.slice(0,i+K.length),tail=h.slice(i+K.length);if(tail.indexOf(K)>=0){tail=tail.split(K).join('مفيش جرعة معتمدة من المصدر الحالي');h=head+tail;}}}}catch(e){}return h;};})();
