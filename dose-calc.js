@@ -21715,3 +21715,32 @@ function dsChildRefusalCard(row){
     return h+age+src;
   }catch(e){ return h; }
 };})();
+
+
+/* __dsDorzRefuseWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsDorzChildCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsDorzChildCard(row){
+ try{
+  if(String(DS.mode)!=='child') return null;
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])dorzolamide([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var form=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=form+' '+nm;
+  if(!/(قطر|نقط|drop|eye|عين)/.test(all)) return null;
+  var items=[
+    'الجرعة اللي في تاب الكبار مبنية على جدول البالغين في النشرة — مفيش جدول جرعة أطفال فيه.',
+    'قسم الأطفال في النشرة (SmPC 4.2) بيقول حرفيًا: «Limited clinical data in paediatric patients with administration of dorzolamide three times a day are available.»',
+    'عشان كده مفيش جرعة أطفال محسوبة هنا — راجع طبيب العيون.'
+  ];
+  return '<div class="ds-rule" data-dev="dorzrefuse" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:17px;">'+esc('قطرة عين للبالغين — مفيش جرعة أطفال معتمدة')+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-ref">'+esc('منقولة حرفيًا من SmPC 4.2 — Trusopt 20 mg/ml Eye drops, solution (emc, UK) · https://www.medicines.org.uk/emc/product/1009/smpc')+'</div>';
+ }catch(e){ return null; }
+}
