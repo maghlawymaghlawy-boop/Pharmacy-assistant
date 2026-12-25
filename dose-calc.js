@@ -20114,3 +20114,74 @@ function dsClopidogrelCard(row){
 
 /* __dsClopidogrelWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _c=dsClopidogrelCard(row); if(_c) return _c; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsOrlistatCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='orlistat') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|فيال|vial|أمبول|حقن|inj|أقراص|اقراص|tab/.test(all)) return null;
+  if(!/كبسول|caps/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=sm? parseFloat(sm[1]) : 0;
+  var known=(cap===120||cap===60);
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f81dfaeb-46d5-47ce-9ef6-19259f5ac61c';
+  var url60='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a2d3bd73-f3af-4ea5-a57c-66b0004cfe4f';
+  var src=cap===60? 'Drug Facts (OTC) — ALLI (orlistat) 60 mg capsules — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)'
+                  : 'Prescribing Information — XENICAL (orlistat) capsules — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote=cap===60? 'Directions for overweight adults 18 years and older: take 1 capsule with each meal containing fat do not take more than 3 capsules daily use with a reduced-calorie, low-fat diet and exercise program until you reach your weight loss goal.' : 'Dosage and administration The recommended dosage of ORLISTAT is one 120 mg capsule taken orally three times a day with each main meal containing fat (during or up to 1 hour after the meal). [...] Skip the dose of ORLISTAT if a meal is missed or contains no fat. Resume ORLISTAT at the next scheduled main meal containing fat. [...] Administer a multivitamin containing fat-soluble vitamins once daily at least 2 hours before or 2 hours after administration of ORLISTAT, or at bedtime. [...] Dosages above 120 mg three times a day have not been shown to provide additional benefit. [...] 8.4 Pediatric Use The safety and effectiveness of ORLISTAT ... have been established in pediatric patients aged 12 years and older with obesity.';
+  var warn='⚠ تحذيرات: ده دواء مش مكمّل — مع دايت قليل الدهون · أعراض هضمية (دهون في البراز) لو الأكل فيه دهون كتير · مكمّل فيتامينات (A/D/E/K) بعيد عنه ساعتين · ممنوع في الحمل وسوء الامتصاص والركود الصفراوي.';
+  var age=null; try{ var a=String(DS.age||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}); if(a&&parseFloat(a)>0) age=parseFloat(a); }catch(e){}
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){ if(!(mg>0)||!cap) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' كبسولة '+cap+' مجم — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="orlistatsingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+(cap===60?url60:url)+'" target="_blank" rel="noopener">افتح المصدر</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(!known){
+    return head('القوة مش مسجلة في الكتالوج','مش ممكن نحسب عدد الكبسولات',
+      ['الصنف ده مكتوب من غير تركيز في الكتالوج — لازم نتأكد من علبة الصنف (١٢٠ مجم؟ ٦٠ مجم؟).',
+       'جرعة الكبار المعتمدة ١٢٠ مجم ٣ مرات مع الوجبات اللي فيها دهون، أو ٦٠ مجم (بدون وصفة) ٣ مرات — بس كل واحدة ليها مصدرها.']);
+  }
+  if(String(DS.mode)!=='adult'){
+    if(cap===120 && age!==null && age>=12){
+      var k1=mk(120,'كل وجبة رئيسية'), k3=mk(360,'أقصى يوم');
+      return head('١٢٠ مجم ٣ مرات يوميًا مع الوجبات', k1||'كبسولة ١٢٠ مجم مع كل وجبة فيها دهون',
+        [k3,'من ١٢ سنة وأكثر (سمنة): نفس جرعة الكبار.',
+         'لو الوجبة مافيهاش دهون أو فاتت — متاخدهاش.',
+         'مكمّل فيتامينات مرة يوميًا بعيد عنه ساعتين على الأقل.']);
+    }
+    return head('مفيش جرعة معتمدة لهذا السن','الاستخدام مش معتمد تحت السن دي',
+      [cap===60? 'الكبسولات ٦٠ مجم (بدون وصفة) للبالغين ١٨ سنة وأكثر بس.'
+                : 'كبسولات ١٢٠ مجم معتمدة من ١٢ سنة وأكثر — أقل من كده مش معتمد.',
+       'أي استخدام في السن ده لازم يكون بقرار طبيب.']);
+  }
+  var c1=mk(cap,'كل وجبة رئيسية'), c3=mk(cap*3,'أقصى عدد في اليوم');
+  var items=[c1, c3,
+    'كبسولة واحدة مع كل وجبة رئيسية فيها دهون — أثناء الأكل أو خلال ساعة بعده.',
+    'لو الوجبة مافيهاش دهون أو فاتت — متاخدهاش، وكمّل مع الوجبة اللي بعدها.',
+    'دايت متوازن قليل السعرات، والدهون حوالي ٣٠٪ من السعرات موزعة على ٣ وجبات.',
+    'مكمّل فيتامينات (A/D/E/K) مرة يوميًا بعيد عنه ساعتين على الأقل أو قبل النوم.',
+    'أكتر من ١٢٠ مجم ٣ مرات مش بيزود الفايدة.'];
+  if(cap===60) items.push('الجرعة دي بدون وصفة للبالغين ١٨ سنة وأكثر.');
+  return head('كبسولة مع كل وجبة رئيسية فيها دهون', c1||'كبسولة مع كل وجبة',
+    items);
+ }catch(e){ return null; }
+}
+
+/* __dsOrlistatWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _o=dsOrlistatCard(row); if(_o) return _o; }catch(e){} return _f.apply(this,arguments); }; })();
