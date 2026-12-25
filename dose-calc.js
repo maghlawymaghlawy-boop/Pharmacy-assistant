@@ -20651,3 +20651,74 @@ function dsCarvedilolCard(row){
 
 /* __dsCarvedilolWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _c=dsCarvedilolCard(row); if(_c) return _c; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsSimvastatinCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='simvastatin') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|فيال|vial|أمبول|حقن|inj|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=sm? parseFloat(sm[1]) : 0;
+  if(!(cap===10||cap===20||cap===40||cap===80)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9';
+  var src='Prescribing Information — ZOCOR (simvastatin) tablets — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='2.2 Recommended Dosage in Adult Patients The recommended dosage range of ZOCOR is 20 mg to 40 mg once daily. 2.3 Recommended Dosage in Pediatric Patients 10 Years of Age and Older with HeFH The recommended dosage range of ZOCOR is 10 mg to 40 mg daily. 2.4 Recommended Dosage in Patients with Renal Impairment For patients with severe renal impairment [creatinine clearance (CLcr) 15 - 29 mL/min], the recommended starting dosage of simvastatin is 5 mg once daily. [...] Take ZOCOR orally once daily in the evening. Maximum recommended dosage is ZOCOR 40 mg once daily. An 80 mg daily dosage of ZOCOR is restricted to patients who have been taking simvastatin 80 mg daily chronically (e.g., for 12 months or more) without evidence of muscle toxicity.';
+  var warn='⚠ تحذيرات: ألم أو ضعف عضلات غير مبرر — وقف واتكلم مع الدكتور فورًا · ممنوع في الحمل والرضاعة · بيتفاعل مع أدوية كتير (مضادات فطريات، ماكروليدات، جريب فروت) · جرعة ٨٠ مجم مش للبداية.';
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){ if(!(mg>0)) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' قرص '+cap+' مجم — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="simvastatinsingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  var age=null; try{ var a=String(DS.age||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}); if(a&&parseFloat(a)>0) age=parseFloat(a); }catch(e){}
+  if(String(DS.mode)!=='adult'){
+    if(age!==null && age<10){
+      return head('مفيش جرعة معتمدة لهذا السن','الاستخدام تحت ١٠ سنين مش معتمد',
+        ['النشرة الأمريكية: الجرعة للأطفال من ١٠ سنين وأكثر (فرط كوليسترول وراثي).',
+         'أي استخدام تحت ١٠ سنين لازم يكون بقرار طبيب.']);
+    }
+    var k10=mk(10,'أقل جرعة أطفال'), k40=mk(40,'أقصى جرعة أطفال');
+    return head('١٠–٤٠ مجم مرة واحدة مساءً (أطفال)', k10||'قرص ١٠ مجم يوميًا',
+      [k40,'أطفال ١٠ سنين وأكثر بفرط كوليسترول وراثي: ١٠–٤٠ مجم يوميًا.',
+       'مع الأكل أو من غيره — والأفضل مساءً.']);
+  }
+  if(cap===80){
+    var e80=mk(80,'٨٠ مجم');
+    return head('٨٠ مجم مرة واحدة مساءً (حالات خاصة)', e80||'قرص ٨٠ مجم يوميًا',
+      ['الـ٨٠ مجم مقصور على اللي بياخدوا ٨٠ مجم من مدة طويلة (١٢ شهر أو أكتر) من غير علامات سُمّية عضلية.',
+       'مش جرعة بداية لأي مريض جديد — واللي محتاج تخفيض كوليسترول قوي ياخد بديل.',
+       'أقصى جرعة موصى بها عمومًا ٤٠ مجم يوميًا.',
+       'مساءً · ممنوع في الحمل · وقف لو ألم عضلات غير مبرر.']);
+  }
+  var a20=mk(20,'الجرعة المعتادة'), a40=mk(40,'أقصى جرعة'), a10=mk(10,'١٠ مجم');
+  var big, sub;
+  if(cap===10){ big='١٠–٤٠ مجم مرة واحدة مساءً'; sub=a10||'قرص ١٠ مجم'; }
+  else if(cap===20){ big='٢٠–٤٠ مجم مرة واحدة مساءً'; sub=a20||'قرص ٢٠ مجم'; }
+  else { big='٤٠ مجم مرة واحدة مساءً (أقصى جرعة موصى بها)'; sub=a40||'قرص ٤٠ مجم'; }
+  var items=[a20,a40,
+    'كبار: ٢٠–٤٠ مجم مرة واحدة مساءً · أقصى جرعة موصى بها ٤٠ مجم.',
+    'كلى شديد (CrCl ١٥–٢٩): ابدأ ٥ مجم يوميًا (مش متوفرة كقرص هنا).',
+    'اعمل تحليل كوليسترول بعد ٤ أسابيع من البداية على الأقل.',
+    'مساءً · ممنوع في الحمل · وقف لو ألم عضلات غير مبرر.'].filter(function(x){return !!x;});
+  return head(big,sub,items);
+ }catch(e){ return null; }
+}
+
+/* __dsSimvastatinWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _s=dsSimvastatinCard(row); if(_s) return _s; }catch(e){} return _f.apply(this,arguments); }; })();
