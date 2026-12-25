@@ -20530,3 +20530,61 @@ function dsDonepezilCard(row){
 
 /* __dsDonepezilWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _d=dsDonepezilCard(row); if(_d) return _d; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsEszopicloneCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='eszopiclone') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|فيال|vial|أمبول|حقن|inj|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=sm? parseFloat(sm[1]) : 0;
+  if(!(cap===1||cap===2||cap===3)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3821f4b7-a3c8-4920-ba80-18aa96532c09';
+  var src='Prescribing Information — LUNESTA (eszopiclone) tablets — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='2.1 Dosage in Adults The recommended starting dose is 1 mg. Dosing can be raised to 2 mg or 3 mg if clinically indicated. In some patients, the higher morning blood levels of LUNESTA following use of the 2 mg or 3 mg dose increase the risk of next day impairment of driving and other activities that require full alertness. The total dose of LUNESTA should not exceed 3 mg, once daily immediately before bedtime. 2.2 Geriatric or Debilitated Patients The total dose of LUNESTA should not exceed 2 mg in elderly or debilitated patients. 2.3 Patients with Severe Hepatic Impairment, or Taking Potent CYP3A4 Inhibitors In patients with severe hepatic impairment, or in patients taking potent CYP3A4 inhibitors, the total dose of LUNESTA should not exceed 2 mg. [...] Do not take with or immediately after a meal. [...] 8.4 Pediatric Use Safety and effectiveness of LUNESTA have not been established in pediatric patients.';
+  var warn='⚠ تحذيرات: مهدئ للنوم — خده قبل النوم على طول وماتاخدش معاه كحول · ممكن يسبب نوم أثناء النهار (خصوصًا ٢ و٣ مجم) · ممنوع تزيد عن ٣ مجم · المسنين/الكبد الشديد/مثبطات CYP3A4: أقصى ٢ مجم · ممنوع مع الأكل.';
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){ if(!(mg>0)) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' قرص '+cap+' مجم — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="eszopiclonesingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(String(DS.mode)!=='adult'){
+    return head('مفيش جرعة معتمدة للأطفال','الاستخدام تحت ١٨ سنة مش معتمد',
+      ['النشرة الأمريكية: الفاعلية والأمان في الأطفال مش معتمدين.',
+       'أي استخدام في الأطفال لازم يكون بقرار طبيب نفسي/نوم.']);
+  }
+  var s1=mk(1,'جرعة البداية'), s2=mk(2,'٢ مجم'), s3=mk(3,'٣ مجم');
+  var big, sub;
+  if(s1){ big='١ مجم قبل النوم (بداية)'; sub=s1; }
+  else if(s2){ big='٢ مجم قبل النوم'; sub=s2; }
+  else { big='٣ مجم قبل النوم'; sub=s3; }
+  var items=[s2,s3,
+    'ابدأ ١ مجم قبل النوم على طول، وارفع لـ٢ أو ٣ مجم لو الحالة محتاجة.',
+    'أقصى جرعة ٣ مجم مرة واحدة في اليوم — وممنوع تزيد.',
+    'المسنين أو الضعاف: أقصى ٢ مجم · كبد شديد أو مثبطات CYP3A4 قوية: أقصى ٢ مجم.',
+    'ممنوع مع الأكل أو بعده على طول.',
+    'خده قبل النوم مباشرة — وماتسوقش ولا تشتغل حاجة محتاجة تركيز لو لسه حاسس بالنعاس.'].filter(function(x){return !!x;});
+  if(!s1) items.unshift('القرص ده أكبر من جرعة البداية ١ مجم — ابدأ بقرص ١ مجم.');
+  return head(big,sub,items);
+ }catch(e){ return null; }
+}
+
+/* __dsEszopicloneWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _e=dsEszopicloneCard(row); if(_e) return _e; }catch(e){} return _f.apply(this,arguments); }; })();
