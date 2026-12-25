@@ -15853,6 +15853,7 @@ function dsAspirinTabCard(row){
 
       try{ var cfz3=dsCeftazidimeInjCard(row); if(cfz3) return cfz3; }catch(e){}
       try{ var asa3=dsAspirinTabCard(row); if(asa3) return asa3; }catch(e){}
+      try{ var cfd3=dsCefdinirCard(row); if(cfd3) return cfd3; }catch(e){}
       var _h=_dsR(row,who);
       try{
         var _nof=dsFormNotOral(row);
@@ -16912,5 +16913,90 @@ function dsPalonosetronCard(row){
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+function dsCefdinirCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])cefdinir([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var nml=nm.toLowerCase();
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,' ');
+  var hayN=hay.replace(/\s+/g,'');
+  if(/فيال|vial|حقن|inj|أمبول|امبول|قطرة|نقط|drop/.test(formS+' '+nml)) return null;
+  var isCap=/كبسول|caps/.test(formS+' '+nml);
+  var isSusp=/معلق|شراب|susp|syrup/.test(formS+' '+nml);
+  var Q="DOSAGE & ADMINISTRATION — The recommended dosage and duration of treatment for infections in adults and adolescents are described in the following chart; the total daily dose for all infections is 600 mg. Once-daily dosing for 10 days is as effective as b.i.d. dosing. Once-daily dosing has not been studied in pneumonia or skin infections; therefore, cefdinir capsules should be administered twice daily in these infections. Cefdinir capsules may be taken without regard to meals. Adults and Adolescents (Age 13 Years and Older): Community-Acquired Pneumonia — 300 mg q12h — 10 days; Acute Exacerbations of Chronic Bronchitis — 300 mg q12h or 600 mg q24h — 5 to 10 days / 10 days; Acute Maxillary Sinusitis — 300 mg q12h or 600 mg q24h — 10 days; Pharyngitis/Tonsillitis — 300 mg q12h or 600 mg q24h — 5 to 10 days / 10 days; Uncomplicated Skin and Skin Structure Infections — 300 mg q12h — 10 days. Patients with Renal Insufficiency — For adult patients with creatinine clearance < 30 mL/min, the dose of cefdinir should be 300 mg given once daily. Drug Interactions — Antacids (Aluminum- or Magnesium-Containing) — Concomitant administration of 300 mg cefdinir capsules with 30 mL Maalox TC suspension reduces the rate (Cmax) and extent (AUC) of absorption by approximately 40%. Time to reach Cmax is also prolonged by 1 hour. There are no significant effects on cefdinir pharmacokinetics if the antacid is administered 2 hours before or 2 hours after cefdinir. If antacids are required during cefdinir capsule therapy, cefdinir should be taken at least 2 hours before or after the antacid.", url="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8029f7c-6353-46db-8c8c-c86a9485a14f", src="نشرة FDA — CEFDINIR CAPSULES, USP 300 mg (DailyMed، الولايات المتحدة)";
+  var big='', sub='', items=[], warn='', st='';
+  if(isCap){
+    if(!/(^|[^0-9.,])300mg/.test(hayN)) return null;
+    st='300cap';
+    big='كبسولة واحدة (٣٠٠ مجم) كل ١٢ ساعة';
+    sub='٦٠٠ مجم في اليوم — أو كبسولتين (٦٠٠ مجم) مرة واحدة يوميًا في حالات محددة';
+    warn='⚠ تحذيرات: حساسية للبنسلين أو للسيفالوسبورينات · إسهال شديد أو متواصل (احتمال عدوى C. difficile) · تشنجات لو الكلى ضعيفة والجرعة مش متعدلة · ممكن يغيّر لون البراز للبني المائل للأحمر (مع الحديد).';
+    items=[
+     'الالتهاب الرئوي المكتسب من المجتمع: ٣٠٠ مجم كل ١٢ ساعة لمدة ١٠ أيام — والجرعة مرة واحدة يوميًا مش مدروسة في الالتهاب الرئوي.',
+     'نوبات التهاب الشعب المزمن الحادة: ٣٠٠ مجم كل ١٢ ساعة لمدة ٥–١٠ أيام، أو ٦٠٠ مجم مرة واحدة يوميًا لمدة ١٠ أيام.',
+     'التهاب الجيوب الأنفية الفكي الحاد: ٣٠٠ مجم كل ١٢ ساعة أو ٦٠٠ مجم مرة واحدة يوميًا — ١٠ أيام.',
+     'التهاب البلعوم/اللوزتين: ٣٠٠ مجم كل ١٢ ساعة لمدة ٥–١٠ أيام، أو ٦٠٠ مجم مرة واحدة يوميًا لمدة ١٠ أيام.',
+     'عدوى الجلد والأنسجة تحت الجلد غير المعقدة: ٣٠٠ مجم كل ١٢ ساعة لمدة ١٠ أيام — والجرعة مرة واحدة يوميًا مش مدروسة في عدوى الجلد.',
+     'القصور الكلوي: تصفية كرياتينين أقل من ٣٠ مل/دقيقة → ٣٠٠ مجم (كبسولة واحدة) مرة واحدة يوميًا.',
+     'الغسيل الكلوي: جرعة أولى ٣٠٠ مجم كل يومين، و٣٠٠ مجم بعد كل جلسة غسيل، وبعدها كل يومين.',
+     'مضادات الحموضة اللي فيها ألومنيوم أو ماغنسيوم: يفصل ساعتين قبل أو بعد الدواء (بتقلل الامتصاص حوالي ٤٠٪).',
+     'ممكن يتاخد مع الأكل أو من غيره.',
+     'الكبسولات للبالغين والمراهقين ١٣ سنة وأكبر — الأطفال بياخدوا المعلق بجرعة حسب الوزن.'];
+  } else if(isSusp){
+    if(/125/.test(String(row&&(row.strength||row.st)||'')+' '+nml) && !/250/.test(String(row&&(row.strength||row.st)||''))){
+      st='125';
+      big='٢.٥–١٢ مل كل ١٢ ساعة حسب الوزن';
+      sub='١٢٥ مجم/٥ مل = ٢٥ مجم في المل (محسوب) — الجرعة اليومية ١٤ مجم/كجم بحد أقصى ٦٠٠ مجم';
+      items=[
+       '٩ كجم: ٢.٥ مل كل ١٢ ساعة أو ٥ مل مرة واحدة يوميًا.',
+       '١٨ كجم: ٥ مل كل ١٢ ساعة أو ١٠ مل مرة واحدة يوميًا.',
+       '٢٧ كجم: ٧.٥ مل كل ١٢ ساعة أو ١٥ مل مرة واحدة يوميًا.',
+       '٣٦ كجم: ١٠ مل كل ١٢ ساعة أو ٢٠ مل مرة واحدة يوميًا.',
+       '٤٣ كجم وأكثر: ١٢ مل كل ١٢ ساعة أو ٢٤ مل مرة واحدة يوميًا (الحد الأقصى ٦٠٠ مجم/يوم).',
+       'في عدوى الجلد: مرتين يوميًا بس — الجرعة مرة واحدة يوميًا مش مدروسة في عدوى الجلد.',
+       'القصور الكلوي: البالغ بتصفية أقل من ٣٠ مل/دقيقة → ٣٠٠ مجم مرة واحدة يوميًا؛ الطفل ٧ مجم/كجم (بحد أقصى ٣٠٠ مجم) مرة واحدة يوميًا.',
+       'التحضير: الزجاجة ٦٠ مل نهائي — تضيف ٥٠ مل ماء على مرحلتين وترج كويس بعد كل مرة.',
+       'ممكن يتاخد مع الأكل أو من غيره، وممكن يخلط مع لبن الأطفال المدعّم بالحديد.',
+       'مضادات الحموضة: يفصل ساعتين قبل أو بعد الدواء.'];
+    } else if(/250/.test(String(row&&(row.strength||row.st)||'')+' '+nml)){
+      st='250';
+      big='٢.٥–٦ مل كل ١٢ ساعة حسب الوزن';
+      sub='٢٥٠ مجم/٥ مل = ٥٠ مجم في المل (محسوب) — الجرعة اليومية ١٤ مجم/كجم بحد أقصى ٦٠٠ مجم';
+      items=[
+       '٩ كجم: النشرة بتقول استخدم تركيز ١٢٥ مجم/٥ مل — مفيش جرعة لتركيز ٢٥٠ مجم/٥ مل للوزن ده.',
+       '١٨ كجم: ٢.٥ مل كل ١٢ ساعة أو ٥ مل مرة واحدة يوميًا.',
+       '٢٧ كجم: ٣.٧٥ مل كل ١٢ ساعة أو ٧.٥ مل مرة واحدة يوميًا.',
+       '٣٦ كجم: ٥ مل كل ١٢ ساعة أو ١٠ مل مرة واحدة يوميًا.',
+       '٤٣ كجم وأكثر: ٦ مل كل ١٢ ساعة أو ١٢ مل مرة واحدة يوميًا (الحد الأقصى ٦٠٠ مجم/يوم).',
+       'في عدوى الجلد: مرتين يوميًا بس — الجرعة مرة واحدة يوميًا مش مدروسة في عدوى الجلد.',
+       'القصور الكلوي: البالغ بتصفية أقل من ٣٠ مل/دقيقة → ٣٠٠ مجم مرة واحدة يوميًا؛ الطفل ٧ مجم/كجم (بحد أقصى ٣٠٠ مجم) مرة واحدة يوميًا.',
+       'ممكن يتاخد مع الأكل أو من غيره، وممكن يخلط مع لبن الأطفال المدعّم بالحديد.',
+       'مضادات الحموضة: يفصل ساعتين قبل أو بعد الدواء.'];
+    } else return null;
+    Q="DOSAGE AND ADMINISTRATION — Powder for Oral Suspension — The recommended dosage and duration of treatment for infections in pediatric patients are described in the following chart; the total daily dose for all infections is 14 mg/kg, up to a maximum dose of 600 mg per day. Once-daily dosing for 10 days is as effective as BID dosing. Once-daily dosing has not been studied in skin infections; therefore, cefdinir for oral suspension USP should be administered twice daily in this infection. Cefdinir for oral suspension USP may be administered without regard to meals. Pediatric Patients (Age 6 Months Through 12 Years): Acute Bacterial Otitis Media — 7 mg/kg q12h — 5 to 10 days; or 14 mg/kg q24h — 10 days; Acute Maxillary Sinusitis — 7 mg/kg q12h — 10 days; or 14 mg/kg q24h — 10 days; Pharyngitis/Tonsillitis — 7 mg/kg q12h — 5 to 10 days; or 14 mg/kg q24h — 10 days; Uncomplicated Skin and Skin Structure Infections — 7 mg/kg q12h — 10 days. CEFDINIR FOR ORAL SUSPENSION PEDIATRIC DOSAGE CHART — Weight 9 kg/20 lbs: 125 mg/5 mL 2.5 mL q12h or 5 mL q24h; 250 mg/5 mL Use 125 mg/5 mL product; 18 kg/40 lbs: 5 mL q12h or 10 mL q24h | 2.5 mL q12h or 5 mL q24h; 27 kg/60 lbs: 7.5 mL q12h or 15 mL q24h | 3.75 mL q12h or 7.5 mL q24h; 36 kg/80 lbs: 10 mL q12h or 20 mL q24h | 5 mL q12h or 10 mL q24h; 43 kg/95 lbs and above: 12 mL q12h or 24 mL q24h | 6 mL q12h or 12 mL q24h. Pediatric patient who weigh 43 kg and above should receive the maximum daily dose of 600 mg. Patients With Renal Insufficiency — For adult patients with creatinine clearance < 30 mL/min, the dose of cefdinir should be 300 mg given once daily. For pediatric patients with a creatinine clearance of < 30 mL/min/1.73 m2, the dose of cefdinir should be 7 mg/kg (up to 300 mg) given once daily. Drug Interactions — Concomitant administration of 300 mg cefdinir capsules with 30 mL Maalox suspension reduces the rate (Cmax) and extent (AUC) of absorption by approximately 40%. Time to reach Cmax is also prolonged by 1 hour. There are no significant effects on cefdinir pharmacokinetics if the antacid is administered 2 hours before or 2 hours after cefdinir. If antacids are required during cefdinir for oral suspension therapy, cefdinir for oral suspension should be taken at least 2 hours before or after the antacid. Iron-fortified infant formula does not significantly interfere with the absorption of cefdinir. Therefore, cefdinir for oral suspension can be administered with iron-fortified infant formula."; url="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=be474782-045b-478f-a701-37976fb1b694"; src="نشرة FDA — CEFDINIR FOR ORAL SUSPENSION USP 125 mg/5 mL و250 mg/5 mL (DailyMed، الولايات المتحدة)";
+    warn='⚠ تحذيرات: حساسية للبنسلين أو للسيفالوسبورينات · إسهال شديد أو متواصل (احتمال عدوى C. difficile) · تشنجات لو الكلى ضعيفة والجرعة مش متعدلة · المعلق فيه سكروز (مهم لمرضى السكر) · ممكن يغيّر لون البراز للبني المائل للأحمر (مع الحديد).';
+    if(String(DS.mode)==='adult'){
+      if(st==='125'){ big='١٢ مل كل ١٢ ساعة'; sub='= ٣٠٠ مجم سيفدينير (محسوب من ١٢٥ مجم/٥ مل) — ٦٠٠ مجم في اليوم'; }
+      else { big='٦ مل كل ١٢ ساعة'; sub='= ٣٠٠ مجم سيفدينير (محسوب من ٢٥٠ مجم/٥ مل) — ٦٠٠ مجم في اليوم'; }
+      items=['جرعة البالغ ٦٠٠ مجم في اليوم (٣٠٠ مجم كل ١٢ ساعة) — ونفس السطر موجود في نشرة المعلق تحت «٤٣ كجم وأكثر».'].concat(items);
+    }
+  } else return null;
+  if(!st) return null;
+  return '<div class="ds-rule" data-dev="cfdn" data-dsband="1"></div>'+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+   '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc(sub)+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة · مفيش نشرة مصرية منشورة للمادة دي على النت، فالمصدر دولي (FDA)</span></div>';
  }catch(e){ return null; }
 }
