@@ -15854,6 +15854,7 @@ function dsAspirinTabCard(row){
       try{ var cfz3=dsCeftazidimeInjCard(row); if(cfz3) return cfz3; }catch(e){}
       try{ var asa3=dsAspirinTabCard(row); if(asa3) return asa3; }catch(e){}
       try{ var cfd3=dsCefdinirCard(row); if(cfd3) return cfd3; }catch(e){}
+      try{ var cfx3=dsCefiximeCard(row); if(cfx3) return cfx3; }catch(e){}
       var _h=_dsR(row,who);
       try{
         var _nof=dsFormNotOral(row);
@@ -16998,5 +16999,89 @@ function dsCefdinirCard(row){
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة · دورنا على نشرة مصرية منشورة للمادة دي وملقيناش، فالمصدر دولي (FDA)</span></div>';
+ }catch(e){ return null; }
+}
+
+function dsCefiximeCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])cefixime([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var nml=nm.toLowerCase();
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,' ');
+  var hayN=hay.replace(/\s+/g,'');
+  if(/فيال|vial|حقن|inj|أمبول|امبول|قطرة|نقط|drop/.test(formS+' '+nml)) return null;
+  var isCap=/كبسول|caps/.test(formS+' '+nml);
+  var isSusp=/معلق|شراب|susp|syrup/.test(formS+' '+nml);
+  var big='',sub='',items=[],warn='',st='';
+  var Q="2.1 Adults — The recommended dose of cefixime is 400 mg daily. This may be given as a 400 mg capsule daily. For the treatment of uncomplicated cervical/urethral gonococcal infections, a single oral dose of 400 mg is recommended. The capsule may be administered without regard to food. In the treatment of infections due to Streptococcus pyogenes, a therapeutic dosage of cefixime should be administered for at least 10 days. 2.2 Pediatric Patients (6 months or older) — The recommended dose is 8 mg/kg/day of the cefixime for suspension. This may be administered as a single daily dose or may be given in two divided doses, as 4 mg/kg every 12 hours. Note: A suggested dose has been determined for each pediatric weight range. Refer to Table 1. Ensure all orders that specify a dose in milliliters include a concentration, because cefixime for oral suspension is available in two different concentrations (100 mg/5 mL and 200 mg/5 mL). Table 1. Suggested doses for pediatric patients — PEDIATRIC DOSAGE CHART — Doses are suggested for each weight range and rounded for ease of administration — Cefixime for oral suspension 100 mg/5 mL | 200 mg/5 mL — Patient Weight (kg) | Dose/Day (mg) | Dose/Day (mL) | Dose/Day (mL) — 5 to 7.5 | 50 | 2.5 | -- — 7.6 to 10 | 80 | 4 | 2 — 10.1 to 12.5 | 100 | 5 | 2.5 — 12.6 to 20.5 | 150 | 7.5 | 4 — 20.6 to 28 | 200 | 10 | 5 — 28.1 to 33 | 250 | 12.5 | 6 — 33.1 to 40 | 300 | 15 | 7.5 — 40.1 to 45 | 350 | 17.5 | 9 — 45.1 or greater | 400 | 20 | 10. Pediatric patients weighing more than 45 kg or older than 12 years should be treated with the recommended adult dose. Otitis media should be treated with cefixime for oral suspension. Clinical trials of otitis media were conducted with the suspension, and the suspension results in higher peak blood levels than the tablet when administered at the same dose. Therefore, the cefixime tablet or cefixime capsule should not be substituted for the cefixime for oral suspension in the treatment of otitis media. In the treatment of infections due to Streptococcus pyogenes, a therapeutic dosage of cefixime should be administered for at least 10 days. 2.3 Renal Impairment — Cefixime may be administered in the presence of impaired renal function. Normal dose and schedule may be employed in patients with creatinine clearances of 60 mL/min or greater. Refer to Table 2 for dose adjustments for adults with renal impairment. Neither hemodialysis nor peritoneal dialysis removes significant amounts of drug from the body. Table 2. Doses for Adults with Renal Impairment — Creatinine Clearance (mL/min) | Cefixime for Oral Suspension 100 mg/5 mL Dose/Day (mL) | 200 mg/5 mL Dose/Day (mL) — 60 or greater | Normal dose | Normal dose — 21 to 59 OR renal hemodialysis | 13 | 6.5 — 20 or less OR continuous peritoneal dialysis | 8.6 | 4.4. 2.4 Reconstitution Directions for Cefixime for Oral Suspension — Table 3. Strength 200 mg/5 mL, Bottle Size 75 mL: To reconstitute, suspend with 51 mL water. Method: Tap the bottle several times to loosen powder contents prior to reconstitution. Add approximately half the total amount of water for reconstitution and shake well. Add the remainder of water and shake well. Strength 100 mg/5 mL and 200 mg/5 mL, Bottle Size 50 mL: To reconstitute, suspend with 34 mL water. Method: Tap the bottle several times to loosen powder contents prior to reconstitution. Add approximately half the total amount of water for reconstitution and shake well. Add the remainder of water and shake well. After reconstitution, the suspension may be kept for 14 days either at room temperature, or under refrigeration, without significant loss of potency. Keep tightly closed. Shake well before using. Discard unused portion after 14 days.", url="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec", src="نشرة FDA — SUPRAX (cefixime) كبسولات ٤٠٠ مجم ومعلق فموي ١٠٠ و٢٠٠ مجم/٥ مل — DailyMed، الولايات المتحدة";
+  var warnC='⚠ تحذيرات: حساسية للبنسلين أو للسيفالوسبورينات · إسهال شديد أو متواصل (احتمال عدوى C. difficile) · ممنوع تعويض الكبسولة بالمعلق أو العكس في التهاب الأذن الوسطى.';
+  var warnS='⚠ تحذيرات: حساسية للبنسلين أو للسيفالوسبورينات · إسهال شديد أو متواصل (احتمال عدوى C. difficile) · رج الزجاجة كويس قبل كل جرعة · المعلق بعد التحضير صالح ١٤ يوم بس.';
+  var renal=['القصور الكلوي: تصفية كرياتينين ≥٦٠ مل/دقيقة = الجرعة العادية.',
+    'تصفية ٢١–٥٩ مل/دقيقة أو غسيل كلوي: ١٣ مل يوميًا من ١٠٠ مجم/٥ مل، أو ٦.٥ مل يوميًا من ٢٠٠ مجم/٥ مل.',
+    'تصفية ٢٠ مل/دقيقة أو أقل أو غسيل بريتوني مستمر: ٨.٦ مل يوميًا من ١٠٠ مجم/٥ مل، أو ٤.٤ مل يوميًا من ٢٠٠ مجم/٥ مل.',
+    'الغسيل الكلوي والبريتوني مش بيشيلوا كمية معتبرة من الدواء.'];
+  if(isCap){
+    if(!/(^|[^0-9.,])400mg/.test(hayN)) return null;
+    st='cap400'; warn=warnC;
+    big='كبسولة واحدة (٤٠٠ مجم) مرة واحدة يوميًا';
+    sub='٤٠٠ مجم في اليوم — الجرعة اليومية الكاملة للبالغ';
+    items=['جرعة البالغ: ٤٠٠ مجم مرة واحدة يوميًا.',
+     'السيلان غير المعقد (إحليل/عنق رحم): جرعة فموية واحدة ٤٠٠ مجم.',
+     'الكبسولة ممكن تتاخد مع الأكل أو من غيره.',
+     'عدوى المكورات العقدية (S. pyogenes): جرعة علاجية لمدة ١٠ أيام على الأقل.',
+     'التهاب الأذن الوسطى: لازم المعلق — الكبسولة مش بديل عنه (المعلق بيوصل تركيز أعلى في الدم).',
+     'القصور الكلوي: تصفية ≥٦٠ مل/دقيقة = الجرعة العادية. أقل من كده النشرة بتحوّل الطبيب لجدول تعديل المعلق، ومفيش تعديل مكتوب للكبسولة.'];
+  } else if(isSusp){
+    var stl=String(row&&(row.strength||row.st)||'').toLowerCase().replace(/\s+/g,'');
+    var is200=/200/.test(stl)||(/200/.test(hayN)&&!/100/.test(stl));
+    if(!/100|200/.test(stl+hayN)) return null;
+    if(is200 && !/100/.test(stl)){ st='susp200'; }
+    else if(/100/.test(stl)){ st='susp100'; }
+    else if(/200/.test(stl)){ st='susp200'; }
+    else return null;
+    warn=warnS;
+    if(st==='susp100'){
+      big='٢.٥–٢٠ مل مرة واحدة يوميًا حسب الوزن';
+      sub='١٠٠ مجم/٥ مل = ٢٠ مجم في المل (محسوب) — ٨ مجم/كجم/يوم';
+      items=['٥–٧.٥ كجم: ٢.٥ مل يوميًا (٥٠ مجم).','٧.٦–١٠ كجم: ٤ مل يوميًا (٨٠ مجم).',
+       '١٠.١–١٢.٥ كجم: ٥ مل يوميًا (١٠٠ مجم).','١٢.٦–٢٠.٥ كجم: ٧.٥ مل يوميًا (١٥٠ مجم).',
+       '٢٠.٦–٢٨ كجم: ١٠ مل يوميًا (٢٠٠ مجم).','٢٨.١–٣٣ كجم: ١٢.٥ مل يوميًا (٢٥٠ مجم).',
+       '٣٣.١–٤٠ كجم: ١٥ مل يوميًا (٣٠٠ مجم).','٤٠.١–٤٥ كجم: ١٧.٥ مل يوميًا (٣٥٠ مجم).',
+       '٤٥.١ كجم وأكثر: ٢٠ مل يوميًا (٤٠٠ مجم).'];
+    } else {
+      big='٢–١٠ مل مرة واحدة يوميًا حسب الوزن';
+      sub='٢٠٠ مجم/٥ مل = ٤٠ مجم في المل (محسوب) — ٨ مجم/كجم/يوم';
+      items=['٥–٧.٥ كجم: النشرة مكتوب فيها «--» — يعني استخدم تركيز ١٠٠ مجم/٥ مل للوزن ده.',
+       '٧.٦–١٠ كجم: ٢ مل يوميًا (٨٠ مجم).','١٠.١–١٢.٥ كجم: ٢.٥ مل يوميًا (١٠٠ مجم).',
+       '١٢.٦–٢٠.٥ كجم: ٤ مل يوميًا (١٥٠ مجم).','٢٠.٦–٢٨ كجم: ٥ مل يوميًا (٢٠٠ مجم).',
+       '٢٨.١–٣٣ كجم: ٦ مل يوميًا (٢٥٠ مجم).','٣٣.١–٤٠ كجم: ٧.٥ مل يوميًا (٣٠٠ مجم).',
+       '٤٠.١–٤٥ كجم: ٩ مل يوميًا (٣٥٠ مجم).','٤٥.١ كجم وأكثر: ١٠ مل يوميًا (٤٠٠ مجم).'];
+    }
+    items=items.concat(['الجرعة ممكن تنقسم على مرتين: ٤ مجم/كجم كل ١٢ ساعة.',
+     'أكثر من ٤٥ كجم أو أكبر من ١٢ سنة: جرعة البالغ ٤٠٠ مجم يوميًا.',
+     'التهاب الأذن الوسطى: المعلق هو الشكل المدروس — الكبسولة مش بديل.',
+     'عدوى المكورات العقدية: جرعة علاجية لمدة ١٠ أيام على الأقل.',
+     'التحضير: زجاجة ٥٠ مل → ٣٤ مل ماء؛ زجاجة ٧٥ مل (٢٠٠ مجم/٥ مل) → ٥١ مل ماء. نص الماء الأول، رج، وبعدين الباقي وارج.</br>بعد التحضير: صالح ١٤ يوم في حرارة الغرفة أو التلاجة، ويرج كويس قبل كل جرعة.']);
+    items=items.concat(renal);
+    if(String(DS.mode)==='adult'){
+      big=(st==='susp100')?'٢٠ مل مرة واحدة يوميًا':'١٠ مل مرة واحدة يوميًا';
+      sub='= ٤٠٠ مجم سيفيكسيم (محسوب) — جرعة البالغ اليومية';
+      items=['جرعة البالغ ٤٠٠ مجم مرة واحدة يوميًا.','ممكن تنقسم ٢٠٠ مجم كل ١٢ ساعة.','الكبسولة ممكن تتاخد مع الأكل أو من غيره.'].concat(items);
+    }
+  } else return null;
+  if(!st) return null;
+  return '<div class="ds-rule" data-dev="cfx" data-dsband="1"></div>'+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+   '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc(sub)+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x).replace(/&lt;\/br&gt;/g,'<br>');}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc("نشرة FDA — SUPRAX (cefixime) كبسولات ٤٠٠ مجم ومعلق فموي ١٠٠ و٢٠٠ مجم/٥ مل — DailyMed، الولايات المتحدة")+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة · مفيش نشرة مصرية منشورة للمادة دي لقيناها، فالمصدر دولي (FDA)</span></div>';
  }catch(e){ return null; }
 }
