@@ -15769,7 +15769,90 @@ function dsCeftazidimeInjCard(row){
 }
 
       try{ var olz3=dsOlanzapineTabCard(row); if(olz3) return olz3; }catch(e){}
+function dsAspirinTabCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  var isAsa=/(^|[^a-z])(aspirin|acetylsalicylic acid)([^a-z]|$)/.test(act);
+  if(!isAsa) return null;
+  if(/[+,&]/.test(act)) return null;
+  if(/aluminium|aluminum|ألومنيوم|الومنيوم/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var nml=nm.toLowerCase();
+  if(/لبوس|تحاميل|suppos|كبسول|caps|حقن|inj|فيال|vial|أمبول|امبول/.test(formS+' '+nml)) return null;
+  if(!/أقراص|اقراص|tab/.test(formS+' '+nml)) return null;
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,' ');
+  var hayN=hay.replace(/\s+/g,'');
+  var st=null,url=null,src=null,quote=null,big=null,items=null;
+  if(/(^|[^0-9.,])75mg/.test(hayN)){
+    st='75'; url='https://www.medicines.org.uk/emc/product/2614/smpc';
+    src='SmPC — Aspirin 75mg Gastro-Resistant Tablets — emc، المملكة المتحدة';
+    quote='4.2 Posology and method of administration — Posology — For the management of cardiovascular or cerebrovascular disease: The advice of a doctor should be sought before commencing therapy for the first time. The usual dosage, for long term use, is 75mg-150mg once daily. In some circumstances a higher dose may be appropriate, especially in the short term, and up to 300mg a day may be used on the advice of a doctor. In general, acetylsalicylic acids should be used with caution in elderly patients who are more prone to adverse events. The usual adult dose is recommended in the absence of severe renal or hepatic insufficiency (see sections 4.3 and 4.4). Treatment should be reviewed at regular intervals. Children: Aspirin 75mg tablets is not indicated for use in children and young people less than 16 years of age. Method of administration: Aspirin 75 mg tablets is for oral administration to adults only. Take the tablet with water, do not cut, chew or crush the tablet. Swallow whole.';
+    big='وقاية القلب والمخ: ٧٥–١٥٠ مجم مرة يوميًا · لحد ٣٠٠ مجم/يوم بوصفة الطبيب · مش للأطفال أقل من ١٦ سنة';
+    items=['الاستخدام المطوّل في أمراض القلب أو المخ: ٧٥–١٥٠ مجم مرة واحدة يوميًا.',
+      'في حالات معينة ممكن جرعة أعلى — لحد ٣٠٠ مجم/يوم — بوصفة الطبيب.',
+      'كبار السن: بحذر أكتر (أعراض جانبية أكتر)؛ الجرعة المعتادة للبالغين لو مفيش قصور كلوي أو كبدي شديد.',
+      'القرص يتاخد كامل مع كوب ماء — ممنوع يقص أو يمضغ أو يتطحن.',
+      'مش مستطب للأطفال وأقل من ١٦ سنة.'];
+  } else if(/(^|[^0-9.,])81mg/.test(hayN)){
+    st='81'; url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6a6ac7fe-91a4-4b55-979a-b53b51505d8b';
+    src='DailyMed — ASPIRIN CHEWABLE, LOW DOSE (81 mg chewable tablet) — NLM، الولايات المتحدة';
+    quote='Directions — do not take more than directed — drink a full glass of water with each dose — chew or crush tablets completely before swallowing; do not swallow tablets whole — adults and children 12 years and over: take 4 to 8 chewable tablets every 4 hours not to exceed 48 chewable tablets in 24 hours unless directed by a doctor — children under 12 years: do not use unless directed by a doctor.';
+    big='قرص مضغ ٨١ مجم: الكبار وأكبر من ١٢ سنة ٤–٨ أقراص كل ٤ ساعات، وبحد أقصى ٤٨ قرص في ٢٤ ساعة';
+    items=['الكبار والأطفال ١٢ سنة وأكبر: ٤–٨ أقراص مضغ كل ٤ ساعات — بحد أقصى ٤٨ قرص في ٢٤ ساعة إلا بوصفة طبيب.',
+      'أقل من ١٢ سنة: ممنوع إلا بوصفة طبيب.',
+      'القرص يتَمضغ أو يتطحن بالكامل قبل البلع — ممنوع يتبلع كامل.',
+      'مع كل جرعة كوب ماء كامل، وممنوع أكتر من الجرعة المكتوبة.'];
+  } else if(/(^|[^0-9.,])100mg/.test(hayN)){
+    st='100'; url='https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0423919.htm';
+    src='RCP — ANSM (الوكالة الفرنسية للأدوية): Aspirin Protect 100 mg, comprimé gastro-résistant';
+    quote='4.2 Posologie et mode d\'administration — Réservé à l’adulte. Voie orale. Posologie — Les comprimés doivent être avalés entiers de préférence au moins 30 minutes avant les repas avec un verre d’eau plein. En raison de l\'enrobage entérique, les comprimés ne doivent être ni écrasés, ni cassés, ni mâchés pour permettre la libération du principe actif dans le milieu alcalin de l’intestin. L’enrobage prévient des effets irritants locaux sur la muqueuse stomacale. En traitement chronique — La posologie recommandée est de 100 mg à 300 mg par jour à avaler avec un verre d’eau préférentiellement avant le repas. Sujet âgé — En général, l\'acide acétylsalicylique doit être utilisé avec précaution chez les personnes âgées qui sont plus sujettes aux effets indésirables. La posologie usuelle adulte est recommandée en l\'absence d\'insuffisance rénale ou hépatique sévère.';
+    big='علاج مزمن (١٠٠ مجم): ١٠٠–٣٠٠ مجم يوميًا مع كوب ماء قبل الأكل · للبالغين فقط';
+    items=['الجرعة الموصى بها في العلاج المزمن: ١٠٠–٣٠٠ مجم يوميًا مع كوب ماء، ويفضل قبل الأكل.',
+      'القرص يتاخد كامل، ويفضل ٣٠ دقيقة على الأقل قبل الأكل.',
+      'بسبب الغلاف المعوي: ممنوع يتطحن أو يتكسر أو يمضغ — عشان المادة تتفرج في الأمعاء والغلاف يحمي المعدة.',
+      'كبار السن: بحذر؛ الجرعة المعتادة للبالغين لو مفيش قصور كلوي أو كبدي شديد.',
+      'الدواء للبالغين فقط (Réservé à l’adulte).',
+      'المصدر فرنسي (ANSM) — الاقتباس بالفرنسي تحت زي ما هو، والملخص العربي فوق.'];
+  } else if(/(^|[^0-9.,])300mg/.test(hayN)){
+    st='300'; url='https://www.medicines.org.uk/emc/product/8627/smpc';
+    src='SmPC — Aspirin 300 — emc، المملكة المتحدة';
+    quote='4.2 Posology and method of administration — Posology — Adults — Analgesic, antipyretic and anti-inflammatory actions: The usual dose of aspirin is 300-900mg repeated three to four times daily according to clinical needs. In acute rheumatic disorders the dose is in the range of 4-8 g daily, taken in divided doses. Antithrombotic action: Patients should seek the advice of a doctor before commencing therapy for the first time. The usual dosage, for long-term use following myocardial infarction, transient ischaemic attack, or in patients with unstable angina, is 75-150mg once daily. In some circumstances a higher dose may be appropriate, especially in the short term, and up to 300mg a day may be used on the advice of a doctor. Elderly: Analgesic, antipyretic and anti-inflammatory actions: As for adults, the elderly are more likely to experience gastric side-effects and tinnitus. Paediatric population: Do not give to children aged under 16 years, unless specifically indicated (e.g. for Kawasaki\'s disease).';
+    big='مسكّن/خافض حرارة: ٣٠٠–٩٠٠ مجم كل ٦–٨ ساعات · مضاد للتجلط: ٧٥–١٥٠ مجم مرة يوميًا · مش للأطفال أقل من ١٦ سنة';
+    items=['مسكّن وخافض حرارة ومضاد التهاب: ٣٠٠–٩٠٠ مجم، تتكرر ٣–٤ مرات يوميًا حسب الحاجة.',
+      'في الروماتيزم الحاد: ٤–٨ جم يوميًا على جرعات مقسّمة.',
+      'مضاد للتجلط (بعد جلطة قلب أو نوبة إقفار عابرة أو ذبحة غير مستقرة): ٧٥–١٥٠ مجم مرة يوميًا، ولحد ٣٠٠ مجم/يوم بوصفة الطبيب.',
+      'كبار السن: زي البالغين بس احتمالية أعراض المعدة وطنين الأذن أعلى.',
+      'ممنوع للأطفال أقل من ١٦ سنة إلا باستطباب محدد (زي مرض كاواساكي).'];
+  }
+  if(!st) return null;
+  var adult=(String(DS.mode)==='adult');
+  if(!adult){
+   return '<div class="ds-rule" data-dev="asa" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:17px;">أسبرين للأطفال: ممنوع تحت ١٦ سنة إلا باستطباب محدد</div>'+
+    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    ['النشرة بتقول: ممنوع إعطاء الأسبرين للأطفال أقل من ١٦ سنة إلا لو فيه استطباب محدد (زي مرض كاواساكي).',
+     'السبب: خطر متلازمة راي (Reye\'s syndrome) — التهاب دماغي وكبدي حاد ممكن يكون مميت.',
+     'لو الطفل محتاج مسكّن أو خافض حرارة: باراسيتامول أو إيبوبروفين حسب السن — مش أسبرين.',
+     'الجرعة المكتوبة فوق للبالغين بس، ومش بتتستخدم للأطفال من غير قرار طبيب.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+    '</ul>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>';
+  }
+  return '<div class="ds-rule" data-dev="asa" data-dsband="1"></div>'+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">⚠ تحذيرات: خطر نزيف في المعدة والأمعاء (خصوصًا مع مضادات الالتهاب الأخرى أو الكورتيزون أو مضادات التجلط) · ممنوع في قرحة المعدة النشطة والنزيف · يُستخدم بحذر في الربو وحساسية مضادات الالتهاب · ممنوع في الحمل التالت وفي الأطفال تحت ١٦ سنة (متلازمة راي).</div>'+
+   '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
       try{ var cfz3=dsCeftazidimeInjCard(row); if(cfz3) return cfz3; }catch(e){}
+      try{ var asa3=dsAspirinTabCard(row); if(asa3) return asa3; }catch(e){}
       var _h=_dsR(row,who);
       try{
         var _nof=dsFormNotOral(row);
