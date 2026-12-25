@@ -19861,3 +19861,66 @@ function dsLacosamideCard(row){
 
 /* __dsLacosamideWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _l=dsLacosamideCard(row); if(_l) return _l; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsVenlafaxineCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='venlafaxine') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/أقراص|اقراص|tab|شراب|syr|susp|معلق|فيال|vial|أمبول|حقن|inj/.test(all)) return null;
+  if(!/كبسول|caps/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=sm? parseFloat(sm[1]) : 0;
+  if(!(cap===37.5||cap===75||cap===150)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c848a5d8-ba94-4c84-80e3-0bf35fb8e32e';
+  var src='Prescribing Information — EFFEXOR XR (venlafaxine) extended-release capsules — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='2.1 General Administration Information Administer Effexor XR as a single dose with food, either in the morning or in the evening at approximately the same time each day. Swallow capsules whole with fluid. Do not divide, crush, chew, or place in water. The capsule may also be administered by carefully opening the capsule and sprinkling the entire contents on a spoonful of applesauce. [...] 2.2 Major Depressive Disorder For most patients, the recommended starting dose for Effexor XR is 75 mg per day, administered in a single dose. For some patients, it may be desirable to start at 37.5 mg per day for 4 to 7 days to allow new patients to adjust to the medication before increasing to 75 mg per day. Patients not responding to the initial 75 mg per day dose may benefit from dose increases to a maximum of 225 mg per day. Dose increases should be in increments of up to 75 mg per day, as needed, and should be made at intervals of not less than 4 days. [...] 2.5 Panic Disorder The recommended starting dose is 37.5 mg per day of Effexor XR for 7 days. Patients not responding to 75 mg per day may benefit from dose increases to a maximum of approximately 225 mg per day. [...] 2.8 Dosage Recommendations for Patients with Hepatic Impairment Reduce the Effexor XR total daily dose by 50% in patients with mild (Child-Pugh Class A) to moderate (Child-Pugh Class B) hepatic impairment. Reduce the total daily dose by 50% or more in patients with severe hepatic impairment (Child-Pugh Class C) or hepatic cirrhosis [...] 2.10 Discontinuing Treatment with Effexor XR A gradual reduction in the dose, rather than abrupt cessation, is recommended when discontinuing therapy with Effexor XR. In clinical studies with Effexor XR, tapering was achieved by reducing the daily dose by 75 mg at one-week intervals. [...] Effexor XR is not approved for use in pediatric patients';
+  var warn='⚠ تحذيرات: أفكار انتحارية في الشباب — راقب · ضغط الدم (اتأكد منه قبل الزيادة) · ممنوع التوقف فجأة · كبد/كلى: قلل الجرعة.';
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){ if(!(mg>0)) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' كبسولة '+cap+' مجم — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="venlafaxinesingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(String(DS.mode)!=='adult'){
+    return head('مش معتمد للأطفال','الكبسولات الممتدة دي للكبار بس',
+      ['النشرة الأمريكية بتقول صريح: مش معتمد للأطفال — مفيش جرعة أطفال معتمدة.',
+       'أي استخدام تحت ١٨ سنة لازم يكون بقرار طبيب نفسي/أعصاب متخصص.']);
+  }
+  var s75=mk(75,'الجرعة المعتادة'), s375=mk(37.5,'جرعة البداية/نوبات الهلع'), s225=mk(225,'أقصى جرعة'), s150=mk(150,'جرعة ١٥٠ مجم');
+  var big, sub;
+  if(s75){ big='٧٥ مجم مرة واحدة يوميًا'; sub=s75; }
+  else if(s150){ big='١٥٠ مجم مرة واحدة يوميًا'; sub=s150; }
+  else { big='القوة دي مش من مضاعفات جرعة ٧٥ مجم'; sub='الجرعات المعتمدة ٣٧٫٥ · ٧٥ · ١٥٠ · ٢٢٥ مجم/يوم — استخدم كبسولة ٧٥ أو ٣٧٫٥ مجم.'; }
+  var items=[
+    'ابدأ ٧٥ مجم مرة يوميًا مع الأكل — وممكن تبدأ ٣٧٫٥ مجم لمدة ٤–٧ أيام.',
+    'لو مفيش استجابة: زوّد لحد ٧٥ مجم في المرة، وبفاصل ٤ أيام على الأقل — أقصى ٢٢٥ مجم/يوم.',
+    'نوبات هلع: ابدأ ٣٧٫٥ مجم ٧ أيام، بعدها ٧٥ — والزيادة بفاصل ٧ أيام على الأقل، أقصى ~٢٢٥.',
+    'قلق اجتماعي: ٧٥ مجم مرة يوميًا (الزيادة مش بتزود الفايدة).',
+    'كبد متوسط: قلل الجرعة اليومية ٥٠٪ · تليف كبدي أو شديد: ٥٠٪ أو أكتر.',
+    'كلى: قلل ٢٥–٥٠٪ · غسيل كلوي: ٥٠٪ أو أكتر.',
+    'الوقف: قلل ٧٥ مجم كل أسبوع — ممنوع التوقف فجأة.',
+    'الكبسولة كاملة — ممكن تفتحها وتخلط الحبيبات في معلقة تفاح مهروس وتبلعها فورًا.'
+  ];
+  if(s375) items.push(s375);
+  if(s225) items.push(s225);
+  return head(big,sub,items);
+ }catch(e){ return null; }
+}
+
+/* __dsVenlafaxineWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _v=dsVenlafaxineCard(row); if(_v) return _v; }catch(e){} return _f.apply(this,arguments); }; })();
