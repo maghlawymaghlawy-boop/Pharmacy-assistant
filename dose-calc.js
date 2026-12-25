@@ -15855,6 +15855,7 @@ function dsAspirinTabCard(row){
       try{ var asa3=dsAspirinTabCard(row); if(asa3) return asa3; }catch(e){}
       try{ var cfd3=dsCefdinirCard(row); if(cfd3) return cfd3; }catch(e){}
       try{ var cfx3=dsCefiximeCard(row); if(cfx3) return cfx3; }catch(e){}
+      try{ var tor3=dsTorsemideCard(row); if(tor3) return tor3; }catch(e){}
       var _h=_dsR(row,who);
       try{
         var _nof=dsFormNotOral(row);
@@ -17083,5 +17084,70 @@ function dsCefiximeCard(row){
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc("نشرة FDA — SUPRAX (cefixime) كبسولات ٤٠٠ مجم ومعلق فموي ١٠٠ و٢٠٠ مجم/٥ مل — DailyMed، الولايات المتحدة")+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة · مفيش نشرة مصرية منشورة للمادة دي لقيناها، فالمصدر دولي (FDA)</span></div>';
+ }catch(e){ return null; }
+}
+
+function dsTorsemideCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])torsemide([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var nml=nm.toLowerCase();
+  if(/أمبول|امبول|فيال|vial|حقن|inj|amp/.test(formS+' '+nml)) return null;
+  if(!/أقراص|اقراص|tab/.test(formS+' '+nml)) return null;
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,' ');
+  var hayN=hay.replace(/\s+/g,'');
+  var big='',sub='',items=[],warn='',st='',Q='',url='',src='';
+  warn='⚠ تحذيرات: مدرّ بولي قوي — راقب البوتاسيوم والصوديوم والضغط والكرياتينين · ممنوع في انقطاع البول مع فشل كلوي، الغيبوبة الكبدية، هبوط الضغط، نقص حجم الدم، واضطراب نظم القلب · ممنوع مع الأمينوجليكوزيدات أو السيفالوسبورينات · حساسية للسلفوناميدات.';
+  var base=['كبار السن: مفيش تعديل جرعة خاص.','الأطفال: مفيش خبرة كفاية — مش مستطب للأطفال.',
+    'يتاخد الصبح، قرص كامل مع شوية ماء، من غير مضغ.'];
+  if(/(^|[^0-9.,])5mg/.test(hayN)){
+    st='5'; Q="4.1 Therapeutic indications — Oedema due to congestive heart failure; hepatic, pulmonary or renal oedema. 4.2 Posology and method of administration — Adults — Oedema: The usual dose is 5 mg once daily. If necessary, the dose can be increased stepwise up to 20 mg once daily. In individual cases, as much as 40 mg torasemide/day has been administered. Elderly — No special dosage adjustments are necessary. Children — There is no experience of torasemide in children."; url="https://assets.hpra.ie/products/Human/37734/Licence_PA22871-014-002_11102024183244.pdf"; src="HPRA (هيئة الأدوية الأيرلندية) — Torasemide 5 mg Tablets، ملخص خصائص المنتج";
+    big='قرص واحد (٥ مجم) مرة واحدة يوميًا';
+    sub='البداية المعتادة للوذمة — وتزيد بالتدريج لحد ٢٠ مجم مرة واحدة يوميًا';
+    items=['الوذمة بسبب فشل القلب الاحتقاني، أو الوذمة الكبدية أو الرئوية أو الكلوية: ٥ مجم مرة واحدة يوميًا.',
+      'لو محتاج: الجرعة تزيد بالتدريج لحد ٢٠ مجم مرة واحدة يوميًا.',
+      'في حالات فردية: اتستخدمت جرعات لحد ٤٠ مجم/يوم.',
+      'البداية بـ٥ مجم متاحة بالقرص ده (بخلاف قرص ١٠ مجم).'].concat(base);
+  } else if(/(^|[^0-9.,])10mg/.test(hayN)){
+    st='10'; Q="4.2 Posology and method of administration — Adults — Oedema: The usual dose is 5 mg. once daily. If necessary, the dose can be increased stepwise up to 20 mg once daily. In individual cases, as much as 40 mg torasemide/day has been administered. A starting dose of 5 mg is not achievable with this formulation, therefore another formulation should be used. Elderly — No special dosage adjustments are necessary. Children — There is no experience of torasemide in children."; url="https://assets.hpra.ie/products/Human/37759/Licence_PA22871-014-003_11102024183244.pdf"; src="HPRA (هيئة الأدوية الأيرلندية) — Torasemide 10 mg Tablets، ملخص خصائص المنتج";
+    big='قرص واحد (١٠ مجم) مرة واحدة يوميًا';
+    sub='مينفعش تبدأ العلاج بيه — النشرة بتقول البداية ٥ مجم مش متاحة بالقرص ده';
+    items=['الجرعة المعتادة ٥ مجم مرة واحدة يوميًا، وتزيد بالتدريج لحد ٢٠ مجم مرة واحدة يوميًا.',
+      'القرص ١٠ مجم مش بيسمح بجرعة البداية ٥ مجم — لازم شكل تاني (قرص ٥ مجم) للبداية.',
+      'في حالات فردية: لحد ٤٠ مجم/يوم.'].concat(base);
+  } else if(/(^|[^0-9.,])20mg/.test(hayN)){
+    st='20'; Q="4.1 Wskazania do stosowania — Obrzęki pochodzenia wątrobowego i nerkowego. Obrzęki związane z zastoinową niewydolnością serca, obrzęk płuc. 4.2 Dawkowanie i sposób podawania — Dorośli — Zwykle stosuje się 5 mg raz na dobę. W razie konieczności dawkę można zwiększać stopniowo do dawki 20 mg raz na dobę. W indywidualnych przypadkach, podawano dawki do 40 mg na dobę. Pacjenci w podeszłym wieku — Pacjenci w podeszłym wieku nie wymagają szczególnego dostosowania dawek. Dzieci — Brak wystarczających danych dotyczących stosowania torasemidu u dzieci. Sposób podawania — Podanie doustne. Tabletki należy przyjmować rano, bez rozgryzania, popijając niewielką ilością płynu."; url="https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/35575/characteristic"; src="URPL (هيئة تسجيل الأدوية البولندية) — Toramide 20 mg tabletki، ChPL — السجل الرسمي للأدوية rejestry.ezdrowie.gov.pl";
+    big='قرص واحد (٢٠ مجم) مرة واحدة يوميًا';
+    sub='الجرعة القصوى المعتادة — البداية ٥ مجم وتزيد بالتدريج';
+    items=['الاستطبابات: الوذمة الكبدية والكلوية، الوذمة المصاحبة لفشل القلب الاحتقاني، وذمة الرئة.',
+      'الجرعة المعتادة تبدأ ٥ مجم مرة واحدة يوميًا، وتزيد بالتدريج لحد ٢٠ مجم مرة واحدة يوميًا.',
+      'في حالات فردية: لحد ٤٠ مجم/يوم.',
+      'البداية ٥ مجم مش متاحة بالقرص ده — ابدأ بقرص ٥ مجم.',
+      'المصدر بولندي (URPL) — الاقتباس بالبولندي تحت زي ما هو، والملخص العربي فوق.'].concat(base);
+  } else return null;
+  if(String(DS.mode)!=='adult'){
+    return '<div class="ds-rule" data-dev="tors" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">توراسيميد: مفيش خبرة كفاية في الأطفال — مش مستطب ليهم</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     ['النشرة بتقول صريح: مفيش خبرة من استخدام توراسيميد في الأطفال.',
+      'الجرعات المكتوبة في الكارت ده للبالغين بس.',
+      'لو الطفل محتاج مدرّ بولي: القرار للطبيب — مش من الكارت ده.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+  }
+  return '<div class="ds-rule" data-dev="tors" data-dsband="1"></div>'+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+   '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc(sub)+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
