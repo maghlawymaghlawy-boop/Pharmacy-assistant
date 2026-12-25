@@ -15858,6 +15858,7 @@ function dsAspirinTabCard(row){
       try{ var tor3=dsTorsemideCard(row); if(tor3) return tor3; }catch(e){}
       try{ var flc3=dsFluconazoleCard(row); if(flc3) return flc3; }catch(e){}
       try{ var flv3=dsFluconazoleIvCard(row); if(flv3) return flv3; }catch(e){}
+      try{ var furot3=dsFurosemide500Card(row); if(furot3) return furot3; }catch(e){}
       try{ var fur3=dsFurosemideCard(row); if(fur3) return fur3; }catch(e){}
       try{ var flo3=dsFluconazoleOralCard(row); if(flo3) return flo3; }catch(e){}
       try{ var cfcl3=dsCefaclorCard(row); if(cfcl3) return cfcl3; }catch(e){}
@@ -17929,6 +17930,53 @@ function dsEsomeprazoleIvCard(row){
     'الباقي من المحلول بعد الاستخدام يتشال.',
     'مدة الوريد قصيرة والتحويل للفم في أسرع وقت.',
     'القصور الكبدي الشديد: الحد الأقصى ٢٠ مجم يوميًا (وفي النزيف بعد ٨٠ مجم تسريب مستمر بجرعة أقل) · الكلى وكبار السن: مفيش تعديل.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+function dsFurosemide500Card(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])furosemide([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nmen=String(row&&row.en||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  if(!/أقراص|اقراص|tabs|tablet/.test(formS+' '+nmen)) return null;
+  if(/كبسول|caps|فيال|vial|أمبول|امبول|amp|حقن|inj|شراب|syrup|محلول|solution/.test(formS)) return null;
+  if(/كبسول|caps|فيال|vial|amp|inject|inf\.|i\.v\.|syrup|susp|solution/.test(nmen)) return null;
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
+  if(!/(^|[^0-9])500mg/.test(hay)) return null;
+  var Q="4.2 Dosering en wijze van toediening Dosering De dosering moet individueel worden aangepast, voornamelijk aan de hand van de respons op de behandeling. De laagste effectieve dosis moet altijd worden gebruikt. Volwassenen De dosering is in het algemeen bij nefrotisch syndroom 250-500 mg furosemide/dag. Bij de andere indicaties kan de dosering variëren van 250-1500 mg furosemide/dag. De dosis moet voorzichtig worden aangepast bij patiënten met chronische nierinsufficiëntie om zo geleidelijk oedeem te verwijderen. De hydratatiestatus van de patiënt en serumelektrolyten dienen gecontroleerd te worden en de respons op de behandeling dient periodisch te worden geëvalueerd. De duur van de behandeling is afhankelijk van de oorzaak en ernst van de aandoening. Pediatrische patiënten De veiligheid en werkzaamheid van Furosemide Teva 125 mg, 250 mg en 500 mg bij kinderen en jongeren onder de 18 jaar oud zijn nog niet vastgesteld. Er zijn geen gegevens beschikbaar. Andere farmaceutische vormen/sterkten kunnen meer geschikt zijn voor de toediening bij deze patiëntengroep. Ouderen Het is aanbevolen om voorzichtig te titreren, beginnend met een lage dosering, totdat de benodigde respons is bereikt. Wijze van toediening Voor oraal gebruik. De tabletten moeten zonder te kauwen, samen met veel vloeistof en op een lege maag, worden ingeslikt. 4.3 Contra-indicaties";
+  var url='https://www.geneesmiddeleninformatiebank.nl/smpc/h133836_smpc.pdf';
+  var srcs='هيئة الأدوية الهولندية (CBG — College ter Beoordeling van Geneesmiddelen) · SmPC Furosemide Teva 125/250/500 mg tabletten';
+  var warn='⚠ تحذيرات: مدرّ قوي — فقد سوائل وبوتاسيوم وصوديوم وماغنسيوم · راقب الضغط والكرياتينين والبوتاسيوم · ممنوع في انقطاع البول، الغيبوبة الكبدية، نقص البوتاسيوم أو الصوديوم الشديد، نقص حجم الدم، والحمل والرضاعة · بيتفاعل مع الأمينوجليكوزيدات والليثيوم والديجوكسين ومضادات الالتهاب · راقب السمع في الجرعات العالية.';
+  if(String(DS.mode)!=='adult'){
+    return '<div class="ds-rule" data-dev="furot" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:16px;">أقراص فيوروسيميد ٥٠٠ مجم: مفيش جرعة أطفال</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     ['النشرة الهولندية بتقول الأمان والفاعلية للقوة دي (١٢٥/٢٥٠/٥٠٠) عند الأطفال والمراهقين أقل من ١٨ سنة لسه ما اتحددوش، ومفيش بيانات.',
+      'وفي أشكال وقوى تانية أنسب للاستخدام في الفئة دي.',
+      'الكارت ده للبالغين بس — والقرار للطبيب.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+  }
+  return '<div class="ds-rule" data-dev="furot" data-dsband="1"></div>'+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">٢٥٠–٥٠٠ مجم يوميًا</div>'+
+   '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('قرص ٥٠٠ مجم — يُبلع كامل بماء كتير وعلى معدة فاضية')+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   ['متلازمة النفروز: ٢٥٠–٥٠٠ مجم يوميًا.',
+    'المؤشرات التانية: الجرعة من ٢٥٠ لـ١٥٠٠ مجم يوميًا.',
+    'القصور الكلوي المزمن: تعديل الجرعة بحذر عشان الوذمة تنزل بالتدريج.',
+    'لازم متابعة حالة السوائل وأملاح الدم (البوتاسيوم والصوديوم)، وتقييم الاستجابة كل فترة.',
+    'مدة العلاج حسب سبب الحالة وشدتها.',
+    'كبار السن: ابدأ بجرعة صغيرة وزدها بالتدريج لحد الاستجابة.',
+    'القرص يُبلع كامل من غير مضغ، بماء كتير، وعلى معدة فاضية.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
    '</ul>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
