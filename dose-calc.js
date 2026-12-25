@@ -15859,6 +15859,7 @@ function dsAspirinTabCard(row){
       try{ var flc3=dsFluconazoleCard(row); if(flc3) return flc3; }catch(e){}
       try{ var flv3=dsFluconazoleIvCard(row); if(flv3) return flv3; }catch(e){}
       try{ var furot3=dsFurosemide500Card(row); if(furot3) return furot3; }catch(e){}
+      try{ var azit3=dsAzithromycinTabCard(row); if(azit3) return azit3; }catch(e){}
       try{ var fur3=dsFurosemideCard(row); if(fur3) return fur3; }catch(e){}
       try{ var flo3=dsFluconazoleOralCard(row); if(flo3) return flo3; }catch(e){}
       try{ var cfcl3=dsCefaclorCard(row); if(cfcl3) return cfcl3; }catch(e){}
@@ -17977,6 +17978,65 @@ function dsFurosemide500Card(row){
     'مدة العلاج حسب سبب الحالة وشدتها.',
     'كبار السن: ابدأ بجرعة صغيرة وزدها بالتدريج لحد الاستجابة.',
     'القرص يُبلع كامل من غير مضغ، بماء كتير، وعلى معدة فاضية.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+function dsAzithromycinTabCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])azithromycin([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nmen=String(row&&row.en||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  if(!/أقراص|اقراص|tabs|tablet/.test(formS+' '+nmen)) return null;
+  if(/كبسول|caps|فيال|vial|أمبول|امبول|amp|حقن|inj|معلق|susp|شراب|syrup|محلول|solution|قطرة|drops/.test(formS)) return null;
+  if(/كبسول|caps|فيال|vial|amp|inject|inf\.|i\.v\.|susp|syrup|solution|drops|granul/.test(nmen)) return null;
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
+  var st=0;
+  if(/(^|[^0-9])250mg/.test(hay)) st=250;
+  else if(/(^|[^0-9])500mg/.test(hay)) st=500;
+  if(!st) return null;
+  var Q,url,srcs;
+  if(st===250){
+   Q="4.2 Posology and method of administration Posology Adults and adolescents weighing at least 45 kg Azithromycin should be administered as a single daily dose. Table 1: Dosing recommendations for adults and adolescents weighing at least 45 kg Indication Azithromycin dosing regimen Acute streptococcal tonsillitis and pharyngitis Acute bacterial sinusitis Acute bacterial otitis media Acute exacerbation of chronic bronchitis* Community-acquired pneumonia# Acute bacterial skin and skin structure infections Periodontal abscesses and periodontitis 500 mg/day for 3 days or 500 mg on day 1, followed by 250 mg/day on days 2-5 Erythema migrans (early localised Lyme disease) 1000 mg on day 1, followed by 500 mg/day on days 2-10 Urethritis and cervicitis caused by Chlamydia trachomatis 1000 mg as a single dose Urethritis and cervicitis caused by Neisseria gonorrhoeae, in combination with another appropriate antibacterial agent (e.g. ceftriaxone) 1000 mg or 2000 mg* as a single dose Pelvic inflammatory disease, in combination with other appropriate agent(s) (e.g. metronidazole)*<sup>+ </sup> Only as an oral switch after intravenous administration if clinically indicated: 250 mg once daily to complete a 7- day course of treatment Chronic prostatitis caused by Chlamydia trachomatis 500 mg/day on 3 consecutive days per week for 3 weeks (total dose: 4500 mg) Chancroid 1000 mg as a single dose Treatment of disseminated Mycobacterium avium complex (DMAC) infection in people living with advanced HIV infection (in combination with ethambutol) <500 mg> or <600 mg> once daily Prophylaxis of Mycobacterium avium complex (MAC) infections in people living with HIV with inadequate immune restoration <1200 mg> or <1250 mg> once a week <sup>\\*</sup> for treatment of adults only <sup>#</sup> in adults, oral treatment may also follow intravenous treatment, if clinically indicated to complete a 7- to 10-day total course of treatment (for details refer to the Summary of Product Characteristics of azithromycin IV formulations). <sup>+</sup> oral azithromycin should not be used for the initial treatment of pelvic inflammatory disease (for details refer to the Summary of Product Characteristics of azithromycin IV formulations). Consideration should be given to the treatment regimens, doses and duration of treatment as recommended in updated treatment guidelines for each indication. Missed dose If 12 hours or less have passed since the missed dose, the patient should be advised to take it as soon as possible and then take the next dose at the regularly scheduled time. If more than 12 hours have passed since the time the dose is usually taken, the patient should be advised to wait until the next scheduled dose. Special populations Renal impairment No dose adjustment is required in patients with GFR ≥10 ml/min. In patients with GFR <10 ml/min azithromycin should be administered with caution (see section 5.2). Hepatic impairment No dose adjustment is required in patients with mild (Child-Pugh Class A) or moderate hepatic impairment (Child-Pugh Class B) (see section 5.2). No data are available in patients with severe hepatic impairment (Child-Pugh Class C). Therefore, azithromycin should be administered with caution in these patients (see section 4.4). Elderly No dose adjustment is required in elderly patients (see section 5.2). Since the elderly are more likely to experience proarrhythmic conditions, particular caution is recommended due to the risk of developing cardiac arrhythmia and torsade de pointes (see section 4.4). Paediatric population The safety and efficacy of Azithromycin for the treatment of adolescent girls with pelvic inflammatory disease has not been established. There is no relevant use of Azithromycin for the treatment of acute exacerbations of chronic bronchitis in paediatric patients. The safety and efficacy of Azithromycin in prevention or treatment of Mycobacterium avium complex infections in paediatric patients < 12 years has not been established. Other pharmaceutical forms are available that may be more appropriate to treat patients unable to swallow tablets as well as paediatric patients weighing less than 45 kg. Method of administration For oral use. Tablets should be swallowed whole as a single daily dose and may be taken with or without a meal. Administration immediately before a meal may enhance the gastrointestinal tolerability. 4.3 Contraindications";
+   url='https://www.medicines.org.uk/emc/product/2272/smpc';
+   srcs='SmPC — Azithromycin 250 mg film-coated tablets — emc، المملكة المتحدة';
+  } else {
+   Q="4.2 Posology and method of administration Posology Adults and adolescents weighing at least 45 kg Azithromycin should be administered as a single daily dose. Table 1: Dosing recommendations for adults and adolescents weighing at least 45 kg Indication Azithromycin dosing regimen Acute streptococcal tonsillitis and pharyngitis Acute bacterial sinusitis Acute bacterial otitis media Acute exacerbation of chronic bronchitis* Community-acquired pneumonia# Acute bacterial skin and skin structure infections Periodontal abscesses and periodontitis 500 mg/day for 3 days or 500 mg on day 1, followed by 250 mg/day on days 2-5 Erythema migrans (early localised Lyme disease) 1000 mg on day 1, followed by 500 mg/day on days 2-10 Urethritis and cervicitis caused by Chlamydia trachomatis 1000 mg as a single dose Urethritis and cervicitis caused by Neisseria gonorrhoeae, in combination with another appropriate antibacterial agent (e.g. ceftriaxone) 1000 mg or 2000 mg* as a single dose Pelvic inflammatory disease, in combination with other appropriate agent(s) (e.g. metronidazole)*<sup>+ </sup> Only as an oral switch after intravenous administration if clinically indicated: 250 mg once daily to complete a 7- day course of treatment Chronic prostatitis caused by Chlamydia trachomatis 500 mg/day on 3 consecutive days per week for 3 weeks (total dose: 4500 mg) Chancroid 1000 mg as a single dose Treatment of disseminated Mycobacterium avium complex (DMAC) infection in people living with advanced HIV infection (in combination with ethambutol) <500 mg> or <600 mg> once daily Prophylaxis of Mycobacterium avium complex (MAC) infections in people living with HIV with inadequate immune restoration <1200 mg> or <1250 mg> once a week <sup>\\*</sup> for treatment of adults only <sup>#</sup> in adults, oral treatment may also follow intravenous treatment, if clinically indicated to complete a 7- to 10-day total course of treatment (for details refer to the Summary of Product Characteristics of azithromycin IV formulations). <sup>+</sup> oral azithromycin should not be used for the initial treatment of pelvic inflammatory disease (for details refer to the Summary of Product Characteristics of azithromycin IV formulations). Consideration should be given to the treatment regimens, doses and duration of treatment as recommended in updated treatment guidelines for each indication. Missed dose If 12 hours or less have passed since the missed dose, the patient should be advised to take it as soon as possible and then take the next dose at the regularly scheduled time. If more than 12 hours have passed since the time the dose is usually taken, the patient should be advised to wait until the next scheduled dose. Special populations Renal impairment No dose adjustment is required in patients with GFR ≥10 ml/min. In patients with GFR <10 ml/min azithromycin should be administered with caution (see section 5.2). Hepatic impairment No dose adjustment is required in patients with mild (Child-Pugh Class A) or moderate hepatic impairment (Child-Pugh Class B) (see section 5.2). No data are available in patients with severe hepatic impairment (Child-Pugh Class C). Therefore, azithromycin should be administered with caution in these patients (see section 4.4). Elderly No dose adjustment is required in elderly patients (see section 5.2). Since the elderly are more likely to experience proarrhythmic conditions, particular caution is recommended due to the risk of developing cardiac arrhythmia and torsade de pointes (see section 4.4). Paediatric population The safety and efficacy of Azithromycin for the treatment of adolescent girls with pelvic inflammatory disease has not been established. There is no relevant use of Azithromycin for the treatment of acute exacerbations of chronic bronchitis in paediatric patients. The safety and efficacy of Azithromycin in prevention or treatment of Mycobacterium avium complex infections in paediatric patients < 12 years has not been established. Other pharmaceutical forms are available that may be more appropriate to treat patients unable to swallow tablets as well as paediatric patients weighing less than 45 kg. Method of administration For oral use. Azithromycin should be taken by mouth as a single daily dose. Tablets may be taken with or without a meal. Taking this medicine just before a meal may help make it easier on your stomach. Tablets can be split in two equal halves which can be used to adjust the dose as your doctor or pharmacist has told you. 4.3 Contraindications";
+   url='https://www.medicines.org.uk/emc/product/2276/smpc';
+   srcs='SmPC — Azithromycin 500 mg film-coated tablets — emc، المملكة المتحدة';
+  }
+  var warn='⚠ تحذيرات: مضاد حيوي ماكروليدي — بيطوّل QT ويسبب اضطراب نظم (احترس مع أدوية تانية بتطوّل QT) · ممنوع في حساسية الماكروليدات · حذر في القصور الكبدي الشديد · ممكن يسبب إسهال شديد (C. difficile) · مش فعّال في الالتهابات الفيروسية.';
+  if(String(DS.mode)!=='adult'){
+    return '<div class="ds-rule" data-dev="azit" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:16px;">أقراص أزيثرومايسين: ٤٥ كجم أو أكثر</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     ['النشرة بتقول الأقراص للبالغين والمراهقين اللي وزنهم ٤٥ كجم أو أكثر.',
+      'أقل من ٤٥ كجم أو مش قادر يبلع قرص: فيه أشكال تانية أنسب (المعلق).',
+      'الجرعة في الفئة دي زي البالغين: ٥٠٠ مجم يوميًا ٣ أيام، أو ٥٠٠ مجم يوم ١ وبعدها ٢٥٠ مجم من يوم ٢ لـ٥.',
+      'الكارت ده مش بيطلع جرعة بالوزن — القرار للطبيب.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+  }
+  return '<div class="ds-rule" data-dev="azit" data-dsband="1"></div>'+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">٥٠٠ مجم مرة يوميًا لمدة ٣ أيام</div>'+
+   '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('أو ٥٠٠ مجم يوم ١ ثم ٢٥٠ مجم يوميًا من يوم ٢ لـ٥ — قرص كامل، مع أو من غير أكل')+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   ['التهاب اللوزتين والجيوب والأذن الوسطى، تفاقم bronchitis المزمن، الالتهاب الرئوي المكتسب من المجتمع، الجلد والأنسجة الرخوة، خراج اللثة والتهاب دواعم الأسنان: ٥٠٠ مجم/يوم ٣ أيام أو ٥٠٠ ثم ٢٥٠ (يوم ٢–٥).',
+    'داء لايم المبكر (erythema migrans): ١٠٠٠ مجم يوم ١ ثم ٥٠٠ مجم يوميًا من يوم ٢ لـ١٠.',
+    'التهاب الإحليل وعنق الرحم بالكلاميديا: ١٠٠٠ مجم جرعة واحدة.',
+    'السيلان: ١٠٠٠ أو ٢٠٠٠ مجم جرعة واحدة مع مضاد حيوي تاني مناسب (زي سيفترياكسون).',
+    'التهاب الحوض: بعد الوريد — ٢٥٠ مجم مرة يوميًا لإكمال كورس ٧ أيام، مع أدوية تانية.',
+    'التهاب البروستاتا المزمن بالكلاميديا: ٥٠٠ مجم/يوم ٣ أيام في الأسبوع لمدة ٣ أسابيع (إجمالي ٤٥٠٠ مجم).',
+    'القرحة اللينة (chancroid): ١٠٠٠ مجم جرعة واحدة.',
+    'القصور الكلوي: مفيش تعديل لو الترشيح ١٠ مل/دقيقة أو أكثر؛ أقل من كده بحذر · الكبد الخفيف والمتوسط والكبار: مفيش تعديل.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
    '</ul>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
