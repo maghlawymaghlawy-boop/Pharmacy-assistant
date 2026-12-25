@@ -15866,6 +15866,7 @@ function dsAspirinTabCard(row){
       try{ var toriv3=dsTorsemideIvCard(row); if(toriv3) return toriv3; }catch(e){}
       try{ var ceft3=dsCeftriaxoneCard(row); if(ceft3) return ceft3; }catch(e){}
       try{ var esoc3=dsEsomeprazoleCapCard(row); if(esoc3) return esoc3; }catch(e){}
+      try{ var esot3=dsEsomeprazoleTabCard(row); if(esot3) return esot3; }catch(e){}
       var _h=_dsR(row,who);
       try{
         var _nof=dsFormNotOral(row);
@@ -17804,6 +17805,77 @@ function dsEsomeprazoleCapCard(row){
     'متلازمة زولينجر إليسون: بداية ٤٠ مجم مرتين يوميًا، وأغلب المرضى بين ٨٠–١٦٠ مجم يوميًا (تُقسم لو أكثر من ٨٠).',
     'صعوبة البلع: تفتح الكبسولة في نص كوباية ماء غير غازي وتُشرب فورًا (خلال ٣٠ دقيقة) — والماء الغازي ممنوع.',
     'القصور الكبدي الشديد: الحد الأقصى ٢٠ مجم يوميًا · الكلى وكبار السن: مفيش تعديل.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+function dsEsomeprazoleTabCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])esomeprazole([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nmen=String(row&&row.en||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  if(!/أقراص|اقراص|tabs|tablet/.test(formS+' '+nmen)) return null;
+  if(/كبسول|caps|فيال|vial|sachet|أكياس|اكياس|محلول|solution/.test(formS)) return null;
+  if(/فيال|vial|sachet|أكياس|اكياس|caps|كبسول|i\.v\.|iv inf/.test(nmen)) return null;
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
+  var st=0;
+  if(/(^|[^0-9])20mg/.test(hay)) st=20;
+  else if(/(^|[^0-9])40mg/.test(hay)) st=40;
+  if(!st) return null;
+  var Q,url,srcs;
+  if(st===20){
+   Q="4.2 Posology and method of administration Posology Adults Gastroesophageal Reflux Disease (GERD) - treatment of erosive reflux esophagitis 40 mg once daily for 4 weeks. An additional 4 weeks treatment is recommended for patients in whom esophagitis has not healed or who have persistent symptoms. - long-term management of patients with healed esophagitis to prevent relapse 20 mg once daily. - symptomatic treatment of gastroesophageal reflux disease (GERD) 20 mg once daily in patients without esophagitis. If symptom control has not been achieved after 4 weeks, the patient should be further investigated. Once symptoms have resolved, subsequent symptom control can be achieved using 20 mg once daily. An on demand regimen taking 20 mg once daily, when needed, can be used. In NSAID treated patients at risk of developing gastric and duodenal ulcers, subsequent symptom control using an on demand regimen is not recommended. In combination with appropriate antibacterial therapeutic regimens for the eradication of Helicobacter pylori and - healing of Helicobacter pylori associated duodenal ulcer and - prevention of relapse of peptic ulcers in patients with Helicobacter pylori associated ulcers 20 mg Nexium with 1 g amoxicillin and 500 mg clarithromycin, all twice daily for 7 days. Patients requiring continued NSAID therapy - healing of gastric ulcers associated with NSAID therapy: The usual dose is 20 mg once daily. The treatment duration is 4-8 weeks. - prevention of gastric and duodenal ulcers associated with NSAID therapy in patients at risk: 20 mg once daily. Treatment of Zollinger Ellison Syndrome The recommended initial dosage is Nexium 40 mg twice daily. The dosage should then be individually adjusted and treatment continued as long as clinically indicated. Based on the clinical data available, the majority of patients can be controlled on doses between 80 to 160 mg esomeprazole daily. With doses above 80 mg daily, the dose should be divided and given twice daily. Special Populations Renal impairment Dose adjustment is not required in patients with impaired renal function. Due to limited experience in patients with severe renal insufficiency, such patients should be treated with caution (see section 5.2). Hepatic impairment Dose adjustment is not required in patients with mild to moderate liver impairment. For patients with severe liver impairment, a maximum dose of 20 mg Nexium should not be exceeded (see section 5.2). Elderly Dose adjustment is not required in the elderly. Paediatric population Adolescents from the age of 12 years Gastroesophageal Reflux Disease (GERD) - treatment of erosive reflux esophagitis 40 mg once daily for 4 weeks An additional 4 weeks treatment is recommended for patients in whom esophagitis has not healed or who have persistent symptoms. - long-term management of patients with healed esophagitis to prevent relapse 20 mg once daily. - symptomatic treatment of gastroesophageal reflux disease (GERD) 20 mg once daily in patients without esophagitis. If symptom control has not been achieved after 4 weeks, the patient should be further investigated. Once symptoms have resolved, subsequent symptom control can be achieved using 20 mg once daily. Treatment of duodenal ulcer caused by Helicobacter pylori When selecting appropriate combination therapy, consideration should be given to official national, regional and local guidance regarding bacterial resistance, duration of treatment (most commonly 7 days but sometimes up to 14 days), and appropriate use of antibacterial agents. The treatment should be supervised by a specialist. The posology recommendation is: Weight Posology 30 - 40 kg Combination with two antibiotics: Nexium 20 mg, amoxicillin 750 mg and clarithromycin 7.5 mg/kg body weight are all administered together twice daily for one week. > 40 kg Combination with two antibiotics: Nexium 20 mg, amoxicillin 1 g and clarithromycin 500 mg are all administered together twice daily for one week. Children below the age of 12 years For posology in patients aged 1 to 11 reference is made to the Nexium sachet SmPC. Method of administration The tablets should be swallowed whole with liquid. The tablets should not be chewed or crushed. For patients who have difficulty in swallowing, the tablets can also be dispersed in half a glass of non-carbonated water. No other liquids should be used as the enteric coating may be dissolved. Stir until the tablets disintegrate and drink the liquid with the pellets immediately or within 30 minutes. Rinse the glass with half a glass of water and drink. The pellets must not be chewed or crushed. For patients who cannot swallow, the tablets can be dispersed in non-carbonated water and administered through a gastric tube. It is important that the appropriateness of the selected syringe and tube is carefully tested. For preparation and administration instructions see section 6.6. 4.3 Contraindications";
+   url='https://www.medicines.org.uk/emc/product/4657/smpc';
+   srcs='SmPC — Nexium 20 mg gastro-resistant tablets — emc، المملكة المتحدة';
+  } else {
+   Q="4.2 Posology and method of administration Posology Adults Gastroesophageal Reflux Disease (GERD) - Treatment of erosive reflux esophagitis 40 mg once daily for 4 weeks. An additional 4 weeks treatment is recommended for patients in whom esophagitis has not healed or who have persistent symptoms. Prolonged treatment after i.v. induced prevention of rebleeding of peptic ulcers. 40 mg once daily for 4 weeks after i.v. induced prevention of rebleeding of peptic ulcers. Treatment of Zollinger Ellison Syndrome The recommended initial dosage is Nexium 40 mg twice daily. The dosage should then be individually adjusted and treatment continued as long as clinically indicated. Based on the clinical data available, the majority of patients can be controlled on doses between 80 to 160 mg esomeprazole daily. With doses above 80 mg daily, the dose should be divided and given twice daily. Special Populations Renal impairment Dose adjustment is not required in patients with impaired renal function. Due to limited experience in patients with severe renal insufficiency, such patients should be treated with caution (see section 5.2). Hepatic impairment Dose adjustment is not required in patients with mild to moderate liver impairment. For patients with severe liver impairment, a maximum dose of 20 mg Nexium should not be exceeded (see section 5.2). Elderly Dose adjustment is not required in the elderly. Paediatric population Adolescents from the age of 12 years Gastroesophageal Reflux Disease (GERD) - treatment of erosive reflux esophagitis 40 mg once daily for 4 weeks. An additional 4 weeks treatment is recommended for patients in whom esophagitis has not healed or who have persistent symptoms. Children below the age of 12 years For posology in patients aged 1 to 11 reference is made to the Nexium sachet SmPC. Method of administration The tablets should be swallowed whole with liquid. The tablets should not be chewed or crushed. For patients who have difficulty in swallowing, the tablets can also be dispersed in half a glass of non-carbonated water. No other liquids should be used as the enteric coating may be dissolved. Stir until the tablets disintegrate and drink the liquid with the pellets immediately or within 30 minutes. Rinse the glass with half a glass of water and drink. The pellets must not be chewed or crushed. For patients who cannot swallow, the tablets can be dispersed in non-carbonated water and administered through a gastric tube. It is important that the appropriateness of the selected syringe and tube is carefully tested. For preparation and administration instructions see section 6.6. 4.3 Contraindications";
+   url='https://www.medicines.org.uk/emc/product/4658/smpc';
+   srcs='SmPC — Nexium 40 mg gastro-resistant tablets — emc، المملكة المتحدة';
+  }
+  var warn='⚠ تحذيرات: مثبط مضخة البروتون — الاستخدام الطويل بيقلل الماغنسيوم وفيتامين ب١٢ ويزود خطر كسور العظام والالتهاب المعوي بـC. difficile · راجع الحاجة للاستمرار كل فترة · بيقلل امتصاص بعض الأدوية (كلوبيدوجريل، مضادات الفطريات، الحديد) · ممنوع في حساسية البنزيميدازولات.';
+  if(String(DS.mode)!=='adult'){
+    return '<div class="ds-rule" data-dev="esot" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:16px;">أقراص إيزوميبرازول: من ١٢ سنة وأكثر</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     ['النشرة بتقول الأقراص تُستخدم من سن ١٢ سنة (المراهقين) وأكثر، والجرعة زي البالغين.',
+      'التهاب المريء التآكلي في المراهقين: ٤٠ مجم مرة يوميًا ٤ أسابيع (وممكن ٤ كمان).',
+      'الارتجاع بدون التهاب: ٢٠ مجم مرة يوميًا؛ والوقاية من الانتكاس ٢٠ مجم يوميًا.',
+      'من ١ لـ١١ سنة: النشرة بتحوّل لكارت الأكياس (sachet) — مش الأقراص.',
+      'الكارت ده مش بيطلع جرعة جاهزة بالوزن — القرار للطبيب.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+  }
+  var big=(st===40)?'٤٠ مجم مرة واحدة يوميًا':'٢٠ مجم مرة واحدة يوميًا';
+  var items=(st===40)?[
+    'التهاب المريء التآكلي: ٤٠ مجم مرة يوميًا ٤ أسابيع، وممكن ٤ أسابيع كمان لو ما التئمش.',
+    'بعد منع ارتجاع النزيف بالحقن: ٤٠ مجم يوميًا ٤ أسابيع.',
+    'متلازمة زولينجر إليسون: بداية ٤٠ مجم مرتين يوميًا، وأغلب المرضى بين ٨٠–١٦٠ مجم يوميًا (تُقسم لو أكثر من ٨٠).',
+    'القصور الكبدي الشديد: الحد الأقصى ٢٠ مجم يوميًا · الكلى وكبار السن: مفيش تعديل.',
+    'القرص يُبلع كامل بماء، وممنوع يمضغ أو يتكسر؛ ولو صعب البلع ينفع يتفك في نص كوباية ماء غير غازي.',
+    'من ١٢ سنة وأكثر · أقل من ١٢ سنة: النشرة بتحوّل لنشرة الأكياس.'
+  ]:[
+    'ارتجاع المريء بدون التهاب: ٢٠ مجم مرة يوميًا؛ ولو الأعراض مستمرة بعد ٤ أسابيع لازم فحص.',
+    'الوقاية من الانتكاس بعد الالتئام: ٢٠ مجم مرة يوميًا.',
+    'التهاب المريء التآكلي: ٤٠ مجم مرة يوميًا ٤ أسابيع (يعني القوة دي لوحدها مش كفاية).',
+    'جرثومة المعدة (مع مضادات حيوية): ٢٠ مجم + أموكسيسيلين ١ جم + كلاريثروميسين ٥٠٠ مجم، كلهم مرتين يوميًا ٧ أيام.',
+    'قرحة المعدة مع مضادات الالتهاب: ٢٠ مجم يوميًا ٤–٨ أسابيع · والوقاية: ٢٠ مجم يوميًا.',
+    'القصور الكبدي الشديد: الحد الأقصى ٢٠ مجم يوميًا · الكلى وكبار السن: مفيش تعديل.',
+    'القرص يُبلع كامل بماء، وممنوع يمضغ أو يتكسر؛ ولو صعب البلع ينفع يتفك في نص كوباية ماء غير غازي.',
+    'من ١٢ سنة وأكثر · أقل من ١٢ سنة: النشرة بتحوّل لنشرة الأكياس.'
+  ];
+  return '<div class="ds-rule" data-dev="esot" data-dsband="1"></div>'+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+   '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('قرص gastro-resistant — يُبلع كامل بماء، وممنوع يمضغ')+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
    '</ul>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
