@@ -15859,6 +15859,7 @@ function dsAspirinTabCard(row){
       try{ var flc3=dsFluconazoleCard(row); if(flc3) return flc3; }catch(e){}
       try{ var flv3=dsFluconazoleIvCard(row); if(flv3) return flv3; }catch(e){}
       try{ var fur3=dsFurosemideCard(row); if(fur3) return fur3; }catch(e){}
+      try{ var flo3=dsFluconazoleOralCard(row); if(flo3) return flo3; }catch(e){}
       var _h=_dsR(row,who);
       try{
         var _nof=dsFormNotOral(row);
@@ -17336,6 +17337,64 @@ function dsFurosemideCard(row){
    '</ul>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+function dsFluconazoleOralCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])fluconazole([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var nml=nm.toLowerCase();
+  if(/فيال|vial|حقن|inj|أمبول|امبول|amp|محلول|infusion/.test(formS+' '+nml)) return null;
+  if(!/معلق|شراب|susp|syrup|oral solution|قطرة فم/.test(formS+' '+nml)) return null;
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=737e0fac-a2d2-4053-a0d7-edbfb6248f69';
+  var src='نشرة FDA — DIFLUCAN (fluconazole) أقراص ومعلق فموي ١٠ و٤٠ مجم/مل (DailyMed، الولايات المتحدة)';
+  var is40=/200mg\/5ml/.test(hay)||/40mg\/ml/.test(hay)||/1400mg/.test(hay);
+  var is5=/5mg\/ml/.test(hay)||/25mg\/5ml/.test(hay)||/50mg\/10ml/.test(hay);
+  if(is5&&!is40){
+    return '<div class="ds-rule" data-dev="flor" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:16px;">تركيز ٥ مجم/مل: مفيش جرعة محسوبة</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     ['نشرة الفلوكونازول الفموية اللي معانا بتغطي تركيز ١٠ مجم/مل و٤٠ مجم/مل بس — مش ٥ مجم/مل.',
+      'الجرعة مكتوبة في النشرة بالمجم/كجم، فمن غير تركيز مطابق الرقم بالمل مش مضمون.',
+      'اللي محتاج جرعة أطفال بالمل: استخدم كارت معلق ٢٠٠ مجم/٥ مل (٤٠ مجم/مل) — عليه حساب بالمل.',
+      'القرار النهائي للطبيب.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">راجعنا: '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>';
+  }
+  if(!is40) return null;
+  var conc=40;
+  var warn='⚠ تحذيرات: حساسية للأزولات · تفاعلات دوائية خطيرة (وارفارين، ستاتينات، كينيدين، أميودارون، سلفونيل يوريا) · بيطوّل QT · جرعات عالية متكررة ممنوعة في الحمل · رج الزجاجة كويس · المعلق بعد التحضير صالح أسبوعين.';
+  var items=['الكبار — كانديدا الفم والبلعوم: ٢٠٠ مجم أول يوم وبعدها ١٠٠ مجم يوميًا (٢.٥ مل أول يوم ثم ١.٢٥ مل يوميًا — محسوب).',
+    'الكبار — كانديدا المريء: ٢٠٠ مجم أول يوم وبعدها ١٠٠ مجم يوميًا، ولحد ٤٠٠ مجم/يوم حسب الاستجابة.',
+    'الكبار — الالتهاب السحائي الكريبتوكوكي: ٤٠٠ مجم أول يوم وبعدها ٢٠٠ مجم يوميًا (١٠ مل ثم ٥ مل — محسوب).',
+    'الأطفال — كانديدا الفم والمريء: ٦ مجم/كجم أول يوم وبعدها ٣ مجم/كجم يوميًا (المريء لحد ١٢ مجم/كجم/يوم).',
+    'الأطفال — العدوى الغازية: ٢٥ مجم/كجم أول يوم (بحد أقصى ٨٠٠ مجم) وبعدها ١٢ مجم/كجم يوميًا (بحد أقصى ٤٠٠ مجم).',
+    'الأطفال — السحائي الكريبتوكوكي: ١٢ مجم/كجم أول يوم وبعدها ٦ مجم/كجم يوميًا.',
+    'القصور الكلوي (جرعات متعددة): تحميل كامل، وبعدها ١٠٠٪ لو التصفية >٥٠، و٥٠٪ لو ≤٥٠، و١٠٠٪ بعد كل جلسة غسيل.',
+    'التحضير: تضيف ٢٤ مل ماء للزجاجة وترج كويس — الزجاجة بتطلع ٣٥ مل معلق بتركيز ٤٠ مجم/مل.'];
+  var wv=parseFloat(String(DS.weight||'').replace(',','.').replace(/[^0-9.]/g,''));
+  var childBig='';
+  if(String(DS.mode)!=='adult'&&wv>0){
+    var m1=Math.round((6*wv/conc)*10)/10, m2=Math.round((3*wv/conc)*10)/10, m3=Math.round((12*wv/conc)*10)/10;
+    childBig='<div class="ds-dose-big" style="font-size:19px;">'+esc('طفل '+wv+' كجم: '+m1+' مل أول يوم، وبعدها '+m2+' مل مرة يوميًا')+'</div>'+
+      '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('= ٦ مجم/كجم أول يوم ثم ٣ مجم/كجم/يوم — محسوب من ٤٠ مجم/مل · المريء/العدوى الغازية: لحد '+m3+' مل/يوم')+'</div>';
+  }
+  return '<div class="ds-rule" data-dev="flor" data-dsband="1"></div>'+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+   childBig+
+   '<div class="ds-dose-big" style="font-size:19px;">معلق ٢٠٠ مجم/٥ مل = ٤٠ مجم/مل</div>'+
+   '<div style="font-size:12.5px;color:#555;margin-top:2px;">الجرعة بالمجم/كجم — والمل محسوب على التركيز ده</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc("Dosage and Administration in Adults Single Dose Vaginal candidiasis The recommended dosage of fluconazole for vaginal candidiasis is 150 mg as a single oral dose. Multiple Dose SINCE ORAL ABSORPTION IS RAPID AND ALMOST COMPLETE, THE DAILY DOSE OF FLUCONAZOLE IS THE SAME FOR ORAL (TABLETS AND SUSPENSION) AND INTRAVENOUS ADMINISTRATION. In general, a loading dose of twice the daily dose is recommended on the first day of therapy to result in plasma concentrations close to steady-state by the second day of therapy. The daily dose of fluconazole for the treatment of infections other than vaginal candidiasis should be based on the infecting organism and the patient's response to therapy. Treatment should be continued until clinical parameters or laboratory tests indicate that active fungal infection has subsided. An inadequate period of treatment may lead to recurrence of active infection. Patients with AIDS and cryptococcal meningitis or recurrent oropharyngeal candidiasis usually require maintenance therapy to prevent relapse. Oropharyngeal candidiasis The recommended dosage of fluconazole for oropharyngeal candidiasis is 200 mg on the first day, followed by 100 mg once daily. Clinical evidence of oropharyngeal candidiasis generally resolves within several days, but treatment should be continued for at least 2 weeks to decrease the likelihood of relapse. Esophageal candidiasis The recommended dosage of fluconazole for esophageal candidiasis is 200 mg on the first day, followed by 100 mg once daily. Doses up to 400 mg/day may be used, based on medical judgment of the patient's response to therapy. Patients with esophageal candidiasis should be treated for a minimum of three weeks and for at least two weeks following resolution of symptoms. Systemic Candida infections For systemic Candida infections including candidemia, disseminated candidiasis, and pneumonia, optimal therapeutic dosage and duration of therapy have not been established. In open, noncomparative studies of small numbers of patients, doses of up to 400 mg daily have been used. Urinary tract infections and peritonitis For the treatment of Candida urinary tract infections and peritonitis, daily doses of 50 to 200 mg have been used in open, noncomparative studies of small numbers of patients. Cryptococcal meningitis The recommended dosage for treatment of acute cryptococcal meningitis is 400 mg on the first day, followed by 200 mg once daily. A dosage of 400 mg once daily may be used, based on medical judgment of the patient's response to therapy. The recommended duration of treatment for initial therapy of cryptococcal meningitis is 10 to 12 weeks after the cerebrospinal fluid becomes culture negative. The recommended dosage of fluconazole for suppression of relapse of cryptococcal meningitis in patients with AIDS is 200 mg once daily. Prophylaxis in patients undergoing bone marrow transplantation The recommended fluconazole daily dosage for the prevention of candidiasis in patients undergoing bone marrow transplantation is 400 mg, once daily. Patients who are anticipated to have severe granulocytopenia (less than 500 neutrophils cells/mm 3 ) should start fluconazole prophylaxis several days before the anticipated onset of neutropenia, and continue for 7 days after the neutrophil count rises above 1000 cells/mm 3 . Dosage and Administration in Pediatric Patients Oropharyngeal candidiasis The recommended dosage of fluconazole for oropharyngeal candidiasis in pediatric patients 6 months and older is 6 mg/kg on the first day, followed by 3 mg/kg once daily. Treatment should be administered for at least 2 weeks to decrease the likelihood of relapse. Esophageal candidiasis For the treatment of esophageal candidiasis, the recommended dosage of fluconazole in pediatric patients 6 months and older is 6 mg/kg on the first day, followed by 3 mg/kg once daily. Doses up to 12 mg/kg/day may be used, based on medical judgment of the patient's response to therapy. Patients with esophageal candidiasis should be treated for a minimum of three weeks and for at least 2 weeks following the resolution of symptoms. Systemic Candida infections The following dosing regimens in Table 6 are recommended for pediatric patients to achieve systemic exposures similar to adults for the treatment of systemic Candida infections, i.e., to maintain an AUC 0-24 between 400-800 mg*h/L. Table 6: Recommended Dosing Regimens for the Treatment of Systemic Candida Infections in Pediatric Patients Patient Age Dosing Regimen 3 months and older A loading dose of 25-mg/kg on the first day (not to exceed 800 mg) followed by 12-mg/kg once daily (not to exceed 400 mg) Birth to 3 months postnatal age and gestational age 30 weeks and above 25-mg/kg on the first day, followed by 12-mg/kg once daily Birth to 3 months postnatal age and gestational age less than 30 weeks 25-mg/kg on the first day, followed by 9-mg/kg once daily Patients with systemic candidiasis should be treated for a minimum of 3 weeks and for at least 2 weeks following the resolution of symptoms. Dosing in Pediatric Patients on ECMO The recommended dosage of fluconazole in pediatric patients 3 months and older on ECMO is 35-mg/kg on the first day (not to exceed 800 mg) followed by 12-mg/kg once daily (not to exceed 400 mg). For patients from birth to 3 months postnatal age, and gestational age less than 30 weeks, a loading dose of 35-mg/kg on the first day followed by 9-mg/kg once daily is recommended. For patients from birth to 3 months postnatal age and gestational age 30 weeks and above, a loading dose of 35-mg/kg on the first day followed by 12-mg/kg once daily is recommended. Cryptococcal meningitis For the treatment of acute cryptococcal meningitis, the recommended dosage is 12 mg/kg on the first day, followed by 6 mg/kg once daily. A dosage of 12 mg/kg once daily may be used, based on medical judgment of the patient's response to therapy. The recommended duration of treatment for initial therapy of cryptococcal meningitis is 10 to 12 weeks after the cerebrospinal fluid becomes culture negative. For suppression of relapse of cryptococcal meningitis in pediatric patients with AIDS, the recommended dose of fluconazole is 6 mg/kg once daily. Dosage In Patients With Impaired Renal Function Fluconazole is cleared primarily by renal excretion as unchanged drug. There is no need to adjust single dose therapy for vaginal candidiasis because of impaired renal function. In patients with impaired renal function who will receive multiple doses of fluconazole, an initial loading dose of 50 mg to 400 mg should be given. After the loading dose, the daily dose (according to indication) should be based on the following summary: Creatinine Clearance (mL/min) Recommended Dose (%) >50 100 ≤50 (no dialysis) 50 Hemodialysis 100% after each hemodialysis Patients on hemodialysis should receive 100% of the recommended dose after each hemodialysis; on non-dialysis days, patients should receive a reduced dose according to their creatinine clearance. ")+'</div>'+
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
