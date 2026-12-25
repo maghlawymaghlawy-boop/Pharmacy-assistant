@@ -13585,6 +13585,19 @@ function dsEmpagliflozinCard(row){
   var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
   var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
   var tab=sm? parseFloat(sm[1]) : 0;
+  if(tab>0 && !(tab===10||tab===25)){
+   return '<div class="ds-rule" data-dev="empagliflozinstr" data-dsband="1"></div>'+
+    '<div class="ds-hint" style="color:#b8443a;font-weight:700;margin-bottom:6px;">القوة دي مش في النشرة الأمريكية</div>'+
+    '<div class="ds-dose-big" style="font-size:16px;">النشرة بتحدد أقراص ١٠ و٢٥ مجم بس</div>'+
+    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    '<li style="margin-bottom:4px;">قرص '+tab+' مجم مش من القوى المعتمدة في النشرة — مفيش رقم جرعة بيتعرض هنا.</li>'+
+    '<li style="margin-bottom:4px;">ممنوع نحسب الجرعة من قوة تانية أو نقسم القرص.</li>'+
+    '<li style="margin-bottom:4px;">راجع نشرة الصنف المحلي وتأكد من القوة المسجلة.</li>'+
+    '</ul>'+
+    '<div class="ds-src" style="margin-top:8px;">المصدر: Prescribing Information — JARDIANCE (empagliflozin) — FDA / DailyMed · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc('Tablets: 10 mg, 25 mg. Recommended dosage is 10 mg orally once daily in the morning, taken with or without food. For additional glycemic control, dosage may be increased to 25 mg orally once daily in patients tolerating JARDIANCE.')+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مفيش رقم جرعة للقوة دي — راجع النشرة</span></div>';
+  }
   if(!(tab===10||tab===25)) return null;
   var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5777b8a8-ada6-4950-8548-43a1de11f075';
   var src='Prescribing Information — JARDIANCE (empagliflozin) tablets — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
