@@ -22204,3 +22204,49 @@ function dsFluoxetineCard(row){
    ref([q1,q2,q3,q4]);
  }catch(e){ return null; }
 }
+
+
+/* __dsAtenololWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsAtenololCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsAtenololCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='atenolol') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|محلول|solution|نقط|drop|أمبول|امبول|amp|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var url='https://www.medicines.org.uk/emc/product/14162/smpc';
+  var src='SmPC — Atenolol 50 mg film-coated tablets (emc, UK)';
+  var q1='Hypertension — One tablet daily. Most patients respond to 100 mg daily given orally as a single dose. Some patients, however, will respond to 50 mg given as a single daily dose. The effect will be fully established after one to two weeks.';
+  var q2='Angina — Most patients with angina pectoris will respond to 100 mg given orally once daily or 50 mg given twice daily.';
+  var q3='For patients with a creatinine clearance of 15–35 ml/min/1.73 m2 …, the oral dose should be 50 mg daily. … less than 15 ml/min/1.73 m2 …, the oral dose should be 25 mg daily or 50 mg on alternate days.';
+  var q4='Should not be withdrawn abruptly. The dosage should be withdrawn gradually over a period of 7–14 days, to facilitate a reduction in beta-blocker dosage.';
+  var q5='There is no paediatric experience with Atenolol and for this reason it is not recommended for use in children.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    return '<div class="ds-rule" data-dev="atenololchild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش موصى به للأطفال — راجع النشرة')+'</div>'+
+     ul(['النشرة: مفيش خبرة في استخدام أتينولول في الأطفال، وعشان كده مش موصى به ليهم.',
+         'مفيش جرعة أطفال محسوبة هنا — راجع طبيب القلب أو طبيب الأطفال.'])+
+     ref([q5]);
+  }
+  return '<div class="ds-rule" data-dev="atenolol" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٥٠–١٠٠ مجم مرة واحدة يوميًا — ضغط الدم')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('ذبحة: ١٠٠ مرة يوميًا أو ٥٠ مرتين · قصور كلوي: ٥٠ أو ٢٥ مجم حسب الحالة')+'</div>'+
+   ul(['أغلب المرضى بيستجيبوا لـ١٠٠ مجم مرة يوميًا، وبعضهم لـ٥٠ مجم مرة يوميًا.',
+       'الضغط بيستقر بعد أسبوع إلى اتنين من البداية.',
+       'ذبحة الصدر: ١٠٠ مجم مرة يوميًا أو ٥٠ مجم مرتين يوميًا.',
+       'قصور كلوي: كرياتينين كلييرنس ١٥–٣٥ → ٥٠ مجم يوميًا · أقل من ١٥ → ٢٥ مجم يوميًا أو ٥٠ مجم يوم بعد يوم.',
+       'كبار السن: الجرعة ممكن تكون أقل — خصوصًا مع ضعف الكلى.',
+       '⚠ ممنوع إيقافه فجأة: النشرة بتقول يتسحب تدريجيًا على ٧–١٤ يوم.'])+
+   ref([q1,q2,q3,q4]);
+ }catch(e){ return null; }
+}
