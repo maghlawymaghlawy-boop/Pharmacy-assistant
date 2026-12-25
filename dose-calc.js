@@ -13182,6 +13182,7 @@ function dsLiquidFirst(html, isLiquid){
     const mlBig=mlDiv[0].replace('<div class="ds-ml">','<div class="ds-ml" style="font-size:28px;line-height:1.25;margin-top:2px;">');
     out=out.replace(mgDiv[0], mlBig+'<div class="ds-ml-sub" style="font-size:12.5px;color:var(--muted);font-weight:700;margin-top:2px;">'+mgText+'</div>');
     out=out.replace(mlDiv[0],'');
+    out=out.replace(/<div class="ds-prod">\s*<div class="ds-prod-h">[^<]*<\/div>\s*<\/div>/g,'');
   } else {
     out=out.replace(mgDiv[0],'<div class="ds-ml-sub" style="font-size:13px;color:var(--muted);font-weight:700;margin-top:2px;">'+mgText+'</div>');
   }
