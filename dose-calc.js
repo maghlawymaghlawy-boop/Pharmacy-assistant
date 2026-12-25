@@ -18946,3 +18946,14 @@ dsPedBandRefuse=function(minYears, why, src, url, q){
    (q? '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>':'');
  }catch(e){ return null; }
 };
+
+/* ===== DS_PED_BAND_5: olanzapine 18 (stricter source) ===== */
+try{
+ (window.DS_PED_BAND=window.DS_PED_BAND||[]).push(
+  {re:/(^|[^a-z])olanzapine([^a-z]|$)/, form:/أقراص|اقراص|tab|مشتت|orally dis/, notForm:/حقن|inj|فيال|vial|أمبول|امبول|amp|عضلي/, min:18,
+   why:'أولانزابين مش مخصص لأقل من ١٨ سنة في النشرة الأوروبية/المصرية (نقص بيانات الأمان والفاعلية). فيه مصدر أمريكي (ZYPREXA PI) بيسمح من ١٣ سنة — والمصدر الأشد هو اللي بنمشي بيه.',
+   src:'نشرة المريض (PIL) — Olanzapine 10 mg tablets — emc، المملكة المتحدة',
+   url:'https://www.medicines.org.uk/emc/files/pil.14727.pdf',
+   q:'Children and adolescents Olanzapine is not for patients who are under 18 years.'}
+ );
+}catch(e){}
