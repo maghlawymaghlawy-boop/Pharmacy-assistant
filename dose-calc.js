@@ -15867,6 +15867,7 @@ function dsAspirinTabCard(row){
       try{ var ceft3=dsCeftriaxoneCard(row); if(ceft3) return ceft3; }catch(e){}
       try{ var esoc3=dsEsomeprazoleCapCard(row); if(esoc3) return esoc3; }catch(e){}
       try{ var esot3=dsEsomeprazoleTabCard(row); if(esot3) return esot3; }catch(e){}
+      try{ var esoi3=dsEsomeprazoleIvCard(row); if(esoi3) return esoi3; }catch(e){}
       var _h=_dsR(row,who);
       try{
         var _nof=dsFormNotOral(row);
@@ -17876,6 +17877,58 @@ function dsEsomeprazoleTabCard(row){
    '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('قرص gastro-resistant — يُبلع كامل بماء، وممنوع يمضغ')+'</div>'+
    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
+
+function dsEsomeprazoleIvCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])esomeprazole([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nmen=String(row&&row.en||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  if(!/فيال|vial/.test(formS+' '+nmen)) return null;
+  if(/كبسول|caps|أقراص|اقراص|tabs|tablet|sachet|أكياس|اكياس|محلول|solution/.test(formS)) return null;
+  if(/كبسول|caps|أقراص|اقراص|tabs|tablet|sachet|أكياس|اكياس|granul/.test(nmen)) return null;
+  if(!/i\.v\.|iv|وريد|inf/.test(nmen)) return null;
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
+  if(!/(^|[^0-9])40mg/.test(hay)) return null;
+  var Q="4.2 Posology and method of administration Posology Adults Gastric antisecretory treatment when the oral route is not possible Patients who cannot take oral medication may be treated parenterally with 20–40 mg once daily. Patients with reflux esophagitis should be treated with 40 mg once daily. Patients treated symptomatically for reflux disease should be treated with 20 mg once daily. For healing of gastric ulcers associated with NSAID therapy the usual dose is 20 mg once daily. For prevention of gastric and duodenal ulcers associated with NSAID therapy, patients at risk should be treated with 20 mg once daily. Usually the intravenous treatment duration is short and transfer to oral treatment should be made as soon as possible. Prevention of rebleeding of gastric and duodenal ulcers Following therapeutic endoscopy for acute bleeding gastric or duodenal ulcers, 80 mg should be administered as a bolus infusion over 30 minutes, followed by a continuous intravenous infusion of 8 mg/h given over 3 days (72 hours). The parenteral treatment period should be followed by oral acid-suppression therapy. Method of administration For instructions on reconstitution of the medicinal product before administration, see section 6.6. Injection 40 mg dose 5 ml of the reconstituted solution (8 mg/ml) should be given as an intravenous injection over a period of at least 3 minutes. 20 mg dose 2.5 ml or half of the reconstituted solution (8 mg/ml) should be given as an intravenous injection over a period of at least 3 minutes. Any unused solution should be discarded. Infusion 40 mg dose The reconstituted solution should be given as an intravenous infusion over a period of 10 to 30 minutes. 20 mg dose Half of the reconstituted solution should be given as an intravenous infusion over a period of 10 to 30 minutes. Any unused solution should be discarded. 80 mg bolus dose The reconstituted solution should be given as a continuous intravenous infusion over 30 minutes. 8 mg/h dose The reconstituted solution should be given as a continuous intravenous infusion over a period of 71.5 hours (calculated rate of infusion of 8 mg/h. See section 6.3 for shelf-life of the reconstituted solution). Special Populations Renal impairment Dose adjustment is not required in patients with impaired renal function. Due to limited experience in patients with severe renal insufficiency, such patients should be treated with caution (see section 5.2). Hepatic impairment GERD: Dose adjustment is not required in patients with mild to moderate liver impairment. For patients with severe liver impairment, a maximum daily dose of 20 mg Nexium I.V. should not be exceeded (see section 5.2). Bleeding ulcers: Dose adjustment is not required in patients with mild to moderate liver impairment. For patients with severe liver impairment, following an initial bolus dose of 80 mg Nexium for infusion, a continuous intravenous infusion dose of 4 mg/h for 71.5 hours may be sufficient (see section 5.2). Elderly Dose adjustment is not required in the elderly. Paediatric population Posology Children and adolescents aged 1-18 years Gastric antisecretory treatment when the oral route is not possible Patients who cannot take oral medication may be treated parenterally once daily, as a part of a full treatment period for GERD (see doses in table below). Usually the intravenous treatment duration should be short and transfer to oral treatment should be made as soon as possible. Recommended intravenous doses of esomeprazole | Age group | Treatment of erosive reflux esophagitis | Symptomatic treatment of GERD | | --- | --- | --- | | 1-11 Years | Weight <20 kg: 10 mg once daily Weight ≥20 kg: 10 mg or 20 mg once daily | 10 mg once daily | | 12-18 Years | 40 mg once daily | 20 mg once daily | Method of administration For instructions on reconstitution of the medicinal product before administration, see section 6.6. Injection 40 mg dose 5 ml of the reconstituted solution (8 mg/ml) should be given as an intravenous injection over a period of at least 3 minutes. 20 mg dose 2.5 ml or half of the reconstituted solution (8 mg/ml) should be given as an intravenous injection over a period of at least 3 minutes. Any unused solution should be discarded. 10 mg dose 1.25 ml of the reconstituted solution (8 mg/ml) should be given as an intravenous injection over a period of at least 3 minutes. Any unused solution should be discarded. Infusion 40 mg dose The reconstituted solution should be given as an intravenous infusion over a period of 10 to 30 minutes. 20 mg dose Half of the reconstituted solution should be given as an intravenous infusion over a period of 10 to 30 minutes. Any unused solution should be discarded. 10 mg dose A quarter of the reconstituted solution should be given as an intravenous infusion over a period of 10 to 30 minutes. Any unused solution should be discarded. 4.3 Contraindications";
+  var url='https://www.medicines.org.uk/emc/product/43/smpc';
+  var srcs='SmPC — Nexium I.V. 40 mg Powder for solution for injection/infusion — emc، المملكة المتحدة';
+  var warn='⚠ تحذيرات: مثبط مضخة البروتون وريدي — راقب الماغنسيوم في الاستخدام الطويل · بيقلل امتصاص الأدوية المعتمدة على حمض المعدة · خطر الالتهاب المعوي بـC. difficile · القصور الكبدي الشديد: الحد الأقصى ٢٠ مجم يوميًا · المحلول بعد التحضير ٨ مجم/مل ويُستخدم فورًا.';
+  if(String(DS.mode)!=='adult'){
+    return '<div class="ds-rule" data-dev="esoi" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:16px;">فيال إيزوميبرازول وريد: جرعة الطفل من النشرة</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     ['النشرة بتحسب جرعة الأطفال بالفئة والوزن، مش بعدد الفيال — الكارت ده مش بيطلع جرعة جاهزة.',
+      'من ١ لـ١١ سنة — التهاب المريء التآكلي: أقل من ٢٠ كجم ١٠ مجم مرة يوميًا؛ ٢٠ كجم أو أكثر ١٠ أو ٢٠ مجم مرة يوميًا.',
+      'من ١ لـ١١ سنة — علاج الأعراض: ١٠ مجم مرة يوميًا.',
+      'من ١٢ لـ١٨ سنة: التهاب المريء التآكلي ٤٠ مجم مرة يوميًا · علاج الأعراض ٢٠ مجم مرة يوميًا.',
+      'مدة الوريد قصيرة والتحويل للفم في أسرع وقت.',
+      'القرار للطبيب — والتحضير ٨ مجم/مل بعد الإذابة.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+  }
+  return '<div class="ds-rule" data-dev="esoi" data-dsband="1"></div>'+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">٢٠–٤٠ مجم وريد مرة واحدة يوميًا</div>'+
+   '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('فيال ٤٠ مجم يُذاب لـ٨ مجم/مل — ٤٠ مجم = ٥ مل حقن وريد على ٣ دقائق على الأقل')+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   ['لما الفم مش ممكن: ٢٠–٤٠ مجم مرة يوميًا؛ والتهاب المريء التآكلي ٤٠ مجم، والأعراض ٢٠ مجم.',
+    'قرحة المعدة مع مضادات الالتهاب: ٢٠ مجم يوميًا للعلاج والوقاية.',
+    'منع ارتجاع النزيف: ٨٠ مجم تسريب على ٣٠ دقيقة، وبعدها ٨ مجم/ساعة تسريب مستمر ٣ أيام (٧٢ ساعة).',
+    'الحقن: ٤٠ مجم = ٥ مل (٨ مجم/مل) على ٣ دقائق على الأقل · ٢٠ مجم = ٢.٥ مل على ٣ دقائق.',
+    'التسريب: ٤٠ مجم على ١٠–٣٠ دقيقة · ٢٠ مجم على ١٠–٣٠ دقيقة · ٨٠ مجم على ٣٠ دقيقة.',
+    'الباقي من المحلول بعد الاستخدام يتشال.',
+    'مدة الوريد قصيرة والتحويل للفم في أسرع وقت.',
+    'القصور الكبدي الشديد: الحد الأقصى ٢٠ مجم يوميًا (وفي النزيف بعد ٨٠ مجم تسريب مستمر بجرعة أقل) · الكلى وكبار السن: مفيش تعديل.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
    '</ul>'+
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(srcs)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
