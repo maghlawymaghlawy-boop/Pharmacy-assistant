@@ -13187,6 +13187,47 @@ function dsLiquidFirst(html, isLiquid){
   }
   return out;
 }
+function dsRowConc(row){
+  // تركيز المنتج نفسه فقط: من خانة القوة في الكتالوج، وإلا من اسم/اسم عربي — ممنوع أي منتج تاني
+  try{
+    const cands=[String(row&&(row.strength||row.st)||''), String(row&&row.en||''), String(row&&row.ar||'')];
+    for(const c of cands){
+      const m=String(c).match(/(\d+(?:\.\d+)?)\s*(mg|gm|g|مجم|ملجم|جم)\s*\/\s*(\d+(?:\.\d+)?)?\s*(ml|مل)/i);
+      if(m){
+        let mgAmt=parseFloat(m[1]);
+        const unit=String(m[2]||'').toLowerCase();
+        if(unit==='g'||unit==='gm'||unit==='جم') mgAmt=mgAmt*1000;
+        const mlAmt=m[3]?parseFloat(m[3]):1;
+        if(mgAmt>0 && mlAmt>0) return Math.round((mgAmt/mlAmt)*1000)/1000;
+      }
+    }
+    return null;
+  }catch(e){ return null; }
+}
+function dsConcAudit(){
+  try{
+    if(typeof DG_ROWS==='undefined' || !DG_ROWS.length) return null;
+    let liq=0, readable=0, missing=0; const missNames=[];
+    for(let i=0;i<DG_ROWS.length;i++){
+      const r=DG_ROWS[i];
+      const form=String(r[4]||'');
+      if(!/شراب|معلق|نقط|قطرة|محلول/.test(form)) continue;
+      if(/(عين|أذن|اذن|أنف|انف|ophthalmic|otic|nasal|eye drop|ear drop|كريم|مرهم|جل|لوشن|شامبو|غسول|بخاخ|سبراي|لبوس|تحاميل)/i.test(form+' '+String(r[0]||'')+' '+String(r[1]||''))) continue;
+      liq++;
+      const row={en:r[0],ar:r[1],form:form,strength:r[5]};
+      const c=dsRowConc(row);
+      if(c>0) readable++; else { missing++; if(missNames.length<40) missNames.push(String(r[0])); }
+    }
+    return {liquids:liq, readable:readable, missing:missing, sample:missNames};
+  }catch(e){ return {err:String(e&&e.message||e)}; }
+}
+function dsConcRefuseHtml(row){
+  return `<div class="ds-prod">
+    <div class="ds-prod-h">التركيز مش مسجل — تحت المراجعة</div>
+    <div class="ds-hint" style="color:#8a6d3b;font-weight:700;">تحت المراجعة — التركيز مش مسجل، راجع النشرة. مفيش حسبة مل على تركيز منتج تاني.</div>
+    <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الجرعة بالمجم فوق · المل مش بيتحسب غير بتركيز العلبة نفسها</span></div>
+  </div>`;
+}
 function dsProductsHtml(row, mg, times, mgLo){
   // ضمان الترتيب: الرقم الأصغر الأول في أي مدى (كان بيطلع معكوس 9–4.5)
   if(mgLo!=null && mgLo!=='' && isFinite(mgLo) && isFinite(mg) && Number(mgLo)>Number(mg)){ const _sw=mg; mg=mgLo; mgLo=_sw; }
@@ -13194,36 +13235,19 @@ function dsProductsHtml(row, mg, times, mgLo){
   const _timesTxt=_t? (_t>1? _t+' مرات يوميًا' : 'مرة يوميًا') : null;
   const isLiquid = /شراب|معلق|نقط|قطرة|محلول/.test(String(row.form||''));
   if(!isLiquid) return `<div class="ds-hint" style="margin-top:8px;">الصنف ده مش سائل (${esc(row.form||'شكل غير محدد')}) — الجرعة بالمجم فوق.</div>`;
-  const prods=dsLiquids(row.active);
-  if(!prods.length){
-    const savedC=dsAmtGet(row)||{};
-    const cObj=savedC['__conc']||null;
-    const conc=cObj? parseFloat(cObj.v) : null;
-    const box=`<div class="ds-prod">
-      <div class="ds-prod-h">تركيز الشراب (مجم/مل) — مش مسجل في الكاتالوج</div>
-      <div class="ds-hint">اكتب تركيز الشراب من العلبة، والجرعة بالمل هتتحسب على طول.</div>
-      <div style="display:flex;gap:6px;align-items:center;margin-top:6px;">
-        <input class="ds-conc-in" type="number" inputmode="decimal" min="0" step="0.01" value="${conc!==null?esc(String(conc)):''}" placeholder="مثال 120" style="width:110px;">
-        <span style="font-size:12.5px;">مجم/مل</span>
-        <button type="button" class="btn small" id="dsConcSave">حفظ التركيز</button>
-      </div>
-      ${conc? `<div class="ds-ml">${dsVolume(mg, conc+' mg/ml')} مل${_timesTxt? ' · '+_timesTxt:''} </div>${dsConcLine(conc, dsVolume(mg, conc+' mg/ml'), mg)}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(dsVolume(mg, conc+' mg/ml'))*_t*10)/10} مل في اليوم</div>`:''}`:''}
-    </div>`;
-    return box;
-  }
-  const selfIn = prods.some(p=>p.i===row.i);
-  let selIdx = (DS.prod!==null && prods.some(p=>p.i===DS.prod)) ? DS.prod : (selfIn ? row.i : prods[0].i);
-  const sel = prods.find(p=>p.i===selIdx);
-  const note = selfIn ? '' : `<div class="ds-hint" style="margin-top:6px;">التركيز مش مسجل للصنف ده — دي أقرب تركيزات متاحة لنفس المادة.</div>`;
+  const own=dsRowConc(row);
+  if(!(own>0)) return dsConcRefuseHtml(row);
+  const ml=dsVolume(mg, own+' mg/ml');
+  const mlLo=(mgLo&&mgLo!==mg)? dsVolume(mgLo, own+' mg/ml') : null;
+  if(ml===null) return dsConcRefuseHtml(row);
+  const mlTxt=(mlLo!==null && mlLo!==ml)? (Number(mlLo)<Number(ml)? (mlLo+'–'+ml) : (ml+'–'+mlLo)) : String(ml);
   return `<div class="ds-prod">
-    <div class="ds-prod-h">كام مل من الشراب الموجود عندنا</div>
-    ${note}
-    <select id="dsProd">
-      ${prods.map(p=>`<option value="${p.i}"${p.i===selIdx?' selected':''}>${esc(p.en)} — ${esc(p.st)}</option>`).join('')}
-    </select>
-    ${sel? `<div class="ds-ml"><span dir="ltr" style="unicode-bidi:isolate;">${(mgLo&&mgLo!==mg)? (dsVolume(mgLo, sel.st)+'–'+dsVolume(mg, sel.st)) : dsVolume(mg, sel.st)}</span> مل${_timesTxt? ' · '+_timesTxt:''} </div>${dsConcLine(dsMgPerMl(sel.st), dsVolume(mg, sel.st), mg, (mgLo&&mgLo!==mg)? dsVolume(mgLo, sel.st):null, mgLo)}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(dsVolume(mg, sel.st))*_t*10)/10} مل في اليوم</div>`:''}`:''}
+    <div class="ds-prod-h">كام مل من الشراب — بتركيز الصنف نفسه</div>
+    <div class="ds-ml"><span dir="ltr" style="unicode-bidi:isolate;">${mlTxt}</span> مل${_timesTxt? ' · '+_timesTxt:''} </div>
+    ${dsConcLine(own, ml, mg, mlLo, mgLo)}${_timesTxt&&_t>1? `<div class="ds-hint">الإجمالي: ${Math.round(parseFloat(ml)*_t*10)/10} مل في اليوم</div>`:''}
   </div>`;
 }
+
 function dsWireSrc(){
   const btn=document.getElementById('dsSrcBtn');
   if(!btn) return;
