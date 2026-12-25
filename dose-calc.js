@@ -21646,3 +21646,47 @@ function dsDexamethasoneChildCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+
+
+/* __dsChildRefuseWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsChildRefusalCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsChildRefusalCard(row){
+ try{
+  if(String(DS.mode)!=='child') return null;
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  var form=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=form+' '+nm;
+  function box(big,items){
+    return '<div class="ds-rule" data-dev="childrefuse" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-ref">'+esc('مفيش رقم أطفال معتمد للشكل ده عندنا — راجع النشرة.')+'</div>';
+  }
+  /* سيفيكسيم ٤٠٠ كبسولة: جرعة الأطفال بالمجم/كجم — والكبسولة مش بتتقسم */
+  if(/(^|[^a-z])cefixime([^a-z]|$)/.test(act) && !/[+\/&]/.test(act)){
+    if(/كبسول|caps|cap\b/.test(all) && /400/.test(all)){
+      return box('الجرعة في الأطفال بالمجم/كجم — راجع النشرة',[
+        'الجرعة في الأطفال بتتحسب على الوزن (مجم/كجم/يوم) — مش كبسولة كاملة.',
+        'الكبسولة ٤٠٠ مجم مش قابلة للقسم، ومش بديل للمعلق في الأطفال.',
+        'جرعة الأطفال المعتمدة موجودة في كارت المعلق (نفس المادة) — راجعها من هناك أو من النشرة.'
+      ]);
+    }
+    return null;
+  }
+  /* بوديسونيد ٩ مجم ممتد (كولون) — دواء كبار */
+  if(/(^|[^a-z])budesonide([^a-z]|$)/.test(act) && !/[+\/&]/.test(act)){
+    if(/9\s*mg|٩\s*مجم/.test(all) && /prolong|mmx|e\.r|extended|ممتد/.test(all)){
+      return box('مش معتمد للأطفال — للبالغين فقط',[
+        'بوديسونيد ٩ مجم ممتد المفعول مخصص لالتهاب القولون في البالغين.',
+        'مفيش جرعة أطفال معتمدة للشكل ده عندنا — راجع النشرة أو الطبيب.'
+      ]);
+    }
+  }
+  return null;
+ }catch(e){ return null; }
+}
