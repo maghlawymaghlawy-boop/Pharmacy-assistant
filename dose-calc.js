@@ -18899,3 +18899,24 @@ try{
    q:'Children: Aspirin 75mg tablets is not indicated for use in children and young people less than 16 years of age. Method of administration: Aspirin 75 mg tablets is for oral administration to adults only.'}
  );
 }catch(e){}
+
+/* ===== DS_PED_BAND_3: مضادات الهيستامين أقراص ===== */
+try{
+ (window.DS_PED_BAND=window.DS_PED_BAND||[]).push(
+  {re:/(^|[^a-z])loratadine([^a-z]|$)/, form:/أقراص|اقراص|tab/, notForm:/شراب|معلق|susp|syr|نقط|drop/, st:/(^|[^0-9.])10\s*mg/, min:6,
+   why:'أقراص لوراتادين ١٠ مجم للأطفال من ٦ سنين وأكثر — تحت ٦ سنين لازم ترجع للطبيب (والشراب أنسب).',
+   src:'Drug Facts — Loratadine 10 mg tablets (OTC) — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)',
+   url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=660ac9df-f1b1-4c89-94dd-9fae0a013f3c',
+   q:'Directions adults and children 6 years and over 1 tablet daily; not more than 1 tablet in 24 hours children under 6 years of age ask a doctor'},
+  {re:/(^|[^a-z])cetirizine([^a-z]|$)/, form:/أقراص|اقراص|tab/, notForm:/شراب|معلق|susp|syr|نقط|drop/, st:/(^|[^0-9.])10\s*mg/, min:6,
+   why:'أقراص سيتريزين ١٠ مجم للأطفال من ٦ سنين وأكثر — تحت ٦ سنين مفيش جرعة قرص معتمدة (الشراب أو النقط).',
+   src:'Drug Facts — Cetirizine hydrochloride 10 mg tablets (OTC) — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)',
+   url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02202313-75fa-43e7-b647-4b6f68780f86',
+   q:'Directions adults and children 6 years and over one 10 mg tablet once daily; do not take more than one 10 mg tablet in 24 hours.'},
+  {re:/(^|[^a-z])bilastine([^a-z]|$)/, form:/أقراص|اقراص|tab/, notForm:/شراب|معلق|susp|syr|نقط|drop|orodispers|مشتت/, st:/(^|[^0-9.])20\s*mg/, min:12,
+   why:'أقراص بيلاستين ٢٠ مجم للمراهقين من ١٢ سنة وأكثر — تحت ١٢ سنة ممنوعة (فيه أشكال تانية أنسب للأطفال).',
+   src:'نشرة المريض (PIL) — Bilastine 20 mg Tablets — emc، المملكة المتحدة',
+   url:'https://www.medicines.org.uk/emc/files/pil.101237.pdf',
+   q:'The recommended dose in adults, including the elderly and adolescents aged 12 years and over, is 1 tablet (20 mg) a day. … Children Do not give this medicine to children under 12 years of age.'}
+ );
+}catch(e){}
