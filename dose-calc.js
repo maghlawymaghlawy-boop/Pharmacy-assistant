@@ -21690,3 +21690,28 @@ function dsChildRefusalCard(row){
   return null;
  }catch(e){ return null; }
 }
+
+
+/* __dsBudNebAgeWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  var h=_f.apply(this,arguments);
+  try{
+    if(!h || typeof h!=='string') return h;
+    if(String(DS.mode)!=='child') return h;
+    if(h.indexOf('__dsBudNebAge')>=0) return h;
+    var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+    if(!/(^|[^a-z])budesonide([^a-z]|$)/.test(act)) return h;
+    if(/[+\/&]/.test(act)) return h;
+    var all=(String(row&&row.form||'')+' '+String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+    if(!/أمبول|امبول|amp|فيال|vial|nebul|nebule|respule|نيبيولايزر|استنشاق|inhal/.test(all)) return h;
+    if(/كبسول|capsule|caps\b|tab\b|أقراص|اقراص/.test(all)) return h;
+    var age='<li style="margin-bottom:4px;">'+esc('الباند السني من النشرة: من ٣ شهور لـ١٢ سنة — بداية ٠٫٥–١ مجم مرتين يوميًا، وصيانة ٠٫٢٥–٠٫٥ مجم مرتين يوميًا.')+'</li>'+
+      '<li style="margin-bottom:4px;">'+esc('أعلى جرعة (٢ مجم/يوم) للأطفال أقل من ١٢ سنة تُستخدم في الربو الشديد ولفترات محدودة بس.')+'</li>';
+    var src='<div class="ds-src" style="margin-top:6px;">__dsBudNebAge · منقولة حرفيًا من SmPC — Pulmicort Respules 0.5 mg (budesonide nebuliser suspension) — هيئة الأدوية البريطانية (emc، MHRA) · <a href="https://www.medicines.org.uk/emc/product/880/smpc" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>';
+    if(h.indexOf('</ul>')>=0){
+      h=h.replace('</ul>', age+'</ul>');
+      h=h.replace(/(<div class="ds-src"[^>]*>)/, src+'$1');
+      return h;
+    }
+    return h+age+src;
+  }catch(e){ return h; }
+};})();
