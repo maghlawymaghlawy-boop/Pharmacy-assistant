@@ -15860,6 +15860,7 @@ function dsAspirinTabCard(row){
       try{ var flv3=dsFluconazoleIvCard(row); if(flv3) return flv3; }catch(e){}
       try{ var fur3=dsFurosemideCard(row); if(fur3) return fur3; }catch(e){}
       try{ var flo3=dsFluconazoleOralCard(row); if(flo3) return flo3; }catch(e){}
+      try{ var cfcl3=dsCefaclorCard(row); if(cfcl3) return cfcl3; }catch(e){}
       var _h=_dsR(row,who);
       try{
         var _nof=dsFormNotOral(row);
@@ -17387,5 +17388,101 @@ function dsFluconazoleOralCard(row){
    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc("Dosage and Administration in Adults Single Dose Vaginal candidiasis The recommended dosage of fluconazole for vaginal candidiasis is 150 mg as a single oral dose. Multiple Dose SINCE ORAL ABSORPTION IS RAPID AND ALMOST COMPLETE, THE DAILY DOSE OF FLUCONAZOLE IS THE SAME FOR ORAL (TABLETS AND SUSPENSION) AND INTRAVENOUS ADMINISTRATION. In general, a loading dose of twice the daily dose is recommended on the first day of therapy to result in plasma concentrations close to steady-state by the second day of therapy. The daily dose of fluconazole for the treatment of infections other than vaginal candidiasis should be based on the infecting organism and the patient's response to therapy. Treatment should be continued until clinical parameters or laboratory tests indicate that active fungal infection has subsided. An inadequate period of treatment may lead to recurrence of active infection. Patients with AIDS and cryptococcal meningitis or recurrent oropharyngeal candidiasis usually require maintenance therapy to prevent relapse. Oropharyngeal candidiasis The recommended dosage of fluconazole for oropharyngeal candidiasis is 200 mg on the first day, followed by 100 mg once daily. Clinical evidence of oropharyngeal candidiasis generally resolves within several days, but treatment should be continued for at least 2 weeks to decrease the likelihood of relapse. Esophageal candidiasis The recommended dosage of fluconazole for esophageal candidiasis is 200 mg on the first day, followed by 100 mg once daily. Doses up to 400 mg/day may be used, based on medical judgment of the patient's response to therapy. Patients with esophageal candidiasis should be treated for a minimum of three weeks and for at least two weeks following resolution of symptoms. Systemic Candida infections For systemic Candida infections including candidemia, disseminated candidiasis, and pneumonia, optimal therapeutic dosage and duration of therapy have not been established. In open, noncomparative studies of small numbers of patients, doses of up to 400 mg daily have been used. Urinary tract infections and peritonitis For the treatment of Candida urinary tract infections and peritonitis, daily doses of 50 to 200 mg have been used in open, noncomparative studies of small numbers of patients. Cryptococcal meningitis The recommended dosage for treatment of acute cryptococcal meningitis is 400 mg on the first day, followed by 200 mg once daily. A dosage of 400 mg once daily may be used, based on medical judgment of the patient's response to therapy. The recommended duration of treatment for initial therapy of cryptococcal meningitis is 10 to 12 weeks after the cerebrospinal fluid becomes culture negative. The recommended dosage of fluconazole for suppression of relapse of cryptococcal meningitis in patients with AIDS is 200 mg once daily. Prophylaxis in patients undergoing bone marrow transplantation The recommended fluconazole daily dosage for the prevention of candidiasis in patients undergoing bone marrow transplantation is 400 mg, once daily. Patients who are anticipated to have severe granulocytopenia (less than 500 neutrophils cells/mm 3 ) should start fluconazole prophylaxis several days before the anticipated onset of neutropenia, and continue for 7 days after the neutrophil count rises above 1000 cells/mm 3 . Dosage and Administration in Pediatric Patients Oropharyngeal candidiasis The recommended dosage of fluconazole for oropharyngeal candidiasis in pediatric patients 6 months and older is 6 mg/kg on the first day, followed by 3 mg/kg once daily. Treatment should be administered for at least 2 weeks to decrease the likelihood of relapse. Esophageal candidiasis For the treatment of esophageal candidiasis, the recommended dosage of fluconazole in pediatric patients 6 months and older is 6 mg/kg on the first day, followed by 3 mg/kg once daily. Doses up to 12 mg/kg/day may be used, based on medical judgment of the patient's response to therapy. Patients with esophageal candidiasis should be treated for a minimum of three weeks and for at least 2 weeks following the resolution of symptoms. Systemic Candida infections The following dosing regimens in Table 6 are recommended for pediatric patients to achieve systemic exposures similar to adults for the treatment of systemic Candida infections, i.e., to maintain an AUC 0-24 between 400-800 mg*h/L. Table 6: Recommended Dosing Regimens for the Treatment of Systemic Candida Infections in Pediatric Patients Patient Age Dosing Regimen 3 months and older A loading dose of 25-mg/kg on the first day (not to exceed 800 mg) followed by 12-mg/kg once daily (not to exceed 400 mg) Birth to 3 months postnatal age and gestational age 30 weeks and above 25-mg/kg on the first day, followed by 12-mg/kg once daily Birth to 3 months postnatal age and gestational age less than 30 weeks 25-mg/kg on the first day, followed by 9-mg/kg once daily Patients with systemic candidiasis should be treated for a minimum of 3 weeks and for at least 2 weeks following the resolution of symptoms. Dosing in Pediatric Patients on ECMO The recommended dosage of fluconazole in pediatric patients 3 months and older on ECMO is 35-mg/kg on the first day (not to exceed 800 mg) followed by 12-mg/kg once daily (not to exceed 400 mg). For patients from birth to 3 months postnatal age, and gestational age less than 30 weeks, a loading dose of 35-mg/kg on the first day followed by 9-mg/kg once daily is recommended. For patients from birth to 3 months postnatal age and gestational age 30 weeks and above, a loading dose of 35-mg/kg on the first day followed by 12-mg/kg once daily is recommended. Cryptococcal meningitis For the treatment of acute cryptococcal meningitis, the recommended dosage is 12 mg/kg on the first day, followed by 6 mg/kg once daily. A dosage of 12 mg/kg once daily may be used, based on medical judgment of the patient's response to therapy. The recommended duration of treatment for initial therapy of cryptococcal meningitis is 10 to 12 weeks after the cerebrospinal fluid becomes culture negative. For suppression of relapse of cryptococcal meningitis in pediatric patients with AIDS, the recommended dose of fluconazole is 6 mg/kg once daily. Dosage In Patients With Impaired Renal Function Fluconazole is cleared primarily by renal excretion as unchanged drug. There is no need to adjust single dose therapy for vaginal candidiasis because of impaired renal function. In patients with impaired renal function who will receive multiple doses of fluconazole, an initial loading dose of 50 mg to 400 mg should be given. After the loading dose, the daily dose (according to indication) should be based on the following summary: Creatinine Clearance (mL/min) Recommended Dose (%) >50 100 ≤50 (no dialysis) 50 Hemodialysis 100% after each hemodialysis Patients on hemodialysis should receive 100% of the recommended dose after each hemodialysis; on non-dialysis days, patients should receive a reduced dose according to their creatinine clearance. ")+'</div>'+
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة · التحويل بالمل محسوب على تركيز '+esc(concTxt)+'</span></div>';
+ }catch(e){ return null; }
+}
+
+function dsCefaclorCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(!/(^|[^a-z])cefaclor([^a-z]|$)/.test(act)) return null;
+  if(/[+\/&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var nml=nm.toLowerCase();
+  if(/فيال|vial|حقن|inj|أمبول|امبول|amp/.test(formS+' '+nml)) return null;
+  if(/mr|modified|أقراص|اقراص|tab/.test(formS+' '+nml)) return null;
+  var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
+  var isCap=/كبسول|caps/.test(formS+' '+nml);
+  var isSusp=/معلق|شراب|susp|syrup/.test(formS+' '+nml);
+  var Q='',url='',src='',conc=0,concTxt='',st='';
+  var warn='⚠ تحذيرات: حساسية للبنسلين أو للسيفالوسبورينات · إسهال شديد أو متواصل (احتمال عدوى C. difficile) · يُستخدم بحذر في القصور الكلوي · التفاعل مع الوارفارين · المعلق لازم يترج كويس قبل كل جرعة.';
+  if(isCap){
+    if(/(^|[^0-9.,])375mg/.test(hay)) return null;
+    if(/(^|[^0-9.,])250mg/.test(hay)){ st='250'; }
+    else if(/(^|[^0-9.,])500mg/.test(hay)){ st='500'; }
+    else return null;
+    Q="4.2 Posology and method of administration Posology Adults: The usual adult dosage is 250mg every eight hours. For more severe infections or those caused by less susceptible organisms, doses may be doubled. Doses of 4g per day have been administered safely to normal subjects for 28 days, but the total daily dosage should not exceed this amount. Distaclor may be administered in the presence of impaired renal function. Under such conditions dosage is usually unchanged (see 'Special Warning and Special Precautions for Use'). Patients undergoing haemodialysis: Haemodialysis shortens serum half-life by 25-30%. In patients undergoing regular haemodialysis, a loading dose of 250mg-1g administered prior to dialysis and a therapeutic dose of 250-500mg every six to eight hours maintained during interdialytic periods is recommended. The elderly: As for adults. Paediatric population The usual recommended daily dosage for children is 20mg/kg/day in divided doses every eight hours, as indicated. For bronchitis and pneumonia, the dosage is 20mg/kg/day in divided doses administered 3 times daily. For otitis media and pharyngitis, the total daily dosage may be divided and administered every 12 hours. Safety and efficacy have not been established for use in infants aged less than one month. Distaclor Suspension <1 year (9kg) 1-5 years (9-18kg) Over 5 years 125mg/5m1 250mg/5m1 2.5m1 tid 5.0ml tid 5.0ml tid In more serious infections, otitis media, sinusitis and infections caused by less susceptible organisms, 40mg/kg/day in divided doses is recommended, up to a daily maximum of 1g. In the treatment of beta-haemolytic streptococcal infections, therapy should be continued for at least 10 days. Method of administration Distaclor is administered orally. "; url='https://www.medicines.org.uk/emc/product/15784/smpc'; src='SmPC — Cefaclor 500mg capsules — emc، المملكة المتحدة';
+    var caps250=Math.round(250/parseInt(st)*100)/100, caps500=Math.round(500/parseInt(st)*100)/100;
+    if(String(DS.mode)!=='adult'){
+      var wc=parseFloat(String(DS.weight||'').replace(',','.').replace(/[^0-9.]/g,''));
+      if(!(wc>0)) return '<div class="ds-rule" data-dev="cfcl" data-dsband="1"></div><div class="ds-dose-big" style="font-size:16px;">كبسولات سيفاكلور: ٢٠ مجم/كجم/يوم على ٣ جرعات (الشديد ٤٠ مجم/كجم/يوم بحد أقصى ١ جم/يوم)</div><div style="font-size:12.5px;color:#555;margin-top:2px;">اكتب الوزن عشان يطلع عدد الكبسولات — والمعلق أفضل للأطفال الصغار</div><div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div><div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+      var d20=20*wc, d40=Math.min(40*wc,1000);
+      var perDose=d20/3, perDoseS=d40/3;
+      return '<div class="ds-rule" data-dev="cfcl" data-dsband="1"></div>'+
+       '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+       '<div class="ds-dose-big" style="font-size:19px;">'+esc('طفل '+wc+' كجم: '+Math.round(perDose*10)/10+' مجم كل ٨ ساعات (٣ مرات يوميًا)')+'</div>'+
+       '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('= ٢٠ مجم/كجم/يوم — الشديد: '+Math.round(perDoseS*10)/10+' مجم كل ٨ ساعات (٤٠ مجم/كجم/يوم بحد أقصى ١ جم/يوم)')+'</div>'+
+       '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+       ['العدد بالكبسولات محسوب على تركيز '+esc(st)+' مجم: '+esc(Math.round((perDose/parseInt(st))*100)/100)+' كبسولة كل ٨ ساعات (الشديد '+esc(Math.round((perDoseS/parseInt(st))*100)/100)+').',
+        'المعلق أفضل للأطفال الصغار اللي مش بيبلعوا كبسولات.',
+        'عدوى المكورات السبحية: العلاج ١٠ أيام على الأقل.',
+        'القصور الكلوي: الجرعة عادةً من غير تغيير — راجع الطبيب.'].map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+
+       '</ul>'+
+       '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+       '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+    }
+    return '<div class="ds-rule" data-dev="cfcl" data-dsband="1"></div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:19px;">'+esc('كبسولة كل ٨ ساعات — ٢٥٠ مجم (٧٥٠ مجم/يوم)')+'</div>'+
+     '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('على تركيز '+st+' مجم: '+caps250+' كبسولة كل ٨ ساعات · في العدوى الشديدة: ٥٠٠ مجم كل ٨ ساعات = '+caps500+' كبسولة')+'</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     ['الجرعة المعتادة للبالغ: ٢٥٠ مجم كل ٨ ساعات.',
+      'في العدوى الشديدة أو الميكروبات الأقل حساسية: الجرعة تتضاعف لـ٥٠٠ مجم كل ٨ ساعات.',
+      'الحد الأقصى اليومي ٤ جم — ممنوع يتعداه.',
+      'الغسيل الكلوي: تحميل ٢٥٠ مجم–١ جم قبل الجلسة، وبعدها ٢٥٠–٥٠٠ مجم كل ٦–٨ ساعات.',
+      'كبار السن: زي البالغين.',
+      'عدوى المكورات السبحية: العلاج ١٠ أيام على الأقل.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  } else if(isSusp){
+    if(/(^|[^0-9.,])125mg/.test(hay)){ st='125'; conc=25; concTxt='٢٥ مجم/مل (١٢٥ مجم/٥ مل)'; Q="4.2 Posology and method of administration Posology Paediatric population: The usual recommended daily dosage for children is 20mg/kg/day in divided doses every eight hours, as indicated. For bronchitis and pneumonia, the dosage is 20mg/kg/day in divided doses administered 3 times daily. For otitis media and pharyngitis, the total daily dosage may be divided and administered every 12 hours. Safety and efficacy have not been established for use in infants aged less than one month. Distaclor Suspension 125mg/5ml 250mg/5ml <1 year (9kg) 1-5 years (9-18kg) Over 5 years 2.5ml tid 5.0ml tid 5.0ml tid In more serious infections, otitis media, sinusitis and infections caused by less susceptible organisms, 40mg/kg/day in divided doses is recommended, up to a daily maximum of 1g. In the treatment of beta-haemolytic streptococcal infections, therapy should be continued for at least 10 days. For instructions on dilution of the medicinal product before administration, see section 6.6. Adults: The usual adult dosage is 250mg every eight hours. For more severe infections or those caused by less susceptible organisms, doses may be doubled. Doses of 4g per day have been administered safely to normal subjects for 28 days, but the total daily dosage should not exceed this amount. Distaclor may be administered in the presence of impaired renal function. Under such conditions dosage is usually unchanged (see section 4.4 'Special warning and precautions for use'). Patients undergoing haemodialysis: Haemodialysis shortens serum half-life by 25-30%. In patients undergoing regular haemodialysis, a loading dose of 250mg-1g administered prior to dialysis and a therapeutic dose of 250-500mg every six to eight hours maintained during interdialytic periods is recommended. The elderly: As for adults. Method of administration Distaclor is administered orally. "; url='https://www.medicines.org.uk/emc/product/15786/smpc'; src='SmPC — Cefaclor 125 mg/5 ml Granules for Oral Suspension — emc، المملكة المتحدة'; }
+    else if(/(^|[^0-9.,])250mg/.test(hay)){ st='250'; conc=50; concTxt='٥٠ مجم/مل (٢٥٠ مجم/٥ مل)'; Q="4.2 Posology and method of administration Posology Paediatric population: The usual recommended daily dosage for children is 20mg/kg/day in divided doses every eight hours, as indicated. For bronchitis and pneumonia, the dosage is 20mg/kg/day in divided doses administered 3 times daily. For otitis media and pharyngitis, the total daily dosage may be divided and administered every 12 hours. Safety and efficacy have not been established for use in infants aged less than one month. Distaclor Suspension 125mg/5ml 250mg/5ml <1 year (9kg) 1-5 years (9-18kg) Over 5 years 2.5ml tid 5.0ml tid 5.0ml tid In more serious infections, otitis media, sinusitis and infections caused by less susceptible organisms, 40mg/kg/day in divided doses is recommended, up to a daily maximum of 1g. In the treatment of beta-haemolytic streptococcal infections, therapy should be continued for at least 10 days. For instructions on dilution of the medicinal product before administration, see section 6.6. Adults: The usual adult dosage is 250mg every eight hours. For more severe infections or those caused by less susceptible organisms, doses may be doubled. Doses of 4g per day have been administered safely to normal subjects for 28 days, but the total daily dosage should not exceed this amount. Distaclor may be administered in the presence of impaired renal function. Under such conditions dosage is usually unchanged (see section 4.4. 'Special warnings and precautions for use'). Patients undergoing haemodialysis. Haemodialysis shortens serum half-life by 25- 30%. In patients undergoing regular haemodialysis, a loading dose of 250mg-lg administered prior to dialysis and a therapeutic dose of 250-500mg every six to eight hours maintained during interdialytic periods is recommended. The elderly: As for adults. Method of administration Distaclor is administered orally. "; url='https://www.medicines.org.uk/emc/product/15785/smpc'; src='SmPC — Cefaclor 250 mg/5 ml Granules for Oral Suspension — emc، المملكة المتحدة'; }
+    else return null;
+    var f=function(mg){ return Math.round((mg/conc)*10)/10; };
+    var wv=parseFloat(String(DS.weight||'').replace(',','.').replace(/[^0-9.]/g,''));
+    var childBig='';
+    if(String(DS.mode)!=='adult'){
+      if(!(wv>0)){
+        return '<div class="ds-rule" data-dev="cfcl" data-dsband="1"></div>'+
+         '<div class="ds-dose-big" style="font-size:17px;">جرعة الطفل: ٢٠ مجم/كجم/يوم على ٣ جرعات (الشديد ٤٠ مجم/كجم/يوم بحد أقصى ١ جم/يوم)</div>'+
+         '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('تركيز المنتج '+concTxt+' — اكتب الوزن عشان يطلع الرقم بالمل')+'</div>'+
+         '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+         '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>';
+      }
+      var d=20*wv, ds=Math.min(40*wv,1000);
+      childBig='<div class="ds-dose-big" style="font-size:19px;">'+esc('طفل '+wv+' كجم: '+f(d/3)+' مل كل ٨ ساعات')+'</div>'+
+        '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('= ٢٠ مجم/كجم/يوم ('+Math.round(d*10)/10+' مجم) على ٣ جرعات — محسوب على '+concTxt+' · الشديد: '+f(ds/3)+' مل كل ٨ ساعات (٤٠ مجم/كجم/يوم بحد أقصى ١ جم/يوم)')+'</div>';
+    }
+    return '<div class="ds-rule" data-dev="cfcl" data-dsband="1"></div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     childBig+
+     '<div class="ds-dose-big" style="font-size:19px;">'+esc('تركيز المنتج: '+concTxt)+'</div>'+
+     '<div style="font-size:12.5px;color:#555;margin-top:2px;">الجرعة من النشرة بالمجم/كجم — والتحويل لمل على تركيز المنتج نفسه</div>'+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     ['الأطفال: ٢٠ مجم/كجم/يوم مقسّمة على ٣ جرعات كل ٨ ساعات.',
+      'التهاب الشعب والرئة: ٢٠ مجم/كجم/يوم على ٣ جرعات.',
+      'التهاب الأذن الوسطى والبلعوم: ممكن الجرعة اليومية تتقسم كل ١٢ ساعة.',
+      'العدوى الشديدة أو الأذن أو الجيوب: ٤٠ مجم/كجم/يوم على جرعات، بحد أقصى ١ جم/يوم.',
+      'البالغ: ٢٥٠ مجم كل ٨ ساعات = '+f(250)+' مل (محسوب) — والشديدة ٥٠٠ مجم كل ٨ ساعات = '+f(500)+' مل.',
+      'الأمان والفاعلية مش مثبتين لأقل من شهر.',
+      'عدوى المكورات السبحية: العلاج ١٠ أيام على الأقل.'].map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(Q)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+  }
+  return null;
  }catch(e){ return null; }
 }
