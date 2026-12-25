@@ -19286,3 +19286,6 @@ try{
    q:'Children This medicine is not for use in children under 12 years of age. … Rupatadine is for adolescents (from 12 years and older) and adults. The usual dose is one tablet (10mg of rupatadine) once daily with or without food.'}
  );
 }catch(e){}
+
+/* __dsCancelledWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _c=dsCancelledCard(row); if(_c) return _c; }catch(e){} return _f.apply(this,arguments); }; })();
