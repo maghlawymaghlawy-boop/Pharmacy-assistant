@@ -20055,3 +20055,62 @@ function dsRifaximinCard(row){
 
 /* __dsRifaximinWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _r=dsRifaximinCard(row); if(_r) return _r; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsClopidogrelCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='clopidogrel') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|فيال|vial|أمبول|حقن|inj|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=sm? parseFloat(sm[1]) : 0;
+  if(!(cap===75||cap===300)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227';
+  var src='Prescribing Information — PLAVIX (clopidogrel) tablets — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='2.1 Acute Coronary Syndrome In patients who need an antiplatelet effect within hours, initiate Plavix with a single 300 mg oral loading dose and then continue at 75 mg once daily. Initiating Plavix without a loading dose will delay establishment of an antiplatelet effect by several days. 2.2 Recent MI, Recent Stroke, or Established Peripheral Arterial Disease 75 mg once daily orally without a loading dose. [...] Bleeding: Plavix increases risk of bleeding. Discontinuation: Premature discontinuation increases risk of cardiovascular events. Discontinue 5 days prior to elective surgery that has a major risk of bleeding [...] CYP2C19 inhibitors: Avoid concomitant use of omeprazole or esomeprazole. [...] 8.4 Pediatric Use Safety and effectiveness in pediatric populations have not been established.';
+  var warn='⚠ تحذيرات: خطر نزيف — ممنوع في نزيف نشط (قرحة أو نزيف مخي) · ممنوع توقفه من نفسك (بعد دعامة القلب خصوصًا) · وقف ٥ أيام قبل أي عملية كبيرة · مع أوميبرازول/إيزوميبرازول استخدم بديل (بانتوبرازول).';
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){ if(!(mg>0)) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' قرص '+cap+' مجم — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="clopidogrelsingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(String(DS.mode)!=='adult'){
+    return head('مفيش جرعة معتمدة للأطفال','الاستخدام تحت ١٨ سنة مش معتمد',
+      ['النشرة الأمريكية: الفاعلية والأمان في الأطفال مش معتمدين (تجربة CLARINET ماظهرتش فايدة).',
+       'أي استخدام في الأطفال لازم يكون بقرار طبيب قلب متخصص.']);
+  }
+  if(cap===75){
+    var m=mk(75,'الجرعة اليومية'), l=mk(300,'جرعة التحميل');
+    return head('٧٥ مجم مرة واحدة يوميًا', m||'قرص ٧٥ مجم يوميًا',
+      [l,
+       'متلازمة الشريان التاجي الحادة: تحميل ٣٠٠ مجم مرة واحدة (٤ أقراص ٧٥ مجم) وبعدها ٧٥ مجم يوميًا — لو الحالة محتاجة مفعول خلال ساعات.',
+       'جلطة قلبية أو دماغية حديثة، أو مرض شرايين الأطراف: ٧٥ مجم يوميًا من غير تحميل.',
+       'من غير تحميل، المفعول المضاد للصفائح بيتأخر كام يوم.',
+       'وقف ٥ أيام قبل أي عملية كبيرة · ممنوع التوقف من غير أمر الطبيب.']);
+  }
+  var L=mk(300,'جرعة التحميل');
+  return head('٣٠٠ مجم مرة واحدة (تحميل)', L||'قرص ٣٠٠ مجم',
+    ['متلازمة الشريان التاجي الحادة: قرص ٣٠٠ مجم مرة واحدة، وبعدها ٧٥ مجم يوميًا — والـ٧٥ محتاجة قرص ٧٥ مجم (القرص مايتقسمش).',
+     'الاستمرار اليومي مش ممكن بقرص ٣٠٠ مجم.',
+     'وقف ٥ أيام قبل أي عملية كبيرة · ممنوع التوقف من غير أمر الطبيب.']);
+ }catch(e){ return null; }
+}
+
+/* __dsClopidogrelWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _c=dsClopidogrelCard(row); if(_c) return _c; }catch(e){} return _f.apply(this,arguments); }; })();
