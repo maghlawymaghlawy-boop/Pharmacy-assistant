@@ -17760,7 +17760,8 @@ function dsEsomeprazoleCapCard(row){
   var nml=nm.toLowerCase();
   if(!/كبسول|caps/.test(formS+' '+nml)) return null;
   if(/أقراص|اقراص|tabs|tablet|فيال|vial|أكياس|اكياس|sachet|sach|محلول|solution/.test(formS)) return null;
-  if(/فيال|vial|sachet|أكياس|اكياس|tabs|tablet|محلول للحقن|i\.v\.|iv inf/.test(nml)) return null;
+  var nmen=String(row&&row.en||'').toLowerCase();
+  if(/فيال|vial|sachet|أكياس|اكياس|tabs|tablet|محلول للحقن|i\.v\.|iv inf/.test(nmen)) return null;
   var hay=(String(row&&(row.strength||row.st)||'')+' '+nml).toLowerCase().replace(/\s+/g,'');
   var st=0;
   if(/(^|[^0-9])20mg/.test(hay)) st=20;
