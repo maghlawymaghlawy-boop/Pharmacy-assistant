@@ -12949,7 +12949,8 @@ function dsResultHtmlRaw(row, who){
   if(DS.mode!=='adult' && window.AWARE_RENDER){
     try{
       const _aw=window.AWARE_RENDER.for(row.active, row.form);
-      if(_aw){
+      // أي تركيبة: ممنوع كارت AWaRe يحسب المل على التركيز المركّب — التركيبة بتمشي على جدول النشرة بنفس التركيب أو ترفض
+      if(_aw && !(dsIngredientList(row.active).length>1)){
         const _awIv=/iv|im/i.test(String(_aw.form||''));
         if(dsIsInjectForm(row) && !_awIv){
           const _u=_aw.src_url||'https://iris.who.int/bitstream/handle/10665/365237/9789240062382-eng.pdf';
