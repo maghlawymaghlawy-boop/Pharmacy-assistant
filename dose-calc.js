@@ -18931,3 +18931,18 @@ try{
    q:'Adolescents (ages 13-17): Efficacy was established in one 6-week trial in patients with schizophrenia ( 14.1). … Adolescents Dose Selection — Oral olanzapine should be administered on a once-a-day schedule without regard to meals with a recommended starting dose of 2.5 mg or 5 mg, with a target dose of 10 mg/day.'}
  );
 }catch(e){}
+
+/* ===== DS_PED_FIX819 ===== */
+try{
+ window.DS_PED_BAND=(window.DS_PED_BAND||[]).filter(function(e){ return !(e && e.re && /olanzapine/.test(String(e.re))); });
+}catch(e){}
+dsPedBandRefuse=function(minYears, why, src, url, q){
+ try{
+  return '<div class="ds-rule" data-dev="pedband" data-dsband="1"></div>'+
+   '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">غير مناسب لهذا السن</span></div>'+
+   '<div class="empty-state" style="font-size:14px;">الكارت للأطفال من '+esc(dsArNum(minYears))+' سنة وأكثر — مفيش رقم بيتعرض تحت السن ده.</div>'+
+   '<div class="ds-ref">'+esc(why)+'</div>'+
+   (src? '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+(url? ' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a>':'')+'</div>':'')+
+   (q? '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>':'');
+ }catch(e){ return null; }
+};
