@@ -21744,3 +21744,50 @@ function dsDorzChildCard(row){
    '<div class="ds-ref">'+esc('منقولة حرفيًا من SmPC 4.2 — Trusopt 20 mg/ml Eye drops, solution (emc, UK) · https://www.medicines.org.uk/emc/product/1009/smpc')+'</div>';
  }catch(e){ return null; }
 }
+
+
+/* __dsDexketoTabletWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsDexketoTabletCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsDexketoTabletCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='dexketoprofen') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/كيس|sachet|gel|جل|كريم|cream|مرهم|oint/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var st=String((row&&row.st)||(row&&row.strength)||'');
+  if(!/25/.test(st)) return null;
+  var url='https://www.medicines.org.uk/emc/product/159/smpc';
+  var src='SmPC — Keral 25 mg film-coated tablets (emc, UK)';
+  var quote='According to the nature and severity of pain, the recommended dosage is generally 12.5 mg (half a tablet) every 4-6 hours or 25 mg every 8 hours. The total daily dose should not exceed 75 mg.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(q){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    var q2='Dexketoprofen has not been studied in children and adolescent. Therefore the safety and efficacy in children and adolescents have not been established and the product should not be used in children and adolescent.';
+    return '<div class="ds-rule" data-dev="dexketochild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش معتمد للأطفال والمراهقين — راجع النشرة')+'</div>'+
+     ul(['النشرة بتمنع استخدام ديكسكيتوبروفين في الأطفال والمراهقين — مفيش جرعة أطفال معتمدة للشكل ده.',
+         'لو الطفل محتاج مسكن: راجع الطبيب أو الصيدلي لبديل مناسب لسنه — مفيش رقم محسوب هنا.'])+
+     ref(q2);
+  }
+  var items=[
+    '١٢٫٥ مجم = نص قرص · ٢٥ مجم = قرص واحد كامل.',
+    'الجرعة اليومية القصوى ٧٥ مجم — ممنوع تعدّيها.',
+    'كبار السن: يبدأوا بـ٥٠ مجم في اليوم إجمالًا، والزيادة بعد تحمّل جيد.',
+    'ضعف كبد خفيف إلى متوسط: بداية بـ٥٠ مجم في اليوم مع متابعة.',
+    'مش للاستخدام طويل المدى — للفترة العرضية بس وبأقل جرعة فعّالة.',
+    '⚠ ممنوع: قرحة أو نزيف معدة نشط أو تاريخ نزيف معدي · كلى متوسطة إلى شديدة الضعف · كبد شديد الضعف · قصور قلب شديد · جفاف شديد.'
+  ];
+  return '<div class="ds-rule" data-dev="dexketotab" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٢٥ مجم (قرص) كل ٨ ساعات — أو ١٢٫٥ مجم (نص قرص) كل ٤–٦ ساعات')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('أقصى جرعة في اليوم ٧٥ مجم · أقصر مدة ممكنة')+'</div>'+
+   ul(items)+ ref(quote);
+ }catch(e){ return null; }
+}
