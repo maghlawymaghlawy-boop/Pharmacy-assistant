@@ -18920,3 +18920,14 @@ try{
    q:'The recommended dose in adults, including the elderly and adolescents aged 12 years and over, is 1 tablet (20 mg) a day. … Children Do not give this medicine to children under 12 years of age.'}
  );
 }catch(e){}
+
+/* ===== DS_PED_BAND_4: أولانزابين فموي ===== */
+try{
+ (window.DS_PED_BAND=window.DS_PED_BAND||[]).push(
+  {re:/(^|[^a-z])olanzapine([^a-z]|$)/, form:/أقراص|اقراص|tab|مشتت|orally dis/, notForm:/حقن|inj|فيال|vial|أمبول|امبول|amp|عضلي/, min:13,
+   why:'أولانزابين الفموي مسجل للمراهقين من ١٣ سنة وأكثر (فصام وهوس ثنائي القطب) — تحت السن ده مفيش جرعة معتمدة.',
+   src:'Prescribing Information — ZYPREXA (olanzapine) — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)',
+   url:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b418946a-1ab4-4d89-a012-d94fc361a3c4',
+   q:'Adolescents (ages 13-17): Efficacy was established in one 6-week trial in patients with schizophrenia ( 14.1). … Adolescents Dose Selection — Oral olanzapine should be administered on a once-a-day schedule without regard to meals with a recommended starting dose of 2.5 mg or 5 mg, with a target dose of 10 mg/day.'}
+ );
+}catch(e){}
