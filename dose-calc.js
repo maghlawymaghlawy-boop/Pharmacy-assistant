@@ -20475,3 +20475,58 @@ function dsCabergolineCard(row){
 
 /* __dsCabergolineWrap */
 (function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _c=dsCabergolineCard(row); if(_c) return _c; }catch(e){} return _f.apply(this,arguments); }; })();
+
+
+function dsDonepezilCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='donepezil') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|فيال|vial|أمبول|حقن|inj|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab|odt|مشتتة|فموي/.test(all)) return null;
+  var stx=String(row&&(row.st||row.strength)||'').toLowerCase();
+  var sm=stx.match(/(\d+(?:\.\d+)?)\s*mg/);
+  var cap=sm? parseFloat(sm[1]) : 0;
+  if(!(cap===5||cap===10)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=98e451e1-e4d7-4439-a675-c5457ba20975';
+  var src='Prescribing Information — ARICEPT (donepezil) tablets — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var quote='2.1 Dosing in Mild to Moderate Alzheimer Disease The recommended starting dosage of ARICEPT is 5 mg administered once per day in the evening, just prior to retiring. The maximum recommended dosage of ARICEPT in patients with mild to moderate Alzheimer disease is 10 mg per day. A dose of 10 mg should not be administered until patients have been on a daily dose of 5 mg for 4 to 6 weeks. 2.2 Dosing in Moderate to Severe Alzheimer Disease The recommended starting dosage of ARICEPT is 5 mg administered once per day in the evening, just prior to retiring. The maximum recommended dosage of ARICEPT in patients with moderate to severe Alzheimer disease is 23 mg per day. A dose of 10 mg should not be administered until patients have been on a daily dose of 5 mg for 4 to 6 weeks. A dose of 23 mg per day should not be administered until patients have been on a daily dose of 10 mg for at least 3 months. 2.3 Administration Information ARICEPT should be taken in the evening, just prior to retiring. ARICEPT can be taken with or without food. The ARICEPT 23 mg tablet should not be split or crushed. [...] 8.4 Pediatric Use The safety and effectiveness in pediatric patients have not been established.';
+  var warn='⚠ تحذيرات: غثيان/إسهال/فقدان شهية · بطء ضربات القلب والإغماء (خصوصًا أول زيادة) · قرحة معدة · ممكن يزود إفراز حمض المعدة — راجع الطبيب لو ألم معدة.';
+  var gate=[];
+  var fmt=function(v){ return String(Math.round(v*100)/100); };
+  var mk=function(mg,label){ if(!(mg>0)) return null; var out=Math.round(mg/cap*100)/100; if(Math.abs(out-Math.round(out))>0.01) return null; gate.push('count|dose='+mg+'|per='+cap+'|out='+out); return label+': '+fmt(out)+' قرص '+cap+' مجم — محسوب'; };
+  var head=function(big,sub,items){
+    var g=gate.map(function(x){ return '<span class="ds-gate" style="display:none" data-g="'+x+'"></span>'; }).join('');
+    return '<div class="ds-rule" data-dev="donepezilsingle" data-dsband="1">'+g+'</div>'+
+     '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc(big)+'</div>'+
+     (sub? '<div class="ds-dose-sub">'+esc(sub)+'</div>':'')+
+     '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+     items.filter(function(x){return !!x;}).map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+     '</ul>'+
+     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  if(String(DS.mode)!=='adult'){
+    return head('مفيش جرعة معتمدة للأطفال','الاستخدام تحت ١٨ سنة مش معتمد',
+      ['النشرة الأمريكية: الفاعلية والأمان في الأطفال مش معتمدين.',
+       'أي استخدام في الأطفال لازم يكون بقرار طبيب أعصاب.']);
+  }
+  var s5=mk(5,'جرعة البداية'), s10=mk(10,'الجرعة التالية');
+  var big, sub;
+  if(s5){ big='٥ مجم مرة واحدة مساءً (بداية)'; sub=s5; }
+  else { big='١٠ مجم مرة واحدة مساءً'; sub=s10||'قرص ١٠ مجم مساءً'; }
+  var items=[s10,
+    'ابدأ ٥ مجم مساءً قبل النوم — وماتزوّدش لـ١٠ مجم قبل ٤–٦ أسابيع.',
+    'خفيف–متوسط: أقصى ١٠ مجم/يوم · متوسط–شديد: أقصى ٢٣ مجم/يوم.',
+    'الـ٢٣ مجم مش قبل ١٠ مجم لمدة ٣ شهور على الأقل — وقرص ٢٣ مجم مايتقسمش ولا يتطحن (مش موجود في الكتالوج).',
+    'مع أو من غير أكل.'].filter(function(x){return !!x;});
+  return head(big,sub,items);
+ }catch(e){ return null; }
+}
+
+/* __dsDonepezilWrap */
+(function(){ var _f=dsResultHtml; dsResultHtml=function(row,who){ try{ var _d=dsDonepezilCard(row); if(_d) return _d; }catch(e){} return _f.apply(this,arguments); }; })();
