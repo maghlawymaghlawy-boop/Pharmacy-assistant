@@ -21591,3 +21591,48 @@ function dsPioglitazoneCard(row){
      '<div class="ds-ref">المصدر اللي عندنا لمسار مختلف ('+clash+') — مش بننقل جرعة مسار لمسار تاني. راجع نشرة الشكل ده.</div>';
   }catch(e){ return h; }
 };})();
+
+
+/* __dsDexChildWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsDexamethasoneChildCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsDexamethasoneChildCard(row){
+ try{
+  if(String(DS.mode)!=='child') return null;
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='dexamethasone') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/مرهم|cream|ointment|نقط|قطرة|drop|eye|ophth|بخاخ|spray/.test(all)) return null;
+  if(!/أقراص|اقراص|tab|أمبول|امبول|amp|فيال|vial|حقن|inj|شراب|syr|susp|معلق|محلول|solution|elixir/.test(all)) return null;
+  var src='Prescribing Information — Dexamethasone tablets USP — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var url='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=a5609df4-4933-4f85-a7b8-bc54a70a2bac&type=display';
+  var quote='In pediatric patients, the initial dose of dexamethasone may vary depending on the specific disease entity being treated. The range of initial doses is 0.02 mg/kg/day to 0.3 mg/kg/day in three or four divided doses (0.6 mg/m2 bsa/day to 9 mg/m2 bsa/day).';
+  var w=parseFloat(String(DS.weight||'').replace(',','.'));
+  var sub='';
+  if(w>0){
+    var lo=Math.round(0.02*w*100)/100, hi=Math.round(0.3*w*100)/100;
+    sub='بالوزن ('+w+' كجم): '+lo+'–'+hi+' مجم/يوم — محسوب';
+  } else {
+    sub='اكتب الوزن عشان نحسب المدى بالمجم لطفلك';
+  }
+  var items=[
+    'الجرعة الأولية للأطفال ٠٫٠٢–٠٫٣ مجم/كجم/يوم على ٣ أو ٤ جرعات (٠٫٦–٩ مجم/م²/يوم).',
+    'مفيش تحويل آلي لعدد الأقراص أو حجم الأمبول في الأطفال — النشرة بتحدد الجرعة بالوزن، والتحويل بيتحدد على تركيز المستحضر مع الطبيب.',
+    'الوقف بعد فترة علاج طويلة يكون تدريجي — ممنوع فجأة.',
+    'العلاج الطويل في الأطفال: راقب الطول والنمو والضغط والسكر والعين.',
+    '⚠ تحذيرات: كورتيزون قوي — الجرعة بتتحدد بالمرض والاستجابة · راقب السكر والضغط والعدوى والعظام.'
+  ];
+  return '<div class="ds-rule" data-dev="dexamethasonechild" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٠٫٠٢–٠٫٣ مجم/كجم/يوم مقسّمة على ٣–٤ جرعات')+'</div>'+
+   '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
