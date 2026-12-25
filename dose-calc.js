@@ -6266,6 +6266,7 @@ function dsChildAdultOnlyGuard(row, html){
   try{ const _cit=dsCiticolineInjCard(row); if(_cit) return _cit; }catch(e){}
   try{ const _cit5=dsCiticolineInj500Card(row); if(_cit5) return _cit5; }catch(e){}
   try{ const _citd=dsCiticolineOral100Card(row); if(_citd) return _citd; }catch(e){}
+  try{ const _citl=dsCiticolineOralLiqCard(row); if(_citl) return _citl; }catch(e){}
   try{ const _k1t=dsVitK1TabReason(row); if(_k1t) return _k1t; }catch(e){}
   try{ const _ac3=dsAcetylcys300Reason(row); if(_ac3) return _ac3; }catch(e){}
   try{ const _vd4k=dsVitD4000TabCard(row); if(_vd4k) return _vd4k; }catch(e){}
@@ -15789,6 +15790,7 @@ function dsTruncBadge(h){
       try{ var cit3=dsCiticolineInjCard(row); if(cit3) return cit3; }catch(e){}
       try{ var cit7=dsCiticolineInj500Card(row); if(cit7) return cit7; }catch(e){}
       try{ var cit9=dsCiticolineOral100Card(row); if(cit9) return cit9; }catch(e){}
+      try{ var cit10=dsCiticolineOralLiqCard(row); if(cit10) return cit10; }catch(e){}
       try{ var k1t3=dsVitK1TabReason(row); if(k1t3) return k1t3; }catch(e){}
       try{ var ac5=dsAcetylcys300Reason(row); if(ac5) return ac5; }catch(e){}
       try{ var vd4k3=dsVitD4000TabCard(row); if(vd4k3) return vd4k3; }catch(e){}
@@ -16330,6 +16332,50 @@ function dsAtracuriumReason(row){
  }catch(e){ return null; }
 }
 
+
+function dsCiticolineOralLiqCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act.indexOf('citicolin')<0) return null;
+  if(/[+,&]/.test(act)) return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=String(row&&row.en||'')+' '+String(row&&row.ar||'');
+  var nml=nm.toLowerCase();
+  if(/كبسول|أقراص|اقراص|أكياس|اكياس|أمبول|امبول|amp|caps|tab\b|tablet|sachet|vial|فيال|حقن|inj|inf/.test(formS+' '+nml)) return null;
+  if(/عين|أذن|اذن|أنف|انف|ophthalmic|otic|nasal|eye|ear/.test(formS+' '+nml)) return null;
+  if(!/نقط|محلول|قطارة|drop|solution|soln/.test(formS+' '+nml)) return null;
+  var conc=0; try{ conc=dsRowConc({en:row.en,ar:row.ar,form:row.form,strength:row.strength||row.st}); }catch(e){ conc=0; }
+  if(!(conc>0)) return null;
+  if(Math.abs(conc-100)<0.01) return null;
+  var url='https://cima.aemps.es/cima/dochtml/ft/53168/FT_53168.html';
+  var src='Ficha técnica — SOMAZINA 100 mg/ml solución oral — وكالة الأدوية الإسبانية (AEMPS) أولًا';
+  var quote='4.2. Posología y forma de administración. Posología. Adultos: La dosis recomendada es de 500 a 2.000 mg/día, dependiendo de la gravedad del cuadro a tratar. Ancianos: Somazina no requiere ningún ajuste de dosificación específico para este grupo de edad. Población pediátrica: La experiencia en niños es limitada, por lo que sólo debería administrarse en el caso de que el beneficio terapútico esperado fuera mayor que cualquier posible riesgo.';
+  var c=Math.round(conc*100)/100;
+  var ml=function(mg){ return Math.round((mg/conc)*10)/10; };
+  var adult=(String(DS.mode)==='adult');
+  var big, items;
+  if(adult){
+   big='٥٠٠–٢٠٠٠ مجم/يوم — حسب شدة الحالة';
+   items=['الجرعة اليومية من النشرة الإسبانية: من ٥٠٠ لـ٢٠٠٠ مجم في اليوم، حسب شدة الحالة.',
+     'على تركيز الصنف ده ('+c+' مجم/مل): ٥٠٠ مجم = '+ml(500)+' مل · ١٠٠٠ مجم = '+ml(1000)+' مل · ٢٠٠٠ مجم = '+ml(2000)+' مل (محسوب).',
+     'المل محسوب على تركيز الصنف نفسه ('+c+' مجم/مل) — مش منقول من تركيز منتج تاني.',
+     'كبار السن: مفيش تعديل جرعة.',
+     'ممنوع في حساسية السيتیكولين أو فرط التوتر الباراسمبثاوي.'];
+  } else {
+   big='أطفال: مفيش جرعة معتمدة — الخبرة محدودة';
+   items=['النشرة بتقول الخبرة في الأطفال محدودة، وممكن يُستخدم بس لما الفايدة المتوقعة تزيد على أي خطر محتمل.',
+     'مفيش جرعة مجم/كجم معتمدة في النشرة — عشان كده مفيش حسبة مل للأطفال.'];
+  }
+  return '<div class="ds-rule" data-dev="citoralliq" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
+   '</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية (إسباني) — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
 function dsCiticolineInjCard(row){
  try{
   var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
