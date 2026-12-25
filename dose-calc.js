@@ -21839,3 +21839,41 @@ function dsClindaGelCard(row){
    ul(items)+ ref(qAdult);
  }catch(e){ return null; }
 }
+
+
+/* __dsClotriSolnWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsClotriSolnCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsClotriSolnCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='clotrimazole') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/كريم|cream|مرهم|oint|بخاخ|spray|شامبو|shampoo|لبوس|pessar|أقراص|اقراص|tab|بودرة|powder|foam|رغو|lotion|لوشن/.test(all)) return null;
+  if(!/محلول|solution|soln/.test(all)) return null;
+  var st=String((row&&row.st)||(row&&row.strength)||'')+' '+nm;
+  if(!/(1\s*%|10\s*mg\/ml)/.test(st)) return null;
+  var url='https://www.medicines.org.uk/emc/product/2209/smpc';
+  var src='SmPC — Canesten Solution (clotrimazole 1.0% w/v, emc, UK)';
+  var q='Canesten Solution should be thinly and evenly applied to the affected area 2 or 3 times a day and gently rubbed in. A few drops are enough to treat an area of about the size of the hand. To prevent relapse, treatment should be continued for at least two weeks after the disappearance of all signs of infection.';
+  var q2='There is no separate dosage schedule for the elderly or the young.';
+  var items=[
+    'بضع قطرات تكفي لمساحة قد كف اليد — طبقة رقيقة وتُفرك بلطف.',
+    'علشان مايرجعش: العلاج يستمر أسبوعين على الأقل بعد اختفاء كل علامات العدوى.',
+    'دهان موضعي على الجلد — مش للفم ولا للعين ولا للمهبل.',
+    'النشرة بتقول مفيش جدول جرعة منفصل لكبار السن ولا للأطفال — نفس الطريقة.'
+  ];
+  return '<div class="ds-rule" data-dev="clotrisoln" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٢–٣ مرات يوميًا — طبقة رقيقة على المكان المصاب')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('محلول ١٪ — للجلد فقط')+'</div>'+
+   '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+   items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'+
+   '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q2)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+ }catch(e){ return null; }
+}
