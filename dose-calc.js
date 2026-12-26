@@ -23341,3 +23341,77 @@ function dsSpironolactoneCard(row){
    ref([q1,q2,q3,q4,q5,q6,q9,q10]);
  }catch(e){ return null; }
 }
+/* __dsMebeverineWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsMebeverineCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsMebeverineCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='mebeverine') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(src,url,qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var child=String(DS.mode)==='child';
+  var isCaps=/كبسول|caps/.test(all);
+  var isMR=/s-?r\b|\bmr\b|retard|modified release|prolonged|ممتد|معدل/.test(all);
+  if(isCaps && isMR && /(^|[^0-9])200\s*(mg|مجم)/.test(all)){
+    var urlC='https://www.medicines.org.uk/emc/product/8896/smpc';
+    var srcC='SmPC — Mebeverine 200 mg modified release capsules (emc, UK)';
+    var c1='One capsule of 200 mg twice daily, to be given one in the morning and one in the evening.';
+    var c2='Mebeverine 200 mg modified release capsules are not recommended for use in children and adolescents below 18, due to insufficient data on safety and efficacy.';
+    var c3='The capsules should be swallowed with a sufficient amount of water (at least 100 ml water). They should not be chewed because the coating is intended to ensure a prolonged release mechanism';
+    if(child){
+      return '<div class="ds-rule" data-dev="mebeverine-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش موصى به تحت ١٨ سنة')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('ميبيفيرين ٢٠٠ مجم ممتد المفعول — بيانات غير كافية')+'</div>'+
+       ul(['النشرة: «Mebeverine 200 mg modified release capsules are not recommended for use in children and adolescents below 18, due to insufficient data on safety and efficacy.»',
+           'راجع الطبيب لبديل مناسب.'])+
+       ref(srcC,urlC,[c2]);
+    }
+    return '<div class="ds-rule" data-dev="mebeverine-mr" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('كبسولة ٢٠٠ مجم — مرتين يوميًا')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('واحدة الصبح وواحدة بالليل · ممتد المفعول')+'</div>'+
+     ul(['الجرعة: كبسولة ٢٠٠ مجم مرتين يوميًا — واحدة الصبح وواحدة بالليل.',
+         'تتاخد مع ماء كافي (١٠٠ مل على الأقل) — وممنوع تتقضم أو تتكسر لأن الغلاف هو اللي بيعمل الإطلاق الممتد.',
+         'مدة الاستخدام مش محدودة — وممكن تقل الجرعة تدريجيًا بعد ما النتيجة تتحقق.',
+         'لو فاتتك جرعة: خد الجرعة اللي بعدها في وقتها — ومتاخدش جرعتين مع بعض.',
+         '⚠ مش موصى به تحت ١٨ سنة (بيانات غير كافية).'])+
+     ref(srcC,urlC,[c1,c3,c2]);
+  }
+  if(!isCaps && /(^|[^0-9])135\s*(mg|مجم)/.test(all) && !isMR){
+    var urlT='https://www.medicines.org.uk/emc/product/2315/smpc';
+    var srcT='SmPC — Mebeverine 135 mg film-coated tablets (emc, UK)';
+    var t1='Adults (including the elderly): One tablet three times a day, preferably 20 minutes before meals. After a period of several weeks, when the desired effect has been obtained, the dosage may be gradually reduced.';
+    var t2='Mebeverine 135 mg film-coated tablets are not recommended for use in children and adolescents below 18 years, due to insufficient data on safety and efficacy.';
+    var t3='The film-coated tablets should be swallowed with a sufficient amount of water (at least 100 ml water). Tablets should not be chewed because of the unpleasant taste.';
+    var t4='If one or more doses are missed, the patient should continue with the next dose as prescribed; the missed dose(s) should not be taken in addition to the regular dose.';
+    if(child){
+      return '<div class="ds-rule" data-dev="mebeverine-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش موصى به تحت ١٨ سنة')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('ميبيفيرين ١٣٥ مجم أقراص — بيانات غير كافية')+'</div>'+
+       ul(['النشرة: «Mebeverine 135 mg film-coated tablets are not recommended for use in children and adolescents below 18 years, due to insufficient data on safety and efficacy.»',
+           'راجع الطبيب لبديل مناسب.'])+
+       ref(srcT,urlT,[t2]);
+    }
+    return '<div class="ds-rule" data-dev="mebeverine-tab" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('قرص ١٣٥ مجم — ٣ مرات يوميًا')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('قبل الأكل بـ٢٠ دقيقة · مع ماء ١٠٠ مل على الأقل')+'</div>'+
+     ul(['الجرعة: قرص واحد ٣ مرات يوميًا، والأفضل قبل الأكل بحوالي ٢٠ دقيقة.',
+         'بعد كام أسبوع لما النتيجة تتحقق: الجرعة ممكن تقل تدريجيًا.',
+         'القرص يتاخد مع ماء كافي (١٠٠ مل على الأقل) — وممنوع يتقضم بسبب الطعم.',
+         'لو فاتتك جرعة: خد الجرعة اللي بعدها في وقتها — ومتاخدش جرعتين مع بعض.',
+         '⚠ مش موصى به تحت ١٨ سنة (بيانات غير كافية).'])+
+     ref(srcT,urlT,[t1,t3,t4,t2]);
+  }
+  return null;
+ }catch(e){ return null; }
+}
