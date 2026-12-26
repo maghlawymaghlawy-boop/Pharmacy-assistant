@@ -27655,6 +27655,13 @@ function dsVitD4kTabCard(row){
     try{
       if(!h || String(h).indexOf('تحت المراجعة')<0) return h;
       if(!/<div class="ds-quote"/.test(String(h))) return h;
+      // اقتباس فاضي: مايتعرضش سطر مصدر ولا عنوان «نص المرجع» من غير نص
+      var _qm=String(h).match(/<div class="ds-quote"[^>]*>([\s\S]*?)<\/div>/g)||[];
+      var _qt=_qm.join(' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+      if(!_qt){
+        var _e=String(h).replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g,'').replace(/<div class="ds-src"[^>]*>[\s\S]*?<\/div>/g,'').replace(/نص المرجع/g,'مفيش نص متحقق من الشكل ده');
+        return _e+'<div class="ds-hint" style="margin-top:6px;">مفيش نص جرعة متحقق من مصدر مناسب للشكل ده — راجع النشرة.</div>';
+      }
       var qtxt=(String(h).match(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g)||[]).join(' ').replace(/<[^>]+>/g,' ').toLowerCase();
       var nm=(String((row&&row.en)||'')+' '+String((row&&row.form)||'')).toLowerCase();
       var rowLiquid=/شراب|syrup|susp|معلق|نقط|drops|محلول|solution/.test(nm);
