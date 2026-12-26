@@ -16209,7 +16209,20 @@ function dsChildRdaHtml(row){
    return {};
   }catch(e){ return {skip:true}; }
  };
- const ONE=`<div class="ds-hint" style="color:#8a6d3b;font-weight:800;">الكارت ده مالوش جرعة أطفال موثقة عندنا — راجع النشرة.</div>
+  function dsChildAdultBadge(h){
+  var line='';
+  try{
+   var m=String(h).match(/class="ds-dose-big"[^>]*>([\s\S]*?)<\/div>/);
+   if(m) line=m[1].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+   if(!line){ m=String(h).match(/class="ds-dose-sub"[^>]*>([\s\S]*?)<\/div>/); if(m) line=m[1].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); }
+  }catch(e){}
+  return '<!--DSF--><div data-nochild="1">'+
+   '<div class="ds-dose-big" style="font-size:19px;">الجرعة دي للكبار — راجع الطبيب</div>'+
+   (line? '<div class="ds-dose-sub">الكارت ده لجرعة الكبار: '+line+'</div>' : '')+
+   '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;">النشرة نفسها مالهاش جرعة أطفال للشكل ده.</div>'+
+   '<div class="ds-ref">حوّل على تاب «كبير» لو محتاج تفاصيل جرعة الكبار.</div></div>';
+ }
+const ONE=`<div class="ds-hint" style="color:#8a6d3b;font-weight:800;">الكارت ده مالوش جرعة أطفال موثقة عندنا — راجع النشرة.</div>
   <div class="ds-ref">الكارت اللي فيه رقم للكبار مش بيتعرض في تاب الأطفال. حوّل على تاب «كبير» لو محتاج جرعة الكبار.</div>`;
  const RDAW=`<div class="ds-hint" style="color:#b45309;font-weight:800;">الأرقام اللي تحت دي احتياجات يومية للكبار (RDA) — مش جرعة أطفال.</div>`;
  const _prev=dsResultHtml;
@@ -16219,7 +16232,7 @@ function dsChildRdaHtml(row){
    if(DS.mode==='child' && h){
     if(String(h).indexOf('<!--DSC-->')>=0) return h;
     const g=window.dsChildGateInfo(row,h);
-    if(g.adult) return '<!--DSF--><div data-nochild="1">'+ONE+'</div>';
+    if(g.adult) return dsChildAdultBadge(h);
     if(g.rda){ const _r=(typeof dsChildRdaHtml==='function')?dsChildRdaHtml(row):''; if(_r) return _r; return '<!--DSF--><div data-nochild="1">'+ONE+'</div>'; }
    }
   }catch(e){}
