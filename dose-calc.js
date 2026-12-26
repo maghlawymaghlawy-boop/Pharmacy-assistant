@@ -1907,30 +1907,24 @@ function dsMontelukastLeaflet(row){
   if(ageM===null) return head+`<div class="empty-state">اكتب السن عشان نختار الجرعة الصح.</div>`+src;
   const ageY=ageM/12;
   let body='', quote='', note='';
-  const unit=(have===10)? '10 مجم':'5 مجم';
-  if(ageY>=15){
-    if(Math.abs(have-10)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص 10 مجم · مرة يوميًا مساءً</div>`; }
-    else { body=`<div class="ds-dose-big" style="font-size:16px;">استخدم قرص 10 مجم مرة يوميًا مساءً</div><div class="ds-hint">الجرعة للسن ده 10 مجم — الشكل اللي في إيدك مش 10 مجم.</div>`; }
-    quote=L1;
-  } else if(isGran && ageM<6){
-    body=`<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div><div class="ds-hint">مفيش جرعة معتمدة تحت 6 شهور.</div>`;
-    quote="Child 6 months\u20135 years: 4 mg once daily, dose to be taken in the evening.";
-  } else if(isGran && ageY<6){
-    body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> كيس ${esc(String(have))} مجم · مرة يوميًا مساءً</div>`;
-    quote="Child 6 months\u20135 years: 4 mg once daily, dose to be taken in the evening.";
-    note=`<div class="ds-hint">نشرة الصنف المصرية بتقول 5 مجم لأقراص المضغ لـ2–5 سنين؛ BNFc بيقول 4 مجم للجرانول — فرق بين المرجعين.</div>`;
+  // جرعة السن بتتقرأ من نشرة الصنف نفسه حسب تركيز القرص وشكله
+  const is10=Math.abs(have-10)<0.01, is5=Math.abs(have-5)<0.01, is4=Math.abs(have-4)<0.01;
+  let need=null, reason='';
+  if(ageY>=15){ need=10; }
+  else if(ageY>=6){
+    if(isChew && is4){ reason='قرص المضغ 4 مجم مش للفئة دي — النشرة بتاعته 2–5 سنين بس؛ الجرعة للسن ده 5 مجم بشكل 5 مجم.'; }
+    else { need=5; }
   } else if(ageY>=2){
-    var needMg=(ageY>=6)?5:4;
-    if(Math.abs(have-needMg)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص مضغ ${needMg} مجم · مرة يوميًا مساءً</div>`; }
-    else if(Math.abs(have-10)<0.01 && Math.abs(needMg-5)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;">نصف قرص 10 مجم (= 5 مجم) · مرة يوميًا مساءً</div>`; }
-    else if(isGran){ body=`<div class="ds-dose-big" style="font-size:16px;">الجرعة للسن ده ${needMg} مجم — الشكل اللي في إيدك ${esc(String(have))} مجم</div><div class="ds-hint">الكيس تركيزه مش جرعة السن — راجع الطبيب.</div>`; }
-    else { body=`<div class="ds-dose-big" style="font-size:16px;">الجرعة للسن ده ${needMg} مجم — الشكل اللي في إيدك ${esc(String(have))} مجم</div><div class="ds-hint">ممنوع تعرض عدد أقراص من التركيز ده كأنه جرعة السن — استخدم قرص مضغ ${needMg} مجم أو راجع الطبيب.</div>`; }
-    quote=(ageY>=6)? L2 : L3;
-    note=`<div class="ds-hint">جرعة السن دي ${needMg} مجم (${(ageY>=6)?'النشرة المصرية وBNFc متفقين':'BNFc/UK؛ والنشرة المصرية بتقول 5 مجم للفئة دي'}).</div>`;
-  } else {
-    body=`<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div><div class="ds-hint">مفيش جرعة معتمدة تحت سنتين — راجع الطبيب.</div>`;
-    quote=L3;
-  }
+    if(isChew && is4){ need=4; }
+    else { need=5; }
+  } else if(ageM>=6 && isGran){ need=4; }
+  else { reason='مفيش جرعة معتمدة للسن ده في النشرة — راجع الطبيب.'; }
+  if(reason){ body=`<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div><div class="ds-hint">${reason}</div>`; quote=(ageY>=6)?L2:L3; }
+  else if(Math.abs(have-need)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص ${isChew?'مضغ ':''}${need} مجم · مرة يوميًا مساءً</div>`; quote=(ageY>=15)?L1:((ageY>=6)?L2:L3); }
+  else if(is10 && need===5){ body=`<div class="ds-ml" style="margin-top:4px;">نصف قرص 10 مجم (= 5 مجم) · مرة يوميًا مساءً</div>`; quote=(ageY>=15)?L1:L2; }
+  else { body=`<div class="ds-dose-big" style="font-size:16px;">الجرعة للسن ده ${need} مجم — الشكل اللي في إيدك ${esc(String(have))} مجم</div><div class="ds-hint">استخدم ${need} مجم بشكل ${need} مجم، أو راجع الطبيب.</div>`; quote=(ageY>=15)?L1:((ageY>=6)?L2:L3); }
+  if(is5 && ageY>=2 && ageY<6){ note=`<div class="ds-hint">BNFc (المملكة المتحدة) بيقول 4 مجم للفئة دي — اتبع نشرة الصنف اللي في إيدك.</div>`; }
+  else if(ageY>=6 && ageY<15 && is5){ note=`<div class="ds-hint">جرعة الفئة دي 5 مجم — النشرة المصرية وBNFc متفقين.</div>`; }
   return head+`<div class="dg-kv"><span>السن</span><b>${Math.round(ageY*10)/10} سنة</b></div>${body}${note}${src}
     <div class="ds-quote">${esc(quote)}</div>
     <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
