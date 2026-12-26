@@ -24072,3 +24072,293 @@ function dsMetroVagCard(row){
   return null;
  }catch(e){ return null; }
 }
+/* __dsAmoxHighWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsAmoxHighCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsAmoxHighCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='amoxicillin' && actCore!=='amoxycillin') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  if(/كبسول|caps|نقط|drop|فيال|vial|أمبول|ampoul|لبوس|supp|مرهم|ointment|قطرة/.test(all)) return null;
+
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(src,url,qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var fmt=function(n){ var s=String(n); return s.replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var rd=function(x){ return Math.round(x*10)/10; };
+  var child=String(DS.mode)==='child';
+  var wRaw=String(DS.weight==null?'':DS.weight).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+  var w=parseFloat(wRaw);
+  var strMg=0;
+  var mm=st.match(/(\d+(?:[.,]\d+)?)\s*(gm|g|جم)/); if(mm) strMg=Math.round(parseFloat(mm[1].replace(',','.'))*1000);
+  if(!strMg){ var m2=st.match(/(\d{3,4})\s*(mg|مجم)/); if(m2) strMg=parseInt(m2[1],10); }
+  var isDisp=/dispers|disp\.|oral dis|قابل للتشتت|فوار/.test(all);
+  var isSusp=/معلق|susp|شراب|syrup/.test(all);
+  var isTab=/أقراص|tab|قرص/.test(all);
+  if(!isTab && !isSusp) return null;
+  var sLbl=function(v){ return v===1000?('١ جم'):(fmt(v)+' مجم'); };
+  var countLine=function(s){
+    var parts=[];
+    var g1=1000/s, g7=750/s;
+    if(Math.abs(g1-Math.round(g1))<1e-9) parts.push('جرعة ١ جم = '+fmt(Math.round(g1))+' قرص');
+    else parts.push('جرعة ١ جم مش من القرص ده — محتاجة قرص ١ جم');
+    if(Math.abs(g7-Math.round(g7))<1e-9) parts.push('جرعة ٧٥٠ مجم = '+fmt(Math.round(g7))+' قرص');
+    else parts.push('جرعة ٧٥٠ مجم مش من القرص ده — محتاجة قرص ٧٥٠ مجم');
+    return parts.join(' · ')+' (محسوب على قوة القرص).';
+  };
+
+  /* ================= معلق ٢٠٠ / ٤٠٠ مجم/٥ مل — FDA Amoxil ================= */
+  if(isSusp){
+    var cS=null;
+    if(/400\s*(mg|مجم)?\s*\/\s*5\s*(ml|مل)/.test(all)) cS=400;
+    else if(/200\s*(mg|مجم)?\s*\/\s*5\s*(ml|مل)/.test(all)) cS=200;
+    if(!cS) return null;
+    var uF='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06e5c07d-d95c-4955-8d35-a4703ca2359e';
+    var sF='FDA label via DailyMed (NDA 050760) — Amoxicillin for oral suspension 200 mg/5 mL and 400 mg/5 mL';
+    var f1='In Adults, 750-1750 mg/day in divided doses every 8 to 12 hours. In Pediatric Patients over 3 Months of Age, 20 to 45 mg/kg/day in divided doses every 8 to 12 hours.';
+    var f2='The upper dose for neonates and infants age 3 months or younger is 30 mg/kg/day divided every 12 hours.';
+    var f3='Mild/Moderate 500 mg every 12 hour or 250 mg every 8 hours';
+    var f4='Severe 875 mg every 12 hours or 500 mg every 8 hours';
+    var f5='25 mg/kg/day in divided doses every 12 hours or 20 mg/kg/day in divided doses every 8 hours';
+    var f6='45 mg/kg/day in divided doses every 12 hours or 40 mg/kg/day in divided doses every 8 hours';
+    var f7='Renal impairment patients with a glomerular filtration rate of less than 30 mL/min should NOT receive the 875 mg dose.';
+    var f8='Any unused portion of the reconstituted suspension must be discarded after 14 days. Refrigeration is preferable, but not required.';
+    var f9='SHAKE ORAL SUSPENSION WELL BEFORE USING.';
+    var f10='Amoxicillin should be taken at the start of a meal.';
+    var f11='A high percentage of patients with mononucleosis who receive amoxicillin develop an erythematous skin rash. Thus, amoxicillin should not be administered to patients with mononucleosis.';
+    var f12='Amoxicillin is contraindicated in patients who have experienced a serious hypersensitivity reaction (e.g., anaphylaxis or Stevens-Johnson syndrome) to amoxicillin or other beta-lactam antibacterial drugs.';
+    var mgml=cS/5;
+    var ml=function(mg){ return rd(mg/mgml); };
+    var concLine='التركيز: '+fmt(cS)+' مجم لكل ٥ مل ('+fmt(mgml)+' مجم/مل) — كل الأرقام بالمل محسوبة على التركيز ده (محسوب).';
+    if(child){
+      if(!(w>0)){
+        return '<div class="ds-rule" data-dev="amoxsusp200-child" data-dsband="1"></div>'+
+         '<div class="ds-dose-big" style="font-size:17px;">'+esc('الجرعة بالوزن — '+fmt(cS)+' مجم/٥ مل')+'</div>'+
+         '<div class="ds-dose-sub">'+esc('اكتب الوزن فوق والكارت هيحوّلها لمل')+'</div>'+
+         ul(['النشرة: «20 to 45 mg/kg/day in divided doses every 8 to 12 hours» — ومعظم العدوى، و«25 mg/kg/day … every 12 hours» أو «20 mg/kg/day … every 8 hours» للخفيفة والمتوسطة، و«45 … every 12 hours» أو «40 … every 8 hours» للشديدة.',
+             'حديث الولادة وأقل من ٣ شهور: أقصى جرعة ٣٠ مجم/كجم/يوم على جرعتين كل ١٢ ساعة.',
+             'طفل ٤٠ كجم أو أكثر: جرعة الكبار.',
+             '⚠ القصور الكلوي: GFR ١٠–٣٠ أقصى ٥٠٠ أو ٢٥٠ مجم كل ١٢ ساعة · أقل من ١٠ كل ٢٤ ساعة.',
+             concLine])+
+         ref(sF,uF,[f1,f2,f5,f6]);
+      }
+      if(w>=40){
+        return '<div class="ds-rule" data-dev="amoxsusp200-child40" data-dsband="1"></div>'+
+         '<div class="ds-dose-big" style="font-size:17px;">'+esc('الوزن ٤٠ كجم أو أكثر — جرعة الكبار')+'</div>'+
+         '<div class="ds-dose-sub">'+esc('٢٥٠ مجم كل ٨ ساعات = '+fmt(ml(250))+' مل (محسوب) · ٥٠٠ مجم كل ١٢ ساعة = '+fmt(ml(500))+' مل (محسوب)')+'</div>'+
+         ul(['النشرة: «Recommended Dosage for Adults and Pediatric Patients Aged 3 Months and Older and Weight Greater than 40 kg» — وزن ٤٠ كجم أو أكثر بياخد جرعة الكبار.',
+             'الوزن المدخل '+String(DS.weight)+' كجم — التفاصيل الكاملة في وضع «كبير».',
+             concLine])+
+         ref(sF,uF,[f3,f1]);
+      }
+      var dMildLo=rd(20*w/3), dMildHi=rd(25*w/2), dSevLo=rd(40*w/3), dSevHi=rd(45*w/2);
+      return '<div class="ds-rule" data-dev="amoxsusp200-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:22px;">'+esc(fmt(ml(dMildHi))+' مل كل ١٢ ساعة')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('محسوب على وزن '+String(DS.weight)+' كجم · '+fmt(cS)+' مجم/٥ مل · الخفيفة والمتوسطة ٢٠–٢٥ مجم/كجم/يوم')+'</div>'+
+       ul(['النشرة: «25 mg/kg/day in divided doses every 12 hours or 20 mg/kg/day in divided doses every 8 hours» — على وزن '+String(DS.weight)+' كجم = '+fmt(rd(25*w))+' مجم/يوم (محسوب) = '+fmt(ml(25*w))+' مل/يوم، على جرعتين = '+fmt(ml(dMildHi))+' مل كل ١٢ ساعة.',
+           'أو على ٣ جرعات كل ٨ ساعات: '+fmt(rd(20*w))+' مجم/يوم = '+fmt(ml(20*w))+' مل/يوم = '+fmt(ml(dMildLo))+' مل كل ٨ ساعات (محسوب).',
+           'العدوى الشديدة: «45 mg/kg/day … every 12 hours or 40 mg/kg/day … every 8 hours» = '+fmt(rd(45*w))+' مجم/يوم = '+fmt(ml(45*w))+' مل/يوم على جرعتين ('+fmt(ml(dSevHi))+' مل كل ١٢ ساعة)، أو '+fmt(rd(40*w))+' مجم/يوم على ٣ جرعات ('+fmt(ml(dSevLo))+' مل كل ٨ ساعات) — محسوب.',
+           'حديث الولادة وأقل من ٣ شهور: أقصى جرعة ٣٠ مجم/كجم/يوم على جرعتين.',
+           '⚠ القصور الكلوي: GFR ١٠–٣٠ أقصى ٥٠٠ أو ٢٥٠ مجم كل ١٢ ساعة · أقل من ١٠ كل ٢٤ ساعة.',
+           '⚠ «SHAKE ORAL SUSPENSION WELL BEFORE USING.» — رجّ المعلق كويس قبل كل جرعة.',
+           '⚠ بعد الخلط: «discarded after 14 days» — ارمي الباقي بعد ١٤ يوم.',
+           concLine])+
+       ref(sF,uF,[f5,f6,f2,f1,f9,f8]);
+    }
+    return '<div class="ds-rule" data-dev="amoxsusp200" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:24px;">'+esc(fmt(ml(500))+' مل كل ١٢ ساعة')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('= ٥٠٠ مجم · محسوب على '+fmt(cS)+' مجم/٥ مل · والمدى ٢٥٠ مجم كل ٨ ساعات = '+fmt(ml(250))+' مل')+'</div>'+
+     ul(['الخفيفة والمتوسطة: ٥٠٠ مجم كل ١٢ ساعة = '+fmt(ml(500))+' مل، أو ٢٥٠ مجم كل ٨ ساعات = '+fmt(ml(250))+' مل (محسوب).',
+         'الشديدة: ٨٧٥ مجم كل ١٢ ساعة = '+fmt(ml(875))+' مل، أو ٥٠٠ مجم كل ٨ ساعات = '+fmt(ml(500))+' مل (محسوب).',
+         'المدى اليومي للكبار: «750-1750 mg/day in divided doses every 8 to 12 hours» = '+fmt(ml(750))+'–'+fmt(ml(1750))+' مل/يوم على جرعات مقسومة (محسوب).',
+         '⚠ «Amoxicillin should be taken at the start of a meal.» — يتاخد في أول الأكل عشان تقليل اضطراب المعدة.',
+         '⚠ «Renal impairment patients with a glomerular filtration rate of less than 30 mL/min should NOT receive the 875 mg dose.» — أقل من ٣٠ مل/دقيقة ممنوع ٨٧٥ مجم.',
+         '⚠ القصور الكلوي: GFR ١٠–٣٠: ٥٠٠ أو ٢٥٠ مجم كل ١٢ ساعة · أقل من ١٠: كل ٢٤ ساعة · غسيل كلوي: جرعة إضافية أثناء الغسيل وفي نهايته.',
+         '⚠ «SHAKE ORAL SUSPENSION WELL BEFORE USING.» — رجّ المعلق كويس قبل كل جرعة.',
+         '⚠ بعد الخلط: «Any unused portion of the reconstituted suspension must be discarded after 14 days. Refrigeration is preferable, but not required.»',
+         '⚠ «Amoxicillin is contraindicated in patients who have experienced a serious hypersensitivity reaction (e.g., anaphylaxis or Stevens-Johnson syndrome) to amoxicillin or other beta-lactam antibacterial drugs.»',
+         '⚠ «amoxicillin should not be administered to patients with mononucleosis» — الطفح مع العدوى الفيروسية ممنوع.',
+         concLine])+
+     ref(sF,uF,[f3,f4,f1,f10,f7,f9,f8,f12,f11]);
+  }
+
+  /* ================= أقراص ٨٧٥ مجم — FDA Amoxil ================= */
+  if(isTab && /875/.test(all) && !isDisp){
+    var u87='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06e5c07d-d95c-4955-8d35-a4703ca2359e';
+    var s87='FDA label via DailyMed (NDA 050760) — Amoxicillin (Amoxil) tablets 500 mg and 875 mg';
+    var g1='In Adults, 750-1750 mg/day in divided doses every 8 to 12 hours.';
+    var g2='Severe 875 mg every 12 hours or 500 mg every 8 hours';
+    var g3='Renal impairment patients with a glomerular filtration rate of less than 30 mL/min should NOT receive the 875 mg dose.';
+    var g4='Amoxicillin should be taken at the start of a meal.';
+    var g5='Recommended Dosage for Adults and Pediatric Patients Aged 3 Months and Older and Weight Greater than 40 kg';
+    var g7='In Pediatric Patients over 3 Months of Age, 20 to 45 mg/kg/day in divided doses every 8 to 12 hours.';
+    var g6='A high percentage of patients with mononucleosis who receive amoxicillin develop an erythematous skin rash. Thus, amoxicillin should not be administered to patients with mononucleosis.';
+    if(child){
+      var under=!(w>=40);
+      return '<div class="ds-rule" data-dev="amox875-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('قرص ٨٧٥ مجم — لوزن ٤٠ كجم أو أكثر')+'</div>'+
+       '<div class="ds-dose-sub">'+esc(under?('الوزن المدخل '+String(DS.weight||'—')+' كجم — أقل من ٤٠ كجم: الجرعة بالوزن من المعلق، مش القرص'):('الوزن المدخل '+String(DS.weight)+' كجم — ٨٧٥ مجم كل ١٢ ساعة أو ٥٠٠ مجم كل ٨ ساعات'))+'</div>'+
+       ul(['النشرة: «'+g5+'» — القرص ده للأوزان ٤٠ كجم أو أكثر، والجرعة ٨٧٥ مجم كل ١٢ ساعة أو ٥٠٠ مجم كل ٨ ساعات.',
+           'تحت ٤٠ كجم الجرعة بتتحسب بالوزن (٢٠–٤٥ مجم/كجم/يوم) — وقرص ٨٧٥ مجم مش قابل للقسمة بدقة، فاستخدم المعلق.',
+           '⚠ «Renal impairment patients with a glomerular filtration rate of less than 30 mL/min should NOT receive the 875 mg dose.»',
+           '⚠ الجرعة ٥٠٠ أو ٢٥٠ مجم بتتاخد من قوة قرص تانية — متقسمش الـ٨٧٥ من نفسك.',
+           '⚠ «amoxicillin should not be administered to patients with mononucleosis»']) +
+       ref(s87,u87,[g5,g2,g3,g6,g7]);
+    }
+    return '<div class="ds-rule" data-dev="amox875" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:24px;">'+esc('٨٧٥ مجم كل ١٢ ساعة')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('= قرص ٨٧٥ مجم × ١ · للعدوى الشديدة وللجهاز التنفسي السفلي · والبديل ٥٠٠ مجم كل ٨ ساعات')+'</div>'+
+     ul(['العدوى الشديدة (أذن/أنف/حلق · جلد · مسالك): «Severe 875 mg every 12 hours or 500 mg every 8 hours».',
+         'الجهاز التنفسي السفلي (خفيفة/متوسطة أو شديدة): ٨٧٥ مجم كل ١٢ ساعة أو ٥٠٠ مجم كل ٨ ساعات.',
+         'المدى اليومي للكبار: «750-1750 mg/day in divided doses every 8 to 12 hours» — و٨٧٥ مجم كل ١٢ ساعة = ١٧٥٠ مجم/يوم (محسوب).',
+         '⚠ «Renal impairment patients with a glomerular filtration rate of less than 30 mL/min should NOT receive the 875 mg dose.» — أقل من ٣٠ مل/دقيقة ممنوع ٨٧٥ مجم؛ استخدم ٥٠٠ أو ٢٥٠ مجم كل ١٢ ساعة، وأقل من ١٠ كل ٢٤ ساعة.',
+         '⚠ «Amoxicillin should be taken at the start of a meal.»',
+         '⚠ «amoxicillin should not be administered to patients with mononucleosis»',
+         '⚠ ٨٧٥ مجم قرص واحد — الجرعات ٢٥٠/٥٠٠ محتاجة قوة تانية، متقسمش من نفسك.']) +
+     ref(s87,u87,[g2,g1,g3,g4,g6]);
+  }
+
+  /* ================= أقراص ٧٥٠ مجم و١ جم ================= */
+  if(isTab && !isDisp && (strMg===1000 || strMg===750)){
+    var uT='https://cima.aemps.es/cima/dochtml/ft/62339/FichaTecnica_62339.html';
+    var sT='AEMPS (Spain) — Ficha Técnica: Amoxicilina Sandoz 750 mg y 1.000 mg comprimidos recubiertos con película EFG';
+    var t1='De 250 mg a 500 mg cada 8 horas o de 750 mg a 1 g cada 12 horas.';
+    var t2='Para infecciones graves, de 750 mg a 1 g cada 8 horas.';
+    var t3='500 mg cada 8 horas, de 750 mg a 1 g cada 12 horas.';
+    var t4='Para infecciones graves, de 750 mg a 1 g cada 8 horas, durante 10 días.';
+    var t5='De 500 mg a 1 g cada 8 horas.';
+    var t6='La cistitis aguda se puede tratar con 3 g dos veces al día, durante un día.';
+    var t7='Dosis única de 2 g vía oral de 30 a 60 minutos antes del procedimiento.';
+    var t8='De 20 a 90 mg/kg/día en dosis divididas*.';
+    var t9='De 40 a 90 mg/kg/día en dosis divididas*.';
+    var t10='Los niños que pesen 40 kg o más deben tomar la dosis de adultos.';
+    var t11='La suspensión pediátrica de amoxicilina está recomendada para niños de menos de seis meses de edad.';
+    var t12='máximo 500 mg dos veces al día';
+    var t13='máximo 500 mg/día';
+    var t14='Los comprimidos se deben tragar enteros con una suficiente cantidad de líquido (p. ej., un vaso de agua)';
+    var t15='De 500 mg a 2 g cada 8 horas.';
+    var t16='15 mg/kg/día administrado como dosis única diaria. Antes de la hemodiálisis se debe administrar una dosis adicional de 15 mg/kg. Con el fin de restaurar los niveles de fármaco circulante, se debe administrar otra dosis de 15 mg/kg tras la hemodiálisis.';
+    var t17='100 mg/kg/día en tres dosis divididas.';
+    var t18='Los niños se pueden tratar con amoxicilina en cápsulas, comprimidos dispersables, suspensión o sobres.';
+    var t19='15 mg/kg administrado dos veces al día (máximo 500 mg dos veces al día)';
+    var t20='15 mg/kg administrado como dosis única diaria (máximo 500 mg)';
+    if(child){
+      if(!(w>0)){
+        return '<div class="ds-rule" data-dev="amoxtab-child" data-dsband="1"></div>'+
+         '<div class="ds-dose-big" style="font-size:17px;">'+esc('الجرعة بالوزن — قرص '+sLbl(strMg))+'</div>'+
+         '<div class="ds-dose-sub">'+esc('اكتب الوزن فوق — والقرص ٧٥٠/١ جم مش للجرعة الدقيقة، الأفضل المعلق')+'</div>'+
+         ul(['النشرة: «De 20 a 90 mg/kg/día en dosis divididas» — ومعظم العدوى، و«De 40 a 90 mg/kg/día» للوزتين والبلعوم بالسِّبْحِيّات.',
+             'حمى التيفود: «100 mg/kg/día en tres dosis divididas».',
+             'طفل ٤٠ كجم أو أكثر: «Los niños que pesen 40 kg o más deben tomar la dosis de adultos.»',
+             '⚠ تحت ٦ شهور: «La suspensión pediátrica de amoxicilina está recomendada para niños de menos de seis meses de edad.»',
+             '⚠ القصور الكلوي للأطفال: ١٥ مجم/كجم مرتين يوميًا (أقصى ٥٠٠ مجم مرتين) لو GFR ١٠–٣٠ · و١٥ مجم/كجم مرة يوميًا لو أقل من ١٠.',
+             countLine(strMg)])+
+         ref(sT,uT,[t8,t9,t10,t11,t17,t18,t19,t20]);
+      }
+      if(w>=40){
+        return '<div class="ds-rule" data-dev="amoxtab-child40" data-dsband="1"></div>'+
+         '<div class="ds-dose-big" style="font-size:17px;">'+esc('الوزن ٤٠ كجم أو أكثر — جرعة الكبار')+'</div>'+
+         '<div class="ds-dose-sub">'+esc('٧٥٠ مجم–١ جم كل ١٢ ساعة · أو ٥٠٠ مجم كل ٨ ساعات')+'</div>'+
+         ul(['النشرة: «Los niños que pesen 40 kg o más deben tomar la dosis de adultos.»',
+             'الوزن المدخل '+String(DS.weight)+' كجم — التفاصيل الكاملة في وضع «كبير».',
+             countLine(strMg)])+
+         ref(sT,uT,[t10,t1]);
+      }
+      var cl=rd(20*w), ch=rd(90*w), tl=rd(40*w), th=rd(90*w);
+      return '<div class="ds-rule" data-dev="amoxtab-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:20px;">'+esc(fmt(cl)+'–'+fmt(ch)+' مجم/يوم')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('محسوب على وزن '+String(DS.weight)+' كجم · على جرعات مقسومة · والقرص '+sLbl(strMg)+' مش للجرعة الدقيقة بالوزن')+'</div>'+
+       ul(['النشرة: «De 20 a 90 mg/kg/día en dosis divididas» — على وزن '+String(DS.weight)+' كجم = '+fmt(cl)+'–'+fmt(ch)+' مجم/يوم (محسوب).',
+           'الوزتين والبلعوم بالسِّبْحِيّات: «De 40 a 90 mg/kg/día» = '+fmt(tl)+'–'+fmt(th)+' مجم/يوم (محسوب).',
+           'حمى التيفود: «100 mg/kg/día en tres dosis divididas» = '+fmt(rd(100*w))+' مجم/يوم (محسوب).',
+           '⚠ القرص '+sLbl(strMg)+' مش مناسب لجرعة دقيقة بالوزن في الطفل — النشرة نفسها بتقول: «'+t18+'» — استخدم المعلق للجرعة الدقيقة.',
+           '⚠ القصور الكلوي: ١٥ مجم/كجم مرتين يوميًا (أقصى ٥٠٠ مجم مرتين) · وأقل من ١٠: ١٥ مجم/كجم مرة يوميًا (أقصى ٥٠٠ مجم).',
+           countLine(strMg)])+
+       ref(sT,uT,[t8,t9,t17,t11,t12,t13,t18,t19,t20]);
+    }
+    return '<div class="ds-rule" data-dev="amoxtab" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:24px;">'+esc(sLbl(strMg)+' كل ١٢ ساعة')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('= قرص '+sLbl(strMg)+' × ١ · والنشرة: ٧٥٠ مجم–١ جم كل ١٢ ساعة · والعدوى الشديدة: كل ٨ ساعات')+'</div>'+
+     ul(['العدوى العادية (جيوب · أذن وسطى · لوزتين · حويضة · مثانة · خراج أسنان): «De 250 mg a 500 mg cada 8 horas o de 750 mg a 1 g cada 12 horas.» — والعدوى الشديدة: ٧٥٠ مجم–١ جم كل ٨ ساعات.',
+         'الالتهاب الرئوي المكتسب من المجتمع: «De 500 mg a 1 g cada 8 horas.»',
+         'التهاب المثانة الحاد: «La cistitis aguda se puede tratar con 3 g dos veces al día, durante un día.» — ٣ جم مرتين في يوم واحد، ومش من القرص ده لوحده.',
+         'حمى التيفود والباراتيفود: «De 500 mg a 2 g cada 8 horas.»',
+         'وقاية التهاب شغاف القلب: «Dosis única de 2 g vía oral de 30 a 60 minutos antes del procedimiento.»',
+         '⚠ القصور الكلوي: GFR أكبر من ٣٠ مفيش تعديل · ١٠–٣٠ «máximo 500 mg dos veces al día» · أقل من ١٠ «máximo 500 mg/día» · وغسيل كلوي: «15 mg/kg/día … dosis adicional … antes … y … tras la hemodiálisis».',
+         '⚠ ضعف الكبد: استخدم بحذر وراقب وظائف الكبد.',
+         '⚠ حساسية البنسلين أو أي بيتا-لاكتام (حتى تفاعل تأقي شديد) = ممنوع.',
+         'طريقة التناول: «Los comprimidos se deben tragar enteros con una suficiente cantidad de líquido (p. ej., un vaso de agua)».',
+         countLine(strMg)])+
+     ref(sT,uT,[t1,t2,t3,t4,t5,t6,t7,t12,t13,t14,t15,t16]);
+  }
+
+  /* ================= أقراص قابلة للتشتت ١ جم ================= */
+  if(isTab && isDisp && strMg===1000){
+    var uD='https://cima.aemps.es/cima/dochtml/ft/81377/FT_81377.html';
+    var sD='AEMPS (Spain) — Ficha Técnica: Amoxicilina Almus 1000 mg comprimidos dispersables EFG';
+    var d1='De 250 mg a 500 mg cada 8 horas o de 750 mg a 1 g cada 12 horas.';
+    var d2='Para infecciones graves, de 750 mg a 1 g cada 8 horas.';
+    var d3='De 500 mg a 1 g cada 8 horas.';
+    var d4='Los comprimidos se pueden usar de dos maneras. Se pueden suspender en agua para beber, o se pueden tomar directamente con una cantidad suficiente de agua. Los comprimidos se pueden partir para facilitar la deglución.';
+    var d5='Los niños se pueden tratar con amoxicilina en cápsulas, comprimidos dispersables, suspensión o sobres.';
+    var d6='De 20 a 90 mg/kg/día en dosis divididas*.';
+    var d7='De 40 a 90 mg/kg/día en dosis divididas*.';
+    var d8='Los niños que pesen 40 kg o más deben tomar la dosis de adultos.';
+    var d9='máximo 500 mg dos veces al día';
+    var d10='máximo 500 mg/día';
+    var d12='15 mg/kg administrado dos veces al día (máximo 500 mg dos veces al día)';
+    var d13='15 mg/kg administrado como dosis única diaria (máximo 500 mg)';
+    var d11='500 mg cada 24 horas. Antes de la hemodiálisis se debe administrar una dosis adicional de 500 mg. Con el fin de restaurar los niveles de fármaco circulante, se debe administrar otra dosis de 500 mg tras la hemodiálisis.';
+    if(child){
+      if(!(w>0)){
+        return '<div class="ds-rule" data-dev="amoxdisp-child" data-dsband="1"></div>'+
+         '<div class="ds-dose-big" style="font-size:17px;">'+esc('الجرعة بالوزن — قرص قابل للتشتت ١ جم')+'</div>'+
+         '<div class="ds-dose-sub">'+esc('اكتب الوزن فوق — والقرص بيتحل في ماء أو يتاخد مع ماء')+'</div>'+
+         ul(['النشرة: «De 20 a 90 mg/kg/día en dosis divididas» — ومعظم العدوى، و«De 40 a 90 mg/kg/día» للوزتين والبلعوم بالسِّبْحِيّات.',
+             '«'+d5+'» — يعني القرص القابل للتشتت شكل معتمد للأطفال.',
+             'طفل ٤٠ كجم أو أكثر: «Los niños que pesen 40 kg o más deben tomar la dosis de adultos.»',
+             '⚠ القصور الكلوي للأطفال: ١٥ مجم/كجم مرتين يوميًا (أقصى ٥٠٠ مجم مرتين) · وأقل من ١٠: ١٥ مجم/كجم مرة يوميًا.']) +
+         ref(sD,uD,[d6,d7,d5,d8,d12,d13]);
+      }
+      if(w>=40){
+        return '<div class="ds-rule" data-dev="amoxdisp-child40" data-dsband="1"></div>'+
+         '<div class="ds-dose-big" style="font-size:17px;">'+esc('الوزن ٤٠ كجم أو أكثر — جرعة الكبار')+'</div>'+
+         '<div class="ds-dose-sub">'+esc('١ جم كل ١٢ ساعة · أو ٧٥٠ مجم–١ جم كل ٨ ساعات في العدوى الشديدة')+'</div>'+
+         ul(['النشرة: «'+d8+'»','الوزن المدخل '+String(DS.weight)+' كجم — التفاصيل في وضع «كبير».']) +
+         ref(sD,uD,[d8,d1]);
+      }
+      var dl=rd(20*w), dh=rd(90*w), dtl=rd(40*w);
+      return '<div class="ds-rule" data-dev="amoxdisp-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:20px;">'+esc(fmt(dl)+'–'+fmt(dh)+' مجم/يوم')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('محسوب على وزن '+String(DS.weight)+' كجم · على جرعات مقسومة · القرص ١ جم بيتحل في ماء')+'</div>'+
+       ul(['النشرة: «De 20 a 90 mg/kg/día en dosis divididas» — على وزن '+String(DS.weight)+' كجم = '+fmt(dl)+'–'+fmt(dh)+' مجم/يوم (محسوب).',
+           'الوزتين والبلعوم بالسِّبْحِيّات: «De 40 a 90 mg/kg/día» = '+fmt(dtl)+'–'+fmt(dh)+' مجم/يوم (محسوب).',
+           'الاستخدام: «'+d4+'»',
+           '⚠ القرص ١ جم كبير على الجرعة الدقيقة في الطفل الصغير — النشرة بتقول: «'+d5+'» والمعلق هو الأدق للجرعة بالوزن.',
+           '⚠ القصور الكلوي: ١٥ مجم/كجم مرتين يوميًا (أقصى ٥٠٠ مجم مرتين) · وأقل من ١٠: ١٥ مجم/كجم مرة يوميًا (أقصى ٥٠٠ مجم).']) +
+       ref(sD,uD,[d6,d7,d4,d5,d9,d10,d12,d13]);
+    }
+    return '<div class="ds-rule" data-dev="amoxdisp" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:24px;">'+esc('١ جم كل ١٢ ساعة')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('= قرص ١ جم × ١ لكل جرعة · والعدوى الشديدة: ٧٥٠ مجم–١ جم كل ٨ ساعات')+'</div>'+
+     ul(['العدوى العادية (جيوب · أذن وسطى · لوزتين · حويضة · مثانة · خراج أسنان): «'+d1+'» — والعدوى الشديدة: «'+d2+'»',
+         'الالتهاب الرئوي المكتسب من المجتمع: «'+d3+'»',
+         'طريقة الاستخدام: «'+d4+'»',
+         '⚠ القصور الكلوي: GFR أكبر من ٣٠ مفيش تعديل · ١٠–٣٠ «'+d9+'» · أقل من ١٠ «'+d10+'» · غسيل كلوي: «500 mg cada 24 horas … dosis adicional … antes … y … tras la hemodiálisis».',
+         '⚠ ضعف الكبد: استخدم بحذر وراقب وظائف الكبد.',
+         '⚠ حساسية البنسلين أو أي بيتا-لاكتام (حتى تفاعل تأقي شديد) = ممنوع.']) +
+     ref(sD,uD,[d1,d2,d3,d4,d9,d10,d11]);
+  }
+
+  return null;
+ }catch(e){ return null; }
+}
