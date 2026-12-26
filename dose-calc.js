@@ -23545,3 +23545,98 @@ function dsDomperidoneCard(row){
   return null;
  }catch(e){ return null; }
 }
+/* __dsAmoxiWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsAmoxiCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsAmoxiCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='amoxicillin' && actCore!=='amoxycillin') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  if(!/كبسول|caps/.test(all)) return null;
+  if(/معلق|susp|شراب|syrup|نقط|drop|فيال|vial|أمبول|ampoul|لبوس|supp/.test(all)) return null;
+  var str=null;
+  if(/(^|[^0-9])500\s*(mg|مجم)/.test(all)) str='500';
+  else if(/(^|[^0-9])250\s*(mg|مجم)/.test(all)) str='250';
+  if(!str) return null;
+  var url=(str==='500')?'https://www.medicines.org.uk/emc/product/13501/smpc':'https://www.medicines.org.uk/emc/product/13689/smpc';
+  var src='SmPC — Amoxicillin '+str+' mg Capsules (emc, UK)';
+  var a1='Acute bacterial sinusitis 250 mg to 500 mg every 8 hours or 750 mg to 1 g every 12 hours For severe infections 750 mg to 1 g every 8 hours';
+  var a2='Community acquired pneumonia 500 mg to 1 g every 8 hours';
+  var a3='Acute cystitis may be treated with 3 g twice daily for one day';
+  var a4='Prophylaxis of endocarditis 2 g orally, single dose 30 to 60 minutes before procedure';
+  var a5='Typhoid and paratyphoid fever 500 mg to 2 g every 8 hours';
+  var c1='Children weighing 40 kg or more should be prescribed the adult dosage.';
+  var c2='Acute bacterial sinusitis 20 to 90 mg/kg/day in divided doses';
+  var c3='Typhoid and paratyphoid fever 100 mg/kg/day in three divided doses';
+  var c4='Prophylaxis of endocarditis 50 mg/kg orally, single dose 30 to 60 minutes before procedure';
+  var r1='greater than 30 no adjustment necessary';
+  var r2='10 to 30 maximum 500 mg twice daily';
+  var r3='less than 10 maximum 500 mg/day.';
+  var h1='Hepatic impairment Dose with caution and monitor hepatic function at regular intervals';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var child=String(DS.mode)==='child';
+  var wRaw=String(DS.weight==null?'':DS.weight).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+  var w=parseFloat(wRaw);
+  var perCaps=(str==='500')?1:2; /* 500 mg dose in capsules of this strength */
+  var capsLine='عدد الكبسولات محسوب على قوة '+str+' مجم: ٥٠٠ مجم = '+((str==='500')?'كبسولة':'كبسولتين')+' · ١ جم = '+((str==='500')?'كبسولتين':'٤ كبسولات')+'.';
+  if(child){
+    if(!(w>0)){
+      return '<div class="ds-rule" data-dev="amoxi-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('الجرعة بالوزن (مجم/كجم/يوم)')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('اكتب الوزن فوق والكارت هيحسب لك')+'</div>'+
+       ul(['النشرة: «20 to 90 mg/kg/day in divided doses» (معظم العدوى) و«40 to 90 mg/kg/day in divided doses» (التهاب اللوزتين والتهاب الأذن الوسطى والالتهاب الرئوي).',
+           'حمى التيفود: ١٠٠ مجم/كجم/يوم على ٣ جرعات.',
+           'وقاية التهاب شغاف القلب: ٥٠ مجم/كجم جرعة واحدة قبل الإجراء بـ٣٠–٦٠ دقيقة.',
+           'طفل وزنه ٤٠ كجم أو أكثر: جرعة الكبار.',
+           '⚠ القصور الكلوي: GFR ١٠–٣٠ أقصى ٥٠٠ مجم مرتين يوميًا · أقل من ١٠ أقصى ٥٠٠ مجم/يوم.'])+
+       ref([c2,c3,c4,c1]);
+    }
+    if(w>=40){
+      return '<div class="ds-rule" data-dev="amoxi-child40" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('الوزن ٤٠ كجم أو أكثر — جرعة الكبار')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('٢٥٠–٥٠٠ مجم كل ٨ ساعات · الشديدة ٧٥٠ مجم–١ جم كل ٨ ساعات')+'</div>'+
+       ul(['النشرة: «Children weighing 40 kg or more should be prescribed the adult dosage.»',
+           'الوزن المدخل '+String(DS.weight)+' — راجع جرعة الكبار في نفس الكارت (وضع «كبير»).',
+           '⚠ القصور الكلوي: GFR ١٠–٣٠ أقصى ٥٠٠ مجم مرتين يوميًا · أقل من ١٠ أقصى ٥٠٠ مجم/يوم.'])+
+       ref([c1,r2,r3]);
+    }
+    var lo=(20*w).toFixed(0), hi=(90*w).toFixed(0), lo2=(40*w).toFixed(0);
+    return '<div class="ds-rule" data-dev="amoxi-child" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('٢٠–٩٠ مجم/كجم/يوم')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('محسوب على وزن '+String(DS.weight)+' كجم: '+lo+'–'+hi+' مجم/يوم')+'</div>'+
+     ul(['النشرة: «20 to 90 mg/kg/day in divided doses» — والوزن المدخل بيطلع '+lo+'–'+hi+' مجم/يوم (محسوب).',
+         'التهاب اللوزتين والأذن الوسطى والالتهاب الرئوي: ٤٠–٩٠ مجم/كجم/يوم — يعني '+lo2+'–'+hi+' مجم/يوم على وزن '+String(DS.weight)+' كجم (محسوب).',
+         'حمى التيفود: ١٠٠ مجم/كجم/يوم على ٣ جرعات.',
+         'وقاية التهاب شغاف القلب: ٥٠ مجم/كجم جرعة واحدة قبل الإجراء بـ٣٠–٦٠ دقيقة.',
+         'الجرعات دي بالوزن — الكبسولة نفسها قوة '+str+' مجم، فالتقسيم على الكبسولات يتحسب على قوة الصنف.',
+         '⚠ القصور الكلوي: GFR ١٠–٣٠ أقصى ٥٠٠ مجم مرتين يوميًا · أقل من ١٠ أقصى ٥٠٠ مجم/يوم.'])+
+     ref([c2,c3,c4,r2,r3]);
+  }
+  return '<div class="ds-rule" data-dev="amoxi" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٢٥٠–٥٠٠ مجم كل ٨ ساعات')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('كبسولة '+str+' مجم · للعدوى الشديدة ٧٥٠ مجم–١ جم كل ٨ ساعات')+'</div>'+
+   ul(['العدوى العادية (جيوب أنفية · التهاب أذن وسطى · التهاب لوزتين · التهاب شعبي · التهاب رئة · التهاب كلى وحويضة): ٢٥٠–٥٠٠ مجم كل ٨ ساعات، أو ٧٥٠ مجم–١ جم كل ١٢ ساعة.',
+       'الالتهاب الرئوي المكتسب من المجتمع: ٥٠٠ مجم–١ جم كل ٨ ساعات.',
+       'التهاب المثانة الحاد: ممكن ٣ جم مرتين يوميًا لمدة يوم واحد.',
+       'حمى التيفود: ٥٠٠ مجم–٢ جم كل ٨ ساعات.',
+       'وقاية التهاب شغاف القلب: ٢ جم مرة واحدة قبل الإجراء بـ٣٠–٦٠ دقيقة.',
+       'استئصال الملوية البوابية: ٧٥٠ مجم–١ جم مرتين يوميًا مع مثبط مضخة البروتون ومضاد حيوي تاني لمدة ٧ أيام.',
+       capsLine+' (محسوب)',
+       'كبار السن: مفيش تعديل جرعة.',
+       '⚠ القصور الكلوي: GFR أكبر من ٣٠ مفيش تعديل · ١٠–٣٠ أقصى ٥٠٠ مجم مرتين يوميًا · أقل من ١٠ أقصى ٥٠٠ مجم/يوم.',
+       '⚠ ضعف الكبد: استخدم بحذر وراقب وظائف الكبد.',
+       '⚠ حساسية البنسلين أو تفاعل تحسسي شديد لأي بيتا-لاكتام = ممنوع.'])+
+   ref([a1,a2,a3,a4,a5,r1,r2,r3,h1]);
+ }catch(e){ return null; }
+}
