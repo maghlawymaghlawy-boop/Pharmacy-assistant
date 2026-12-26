@@ -27726,8 +27726,9 @@ function dsVitD4kTabCard(row){
     try{
       if(!h) return h;
       var s=String(h);
-      if(s.indexOf('WHO Model Formulary 2008')<0) return h;
-      if(s.indexOf('مصدر قديم')>=0) return h;
+      var flat=s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+      if(!/WHO Model Formulary\s*2008/i.test(flat)) return h;
+      if(flat.indexOf('مصدر قديم')>=0) return h;
       return s+'<div class="ds-hint" style="margin-top:6px;color:#8a6d3b;font-weight:700;">⚠ المصدر ده WHO Model Formulary 2008 — مصدر قديم. الجرعة معروضة زي ما هي في المصدر، وراجع نشرة أحدث أو ملصق الشركة قبل الاعتماد عليها.</div>';
     }catch(e){ return h; }
   };
