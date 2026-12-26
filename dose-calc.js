@@ -22940,3 +22940,103 @@ function dsFluoxetineDR90Card(row){
   }catch(e){}
   return out;
 };})();
+/* __dsAcyclovirTabWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsAcyclovirTabCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsAcyclovirTabCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='acyclovir') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  if(/كبسول|caps|معلق|susp|شراب|syr|قطرة|قطر|drop|كريم|cream|مرهم|ointment|فيال|vial|أمبول|امبول|amp|لبوس|ovule/.test(all)) return null;
+  if(!/أقراص|اقراص|tab|disp/.test(all)) return null;
+  var str=null;
+  if(/(^|[^0-9])800\s*(mg|مجم|جم)/.test(all)) str='800';
+  else if(/(^|[^0-9])400\s*(mg|مجم)/.test(all)) str='400';
+  else if(/(^|[^0-9])200\s*(mg|مجم)/.test(all)) str='200';
+  if(!str) return null;
+  var urls={'200':'https://www.medicines.org.uk/emc/product/2353/smpc','400':'https://www.medicines.org.uk/emc/product/2352/smpc','800':'https://www.medicines.org.uk/emc/product/2351/smpc'};
+  var url=urls[str];
+  var src='SmPC — Aciclovir '+str+' mg Tablets (emc, UK)';
+  var q1='Treatment of herpes simplex infections: 200 mg Aciclovir should be taken five times daily at approximately four hourly intervals omitting the night timed dose. Treatment should continue for 5 days, but in severe initial infections this may have to be extended.';
+  var q2='Suppression of herpes simplex infections in immunocompetent patients: 200 mg Aciclovir should be taken four times daily at approximately six-hourly intervals.';
+  var q3='Many patients may be conveniently managed on a regimen of 400 mg Aciclovir twice daily at approximately twelve-hourly intervals.';
+  var q4='Prophylaxis of herpes simplex infections in immunocompromised patients: 200 mg Aciclovir should be taken four times daily at approximately six-hourly intervals.';
+  var q5='Treatment of varicella and herpes zoster infections: 800 mg Aciclovir should be taken five times daily at approximately four-hourly intervals, omitting the night time dose. Treatment should continue for seven days.';
+  var q6='Children aged two years and over should be given adult dosages and children below the age of two years should be given half the adult dose.';
+  var q7='6 years and over: 800 mg Aciclovir four times daily. 2 - 5 years: 400mg Aciclovir four times daily. Under 2 years: 200mg Aciclovir four times daily.';
+  var q8='Dosing may be more accurately calculated as 20 mg/kg bodyweight (not to exceed 800 mg) Aciclovir four times daily.';
+  var q9='for patients with severe renal impairment (creatinine clearance less than 10 ml/minute) an adjustment of dosage to 200 mg aciclovir twice daily at approximately twelve-hourly intervals is recommended.';
+  var q10='In the treatment of herpes zoster infections it is recommended to adjust the dosage to 800 mg aciclovir twice daily at approximately twelve – hourly intervals for patients with severe renal impairment (creatinine clearance less than 10 ml/minute), and to 800 mg aciclovir three times daily at intervals of approximately eight hours for patients with moderate renal impairment (creatinine clearance in the range 10 – 25 ml/minute).';
+  var q11='Aciclovir tablets are contraindicated in patients known to be hypersensitive to aciclovir, valaciclovir or to any of the excipients.';
+  var q12='Aciclovir tablets may be dispersed in a minimum of 50 ml of water or swallowed whole with a little water. Ensure that patients on high doses of acyclovir are adequately hydrated.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var child=String(DS.mode)==='child';
+  var raw=String(DS.age==null?'':DS.age).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+  var age=parseFloat(raw);
+  if(DS.ageUnit==='month' && age>0) age=age/12;
+  if(child){
+    if(!(age>0)){
+      return '<div class="ds-rule" data-dev="acyclovirchild" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('اكتب السن بالسنين الأول')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('النشرة بتفرّق عند سنتين وست سنين — من غير سن مفيش شريحة')+'</div>'+
+       ul(['النشرة: «Children aged two years and over should be given adult dosages and children below the age of two years should be given half the adult dose.»',
+           'والجديري ليه شرائح سن مختلفة: ٦ سنين وأكثر / ٢–٥ / أقل من ٢.'])+
+       ref([q6,q7]);
+    }
+    var head, sub, items;
+    if(age<2){
+      head='جديري: ٢٠٠ مجم ٤ مرات يوميًا — وهربس: نص جرعة الكبار';
+      sub='أقل من سنتين';
+      items=['الجديري (تحت سنتين): ٢٠٠ مجم ٤ مرات يوميًا لمدة ٥ أيام.',
+             'أو بالوزن: ٢٠ مجم/كجم ٤ مرات يوميًا (بحد أقصى ٨٠٠ مجم).',
+             'هربس بسيط: أقل من سنتين = نص جرعة الكبار.',
+             'النشرة مالهاش بيانات عن الزوستر في الأطفال الأصحاء.'];
+    } else if(age<6){
+      head='جديري: ٤٠٠ مجم ٤ مرات يوميًا';
+      sub='من ٢ لـ٥ سنين — ٥ أيام';
+      items=['الجديري (٢–٥ سنين): ٤٠٠ مجم ٤ مرات يوميًا لمدة ٥ أيام.',
+             'أو بالوزن: ٢٠ مجم/كجم ٤ مرات يوميًا (بحد أقصى ٨٠٠ مجم).',
+             'هربس بسيط: من سنتين وأكثر = جرعة الكبار زي ما هي.',
+             'النشرة مالهاش بيانات عن الزوستر في الأطفال الأصحاء.'];
+    } else {
+      head='جديري: ٨٠٠ مجم ٤ مرات يوميًا';
+      sub='من ٦ سنين وأكثر — ٥ أيام';
+      items=['الجديري (٦ سنين وأكثر): ٨٠٠ مجم ٤ مرات يوميًا لمدة ٥ أيام.',
+             'أو بالوزن: ٢٠ مجم/كجم ٤ مرات يوميًا (بحد أقصى ٨٠٠ مجم).',
+             'هربس بسيط: من سنتين وأكثر = جرعة الكبار زي ما هي.',
+             'النشرة مالهاش بيانات عن الزوستر في الأطفال الأصحاء.'];
+    }
+    items.push('⚠ ترطيب كافي — الجرعات العالية محتاجة سوائل كفاية.');
+    return '<div class="ds-rule" data-dev="acyclovirchild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc(head)+'</div>'+
+     '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+     ul(items)+
+     ref([q6,q7,q8]);
+  }
+  var per={'200':'٤','400':'٢','800':'١'}[str];
+  return '<div class="ds-rule" data-dev="acyclovir" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('هربس: ٢٠٠ مجم ٥ مرات يوميًا · زوستر: ٨٠٠ مجم ٥ مرات يوميًا')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('قرص '+str+' مجم · كل ٤ ساعات مع إغفال جرعة الليل · ترطيب كافي')+'</div>'+
+   ul(['هربس بسيط (علاج): ٢٠٠ مجم ٥ مرات يوميًا كل ٤ ساعات تقريبًا مع إغفال جرعة الليل — ٥ أيام.',
+       'هربس بسيط (منع النكس في الأصحاء): ٢٠٠ مجم ٤ مرات يوميًا كل ٦ ساعات — وكثير من المرضى بيكفيهم ٤٠٠ مجم مرتين يوميًا.',
+       'الوقاية في نقص المناعة: ٢٠٠ مجم ٤ مرات يوميًا — وممكن تتضاعف لـ٤٠٠ مجم لو النقص شديد.',
+       'الجديري والزوستر: ٨٠٠ مجم ٥ مرات يوميًا كل ٤ ساعات مع إغفال جرعة الليل — ٧ أيام.',
+       'محسوب من قوة القرص ده: جرعة الزوستر ٨٠٠ مجم = '+per+' قرص × ٥ مرات يوميًا.',
+       'كبار السن: انتبه لوظائف الكلى وترطيب كافي.',
+       'قصور كلوي شديد (كرياتينين كلييرانس أقل من ١٠ مل/دقيقة): هربس ٢٠٠ مجم مرتين يوميًا · زوستر ٨٠٠ مجم مرتين يوميًا · وقصور متوسط (١٠–٢٥): زوستر ٨٠٠ مجم ٣ مرات يوميًا.',
+       'الأقراص ممكن تتفرّك في ٥٠ مل ماء على الأقل أو تتاخد كاملة مع ماء.',
+       '⚠ ممنوع: حساسية من الأسيكلوفير أو الفالاسيكلوفير أو أي مادة في القرص.'])+
+   ref([q1,q2,q3,q4,q5,q9,q10,q11,q12]);
+ }catch(e){ return null; }
+}
