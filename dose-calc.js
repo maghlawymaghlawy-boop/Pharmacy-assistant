@@ -25742,3 +25742,40 @@ function dsMicVagCard(row){
     ref(src,url,quotes)+
     ref(s100,u100,[qLatex,qPartner]);
 }
+/* v948 — إرجاع كارت تيربينافين ٢٥٠ (الموحّد) + منع زر «اعرض جرعة الكبار» على كروت الأطفال */
+function dsTerb250Html(row){
+  try{ if(dsIsTerb250Oral && !dsIsTerb250Oral(row)) return null; }catch(e){}
+  try{ if(typeof dsTerbTabCard==='function'){ var _n=dsTerbTabCard(row); if(_n) return _n; } }catch(e){}
+  /* احتياطي لو الكارت الموحّد مش متاح: شرط السن الصح am<24 */
+  var d=window.DS_TERB250; if(!d) return null;
+  var isChild=(typeof DS!=='undefined' && DS.mode!=='adult');
+  var am=isChild?((typeof dsAgeMonths==='function')?dsAgeMonths():null):null;
+  if(isChild && am!=null && am<24){
+    return '<div class="ds-rule" data-dev="terb-250" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
+      '<div class="empty-state">مفيش بيانات للأطفال أقل من سنتين</div>'+
+      '<div class="ds-ref">النشرة بتقول: مفيش بيانات متاحة للأطفال أقل من سنتين (عادة أقل من 12 كجم).</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>';
+  }
+  var big=isChild?d.kidBig:d.big, cap=isChild?d.kidCap:d.cap, quote=isChild?d.kidQuote:d.quote;
+  return '<div class="ds-rule" data-dev="terb-250" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+    '<div class="dg-kv"><span>مدة العلاج</span><b dir="auto">'+esc(cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(quote)+'</div>';
+}
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    var h = _prev.apply(this, arguments);
+    try{
+      if(h && typeof h==='string' && h.indexOf('اعرض جرعة الكبار')>=0){
+        h = h.replace(/<button[^>]*class="ds-srcbtn"[^>]*>\s*اعرض جرعة الكبار[^<]*<\/button>/g,'');
+        h = h.replace(/<button[^>]*>اعرض جرعة الكبار[^<]*<\/button>/g,'');
+      }
+    }catch(e){}
+    return h;
+  };
+})();
