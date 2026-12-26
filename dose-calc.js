@@ -16212,13 +16212,20 @@ function dsChildRdaHtml(row){
   function dsChildAdultBadge(h){
   var line='';
   try{
-   var m=String(h).match(/class="ds-dose-big"[^>]*>([\s\S]*?)<\/div>/);
-   if(m) line=m[1].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
-   if(!line){ m=String(h).match(/class="ds-dose-sub"[^>]*>([\s\S]*?)<\/div>/); if(m) line=m[1].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); }
+   var s=String(h);
+   var pick=function(cls){
+     var re=new RegExp('class="'+cls+'"[^>]*>([\\s\\S]*?)<\\/div>');
+     var m=s.match(re); if(!m) return '';
+     var inner=m[1]; if(inner.indexOf('<')>=0) return '';
+     return inner.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+   };
+   line=pick('ds-dose-big')||pick('ds-dose-sub')||'';
+   if(!line){ var li=s.match(/<li[^>]*>([\s\S]*?)<\/li>/); if(li) line=li[1].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); }
+   if(line && /الجرعة دي للكبار|راجع الطبيب/.test(line)) line='';
   }catch(e){}
   return '<!--DSF--><div data-nochild="1">'+
    '<div class="ds-dose-big" style="font-size:19px;">الجرعة دي للكبار — راجع الطبيب</div>'+
-   (line? '<div class="ds-dose-sub">الكارت ده لجرعة الكبار: '+line+'</div>' : '')+
+   (line.length>3? '<div class="ds-dose-sub">الكارت ده لجرعة الكبار: '+line+'</div>' : '<div class="ds-dose-sub">الكارت ده لجرعة الكبار — التفاصيل في تاب «كبير».</div>')+
    '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;">النشرة نفسها مالهاش جرعة أطفال للشكل ده.</div>'+
    '<div class="ds-ref">حوّل على تاب «كبير» لو محتاج تفاصيل جرعة الكبار.</div></div>';
  }
