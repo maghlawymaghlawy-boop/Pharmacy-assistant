@@ -22924,3 +22924,19 @@ function dsFluoxetineDR90Card(row){
    ref([q1,q2,q3]);
  }catch(e){ return null; }
 }
+/* __dsAgeTextWrap */ (function(){var _r2=dsRender; dsRender=function(){
+  var out=_r2.apply(this,arguments);
+  try{
+    var norm=function(v){ return String(v==null?'':v)
+      .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+      .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);})
+      .replace(/[٫،]/g,'.').replace(/,/g,'.'); };
+    var a=document.querySelector('#dsAge');
+    if(a){ if(a.type!=='text'){ a.type='text'; } a.setAttribute('inputmode','decimal'); a.setAttribute('autocomplete','off');
+      a.oninput=function(){ DS.age=norm(a.value); dsUpdate(); }; }
+    var w=document.querySelector('#dsWeight');
+    if(w){ if(w.type!=='text'){ w.type='text'; } w.setAttribute('inputmode','decimal'); w.setAttribute('autocomplete','off');
+      w.oninput=function(){ DS.weight=norm(w.value); dsUpdate(); }; }
+  }catch(e){}
+  return out;
+};})();
