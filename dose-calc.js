@@ -1920,13 +1920,13 @@ function dsMontelukastLeaflet(row){
     quote="Child 6 months\u20135 years: 4 mg once daily, dose to be taken in the evening.";
     note=`<div class="ds-hint">نشرة الصنف المصرية بتقول 5 مجم لأقراص المضغ لـ2–5 سنين؛ BNFc بيقول 4 مجم للجرانول — فرق بين المرجعين.</div>`;
   } else if(ageY>=2){
-    if(Math.abs(have-10)<0.01 && ageY>=6){ body=`<div class="ds-ml" style="margin-top:4px;">نصف قرص 10 مجم (= 5 مجم) · مرة يوميًا مساءً</div>`; }
-    else if(Math.abs(have-10)<0.01){ body=`<div class="ds-dose-big" style="font-size:16px;">استخدم قرص مضغ 5 مجم مرة يوميًا مساءً</div><div class="ds-hint">نصف قرص 10 مجم مش مذكور في النشرة للفئة دي.</div>`; }
-    else if(Math.abs(have-5)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص مضغ 5 مجم · مرة يوميًا مساءً</div>`; }
-    else if(isGran){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> كيس ${esc(String(have))} مجم · مرة يوميًا مساءً</div>`; }
-    else { body=`<div class="ds-dose-big" style="font-size:16px;">الجرعة للسن ده 5 مجم — الشكل اللي في إيدك ${esc(String(have))} مجم</div><div class="ds-hint">قرص المضغ في النشرة المصرية 5 مجم؛ الرقم اللي على القرص مش جرعة السن — استخدم قرص مضغ 5 مجم أو راجع الطبيب.</div>`; }
+    var needMg=(ageY>=6)?5:4;
+    if(Math.abs(have-needMg)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص مضغ ${needMg} مجم · مرة يوميًا مساءً</div>`; }
+    else if(Math.abs(have-10)<0.01 && Math.abs(needMg-5)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;">نصف قرص 10 مجم (= 5 مجم) · مرة يوميًا مساءً</div>`; }
+    else if(isGran){ body=`<div class="ds-dose-big" style="font-size:16px;">الجرعة للسن ده ${needMg} مجم — الشكل اللي في إيدك ${esc(String(have))} مجم</div><div class="ds-hint">الكيس تركيزه مش جرعة السن — راجع الطبيب.</div>`; }
+    else { body=`<div class="ds-dose-big" style="font-size:16px;">الجرعة للسن ده ${needMg} مجم — الشكل اللي في إيدك ${esc(String(have))} مجم</div><div class="ds-hint">ممنوع تعرض عدد أقراص من التركيز ده كأنه جرعة السن — استخدم قرص مضغ ${needMg} مجم أو راجع الطبيب.</div>`; }
     quote=(ageY>=6)? L2 : L3;
-    note=`<div class="ds-hint">BNFc بيقول ${(ageY>=6)?'5':'4'} مجم — فرق بين المرجعين (النشرة المصرية الأساس).</div>`;
+    note=`<div class="ds-hint">جرعة السن دي ${needMg} مجم (${(ageY>=6)?'النشرة المصرية وBNFc متفقين':'BNFc/UK؛ والنشرة المصرية بتقول 5 مجم للفئة دي'}).</div>`;
   } else {
     body=`<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div><div class="ds-hint">مفيش جرعة معتمدة تحت سنتين — راجع الطبيب.</div>`;
     quote=L3;
