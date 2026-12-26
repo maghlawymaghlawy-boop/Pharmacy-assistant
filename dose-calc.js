@@ -23186,3 +23186,81 @@ function dsTacrolimusCard(row){
    ref(srcI,urlI,[i1,i2,i3,i4,i5,i6,i7]);
  }catch(e){ return null; }
 }
+/* __dsTamsComboWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsTamsComboCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsTamsComboCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,'').replace(/[()]/g,'').trim();
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(src,url,qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var hasDuta=act.indexOf('dutasteride')>-1, hasTams=act.indexOf('tamsulosin')>-1, hasSoli=act.indexOf('solifenacin')>-1;
+  if(/finasteride|silodosin|doxazosin|terazosin|tadalafil|sildenafil|oxybutynin|tolterodine|mirabegron|darifenacin/.test(act)) return null;
+  if(hasDuta && hasTams && !hasSoli){
+    if(!/0[.,]5/.test(all) || !/0[.,]4/.test(all)) return null;
+    var urlD='https://www.medicines.org.uk/emc/product/507/smpc';
+    var srcD='SmPC — Combodart 0.5 mg / 0.4 mg hard capsules (dutasteride/tamsulosin, emc, UK)';
+    var d1='The recommended dose of Combodart is one capsule (0.5 mg / 0.4 mg) once daily.';
+    var d2='Patients should be instructed to swallow the capsules whole, approximately 30 minutes after the same meal each day. The capsules should not be chewed or opened.';
+    var d3='Dutasteride-tamsulosin is contraindicated in the paediatric population (under 18 years of age).';
+    var d4='In patients with severe hepatic impairment, the use of Combodart is contraindicated.';
+    var d5='Where appropriate, Combodart may be used to substitute concomitant dutasteride and tamsulosin hydrochloride in existing dual therapy to simplify treatment.';
+    if(String(DS.mode)==='child'){
+      return '<div class="ds-rule" data-dev="tamscombo-duta-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('ممنوع للأطفال — راجع النشرة')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('دوتاستيريد + تامسولوسين — ممنوع تحت ١٨ سنة')+'</div>'+
+       ul(['النشرة: «Dutasteride-tamsulosin is contraindicated in the paediatric population (under 18 years of age).»',
+           'مفيش جرعة أطفال — راجع الطبيب.'])+
+       ref(srcD,urlD,[d3]);
+    }
+    return '<div class="ds-rule" data-dev="tamscombo-duta" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('كبسولة واحدة يوميًا — ٠٫٥/٠٫٤ مجم')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('دوتاستيريد ٠٫٥ + تامسولوسين ٠٫٤ · بعد نفس الوجبة بنص ساعة')+'</div>'+
+     ul(['الجرعة: كبسولة واحدة (٠٫٥ مجم دوتاستيريد + ٠٫٤ مجم تامسولوسين) مرة واحدة يوميًا.',
+         'تتاخد كاملة — ممنوع تتقضم أو تتفتح — تقريبًا بعد نفس الوجبة بنص ساعة كل يوم.',
+         'ممكن تستبدل العلاج المزدوج (دوتاستيريد + تامسولوسين منفصلين) لتسهيل الالتزام.',
+         'قصور كبدي شديد: ممنوع.',
+         '⚠ ممنوع تحت ١٨ سنة.',
+         '⚠ ممنوع إن الستات الحامل أو اللي ممكن تحمل تلمس الكبسولة أو محتواها.'])+
+     ref(srcD,urlD,[d1,d2,d5,d4,d3]);
+  }
+  if(hasSoli && hasTams && !hasDuta){
+    if(!/(^|[^0-9])6(\s*(mg|مجم))?/.test(all) || !/0[.,]4/.test(all)) return null;
+    var urlS='https://www.medicines.org.uk/emc/product/5245/smpc';
+    var srcS='SmPC — Vesomni 6 mg/0.4 mg modified release tablets (solifenacin/tamsulosin, emc, UK)';
+    var s1='One Vesomni tablet (6 mg/0.4 mg) once daily taken orally with or without food. The maximum daily dose is one Vesomni tablet (6 mg/0.4 mg).';
+    var s2='The tablet must be swallowed whole, intact without biting or chewing. Do not crush the tablet.';
+    var s3='There is no relevant indication for use of Vesomni in children and adolescents.';
+    var s4='In patients with severe hepatic impairment (Child-Pugh score > 9), the use of Vesomni is contraindicated.';
+    var s5='Vesomni can be used in patients with mild to moderate renal impairment (creatinine clearance > 30 mL/min).';
+    var s6='Moderate and strong inhibitors of cytochrome P450 3A4 — The maximum daily dose of Vesomni should be limited to one tablet (6 mg/0.4 mg).';
+    if(String(DS.mode)==='child'){
+      return '<div class="ds-rule" data-dev="tamscombo-soli-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('مفيش استطباب للأطفال — راجع النشرة')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('سوليفيناسين + تامسولوسين — للكبار بس')+'</div>'+
+       ul(['النشرة: «There is no relevant indication for use of Vesomni in children and adolescents.»',
+           'مفيش جرعة أطفال — راجع الطبيب.'])+
+       ref(srcS,urlS,[s3]);
+    }
+    return '<div class="ds-rule" data-dev="tamscombo-soli" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('قرص واحد يوميًا — ٦/٠٫٤ مجم')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('سوليفيناسين ٦ + تامسولوسين ٠٫٤ · مع أو بدون أكل')+'</div>'+
+     ul(['الجرعة: قرص واحد (٦ مجم سوليفيناسين + ٠٫٤ مجم تامسولوسين) مرة واحدة يوميًا، مع أو بدون أكل.',
+         'أقصى جرعة يومية: قرص واحد.',
+         'القرص يتاخد كامل — ممنوع يتقضم أو يتكسر أو يتطحن.',
+         'قصور كلوي متوسط/شديد أو كبدي متوسط: بحذر وبحد أقصى قرص واحد — والقصور الكبدي الشديد (Child-Pugh > ٩) ممنوع.',
+         'مع مثبطات CYP3A4 المتوسطة أو القوية: أقصى جرعة قرص واحد، وبحذر.',
+         '⚠ مفيش استطباب للأطفال والمراهقين.'])+
+     ref(srcS,urlS,[s1,s2,s5,s4,s6,s3]);
+  }
+  return null;
+ }catch(e){ return null; }
+}
