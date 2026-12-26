@@ -25823,3 +25823,87 @@ function dsAziIvCard(row){
     return h;
   };
 })();
+/* v951 — أزيثرومايسين: معلق 2 جم/60 مل جرعة واحدة + نقط عين ١٪ */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsAziSusp2gCard(row); if(_a) return _a; }catch(e){}
+    try{ var _b=dsAziEyeCard(row); if(_b) return _b; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsAziSusp2gCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^azithromycin/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(!/معلق|susp/.test(hay)) return null;
+  if(/فيال|vial|i\.v\.|infus|أقراص|tab|capsul|كبسول|نقط|drop/.test(hay)) return null;
+  if(!/2\s*(gm|g)\b|2\s*جم/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var fmt=function(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=c61229e8-75cb-4776-9883-c5630bc38a32&type=display';
+  var src='FDA label via DailyMed — ZMAX (azithromycin) powder for suspension, 2 g';
+  var q1='Adults: 2 g as a single dose; consume contents of full bottle';
+  var q2='Pediatric: 60 mg/kg (1 mL of suspension per pound body weight; equivalent to 27 mg/lb) as a single dose, up to a maximum of 2 g';
+  var q3='Bottle containing 2 g azithromycin for constitution with 60 mL of water (final concentration 27 mg/mL)';
+  var num=function(v){ return String(v==null?'':v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.'); };
+  var w=parseFloat(num(typeof DS!=='undefined'?DS.weight:''));
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع الملصق</span></div>';
+  if(!child){
+    return '<div class="ds-rule" data-dev="azi-susp2g" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:22px;">'+esc('الزجاجة كلها مرة واحدة — ٢ جم جرعة واحدة')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('كبار · بعد حل المسحوق في ٦٠ مل مية · التركيز النهائي ٢٧ مجم/مل')+'</div>'+
+      ul(['الجرعة جرعة واحدة بس — الزجاجة كلها (٢ جم).','⚠ مايتكررش بدون وصفة — راجع الطبيب.'])+ref;
+  }
+  if(!(w>0)){
+    return '<div class="ds-rule" data-dev="azi-susp2g" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('أطفال: ٦٠ مجم/كجم جرعة واحدة (بحد أقصى ٢ جم)')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('اكتب الوزن فوق يتحسب لك بالمجم وبالمل على تركيز ٢٧ مجم/مل')+'</div>'+
+      ref;
+  }
+  var mg=Math.min(60*w, 2000);
+  var capped=(60*w>=2000);
+  var ml=Math.round((mg/27)*10)/10;
+  var mlLine = capped
+    ? ('= الزجاجة كلها (٦٠ مل = ٢ جم) — السقف · محسوب على وزن '+w+' كجم')
+    : ('= '+fmt(ml)+' مل من المعلق (٢٧ مجم/مل) — محسوب على وزن '+w+' كجم');
+  return '<div class="ds-rule" data-dev="azi-susp2g" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc(fmt(Math.round(mg))+' مجم جرعة واحدة')+'</div>'+
+    '<div class="ds-dose-sub">'+esc(mlLine)+'</div>'+
+    '<div class="ds-dose-sub" style="margin-top:6px;">'+esc('٦٠ مجم/كجم جرعة واحدة، وبحد أقصى ٢ جم (الزجاجة كلها)')+'</div>'+
+    ref;
+}
+function dsAziEyeCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^azithromycin/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(!/نقط|قطرة|drop|ophthal|عين/.test(hay)) return null;
+  if(!/1\s*%/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=14ae4c07-b042-452a-b069-2b41bc646e04&type=display';
+  var src='FDA label via DailyMed — AZASITE (azithromycin ophthalmic solution) 1%';
+  var q1='Instill 1 drop in the affected eye(s) twice daily, eight to twelve hours apart for the first two days and then instill 1 drop in the affected eye(s) once daily for the next five days.';
+  var q2='2.5 mL of 1% sterile topical ophthalmic solution.';
+  return '<div class="ds-rule" data-dev="azi-eye" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:20px;">'+esc('قطرة واحدة في العين المصابة مرتين يوميًا أول يومين')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('بينهم ٨–١٢ ساعة · وبعدها قطرة واحدة مرة يوميًا لمدة ٥ أيام (المجموع ٧ أيام)')+'</div>'+
+    ul(['⚠ للعين بس — مش للفم ولا الحقن.','⚠ ممنوع لبس العدسات لو فيه علامات التهاب ملتحمة بكتيري.','العلبة ٢٫٥ مل بتركيز ١٪.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع الملصق</span></div>';
+}
