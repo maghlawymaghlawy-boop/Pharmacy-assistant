@@ -26538,3 +26538,48 @@ function dsMebTabCard(row){
     '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
     ul(['⚠ القرص ينفع يتقضم أو يتبلع كامل — ولو طفل صغير اطحنه.','⚠ الكورس كامل ٣ أيام للديدان المعوية، والدبوسية جرعة واحدة.','⚠ يعالج كل أفراد البيت في نفس الوقت لو فيه إعادة عدوى.'])+ref;
 }
+/* v964 — كيتوبروفين أمبولات ١٠٠ مجم/٢ مل عضل */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsKetoImCard(row); if(_a) return _a; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsKetoImCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^ketoprofen/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/أقراص|tab|كبسول|capsul|معلق|susp|لبوس|suppos|جل|gel|لاصق|plaster|كريم|cream/.test(hay)) return null;
+  if(!/أمبول|amp|حقن|inject|i\.?m|عضل/.test(hay)) return null;
+  if(!/100\s*mg|100\s*مجم/.test(hay)) return null;
+  if(/i\.?v|وريد|infus/.test(hay)) return null;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0203979.htm';
+  var src='ANSM (فرنسا) — RCP PROFENID 100 mg/2 ml, solution injectable (I.M.), rubrique 4.2';
+  var q1='Voie intra-musculaire stricte.';
+  var q2='Rhumatologie, algies d\'origine néoplasique: 1 à 2 ampoules, soit 100 à 200 mg par jour.';
+  var q3='Crises de coliques néphrétiques: 100 à 300 mg par jour.';
+  var q4='Durée du traitement: Rhumatologie, algies d\'origine néoplasique: 2 à 3 jours ... Crises de coliques néphrétiques: 48 heures maximum.';
+  var q5='La posologie journalière est à répartir de préférence en 2 à 3 injections.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3,q4,q5].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    return '<div class="ds-rule" data-dev="keto-im" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('ممنوع تحت ١٥ سنة')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('استطبابات الأمبول في النشرة محدودة للكبار أكبر من ١٥ سنة')+'</div>'+ref;
+  }
+  return '<div class="ds-rule" data-dev="keto-im" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('أمبول ١٠٠ مجم عضل — ١٠٠–٢٠٠ مجم في اليوم')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('مقسمة على ٢–٣ حقن · ٢–٣ أيام للروماتيزم · مغص كلوي: ١٠٠–٣٠٠ مجم بحد أقصى ٤٨ ساعة')+'</div>'+
+    ul(['⚠ عضل بس — ممنوع وريد.','⚠ حقن عميق وبطيء في الربع العلوي الخارجي من الأرداف، وبدّل الجهة كل مرة.','⚠ قلل الجرعة في القصور الكلوي وكبار السن.'])+ref;
+}
