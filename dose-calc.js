@@ -26492,3 +26492,49 @@ function dsCipEyeCard(row){
     [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
+/* v963 — ميبيندازول أقراص ١٠٠ مجم */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsMebTabCard(row); if(_a) return _a; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsMebTabCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^mebendazole/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/معلق|susp|نقط|قطرة|drop|شراب|syrup|لبوس|ovule/.test(hay)) return null;
+  if(!/أقراص|tab/.test(hay)) return null;
+  if(!/100\s*mg|100\s*مجم/.test(hay)) return null;
+  if(/500\s*mg|500\s*مجم/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/975/smpc';
+  var src='emc (UK) SmPC — Vermox 100 mg tablets (section 4.2)';
+  var q1='Adults and children over 2 years: For the control of trichuriasis, ascariasis and hookworm infections, one tablet twice a day for three consecutive days.';
+  var q2='For the control of enterobiasis a single tablet is administered. It is highly recommended that a second tablet is taken after two weeks, if re-infection is suspected.';
+  var q3='Tablets may be chewed or swallowed whole. Crush the tablet before giving it to a young child.';
+  var q4='Vermox has not been extensively studied in children below the age of 2 years.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3,q4].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  var big, sub;
+  if(child){
+    big='قرص ١٠٠ مجم مرتين يوميًا — ٣ أيام (من سنتين)';
+    sub='نفس جرعة الكبار من سنتين · أقل من سنتين مفيش جرعة في النشرة · وممنوع تحت سنة';
+  }else{
+    big='قرص ١٠٠ مجم مرتين يوميًا — ٣ أيام';
+    sub='الدبوسية (enterobiasis): قرص واحد مرة واحدة، ويكرر بعد أسبوعين لو فيه شك في إعادة العدوى';
+  }
+  return '<div class="ds-rule" data-dev="meb-tab" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc(big)+'</div>'+
+    '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+    ul(['⚠ القرص ينفع يتقضم أو يتبلع كامل — ولو طفل صغير اطحنه.','⚠ الكورس كامل ٣ أيام للديدان المعوية، والدبوسية جرعة واحدة.','⚠ يعالج كل أفراد البيت في نفس الوقت لو فيه إعادة عدوى.'])+ref;
+}
