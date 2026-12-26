@@ -26583,3 +26583,49 @@ function dsKetoImCard(row){
     '<div class="ds-dose-sub">'+esc('مقسمة على ٢–٣ حقن · ٢–٣ أيام للروماتيزم · مغص كلوي: ١٠٠–٣٠٠ مجم بحد أقصى ٤٨ ساعة')+'</div>'+
     ul(['⚠ عضل بس — ممنوع وريد.','⚠ حقن عميق وبطيء في الربع العلوي الخارجي من الأرداف، وبدّل الجهة كل مرة.','⚠ قلل الجرعة في القصور الكلوي وكبار السن.'])+ref;
 }
+/* v965 — فيكسوفينادين أقراص ١٢٠ و١٨٠ مجم */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsFexoTabCard(row); if(_a) return _a; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsFexoTabCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^fexofenadine/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/معلق|susp|شراب|syrup|نقط|قطرة|drop|cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/أقراص|tab/.test(hay)) return null;
+  var is120=/120\s*mg|120\s*مجم/.test(hay), is180=/180\s*mg|180\s*مجم/.test(hay);
+  if(!is120 && !is180) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u=is120?'https://www.medicines.org.uk/emc/product/1433/smpc':'https://www.medicines.org.uk/emc/product/6431/smpc';
+  var src='emc (UK) SmPC — Telfast '+(is120?'120 mg':'180 mg')+' film-coated tablets (section 4.2)';
+  var q1=is120
+    ? 'The recommended dose of fexofenadine hydrochloride for adults is 120 mg once daily taken before a meal.'
+    : 'The recommended dose of fexofenadine hydrochloride for adults is 180 mg once daily taken before a meal.';
+  var q2=is120
+    ? 'Children aged 12 years and over: The recommended dose of fexofenadine hydrochloride for children aged 12 years and over is 120 mg once daily taken before a meal.'
+    : 'Children aged 12 years and over: The recommended dose of fexofenadine hydrochloride for children aged 12 years and over is 180 mg once daily taken before a meal.';
+  var q3='In children from 6 to 11 years of age: fexofenadine hydrochloride 30 mg tablet is the appropriate formulation for administration and dosing in this population.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    return '<div class="ds-rule" data-dev="fexo-tab" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:20px;">'+esc('١٢ سنة وأكبر: قرص واحد مرة واحدة يوميًا')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('من ٦ لـ١١ سنة: الشكل المناسب هو قرص ٣٠ مجم — مش التركيز ده · أقل من ٦ سنين: مش متأسس')+'</div>'+ref;
+  }
+  return '<div class="ds-rule" data-dev="fexo-tab" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc((is120?'قرص ١٢٠ مجم':'قرص ١٨٠ مجم')+' — مرة واحدة يوميًا')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('قبل الأكل · كبار وأطفال ١٢ سنة وأكبر · مفيش تعديل في كبار السن أو القصور الكلوي/الكبدي')+'</div>'+
+    ul(['⚠ مش للأطفال أقل من ١٢ سنة بالتركيز ده — ليهم قرص ٣٠ مجم.','⚠ ممنوع مع عصير الفواكه — بيقلل الامتصاص.'])+ref;
+}
