@@ -26684,6 +26684,10 @@ function dsLanso15Card(row){
     try{ var _p=dsPregab25Card(row); if(_p) return _p; }catch(e){}
     try{ var _g=dsGabapentinXR300Card(row); if(_g) return _g; }catch(e){}
     try{ var _y=dsRybelsus14Card(row); if(_y) return _y; }catch(e){}
+    try{ var _m=dsMilnacipranTitrCard(row); if(_m) return _m; }catch(e){}
+    try{ var _br=dsBrivaracetam10Card(row); if(_br) return _br; }catch(e){}
+    try{ var _l=dsLacosamideVialCard(row); if(_l) return _l; }catch(e){}
+    try{ var _am=dsAmoxicillin125Card(row); if(_am) return _am; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -26952,4 +26956,119 @@ function dsRybelsus14Card(row){
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsMilnacipranTitrCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/milnacipran/.test(act)) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/12\.5\s*mg|25\s*mg|١٢٫٥|٢٥\s*مجم/.test(hay)) return null;
+  if(/(^|[^0-9])(50|100)\s*mg/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c288bf12-cbab-4bc5-afb8-9853c0a15792';
+  var src='FDA label via DailyMed — SAVELLA (milnacipran HCl) tablets، section 2.1';
+  var q1='Day 1: 12.5 mg once';
+  var q2='Days 2-3: 25 mg/day (12.5 mg twice daily)';
+  var q3='Days 4-7: 50 mg/day (25 mg twice daily)';
+  var q4='After Day 7: 100 mg/day (50 mg twice daily)';
+  var q5='Recommended dose is 100 mg/day';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="milnac-titr" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'تصعيد من يوم ١: ١٢٫٥ مجم مرة واحدة')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('يوم ٢–٣: ٢٥ مجم/يوم · يوم ٤–٧: ٥٠ مجم/يوم · بعد يوم ٧: ١٠٠ مجم/يوم — الجرعة المعتمدة ١٠٠ مجم/يوم')+'</div>'+
+    ul(['⚠ القرص ١٢٫٥ أو ٢٥ مجم ده تركيز تصعيد — مش الجرعة النهائية لوحده.','⚠ ١٠٠ مجم/يوم = ٤ أقراص ٢٥ مجم أو ٨ أقراص ١٢٫٥ مجم مقسّمة على جرعتين.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+    [q1,q2,q3,q4,q5].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع الملصق</span></div>';
+}
+function dsBrivaracetam10Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/brivaracetam/.test(act)) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(/مل\b|\bml\b|syrup|susp|solution|محلول|شراب|فيال|vial|amp|أمبول/.test(hay)) return null;
+  if(!/أقراص|اقراص|tab/.test(hay)) return null;
+  if(!/10\s*mg|١٠\s*مجم/.test(hay)) return null;
+  if(/(^|[^0-9])(25|50|75|100|200)\s*mg/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/1963/smpc';
+  var src='emc — Briviact 10 mg film-coated tablets SmPC، القسم 4.2';
+  var q1='The recommended starting dose is either 50 mg/day or 100 mg/day based on physician\'s assessment of required seizure reduction versus potential side effects. Based on individual patient response and tolerability, the dose may be adjusted in the effective dose range of 50 mg/day to 200 mg/day.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="briv-10" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'٥٠ مجم/يوم بداية = ٥ أقراص ١٠ مجم')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('٢٥ مجم مرتين يوميًا · ممكن البداية ١٠٠ مجم/يوم · المدى ٥٠–٢٠٠ مجم/يوم')+'</div>'+
+    ul(['⚠ القرص ١٠ مجم — جرعة البداية لوحدها ٥ أقراص، مش قرص.','⚠ الوقف بالتدريج مش مرة واحدة.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q1)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsLacosamideVialCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/lacosamide/.test(act)) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/فيال|vial|أمبول|amp|inf|تسريب|محلول/.test(hay)) return null;
+  if(!/200\s*mg|٢٠٠\s*مجم/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/2286/smpc';
+  var src='emc — Vimpat 10 mg/ml solution for infusion SmPC، القسم 4.2';
+  var q1='Lacosamide therapy can be initiated with either oral administration (either tablets or syrup) or intravenous administration (solution for infusion). Solution for infusion is an alternative for patients when oral administration is temporarily not feasible.';
+  var q2='Lacosamide must be taken twice a day (approximately 12 hours apart).';
+  var q3='Adjunctive therapy: 50 mg twice a day (100 mg/day)';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="lacos-vial" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'٥٠ مجم مرتين يوميًا — بداية (ربع الفيال)')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('الفيال ٢٠٠ مجم/٢٠ مل = ١٠ مجم/مل · البداية ٥ مل (٥٠ مجم) مرتين، والصيانة ١٠٠–٢٠٠ مجم/يوم')+'</div>'+
+    ul(['⚠ الفيال ٢٠٠ مجم مش جرعة — الجرعة ٥٠ مجم مرتين في أول أسبوع.','⚠ التسريب على ٣٠–٦٠ دقيقة، ومرتين في اليوم بفاصل ١٢ ساعة.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsAmoxicillin125Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^amoxicillin/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(/شراب|syrup|susp|liquid|مل\b|\bml\b/.test(hay)) return null;
+  if(!/أقراص|اقراص|tab/.test(hay)) return null;
+  if(!/125\s*mg|١٢٥\s*مجم/.test(hay)) return null;
+  if(/(^|[^0-9])(250|500|875|1000)\s*mg/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://bnf.nice.org.uk/drugs/amoxicillin/';
+  var src='BNF for Children (NICE) — Amoxicillin، الجرعات حسب العمر';
+  var q1='Child 1–11 months: 125 mg 3 times a day, increased if necessary up to 30 mg/kg 3 times a day.';
+  var q2='Child 1–4 years: 250 mg 3 times a day, increased if necessary up to 30 mg/kg 3 times a day.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="amox-125" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:20px;">'+esc('١٢٥ مجم ٣ مرات يوميًا — من شهر لـ١١ شهر')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('من سنة لـ٤ سنين: ٢٥٠ مجم ٣ مرات يوميًا (قرصين) · الجرعة القصوى ٣٠ مجم/كجم ٣ مرات')+'</div>'+
+    ul(['⚠ القرص ١٢٥ مجم ده قرص أطفال — مش جرعة الكبار (٥٠٠ مجم).','⚠ قرص قابل للتشتيت: يتفك في مياه الأول ويتشرب، مش يتاكل.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح المرجع</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع المرجع</span></div>';
 }
