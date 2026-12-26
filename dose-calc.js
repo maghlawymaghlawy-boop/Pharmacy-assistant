@@ -23737,3 +23737,98 @@ function dsAmoxSuspCard(row){
    ref([a1,a2,a3,a4,r2,r3]);
  }catch(e){ return null; }
 }
+/* __dsMetroWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsMetroCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsMetroCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='metronidazole') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  if(!/قراص|tab/.test(all)) return null;
+  if(/معلق|susp|شراب|syrup|لبوس|supp|ovul|مهبل|vag|جل|gel|محلول|solution|فيال|vial|أمبول|ampoul|infus/.test(all)) return null;
+  if(!/(^|[^0-9])500\s*(mg|مجم)/.test(all)) return null;
+  var url='https://www.medicines.org.uk/emc/product/13016/smpc';
+  var src='SmPC — Metronidazole 500 mg film-coated tablets (emc, UK)';
+  var q1='Metronidazole Tablets should be taken during or after meals, swallowed with water and NOT CHEWED.';
+  var q2='Treatment of established infections: Adults and children over 10 years: 800mg followed by 400mg 8 hourly.';
+  var q3='Prophylaxis against anaerobic infection - chiefly in the context of abdominal (especially colorectal) and gynaecological surgery. Adults: 1g stat dose 24 hours pre-operatively, followed by 400mg at 8 hourly intervals during the 24 hours preceding operation';
+  var q4='Adults and adolescents: 2000 mg as a single dose or 200 mg 3 times daily for 7 days or 400 mg twice daily for 5-7 days.';
+  var q5='Adults: 400mg twice daily for 7 days, or 2g as a single dose for one day only.';
+  var q6='Adults> 10 years: 400 to 800 mg 3 times daily for 5-10 days.';
+  var q7='Adults > 10 years: 2000 mg once daily for 3 days, or 400 mg. three times daily for 5 days, or 500 mg twice daily for 7 to 10 days.';
+  var q8='Adults and children over 10 years: 200mg three times daily.';
+  var q9='Adults and children over 10 years: 400mg three times daily.';
+  var q10='As a part of a combination therapy, 20 mg/kg/day not to exceed 500 mg twice daily for 7-14 days.';
+  var q11='Children > 8 weeks to 12 years of age: The usual daily dose is 20-30 mg/kg/day as a single dose or divided into 7.5 mg/kg every 8 hours. The daily dose may be increased to 40 mg/kg, depending on the severity of the infection. Duration of treatment is usually 7 days.';
+  var q12='Children < 8 weeks of age: 15 mg/kg as a single dose daily or divided into 7.5 mg/kg every 12 hours.';
+  var q13='Children under 10 years: A more suitable dosage form should be used for this age group.';
+  var q14='Hepatic impairment: Caution is advised in patients with hepatic encephalopathy. One third of the daily dose given once a day should be considered';
+  var q15='Patients should abstain from alcohol for at least 48 hours following discontinuation of therapy with metronidazole.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var child=String(DS.mode)==='child';
+  var split='⚠ القرص ٥٠٠ مجم — الجرعات اللي مش من مضاعفات ٥٠٠ (زي ٢٠٠ و٤٠٠ و٨٠٠ مجم) محتاجة شكل تاني أو تقسيم معتمد؛ متقسمش من نفسك.';
+  var wRaw=String(DS.weight==null?'':DS.weight).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+  var w=parseFloat(wRaw);
+  if(child){
+    if(!(w>0)){
+      return '<div class="ds-rule" data-dev="metro-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('الجرعة بالوزن (مجم/كجم/يوم)')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('اكتب الوزن فوق والكارت هيحسب لك')+'</div>'+
+       ul(['النشرة: «20-30 mg/kg/day as a single dose or divided into 7.5 mg/kg every 8 hours» من ٨ أسابيع لـ١٢ سنة — وممكن تزيد لـ٤٠ مجم/كجم حسب شدة العدوى، والمدة عادةً ٧ أيام.',
+           'أقل من ٨ أسابيع: ١٥ مجم/كجم مرة يوميًا أو ٧٫٥ مجم/كجم كل ١٢ ساعة.',
+           'تحت ١٠ سنين: النشرة بتقول استخدم شكل جرعة أنسب — الأقراص مش الشكل المفضل.',
+           '⚠ ضعف الكبد: يُستخدم بحذر، ويُفكر في ثلث الجرعة اليومية مرة واحدة.',
+           split])+
+       ref([q11,q12,q13,q14]);
+    }
+    if(w>=40){
+      return '<div class="ds-rule" data-dev="metro-child40" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('الوزن ٤٠ كجم أو أكثر — جرعة الكبار')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('الجرعات في الكارت حسب الاستطباب (وضع «كبير»)')+'</div>'+
+       ul(['النشرة بتفرّق بين الأطفال حسب الوزن/السن في جدول الجرعات — والوزن المدخل '+String(DS.weight)+' كجم.',
+           'راجع تفاصيل كل استطباب في وضع «كبير».',
+           split])+
+       ref([q2,q11]);
+    }
+    var lo=Math.round(20*w), hi=Math.round(30*w), hi2=Math.round(40*w);
+    return '<div class="ds-rule" data-dev="metro-child" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('٢٠–٣٠ مجم/كجم/يوم')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('محسوب على وزن '+String(DS.weight)+' كجم: '+lo+'–'+hi+' مجم/يوم (حتى '+hi2+' في العدوى الشديدة)')+'</div>'+
+     ul(['النشرة: «20-30 mg/kg/day as a single dose or divided into 7.5 mg/kg every 8 hours» — على وزن '+String(DS.weight)+' كجم = '+lo+'–'+hi+' مجم/يوم (محسوب)، وممكن تزيد لـ٤٠ مجم/كجم = '+hi2+' مجم/يوم (محسوب).',
+         'المدة عادةً ٧ أيام.',
+         'تحت ١٠ سنين: النشرة بتقول استخدم شكل جرعة أنسب — الأقراص مش الشكل المفضل.',
+         '⚠ ضعف الكبد: بحذر، ويُفكر في ثلث الجرعة اليومية مرة واحدة.',
+         split])+
+     ref([q11,q13,q14]);
+  }
+  return '<div class="ds-rule" data-dev="metro" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('الجرعة حسب الاستطباب — قرص ٥٠٠ مجم')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('يتاخد مع الأكل أو بعده · مع ماء · ممنوع يتقضم')+'</div>'+
+   ul(['العدوى اللاهوائية المستتبة (كبار وأطفال أكبر من ١٠ سنين): ٨٠٠ مجم ثم ٤٠٠ مجم كل ٨ ساعات.',
+       'وقاية من العدوى اللاهوائية في جراحة البطن والحوض: ١ جم مرة واحدة قبل العملية بـ٢٤ ساعة، ثم ٤٠٠ مجم كل ٨ ساعات في الـ٢٤ ساعة اللي قبل العملية.',
+       'داء المشعرات (كبار ومراهقين): ٢ جم جرعة واحدة، أو ٢٠٠ مجم ٣ مرات يوميًا ٧ أيام، أو ٤٠٠ مجم مرتين يوميًا ٥–٧ أيام.',
+       'التهاب المهبل الجرثومي: ٤٠٠ مجم مرتين يوميًا ٧ أيام، أو ٢ جم جرعة واحدة ليوم واحد بس.',
+       'الدوسنتاريا الأميبية (أكبر من ١٠ سنين): ٤٠٠–٨٠٠ مجم ٣ مرات يوميًا ٥–١٠ أيام.',
+       'الجيارديا (أكبر من ١٠ سنين): ٢ جم مرة يوميًا ٣ أيام، أو ٤٠٠ مجم ٣ مرات يوميًا ٥ أيام، أو ٥٠٠ مجم مرتين يوميًا ٧–١٠ أيام.',
+       'التهاب اللثة التقرحي الحاد: ٢٠٠ مجم ٣ مرات يوميًا لمدة ٣ أيام · التهابات الأسنان الحادة: ٢٠٠ مجم ٣ مرات يوميًا ٣–٧ أيام.',
+       'قرح الساق وقرح الفراش: ٤٠٠ مجم ٣ مرات يوميًا ٧ أيام.',
+       'مع علاج استئصال الملوية البوابية: ٢٠ مجم/كجم/يوم بحد أقصى ٥٠٠ مجم مرتين يوميًا لمدة ٧–١٤ يوم (ضمن علاج مركّب).',
+       'كبار السن: يُستخدم بحذر خصوصًا في الجرعات العالية.',
+       '⚠ ضعف الكبد: بحذر — ويُفكر في ثلث الجرعة اليومية مرة واحدة في اعتلال الدماغ الكبدي.',
+       '⚠ ممنوع مع حساسية الميترونيدازول أو أي نيتروإيميدازول · وفي أول ٣ شهور حمل لحالات المشعرات والتهاب المهبل الجرثومي · ومتلازمة Cockayne.',
+       '⚠ ممنوع كحول لمدة ٤٨ ساعة على الأقل بعد آخر جرعة (تفاعل شبيه بالديزولفيرام).',
+       split])+
+   ref([q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q14,q15]);
+ }catch(e){ return null; }
+}
