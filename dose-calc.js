@@ -1905,6 +1905,7 @@ function dsMontelukastLeaflet(row){
   const L4="The recommended dose for paediatric patients 2-5 years of age is one 4 mg chewable tablet daily to be taken in the evening. If taken in connection with food, Singulair should be taken 1 hour before or 2 hours after food.";
   const src4=`<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من نشرة Singulair Paediatric 4 mg chewable (emc — MHRA) · <a href="https://www.medicines.org.uk/emc/product/6500/smpc" target="_blank" rel="noopener">افتح النشرة</a> · ونشرة الصنف المصرية (Asmakast) بتقول 5 مجم للفئة دي</div>`;
   const L5="The recommended dose for paediatric patients 6 months to 5 years of age is one sachet of 4 mg granules daily to be taken in the evening.";
+  const L6="The Montelukast 4 mg granules formulation is not recommended below 6 months of age.";
   const src5=`<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من نشرة Montelukast 4 mg sachet granules (emc — MHRA) · <a href="https://www.medicines.org.uk/emc/product/100604/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>`;
   const src=`<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من نشرة الصنف المصرية (Asmakast) · <a href="https://www.pharmatop1.com/asmakast-montelukast-to-control-the-symptoms-of-seasonal-allergic-rhinitis/" target="_blank" rel="noopener">افتح النشرة</a> · و BNFc <a href="https://bnfc.nice.org.uk/drugs/montelukast/" target="_blank" rel="noopener">BNFc</a></div>`;
   const head=`<div class="ds-dose-big" style="font-size:17px;">جرعة Montelukast — ${esc(st||'')}</div>`;
@@ -1924,7 +1925,7 @@ function dsMontelukastLeaflet(row){
     else { need=5; }
   } else if(ageM>=6 && isGran){ need=4; }
   else { reason='مفيش جرعة معتمدة للسن ده في النشرة — راجع الطبيب.'; }
-  if(reason){ body=`<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div><div class="ds-hint">${reason}</div>`; quote=(ageY>=6)?L2:L3; }
+  if(reason){ body=`<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div><div class="ds-hint">${reason}</div>`; quote=isGran?((ageM<6)?L6:L5):((ageY>=6)?L2:L3); }
   else if(Math.abs(have-need)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> ${formLabel} ${need} مجم · مرة يوميًا مساءً</div>`; quote=isGran?L5:((ageY>=15)?L1:((ageY>=6)?L2:L3)); }
   else if(is10 && need===5){ body=`<div class="ds-ml" style="margin-top:4px;">نصف قرص 10 مجم (= 5 مجم) · مرة يوميًا مساءً</div>`; quote=(ageY>=15)?L1:L2; }
   else { body=`<div class="ds-dose-big" style="font-size:16px;">الجرعة للسن ده ${need} مجم — الشكل اللي في إيدك ${esc(String(have))} مجم</div><div class="ds-hint">استخدم ${need} مجم بشكل ${need} مجم، أو راجع الطبيب.</div>`; quote=(ageY>=15)?L1:((ageY>=6)?L2:L3); }
