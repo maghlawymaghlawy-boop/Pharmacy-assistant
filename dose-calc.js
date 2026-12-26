@@ -26679,6 +26679,8 @@ function dsLanso15Card(row){
   window.dsResultHtml = function(row, r2){
     try{ var _a=dsFolic05Card(row); if(_a) return _a; }catch(e){}
     try{ var _s=dsFolicStrengthCard(row); if(_s) return _s; }catch(e){}
+    try{ var _r=dsRivaroxaban25Card(row); if(_r) return _r; }catch(e){}
+    try{ var _c=dsCandesartan4Card(row); if(_c) return _c; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -26810,4 +26812,59 @@ function dsFolicStrengthCard(row){
   if(is25) return hold('مفيش نشرة بـ٢٫٥ مجم فوليك أسيد في مصادرنا — محتاج مصدر بنفس التركيز.');
   if(/0\.5\s*mg|500\s*(mcg|micro)/.test(hay)) return hold('النشرة المتاحة للـ٠٫٥ مجم أقراص — مفيش نشرة بالتركيز ده للكبسولات.');
   return hold('التركيز مش مسجل في الكتالوج — مفيش مصدر يتطابق معاه.');
+}
+function dsRivaroxaban25Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^rivaroxaban/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/2\.5\s*mg|٢٫٥\s*مجم/.test(hay)) return null;
+  if(/كبسول|capsul|فيال|vial|amp|أمبول/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/3410/smpc';
+  var src='emc — Xarelto 2.5 mg film-coated tablets SmPC، القسم 4.2';
+  var q1='The recommended dose is 2.5 mg twice daily.';
+  var q2='Patients taking Xarelto 2.5 mg twice daily should also take a daily dose of 75 - 100 mg ASA.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="rivarox-25" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'٢٫٥ مجم مرتين يوميًا')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('مع أسبرين ٧٥–١٠٠ مجم يوميًا — متلازمة الشريان التاجي أو مرض الشرايين الطرفية')+'</div>'+
+    ul(['⚠ ده تركيز ٢٫٥ مجم — مش جرعة الوقاية بعد جراحة المفصل (١٠ مجم).','⚠ ممنوع يتوقف فجأة أو يبدأ من غير متابعة الطبيب.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsCandesartan4Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/candesartan/.test(act)) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/4\s*mg|٤\s*مجم/.test(hay)) return null;
+  if(/(^|[^0-9.])1[0-9]\s*mg|(^|[^0-9.])[0-9]{2}\s*mg/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/12849/smpc';
+  var src='emc — Amias 4 mg Tablets (candesartan cilexetil) SmPC، القسم 4.2';
+  var q1='The recommended initial dose and usual maintenance dose of Amias is 8 mg once daily. Most of the antihypertensive effect is attained within 4 weeks. In some patients whose blood pressure is not adequately controlled, the dose can be increased to 16 mg once daily and to a maximum of 32 mg once daily.';
+  var q2='An initial dose of 4 mg may be considered in patients at risk for hypotension, such as patients with possible volume depletion';
+  var q3='The usual recommended initial dose of Amias is 4 mg once daily. Up-titration to the target dose of 32 mg once daily (maximum dose) or the highest tolerated dose is done by doubling the dose at intervals of at least 2 weeks';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="cand-4" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'٤ مجم مرة واحدة يوميًا — بداية')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('ضغط الدم: البداية المعتادة ٨ مجم والهدف ١٦ مجم · قصور القلب: بداية ٤ مجم والتصعيد لـ٣٢ مجم')+'</div>'+
+    ul(['⚠ القرص ٤ مجم — لو الوصفة ٨ مجم تبقى قرصين، و١٦ مجم أربع أقراص.','⚠ التصعيد بالتدريج كل أسبوعين على الأقل في قصور القلب.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
