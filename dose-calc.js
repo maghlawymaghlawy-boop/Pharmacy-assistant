@@ -25653,3 +25653,92 @@ function dsMicVagCard(row){
     ref(src,url,quotes)+
     ref(s100,u100,[qLatex,qPartner]);
 }
+/* v946 — ميكونازول لبوس/كبسولات مهبلية: ١٠٠ مجم · ٢٠٠ مجم · ١٢٠٠ مجم */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _c=dsMicVagCard(row); if(_c) return _c; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsMicVagCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^miconazole/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(!/لبوس|ovule|pessar|suppos|vaginal|مهبل/.test(hay)) return null;
+  if(/جل\b|gel|كريم|cream|بخاخ|spray|بودرة|powder|محلول|solution/.test(hay)) return null;
+  var mg=null;
+  var m=st.match(/(\d{3,4})\s*(mg|مجم)/); if(m) mg=parseInt(m[1],10);
+  if(!mg){ var m2=hay.match(/(\d{3,4})\s*(mg|مجم)/); if(m2) mg=parseInt(m2[1],10); }
+  if([100,200,400,1200].indexOf(mg)<0) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var fmt=function(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var ref=function(src,url,qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+
+  var u100='https://assets.hpra.ie/products/Human/20782/LicenseSPC_PA0748-020-003_31032011160037.pdf';
+  var s100='SmPC — Gyno-Daktarin 100 mg Pessaries (miconazole nitrate), HPRA (IE)';
+  var q100='One pessary inserted deeply into the vagina. This is best done in the reclining position. Repeat this procedure before retiring once nightly for 14 days or two pessaries inserted nightly for 7 days. Continue the course of treatment, even after pruritus and leukorrhoea have disappeared or menstruation begins.';
+  var qLatex='The concurrent use of latex condoms or diaphragms with vaginal anti-infective preparations may decrease the effectiveness of latex contraceptive agents.';
+  var qPartner='Appropriate therapy is indicated when the sexual partner is also infected.';
+
+  if(child){
+    var cq = (mg===100) ? q100
+           : (mg===1200 ? 'The safety and efficacy of Gyno-Daktarin vaginal capsule in children and adolescents has not been studied.'
+           : (mg===400 ? 'La sécurité et l\u2019efficacité de GYNO-DAKTARIN 400 mg, capsule molle vaginale chez les enfants et les adolescents n\u2019ont pas été établies.'
+           : 'One suppository (miconazole nitrate, 200 mg) is inserted intravaginally once daily at bedtime for three consecutive days.'));
+    return '<div class="ds-rule" data-dev="mic-vag" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش للأطفال')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('ميكونازول مهبلي '+fmt(mg)+' مجم — للنساء البالغات بس')+'</div>'+
+      ul(['النشرة: «'+esc(cq)+'»']) +
+      ref(mg===100?s100:(mg===1200?'SmPC — Gyno-Daktarin 1200 mg vaginal capsule, HPRA (IE)':(mg===400?'RCP — GYNO-DAKTARIN 400 mg, capsule molle vaginale — ANSM (France)':'FDA label via DailyMed — Miconazole Nitrate Vaginal Suppositories USP, 200 mg')), mg===100?u100:(mg===1200?'https://assets.hpra.ie/products/Human/20781/Licence_PA0748-020-002_19112018160147.pdf':(mg===400?'https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0259403.htm':'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=aa9e250b-f317-42cb-b8d2-e85de56f4ef7')),[cq]);
+  }
+
+  var big, sub, quotes, src, url, extra;
+  if(mg===100){
+    big='لبوسة واحدة كل ليلة لمدة ١٤ يوم — أو لبوسين كل ليلة لمدة ٧ أيام';
+    sub='تُدخل عميقًا في المهبل قبل النوم · كمّلي الكورس حتى لو الأعراض خفت أو جاء الحيض';
+    quotes=[q100]; src=s100; url=u100;
+  } else if(mg===200){
+    big='لبوسة واحدة كل ليلة لمدة ٣ أيام متتالية';
+    sub='تُدخل في المهبل قبل النوم · لو محتاجة كورس تاني، التشخيص يتأكد أول';
+    quotes=['One suppository (miconazole nitrate, 200 mg) is inserted intravaginally once daily at bedtime for three consecutive days. Before prescribing another course of therapy, the diagnosis should be reconfirmed by smears and/or cultures to rule out other pathogens.'];
+    src='FDA label via DailyMed — Miconazole Nitrate Vaginal Suppositories USP, 200 mg (Teva)';
+    url='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=aa9e250b-f317-42cb-b8d2-e85de56f4ef7';
+  } else if(mg===400){
+    big='كبسولة واحدة كل ليلة لمدة ٣ أيام';
+    sub='تُدخل عميقًا في المهبل قبل النوم، ويفضل وضع الاستلقاء · كمّلي الكورس حتى لو الأعراض خفت أو بدأ الحيض';
+    quotes=['Dans la majorité des cas, la durée du traitement est de 3 jours : introduire profondément dans le vagin 1 capsule le soir au coucher, de préférence en position allongée.',
+            'Respecter la durée de traitement préconisée, même si les symptômes (par exemple, démangeaisons et leucorrhées) ont disparu ou si les règles débutent.',
+            'En cas de mycose récidivante ou rebelle supposant des facteurs favorisants, le traitement peut être prolongé pendant 6 jours.',
+            'GYNO-DAKTARIN 400 mg, capsule molle vaginale doit être administré par voie vaginale et non par voie orale.'];
+    src='RCP — GYNO-DAKTARIN 400 mg, capsule molle vaginale — ANSM (France)';
+    url='https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0259403.htm';
+  } else {
+    big='كبسولة واحدة مرة واحدة قبل النوم — جرعة واحدة';
+    sub='كبار ١٨ سنة وأكثر · تُدخل عاليًا في المهبل في وضع الاستلقاء';
+    quotes=['One soft vaginal capsule inserted high into the vagina before retiring at night. This is best done in the reclining position.','Adults (aged 18 years and older)'];
+    src='SmPC — Gyno-Daktarin 1200 mg vaginal capsule (miconazole nitrate), HPRA (IE)';
+    url='https://assets.hpra.ie/products/Human/20781/Licence_PA0748-020-002_19112018160147.pdf';
+  }
+  var warns=[
+    '⚠ ممنوع مع الواقي الذكري أو الحجاب الحاجز اللاتكس أثناء العلاج — «'+esc(qLatex)+'»',
+    '⚠ لو الشريك مصاب لازم يتعالج هو كمان: «'+esc(qPartner)+'»',
+    '⚠ ده كارت لبوس مهبلي '+fmt(mg)+' مجم — الجرعة للنساء البالغات، ومش بديل عن أشكال تانية بنفس التركيز.',
+    '⚠ عدد الليالي بيختلف بين القوى لأن المصادر مختلفة: ١٠٠ مجم (نشرة أوروبية HPRA) ١٤ ليلة أو لبوسين ٧ ليالي · ٢٠٠ مجم (ملصق أمريكي) ٣ ليالي · ٤٠٠ مجم (ANSM فرنسا) ٣ ليالي · ١٢٠٠ مجم (HPRA) جرعة واحدة — كل رقم بمصدره.'
+  ];
+  return '<div class="ds-rule" data-dev="mic-vag" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:20px;">'+esc(big)+'</div>'+
+    '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+    ul(warns)+
+    ref(src,url,quotes)+
+    ref(s100,u100,[qLatex,qPartner]);
+}
