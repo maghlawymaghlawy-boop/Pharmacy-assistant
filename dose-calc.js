@@ -26837,7 +26837,7 @@ function dsRivaroxaban25Card(row){
   var child=(typeof DS!=='undefined' && DS.mode==='child');
   return '<div class="ds-rule" data-dev="rivarox-25" data-dsband="1"></div>'+
     '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'٢٫٥ مجم مرتين يوميًا')+'</div>'+
-    '<div class="ds-dose-sub">'+esc('مع أسبرين ٧٥–١٠٠ مجم يوميًا — متلازمة الشريان التاجي أو مرض الشرايين الطرفية')+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?'الكارت ده لجرعة الكبار: ٢٫٥ مجم مرتين يوميًا مع أسبرين ٧٥–١٠٠ مجم يوميًا — متلازمة الشريان التاجي أو مرض الشرايين الطرفية':'مع أسبرين ٧٥–١٠٠ مجم يوميًا — متلازمة الشريان التاجي أو مرض الشرايين الطرفية')+'</div>'+
     ul(['⚠ ده تركيز ٢٫٥ مجم — مش جرعة الوقاية بعد جراحة المفصل (١٠ مجم).','⚠ ممنوع يتوقف فجأة أو يبدأ من غير متابعة الطبيب.'])+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
@@ -26865,7 +26865,7 @@ function dsCandesartan4Card(row){
   var child=(typeof DS!=='undefined' && DS.mode==='child');
   return '<div class="ds-rule" data-dev="cand-4" data-dsband="1"></div>'+
     '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'٤ مجم مرة واحدة يوميًا — بداية')+'</div>'+
-    '<div class="ds-dose-sub">'+esc('ضغط الدم: البداية المعتادة ٨ مجم والهدف ١٦ مجم · قصور القلب: بداية ٤ مجم والتصعيد لـ٣٢ مجم')+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?'الكارت ده لجرعة الكبار: ضغط الدم البداية ٨ مجم والهدف ١٦ · قصور القلب بداية ٤ والتصعيد لـ٣٢':'ضغط الدم: البداية المعتادة ٨ مجم والهدف ١٦ مجم · قصور القلب: بداية ٤ مجم والتصعيد لـ٣٢ مجم')+'</div>'+
     ul(['⚠ القرص ٤ مجم — لو الوصفة ٨ مجم تبقى قرصين، و١٦ مجم أربع أقراص.','⚠ التصعيد بالتدريج كل أسبوعين على الأقل في قصور القلب.'])+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
@@ -26892,7 +26892,7 @@ function dsPregab25Card(row){
   var child=(typeof DS!=='undefined' && DS.mode==='child');
   return '<div class="ds-rule" data-dev="pregab-25" data-dsband="1"></div>'+
     '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'١٥٠ مجم في اليوم — بداية')+'</div>'+
-    '<div class="ds-dose-sub">'+esc('= ٦ كبسولات ٢٥ مجم موزّعة على جرعتين أو ٣ · المدى ١٥٠–٦٠٠ مجم في اليوم')+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?'الكارت ده لجرعة الكبار: ١٥٠ مجم في اليوم = ٦ كبسولات ٢٥ مجم موزّعة على جرعتين أو ٣ · المدى ١٥٠–٦٠٠':'= ٦ كبسولات ٢٥ مجم موزّعة على جرعتين أو ٣ · المدى ١٥٠–٦٠٠ مجم في اليوم')+'</div>'+
     ul(['⚠ الكبسولة ٢٥ مجم — جرعة البداية لوحدها ٦ كبسولات، مش كبسولة.','⚠ التصعيد بعد ٣–٧ أيام حسب التحمل، والوقف بالتدريج.'])+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
@@ -26920,7 +26920,7 @@ function dsGabapentinXR300Card(row){
   var child=(typeof DS!=='undefined' && DS.mode==='child');
   return '<div class="ds-rule" data-dev="gabap-xr300" data-dsband="1"></div>'+
     '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'٣٠٠ مجم مرة واحدة يوميًا — بداية')+'</div>'+
-    '<div class="ds-dose-sub">'+esc('التصعيد على أسبوعين: ٦٠٠ ← ٩٠٠ ← ١٢٠٠ ← ١٥٠٠ مجم، وسقف ١٨٠٠ مجم مرة واحدة مع العشاء')+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?'الكارت ده لجرعة الكبار: بداية ٣٠٠ مجم مرة واحدة، وتصعيد ٦٠٠ ← ٩٠٠ ← ١٢٠٠ ← ١٥٠٠، وسقف ١٨٠٠ مع العشاء':'التصعيد على أسبوعين: ٦٠٠ ← ٩٠٠ ← ١٢٠٠ ← ١٥٠٠ مجم، وسقف ١٨٠٠ مجم مرة واحدة مع العشاء')+'</div>'+
     ul(['⚠ القرص ممتد المفعول — القرص كامل وممنوع يتقسم.','⚠ السقف ١٨٠٠ مجم = ٦ أقراص ٣٠٠ مجم مرة واحدة، مش كل يوم من أول يوم.'])+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
@@ -26947,7 +26947,7 @@ function dsRybelsus14Card(row){
   var child=(typeof DS!=='undefined' && DS.mode==='child');
   return '<div class="ds-rule" data-dev="rybelsus-14" data-dsband="1"></div>'+
     '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'١٤ مجم مرة واحدة يوميًا — أعلى جرعة صيانة')+'</div>'+
-    '<div class="ds-dose-sub">'+esc('محدش يبدأ بالـ١٤: البداية ٣ مجم شهر، وبعدها ٧ مجم شهر على الأقل، وبعدها ١٤ مجم')+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?'الكارت ده لجرعة الكبار: صيانة ١٤ مجم، والبداية ٣ مجم شهر ثم ٧ مجم شهر':'محدش يبدأ بالـ١٤: البداية ٣ مجم شهر، وبعدها ٧ مجم شهر على الأقل، وبعدها ١٤ مجم')+'</div>'+
     ul(['⚠ قرص واحد في اليوم بس — ممنوع قرصين عشان توصل جرعة أعلى.','⚠ على معدة فاضية مع مياه لحد ١٢٠ مل، وبعدها ٣٠ دقيقة قبل الأكل.'])+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
