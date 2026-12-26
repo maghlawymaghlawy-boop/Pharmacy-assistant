@@ -23994,3 +23994,81 @@ function dsMetroSuspCard(row){
    ref([a1,a2,a3,a4,a5,a6]);
  }catch(e){ return null; }
 }
+/* __dsMetroVagWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsMetroVagCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsMetroVagCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='metronidazole') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(src,url,qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var child=String(DS.mode)==='child';
+
+  /* ===== جل مهبلي 0.75% ===== */
+  if(/جل|gel/.test(all) && /0\.75\s*%/.test(all) && !/قراص|tab|كبسول|caps/.test(all)){
+    var uG='https://docetp.mpa.se/LMF/Zidoval%20vaginal%20gel%20ENG%20SmPC_09001bee807a869b.pdf';
+    var sG='SmPC — Zidoval 7.5 mg/g vaginal gel (metronidazole 0.75% w/w), Läkemedelsverket (MPA, Sweden)';
+    var g1='One application of Zidoval vaginal gel (5g) inserted into the vagina once daily, at bedtime, for 5 consecutive days.';
+    var g2='Not recommended for use in children and adolescents under 18 years since safety and efficacy have not been established.';
+    var g3='Use during menses is not recommended.';
+    if(child){
+      return '<div class="ds-rule" data-dev="metrogel-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش موصى به تحت ١٨ سنة')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('ميترونيدازول جل مهبلي ٠٫٧٥٪ — السلامة والفاعلية مش مثبتة')+'</div>'+
+       ul(['النشرة: «Not recommended for use in children and adolescents under 18 years since safety and efficacy have not been established.»'])+
+       ref(sG,uG,[g2]);
+    }
+    return '<div class="ds-rule" data-dev="metrogel" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('تطبيقة واحدة (٥ جم) في المهبل — مرة يوميًا')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('قبل النوم · ٥ أيام متتالية · ٠٫٧٥٪ = ٧٫٥ مجم/جم')+'</div>'+
+     ul(['الجرعة: تطبيقة واحدة ٥ جم في المهبل مرة واحدة يوميًا قبل النوم لمدة ٥ أيام متتالية.',
+         'طريقة الاستخدام: تفتح طرف الأنبوبة وتُلَفّ البلاستيكة على الأنبوبة وتتعصر لحد ما تتملي، وتُدخل في المهبل بأقصى ما يريح، وبعدين يُضغط المكبس عشان الجل ينزل.',
+         '⚠ ممنوع في أيام الدورة الشهرية.',
+         '⚠ لو فيه التهاب فطري معروف أو ظهر، ممكن الأعراض تزيد ويحتاج مضاد فطري.',
+         '⚠ لو حصل تهيج: قلّل الاستخدام أو وقّف وراجع الطبيب.',
+         '⚠ ممنوع مع حساسية الميترونيدازول أو أي نيتروإيميدازول أو البارابين.',
+         '⚠ مش موصى به تحت ١٨ سنة.'])+
+     ref(sG,uG,[g1,g3]);
+  }
+
+  /* ===== لبوس شرجي 1 جم (من لبوسة ٥٠٠ مجم) ===== */
+  if(/لبوس|supp/.test(all) && /rectal|شرج/.test(all) && /(^|[^0-9])1\s*(gm|g|جم)/.test(all)){
+    var uS='https://assets.hpra.ie/products/Human/18029/LicenseSPC_PA0540-100-006_06122011145107.pdf';
+    var sS='SmPC — Flagyl Suppositories 0.5 g (metronidazole 500 mg, HPRA, Ireland)';
+    var s1='Adults: 1g 8 hourly. Substitute oral medication as early as possible. If rectal administration is prolonged beyond 3 days reduce dose to 1g 12 hourly for remainder of course.';
+    var s2='Children: 7.5 mg/kg 8 hourly.';
+    var s3='Prophylaxis against anaerobic infection-chiefly in the context of abdominal (especially colorectal) and gynaecological surgery: Adults: 1g 8 hourly. Children one half or a quarter of a 500mg suppository 8 hourly.';
+    var two='اللبوسة ٥٠٠ مجم — يعني ١ جم = لبوسة ٥٠٠ مجم × ٢ (محسوب على قوة اللبوسة).';
+    if(child){
+      return '<div class="ds-rule" data-dev="metrorect-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('٧٫٥ مجم/كجم كل ٨ ساعات')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('لبوس شرجي — واللبوسة ٥٠٠ مجم مش قابلة للقسم بدقة')+'</div>'+
+       ul(['النشرة: «Children: 7.5 mg/kg 8 hourly.»',
+           'وقاية قبل الجراحة: نصف أو ربع لبوسة ٥٠٠ مجم كل ٨ ساعات — والنشرة نفسها بتقول كده.',
+           '⚠ لبوسة ٥٠٠ مجم مش مناسبة لجرعة دقيقة بالوزن — راجع الطبيب أو استخدم شكل تاني.'])+
+       ref(sS,uS,[s2,s3]);
+    }
+    return '<div class="ds-rule" data-dev="metrorect" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('١ جم (لبوستين) كل ٨ ساعات')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('شرجي · ولو زاد عن ٣ أيام: ١ جم كل ١٢ ساعة')+'</div>'+
+     ul(['الجرعة: ١ جم كل ٨ ساعات في المستقيم — والنشرة بتقول حوّل للدواء الفموي أول ما يمكن.',
+         'لو الاستخدام الشرجي زاد عن ٣ أيام: الجرعة تبقى ١ جم كل ١٢ ساعة لباقي الكورس.',
+         'وقاية من العدوى اللاهوائية في جراحة البطن/القولون والحوض: ١ جم كل ٨ ساعات.',
+         '⚠ ممنوع مع حساسية الميترونيدازول · ويُستخدم بحذر في أمراض الجهاز العصبي النشطة أو الشديدة.',
+         two])+
+     ref(sS,uS,[s1,s3]);
+  }
+  return null;
+ }catch(e){ return null; }
+}
