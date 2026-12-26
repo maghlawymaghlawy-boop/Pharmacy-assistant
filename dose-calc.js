@@ -14954,12 +14954,12 @@ function dsParaLiquidHtml(row){
   <div class="ds-quote" style="margin-top:8px;">
    <div style="margin-bottom:4px;">جدول المصدر — زي ما هو:</div>
    <table dir="ltr" style="width:100%;border-collapse:collapse;font-size:11.5px;unicode-bidi:isolate;">
-    ${C.rows.map((r,ri)=>`<tr>${r.map(c=>`<t${ri?'d':'h'}>${esc(c)}</t${ri?'d':'h'}>`).join('')}</tr>`).join('')}
+    ${C.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<t${ri?'d':'h'}>${esc(dsParaSrcCell(c, ri&&ci===1))}</t${ri?'d':'h'}>`).join('')}</tr>`).join('')}
    </table>
    ${C.bullets.map(b=>`<div dir="ltr" style="margin-top:3px;text-align:left;unicode-bidi:isolate;">• ${esc(b)}</div>`).join('')}
   </div>
   <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>
-  ${(Math.abs(conc-24)>0.01)?`<div class="ds-hint" style="margin-top:4px;">${esc('مليترات جدول المصدر دي لمنتج 120 مجم/5 مل (24 مجم/مل) — العمود اللي فوق محسوب على تركيز الصنف ده ('+String(conc)+' مجم/مل).')}</div>`:''}
+  <div class="ds-hint" style="margin-top:4px;">${esc('جدول المصدر اتحوّل للمجم بس (من غير مل ولا ملاعق) من نشرة 120 مجم/5 مل = 24 مجم/مل — والعمود المحسوب فوق على تركيز الصنف ده ('+String(conc)+' مجم/مل).')}</div>
   <div class="ds-hint" style="margin-top:6px;">${esc('ممنوع لأقل من شهرين. من 2 لـ3 شهور: 2.5 مل (60 مجم) بشرط الوزن أكتر من 4 كجم والولادة بعد 37 أسبوع، وبحد أقصى جرعتين وبعدها لازم طبيب. سيب 4 ساعات على الأقل بين الجرعات، وماتديش أكتر من 3 أيام من غير استشارة، وماتجمعش مع أي حاجة تانية فيها باراسيتامول.')}</div>`;
   }
   if(Math.abs(conc-50)>0.01){
@@ -27961,5 +27961,78 @@ function dsEslicarbazepineCard(row){
   if(typeof dsResultHtmlRaw==='function'){
     var _q=dsResultHtmlRaw;
     dsResultHtmlRaw=function(row,who){ return _dsOldSrcWrap(_q.apply(this,arguments)); };
+  }
+})();
+
+function dsParaSrcCell(c, isDose){
+  var s=String(c==null?'':c);
+  if(!isDose) return s;
+  var ml=0, found=false, re=/(\d+(?:\.\d+)?)\s*mL/gi, m;
+  while((m=re.exec(s))){ ml+=parseFloat(m[1]); found=true; }
+  if(!found) return s;
+  var mg=Math.round(ml*24);
+  return String(mg)+' mg';
+}
+function dsMlAr(n){
+  var s=String(n);
+  var ar='٠١٢٣٤٥٦٧٨٩';
+  var out='';
+  for(var i=0;i<s.length;i++){ var ch=s.charAt(i); var d=ar.indexOf(ch); out+= (d>=0? String(d): ch); }
+  return out;
+}
+function dsMlNorm(s){
+  var ar='٠١٢٣٤٥٦٧٨٩';
+  var out='';
+  for(var i=0;i<String(s).length;i++){ var ch=String(s).charAt(i); var d=ar.indexOf(ch); out+= (d>=0? String(d): ch); }
+  return out;
+}
+function dsConcOf(row){
+  var st=String((row&&row.strength)||'')+' '+String((row&&row.en)||'')+' '+String((row&&row.ar)||'');
+  var m=st.match(/(\d{1,4}(?:\.\d+)?)\s*(?:mg|مجم)\s*\/\s*(\d{1,2}(?:\.\d+)?)\s*(?:ml|مل)/i);
+  if(m){ var c=parseFloat(m[1])/parseFloat(m[2]); if(c>0) return c; }
+  m=st.match(/(\d{1,4}(?:\.\d+)?)\s*(?:mg|مجم)\s*\/\s*ml/i);
+  if(m){ var c2=parseFloat(m[1]); if(c2>0) return c2; }
+  m=st.match(/(\d+(?:\.\d+)?)\s*g\s*\/\s*100\s*ml/i);
+  if(m){ var c3=parseFloat(m[1])*10; if(c3>0) return c3; }
+  return 0;
+}
+function dsMlRound(v){
+  if(v>=1) return Math.round(v*10)/10;
+  return Math.round(v*100)/100;
+}
+function dsMlNote(row,h){
+  try{
+    var s=String(h||'');
+    if(!s) return h;
+    if(s.indexOf('data-dsml')>=0) return h;
+    if(/تحت المراجعة|غير مناسب/.test(s)) return h;
+    var form=String((row&&row.form)||'')+' '+String((row&&row.en)||'')+' '+String((row&&row.ar)||'');
+    if(!/شراب|معلق|نقط|syrup|susp|drops|oral sol|محلول فموي/i.test(form)) return h;
+    if(/أقراص|اقراص|كبسول|أمبول|امبول|فيال|لبوس|تحاميل|tablet|capsul|ampoul|vial|suppos|مرهم|كريم|قطرة عين|قطرة أنف/i.test(form)) return h;
+    var conc=dsConcOf(row);
+    if(!(conc>0)) return h;
+    var big=s.match(/<div class="ds-dose-big"[^>]*>([\s\S]*?)<\/div>/);
+    if(!big) return h;
+    var bigTxt=String(big[1]).replace(/<[^>]+>/g,' ');
+    if(bigTxt.indexOf('مل')>=0) return h;
+    var t=dsMlNorm(bigTxt);
+    var mgs=[], re=/(\d+(?:\.\d+)?)\s*(?:مجم|mg)/gi, m;
+    while((m=re.exec(t))){ var v=parseFloat(m[1]); if(v>0 && mgs.indexOf(v)<0) mgs.push(v); }
+    if(!mgs.length || mgs.length>2) return h;
+    var parts=[];
+    for(var i=0;i<mgs.length;i++){
+      var mlv=dsMlRound(mgs[i]/conc);
+      var approx=(Math.abs(mlv*conc-mgs[i])>0.5) ? ' (تقريبي)' : '';
+      parts.push(dsMlAr(mgs[i])+' مجم = '+dsMlAr(mlv)+' مل'+approx);
+    }
+    var concTxt=dsMlAr(dsMlRound(conc));
+    var note='<div class="ds-hint" data-dsml="1" style="margin-top:6px;color:#0d6b45;font-weight:800;">'+parts.join(' · ')+' — محسوب على تركيز الصنف ده ('+concTxt+' مجم/مل).</div>';
+    return s+note;
+  }catch(e){ return h; }
+}
+(function(){
+  if(typeof dsResultHtml==='function'){
+    var _p=dsResultHtml;
+    dsResultHtml=function(row,who){ return dsMlNote(row,_p.apply(this,arguments)); };
   }
 })();
