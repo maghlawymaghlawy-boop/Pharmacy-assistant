@@ -26681,6 +26681,9 @@ function dsLanso15Card(row){
     try{ var _s=dsFolicStrengthCard(row); if(_s) return _s; }catch(e){}
     try{ var _r=dsRivaroxaban25Card(row); if(_r) return _r; }catch(e){}
     try{ var _c=dsCandesartan4Card(row); if(_c) return _c; }catch(e){}
+    try{ var _p=dsPregab25Card(row); if(_p) return _p; }catch(e){}
+    try{ var _g=dsGabapentinXR300Card(row); if(_g) return _g; }catch(e){}
+    try{ var _y=dsRybelsus14Card(row); if(_y) return _y; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -26866,5 +26869,87 @@ function dsCandesartan4Card(row){
     ul(['⚠ القرص ٤ مجم — لو الوصفة ٨ مجم تبقى قرصين، و١٦ مجم أربع أقراص.','⚠ التصعيد بالتدريج كل أسبوعين على الأقل في قصور القلب.'])+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsPregab25Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^pregabalin/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/25\s*mg|٢٥\s*مجم/.test(hay)) return null;
+  if(/(^|[^0-9])(75|150|200|225|300|600)\s*mg/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/5539/smpc';
+  var src='emc — Lyrica 25 mg hard capsules SmPC، القسم 4.2';
+  var q1='The dose range is 150 to 600 mg per day given in either two or three divided doses.';
+  var q2='Pregabalin treatment can be started at a dose of 150 mg per day given as two or three divided doses. Based on individual patient response and tolerability, the dose may be increased to 300 mg per day after an interval of 3 to 7 days, and if needed, to a maximum dose of 600 mg per day after an additional 7-day interval.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="pregab-25" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'١٥٠ مجم في اليوم — بداية')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('= ٦ كبسولات ٢٥ مجم موزّعة على جرعتين أو ٣ · المدى ١٥٠–٦٠٠ مجم في اليوم')+'</div>'+
+    ul(['⚠ الكبسولة ٢٥ مجم — جرعة البداية لوحدها ٦ كبسولات، مش كبسولة.','⚠ التصعيد بعد ٣–٧ أيام حسب التحمل، والوقف بالتدريج.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsGabapentinXR300Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^gabapentin/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/xr|prolong|ext\.?\s*rel|ممتدة/.test(hay)) return null;
+  if(!/300\s*mg|٣٠٠\s*مجم/.test(hay)) return null;
+  if(/(^|[^0-9])(600|800|900|1200|1500|1800)\s*mg/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://pi-pil-repository.sahpra.org.za/wp-content/uploads/2025/11/Final_PI_GRALISE_Applicant.pdf';
+  var src='SAHPRA (جنوب أفريقيا) — GRALISE (gabapentin prolonged-release) Professional Information، Posology';
+  var q1='Dosing should begin at 300 mg once daily and increased to 1500 mg once daily within two weeks based on individual patient response and tolerability followed by the recommended treatment duration of 8 weeks of stable dose after two weeks of titration. The maximum total daily dose is 1800 mg given once daily with an evening meal.';
+  var q2='GRALISE should be titrated to an 1800 mg dose taken orally, once daily, with the evening meal.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="gabap-xr300" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'٣٠٠ مجم مرة واحدة يوميًا — بداية')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('التصعيد على أسبوعين: ٦٠٠ ← ٩٠٠ ← ١٢٠٠ ← ١٥٠٠ مجم، وسقف ١٨٠٠ مجم مرة واحدة مع العشاء')+'</div>'+
+    ul(['⚠ القرص ممتد المفعول — القرص كامل وممنوع يتقسم.','⚠ السقف ١٨٠٠ مجم = ٦ أقراص ٣٠٠ مجم مرة واحدة، مش كل يوم من أول يوم.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsRybelsus14Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^semaglutide/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(/ozempic|wegovy|injection|pen|قلم|حقن/.test(hay)) return null;
+  if(!/14\s*mg|١٤\s*مجم/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/14389/smpc';
+  var src='emc — Rybelsus 14 mg tablets SmPC، القسم 4.2';
+  var q1='The starting dose of semaglutide is 3 mg once daily for one month. After one month, the dose should be increased to a maintenance dose of 7 mg once daily. After at least one month with a dose of 7 mg once daily, the dose can be increased to a maintenance dose of 14 mg once daily to further improve glycaemic control.';
+  var q2='The maximum recommended single daily dose of semaglutide is 14 mg. Rybelsus should always be used as one tablet per day. Taking more than one tablet a day should not be done to achieve the effect of a higher dose.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="rybelsus-14" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'١٤ مجم مرة واحدة يوميًا — أعلى جرعة صيانة')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('محدش يبدأ بالـ١٤: البداية ٣ مجم شهر، وبعدها ٧ مجم شهر على الأقل، وبعدها ١٤ مجم')+'</div>'+
+    ul(['⚠ قرص واحد في اليوم بس — ممنوع قرصين عشان توصل جرعة أعلى.','⚠ على معدة فاضية مع مياه لحد ١٢٠ مل، وبعدها ٣٠ دقيقة قبل الأكل.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
