@@ -14095,7 +14095,7 @@ function dsResultHtmlRaw(row, who){
   }catch(e){}
   try{
     if(DS.mode!=='adult'){
-      const _cbE=(()=>{ const B=window.DS_CHILD_BLOCK||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]) return B[k]; } return null; })();
+      const _cbE=(()=>{ const B=window.DS_CHILD_BLOCK||{}; const _ba=dsBaseActives(row.active); if(_ba.length<2){ for(const b of _ba){ const k=DS_SYN[b]||b; if(B[k]) return B[k]; } } return null; })();
       if(_cbE){
         const _f=[row.form,row.en,row.ar].filter(Boolean).join(' ');
         const _iv=/وريد|حقن|فيال|أمبول|امبول|infusion|injection|vial|ampoule|i\.v/i.test(_f);
@@ -14263,7 +14263,7 @@ function dsResultHtmlRaw(row, who){
   const topical=/كريم|مرهم|جل|لوشن|شامبو|غسول|صابون|مرطب/.test(String(row.form||''));
   if(!who){
     try{
-      const _cb=(()=>{ const B=window.DS_CHILD_BLOCK||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]) return B[k]; } return null; })();
+      const _cb=(()=>{ const B=window.DS_CHILD_BLOCK||{}; const _ba=dsBaseActives(row.active); if(_ba.length<2){ for(const b of _ba){ const k=DS_SYN[b]||b; if(B[k]) return B[k]; } } return null; })();
       if(_cb){
         const _f=[row.form,row.en,row.ar].filter(Boolean).join(' ');
         const _iv=/وريد|حقن|فيال|أمبول|امبول|infusion|injection|vial|ampoule|i\.v/i.test(_f);
@@ -23336,7 +23336,7 @@ function dsSpironolactoneCard(row){
        'استسقى خبيث: ١٠٠–٢٠٠ مجم/يوم، وممكن تزيد تدريجيًا لحد ٤٠٠ مجم/يوم.',
        'متلازمة الكلى (nephrotic): ١٠٠–٢٠٠ مجم/يوم.',
        'الأقراص تتاخد مرة واحدة يوميًا مع وجبة.',
-       '⚠ ممنوع: قصور كلوي حاد أو شديد · انقطاع البول · داء أديسون · فرط بوتاسيوم · حساسية · مع إبليرينون أو مدرات حافظة للبوتاسيوم.',
+       '⚠ ممنوع في القصور الكلوي: الحاد، أو أي ضعف كلوي كبير (متوسط أو شديد) · انقطاع البول · داء أديسون · فرط بوتاسيوم · حساسية · مع إبليرينون أو مدرات حافظة للبوتاسيوم.',
        '⚠ راقب البوتاسيوم والكرياتينين — فرط البوتاسيوم ممكن يسبب اضطراب نظم خطير.'].concat(extra))+
    ref([q1,q2,q3,q4,q5,q6,q9,q10]);
  }catch(e){ return null; }
