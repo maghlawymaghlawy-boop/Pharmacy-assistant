@@ -14043,6 +14043,7 @@ function dsResultHtmlRaw(row, who){
       }
     }
   }catch(e){}
+  try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _mk=dsMontelukastLeaflet(row); if(_mk) return _mk; } }catch(e){}
   try{
     const _ad=(()=>{ const B=window.BNF_DOSE||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].ageDose) return B[k]; } return null; })();
     if(_ad && DS.mode!=='adult') return dsAgeDoseHtml(row,_ad);
