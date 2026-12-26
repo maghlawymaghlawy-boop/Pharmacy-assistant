@@ -22730,3 +22730,102 @@ function dsClonazepamCard2(row){
    ref([q1,q2,q3,q4]);
  }catch(e){ return null; }
 }
+/* __dsSertaconazoleWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsSertaconazoleCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsSertaconazoleCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='sertaconazole') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String(row&&row.strength||row&&row.st||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  var strengthOK=/2\s*%/.test(all) || /20\s*mg\/?\s*g/.test(all) || /2\s*\/\s*\./.test(all);
+  if(!strengthOK) return null;
+  var f=formS.trim();
+  var isPowder=false, isCream=false;
+  if(f){
+    isPowder=/بودرة|powder|polvo/.test(f);
+    isCream=!isPowder && /كريم|cream|crema/.test(f);
+    if(!isPowder && !isCream) return null;
+  } else {
+    if(/بودرة|powder|polvo/.test(nm)) isPowder=true;
+    else if(/\bcream\b|\bcrema\b|(^|[\s\-])كريم($|[\s\-])/.test(nm)) isCream=true;
+    else return null;
+    if(/بخاخ|spray|سبراي|محلول|soln|solution|soluci|\bgel\b|لبوس|ovule|تحاميل|suppos|شامبو|shampoo|فاج/.test(nm) && !(isCream||isPowder)) return null;
+  }
+  var urlC='https://cima.aemps.es/cima/dochtml/ft/59078/FT_59078.html';
+  var urlP='https://cima.aemps.es/cima/dochtml/ft/59799/FT_59799.html';
+  var urlF='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6fa8dc4-2620-474e-a9b4-6657d9cbfa96';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var srcLine=function(txt,u){ return '<div class="ds-src" style="margin-top:8px;">'+esc(txt)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'; };
+  var quote=function(q){ return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>'; };
+  var child=String(DS.mode)==='child';
+  var raw=String(DS.age==null?'':DS.age).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+  var age=parseFloat(raw);
+  if(DS.ageUnit==='month' && age>0) age=age/12;
+  if(isPowder){
+    if(child){
+      return '<div class="ds-rule" data-dev="sertaconazole-powder" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('تحت المراجعة — جرعة الأطفال')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('بودرة ٢٠ مجم/جم (٢٪) — الاستخدام في الأطفال مش مثبت في النشرة')+'</div>'+
+       ul(['النشرة مابتقولش جرعة أطفال للبودرة: «No se ha establecido la seguridad y la eficacia de Dermofix polvo cutáneo en la población pediátrica. No se dispone de datos.»',
+           'الجرعة للكبار بس — راجع الطبيب قبل أي استخدام لطفل.'])+
+       srcLine('AEMPS (إسبانيا) — Ficha Técnica Dermofix 20 mg/g polvo cutáneo', urlP)+
+       quote('No se ha establecido la seguridad y la eficacia de Dermofix polvo cutáneo en la población pediátrica. No se dispone de datos.');
+    }
+    return '<div class="ds-rule" data-dev="sertaconazole-powder" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('مرة أو مرتين يوميًا — من ٣ لـ٤ أسابيع')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('بودرة ٢٠ مجم/جم (٢٪) · استخدام خارجي بس · طبقة رقيقة')+'</div>'+
+     ul(['نضّف وجفّف المنطقة المصابة الأول، وبعدين رشّ طبقة رقيقة على المنطقة المصابة واللي حواليها.',
+         'مدة العلاج المعتادة من ٣ لـ٤ أسابيع.',
+         'لو مفيش تحسّن بعد ١٠–١٤ يوم، لازم يتأكد التشخيص.',
+         'اغسل إيديك بعد كل مرة، إلا لو الإيد هي المنطقة اللي بتتعالج.',
+         'ممنوع: حساسية معروفة للسيرتاكونازول أو أي مضاد فطري من مجموعة الإيميدازول.',
+         'للاستخدام الخارجي فقط — مش للعين ولا للأغشية المخاطية؛ لو لمس العين اغسلها بالماء.'])+
+     srcLine('AEMPS (إسبانيا) — Ficha Técnica Dermofix 20 mg/g polvo cutáneo', urlP)+
+     quote('Aplicar una o dos veces al día (preferentemente por la noche o mañana y noche) sobre las zonas afectadas, abarcando la zona adyacente.')+
+     quote('La duración usual del tratamiento es de 3 a 4 semanas.')+
+     quote('Limpiar y secar las zonas afectadas antes de la aplicación del medicamento. Espolvorear una fina capa de este medicamento por el área afectada.');
+  }
+  if(child && !(age>0)){
+    return '<div class="ds-rule" data-dev="sertaconazole-cream" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('اكتب السن بالسنين الأول')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('النشرة بتفرّق عند ١٢ سنة — من غير سن مفيش شريحة')+'</div>'+
+     ul(['النشرة: «Adultos y adolescentes mayores de 12 años» للجرعة المعتادة، وأقل من ١٢ سنة «No se ha establecido…».',
+         'اكتب السن في الخانة فوق وهتظهر شريحته.'])+
+     srcLine('AEMPS (إسبانيا) — Ficha Técnica Dermofix 20 mg/g crema', urlC)+
+     quote('Adultos y adolescentes mayores de 12 años')+
+     quote('No se ha establecido la seguridad y la eficacia de Dermofix crema en niños menores de 12 años. No se dispone de datos.');
+  }
+  if(child && age<=12){
+    return '<div class="ds-rule" data-dev="sertaconazole-cream" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('تحت المراجعة — أقل من ١٢ سنة')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('كريم ٢٠ مجم/جم (٢٪) — الاستخدام تحت ١٢ سنة مش مثبت في النشرة')+'</div>'+
+     ul(['النشرة مابتقولش جرعة للعيال أقل من ١٢ سنة: «No se ha establecido la seguridad y la eficacia de Dermofix crema en niños menores de 12 años. No se dispone de datos.»',
+         'راجع الطبيب قبل أي استخدام لطفل أقل من ١٢ سنة.'])+
+     srcLine('AEMPS (إسبانيا) — Ficha Técnica Dermofix 20 mg/g crema', urlC)+
+     quote('No se ha establecido la seguridad y la eficacia de Dermofix crema en niños menores de 12 años. No se dispone de datos.');
+  }
+  return '<div class="ds-rule" data-dev="sertaconazole-cream" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('مرة أو مرتين يوميًا — من ٣ لـ٤ أسابيع')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('كريم ٢٠ مجم/جم (٢٪) · استخدام خارجي بس · طبقة رقيقة')+'</div>'+
+   ul(['نضّف وجفّف المنطقة المصابة، وبعدين حط طبقة رقيقة على المنطقة المصابة واللي حواليها.',
+       'مدة العلاج المعتادة من ٣ لـ٤ أسابيع.',
+       'لو مفيش تحسّن بعد ١٠–١٤ يوم، لازم يتأكد التشخيص.',
+       'اغسل إيديك بعد كل مرة، إلا لو الإيد هي المنطقة اللي بتتعالج.',
+       'لو كنت بتستخدم كورتيزون موضعي لفترة طويلة: النشرة بتقول يفضل إيقافه أسبوعين قبل البدء.',
+       'ممنوع: حساسية معروفة للسيرتاكونازول أو أي مضاد فطري من مجموعة الإيميدازول.',
+       'للاستخدام الخارجي فقط — مش للعين ولا للأغشية المخاطية؛ لو لمس العين اغسلها بالماء.',
+       'ملاحظة مصدر دولي (FDA — Ertaczo): لقدم الرياضي بين الأصابع تحديدًا، مرتين يوميًا لمدة ٤ أسابيع.'])+
+   srcLine('AEMPS (إسبانيا) — Ficha Técnica Dermofix 20 mg/g crema', urlC)+
+   quote('Aplicar una o dos veces al día (preferentemente por la noche o mañana y noche) sobre las zonas afectadas, abarcando la zona adyacente.')+
+   quote('La duración usual del tratamiento es de 3 a 4 semanas.')+
+   quote('En el caso de no observarse mejoría clínica después de 10-14 días de tratamiento, deberá comprobarse que el diagnóstico efectuado es correcto.')+
+   srcLine('FDA (أمريكا) — ERTACZO cream 2% prescribing information', urlF)+
+   quote('Apply ERTACZO cream, 2% twice daily for 4 weeks.');
+ }catch(e){ return null; }
+}
