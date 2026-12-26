@@ -25742,3 +25742,56 @@ function dsMicVagCard(row){
     ref(src,url,quotes)+
     ref(s100,u100,[qLatex,qPartner]);
 }
+/* v949 — أزيثرومايسين وريد ٥٠٠ مجم (فيال / مسحوق للتسريب) */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _c=dsAziIvCard(row); if(_c) return _c; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsAziIvCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^azithromycin/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  /* وريد بس */
+  if(!/فيال|vial|i\.v\.|iv\b|infus|تسريب|حقن/.test(hay)) return null;
+  if(/أقراص|tab|capsul|كبسول|معلق|susp|شراب|syrup|نقط|drop|ophthal|عين/.test(hay)) return null;
+  if(!/(^|[^0-9])500\s*(mg|مجم)/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/1276/smpc';
+  var src='SmPC — Zedbac 500 mg powder for solution for infusion (azithromycin), emc (UK)';
+  var q1='The recommended dose of Azithromycin (azithromycin as powder for solution for infusion) for the treatment of adult patients with community-acquired pneumonia due to the indicated susceptible microorganisms is of 500 mg administered as a single intravenous daily dose for at least two consecutive days. The intravenous therapy should be followed by the oral administration of azithromycin in a single daily dose of 500 mg up to 7 to 10 days of treatment.';
+  var q2='The recommended dose of Azithromycin (azithromycin as powder for solution for infusion) for the treatment of adult patients with pelvic inflammatory disease (PID) due to the indicated susceptible microorganisms is of 500 mg administered as a single intravenous daily dose for one or two days. The intravenous therapy should be followed by the oral administration of azithromycin in a single daily dose of 250 mg up to 7 days of treatment.';
+  var q3='No dose adjustment is required in elderly patients that require therapy with azithromycin.';
+  var q4='No dose adjustment is recommended in patients with mild to moderate renal impairment (GFR 10 - 80 ml/min).';
+  var q5='The efficacy and safety of azithromycin as powder for solution for infusion for the treatment of infections in children and adolescents has not been established.';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    return '<div class="ds-rule" data-dev="azi-iv" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش للأطفال — الوريد للكبار بس')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('أزيثرومايسين وريد ٥٠٠ مجم — الفاعلية والأمان في الأطفال ماتثبتوش')+'</div>'+
+      ul(['النشرة: «'+esc(q5)+'»'])+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+      '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q5)+'</div>';
+  }
+  return '<div class="ds-rule" data-dev="azi-iv" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:20px;">'+esc('٥٠٠ مجم وريد مرة واحدة يوميًا')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('كبار · الالتهاب الرئوي المجتمعي: يومين على الأقل وريد ثم فموي ٥٠٠ مجم لحد ٧–١٠ أيام')+'</div>'+
+    ul([
+      'التهاب الحوض (PID): ٥٠٠ مجم وريد يوميًا ليوم أو يومين، ثم فموي ٢٥٠ مجم لحد ٧ أيام.',
+      '⚠ التحويل للفموي بقرار الطبيب وحسب الاستجابة.',
+      'كبار السن: مفيش تعديل جرعة.',
+      'القصور الكلوي البسيط/المتوسط (GFR ١٠–٨٠): مفيش تعديل · القصور الشديد (أقل من ١٠) بحذر.',
+      '⚠ الأطفال: الفاعلية والأمان ماتثبتوش في النشرة.'
+    ])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3,q4,q5].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
