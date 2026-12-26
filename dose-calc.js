@@ -23640,3 +23640,96 @@ function dsAmoxiCard(row){
    ref([a1,a2,a3,a4,a5,r1,r2,r3,h1]);
  }catch(e){ return null; }
 }
+/* __dsAmoxSuspWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsAmoxSuspCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsAmoxSuspCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='amoxicillin' && actCore!=='amoxycillin') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  if(!/معلق|شراب|susp|syrup/.test(all)) return null;
+  if(/كبسول|caps|قرص|tab|نقط|drop|فيال|vial|أمبول|ampoul/.test(all)) return null;
+  var conc=null;
+  if(/125\s*(mg|مجم)?\s*\/\s*5\s*(ml|مل)/.test(all)) conc=125;
+  else if(/250\s*(mg|مجم)?\s*\/\s*5\s*(ml|مل)/.test(all)) conc=250;
+  if(!conc) return null;
+  var url=(conc===125)?'https://www.medicines.org.uk/emc/product/14146/smpc':'https://www.medicines.org.uk/emc/product/14145/smpc';
+  var src='SmPC — Amoxicillin '+conc+' mg/5 ml Powder for Oral Suspension Sugar Free (emc, UK)';
+  var a1='Acute bacterial sinusitis 250 mg to 500 mg every 8 hours or 750 mg to 1g every 12 hours For severe infections 750 mg to 1 g every 8 hours';
+  var a2='Acute cystitis may be treated with 3 g twice daily for one day';
+  var a3='Community acquired pneumonia 500 mg to 1 g every 8 hours';
+  var a4='Prophylaxis of endocarditis 2 g orally, single dose 30 to 60 minutes before procedure';
+  var c1='20 to 90 mg/kg/day in divided doses';
+  var c2='40 to 90 mg/kg/day in divided doses';
+  var c3='100 mg/kg/day in three divided doses';
+  var c4='Children weighing 40 kg or more should be prescribed the adult dosage.';
+  var r2='10 to 30 maximum 500 mg twice daily';
+  var r3='less than 10 maximum 500 mg/day.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var mgPerMl=conc/5;
+  var mlFor=function(mg){ return Math.round((mg/mgPerMl)*10)/10; };
+  var fmt=function(n){ var s=String(n); return s.replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var child=String(DS.mode)==='child';
+  var wRaw=String(DS.weight==null?'':DS.weight).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+  var w=parseFloat(wRaw);
+  var concLine='التركيز: '+fmt(conc)+' مجم لكل ٥ مل ('+fmt(mgPerMl)+' مجم/مل) — كل الأرقام بالمل محسوبة على التركيز ده (محسوب).';
+  if(child){
+    if(!(w>0)){
+      return '<div class="ds-rule" data-dev="amoxsusp-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('الجرعة بالوزن — '+conc+' مجم/٥ مل')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('اكتب الوزن فوق والكارت هيحوّلها لمل')+'</div>'+
+       ul(['النشرة: «20 to 90 mg/kg/day in divided doses» — ومعظم العدوى، و«40 to 90 mg/kg/day» للوزتين والأذن والرئة.',
+           'حمى التيفود: ١٠٠ مجم/كجم/يوم على ٣ جرعات.',
+           'طفل ٤٠ كجم أو أكثر: جرعة الكبار.',
+           '⚠ القصور الكلوي: GFR ١٠–٣٠ أقصى ٥٠٠ مجم مرتين يوميًا · أقل من ١٠ أقصى ٥٠٠ مجم/يوم.',
+           concLine])+
+       ref([c1,c2,c3,c4]);
+    }
+    if(w>=40){
+      return '<div class="ds-rule" data-dev="amoxsusp-child40" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('الوزن ٤٠ كجم أو أكثر — جرعة الكبار')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('٢٥٠–٥٠٠ مجم كل ٨ ساعات = '+fmt(mlFor(250))+'–'+fmt(mlFor(500))+' مل (محسوب)')+'</div>'+
+       ul(['النشرة: «Children weighing 40 kg or more should be prescribed the adult dosage.»',
+           'الوزن المدخل '+String(DS.weight)+' كجم — راجع تفاصيل جرعة الكبار في وضع «كبير».',
+           concLine])+
+       ref([c4,c1]);
+    }
+    var loMg=20*w, hiMg=90*w, loMl=Math.round((loMg/mgPerMl)*10)/10, hiMl=Math.round((hiMg/mgPerMl)*10)/10;
+    var doseLo=Math.round((loMl/3)*10)/10, doseHi=Math.round((hiMl/3)*10)/10;
+    return '<div class="ds-rule" data-dev="amoxsusp-child" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:22px;">'+esc(fmt(doseLo)+'–'+fmt(doseHi)+' مل كل ٨ ساعات')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('محسوب على وزن '+String(DS.weight)+' كجم · '+conc+' مجم/٥ مل · '+fmt(loMl)+'–'+fmt(hiMl)+' مل/يوم على ٣ جرعات')+'</div>'+
+     ul(['النشرة: «20 to 90 mg/kg/day in divided doses» — على وزن '+String(DS.weight)+' كجم = '+fmt(Math.round(loMg))+'–'+fmt(Math.round(hiMg))+' مجم/يوم (محسوب) = '+fmt(loMl)+'–'+fmt(hiMl)+' مل/يوم (محسوب).',
+         'الوزتين والأذن الوسطى والالتهاب الرئوي: ٤٠–٩٠ مجم/كجم/يوم = '+fmt(Math.round(40*w))+'–'+fmt(Math.round(hiMg))+' مجم/يوم (محسوب).',
+         'حمى التيفود: ١٠٠ مجم/كجم/يوم على ٣ جرعات = '+fmt(Math.round(100*w))+' مجم/يوم (محسوب).',
+         'الجرعة مقسومة على ٣ جرعات كل ٨ ساعات — الرقم الكبير فوق هو نصيب الجرعة الواحدة.',
+         concLine,
+         '⚠ القصور الكلوي: GFR ١٠–٣٠ أقصى ٥٠٠ مجم مرتين يوميًا · أقل من ١٠ أقصى ٥٠٠ مجم/يوم.'])+
+     ref([c1,c2,c3,r2,r3]);
+  }
+  return '<div class="ds-rule" data-dev="amoxsusp" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:24px;">'+esc(fmt(mlFor(500))+' مل كل ٨ ساعات')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('= ٥٠٠ مجم · محسوب على '+conc+' مجم/٥ مل · والمدى ٢٥٠–٥٠٠ مجم = '+fmt(mlFor(250))+'–'+fmt(mlFor(500))+' مل')+'</div>'+
+   ul(['العدوى العادية: ٢٥٠–٥٠٠ مجم كل ٨ ساعات، أو ٧٥٠ مجم–١ جم كل ١٢ ساعة — يعني '+fmt(mlFor(250))+'–'+fmt(mlFor(500))+' مل كل ٨ ساعات (محسوب).',
+       'الالتهاب الرئوي المكتسب من المجتمع: ٥٠٠ مجم–١ جم كل ٨ ساعات = '+fmt(mlFor(500))+'–'+fmt(mlFor(1000))+' مل (محسوب).',
+       'التهاب المثانة الحاد: ممكن ٣ جم مرتين يوميًا ليوم واحد = '+fmt(mlFor(3000))+' مل مرتين (محسوب).',
+       'وقاية التهاب شغاف القلب: ٢ جم مرة واحدة قبل الإجراء بـ٣٠–٦٠ دقيقة = '+fmt(mlFor(2000))+' مل (محسوب).',
+       'كبار السن: مفيش تعديل جرعة.',
+       concLine,
+       '⚠ القصور الكلوي: GFR أكبر من ٣٠ مفيش تعديل · ١٠–٣٠ أقصى ٥٠٠ مجم مرتين يوميًا · أقل من ١٠ أقصى ٥٠٠ مجم/يوم.',
+       '⚠ ضعف الكبد: استخدم بحذر وراقب وظائف الكبد.',
+       '⚠ حساسية البنسلين أو تفاعل تحسسي شديد لأي بيتا-لاكتام = ممنوع.'])+
+   ref([a1,a2,a3,a4,r2,r3]);
+ }catch(e){ return null; }
+}
