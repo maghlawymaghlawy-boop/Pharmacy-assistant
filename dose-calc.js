@@ -27747,7 +27747,7 @@ function dsVitD4kTabCard(row){
       if(!isInj) return h;
       var txt=s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
       var head=txt.slice(0,220);
-      var oralHead=/5 times daily|by mouth|orally|oral (maintenance )?dose/i.test(head);
+      var oralHead=/5 times daily|times daily|times a day|مرات يوميًا|مرات يوميا|by mouth|orally|oral (maintenance )?dose|tablet|capsule|قرص|كبسولة|\btake\b|swallow|يتاخد|يتبلع/i.test(head);
       if(!oralHead) return h;
       return '<div class="ds-rule" data-dev="routegate" data-dsband="1"></div>'+
         '<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div>'+
