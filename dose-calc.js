@@ -25112,3 +25112,153 @@ function dsTerbTabCard(row){
     ref(srcEFDA,uEFDA,[q7,q8,q9,q10])+
     ref(srcEMC,uEMC,[q4,q5,q6]);
 }
+/* v938 — تيربينافين أقراص (125 / 250 مجم) */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _c=dsTerbTabCard(row); if(_c) return _c; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsTerbTabCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^terbinafine/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var nm=(String(row.en||'')+' '+String(row.ar||'')).toLowerCase();
+  if(/كريم|cream|جل|gel|بخاخ|spray|محلول|solution|فوم|foam|مرهم|ointment|لوشن|lotion|سبراي/.test(formS)) return null;
+  if(/spray|cream|solution|foam|gel\b/.test(nm)) return null;
+  if(!/أقراص|tab/.test(formS)) return null;
+  var st=String(row.st||row.strength||'').toLowerCase();
+  var m=st.match(/(\d{3})\s*(mg|مجم)/); if(!m) return null;
+  var strMg=parseInt(m[1],10);
+  if([125,250].indexOf(strMg)<0) return null;
+
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var fmt=function(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var uEMC='https://www.medicines.org.uk/emc/product/102562/smpc';
+  var uEFDA='https://www.efda.gov.et/wp-content/uploads/2023/12/Terbinafine-hydrochloride-125-mg-tablets-_Lamisil_NOVARTIS-PHARMACEUTICALS-UK-LTD.pdf';
+  var srcEMC='SmPC — Terbinafine 250 mg Tablets, emc (UK)';
+  var srcEFDA='SmPC — EFDA (Ethiopian Food and Drug Authority): Lamisil 125 mg scored tablets (terbinafine)';
+  var q1='250 mg once daily.';
+  var q2='The duration of treatment is varies according to the indication and the degree of severity of the infection.';
+  var q4='This formulation is not recommended in children weighing 20-40kg (dose of 125mg) as the tablets cannot be broken into two equal halves, and other formulations should be used.';
+  var q5='There is no data available in children under 2 years of age (usually <12kg).';
+  var q6='The tablets are to be taken with water.';
+  var q7='Children weighing <20 kg 62.5 mg (half a 125 mg tablet) once daily';
+  var q8='Children weighing 20 to 40 kg 125 mg (one 125 mg tablet) once daily';
+  var q9='Children weighing >40 kg 250 mg (two 125 mg tablets) once daily';
+  var q10='The scored tablets are taken orally with water.';
+  var q11='Tinea pedis (interdigital, plantar/moccasin type): 2 to 6 weeks.';
+  var q12='Tinea corporis, cruris: 2 to 4 weeks.';
+  var q13='Tinea capitis: 4 weeks.';
+  var q14='Fingernail onychomycosis Six weeks of therapy is sufficient for fingernail infections in most cases.';
+  var q15='Toenail onychomycosis Twelve weeks of therapy is sufficient for toenail infections in most cases.';
+  var q16='Hepatic impairment Lamisil tablets are contraindicated for patients with chronic or active hepatic disease';
+  var q17='The use of Lamisil tablets has not been adequately studied in patients with renal impairment and is therefore not recommended in this population.';
+  var q18='In the treatment of toenail infection, 3 months is usually sufficient although a few patients may require treatment of 6 months or longer.';
+
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var ref=function(src,url,qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var head='<div class="ds-rule" data-dev="terb-tab" data-dsband="1"></div>';
+  var num=function(v){ return String(v==null?'':v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.'); };
+  var w=parseFloat(num(typeof DS!=='undefined'?DS.weight:''));
+  var a=parseFloat(num(typeof DS!=='undefined'?DS.age:''));
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  var tabs125=function(mg){ var n=mg/125; return (Math.abs(n-Math.round(n))<1e-9)?(fmt(Math.round(n))):null; };
+
+  var doses=[
+    'تينيا القدم بين الأصابع / القدم (moccasin): '+fmt(2)+'–'+fmt(6)+' أسابيع',
+    'تينيا الجسم / الأربية: '+fmt(2)+'–'+fmt(4)+' أسابيع · كانديدا الجلد: '+fmt(2)+'–'+fmt(4)+' أسابيع',
+    'تينيا الرأس (tinea capitis): '+fmt(4)+' أسابيع',
+    'الأظافر: ٦ أسابيع لأظافر الإيد · وحتى ٣ شهور لأظافر الرجل (١٢ أسبوع كافية في الأغلب)'
+  ];
+  var safety=[
+    '⚠ ممنوع في مرض الكبد المزمن أو النشط — النشرة: «'+esc(q16)+'»',
+    '⚠ القصور الكلوي: «'+esc(q17)+'»',
+    '⚠ لازم تحليل وظائف كبد قبل العلاج، ومتابعة بعد ٤–٦ أسابيع (النشرة: Liver function tests should be performed)'
+  ];
+
+  if(!child){
+    var big, sub, sLine;
+    if(strMg===250){
+      big='٢٥٠ مجم مرة واحدة يوميًا';
+      sub='قرص ٢٥٠ مجم واحد · مع الماء، وأحسن في نفس الميعاد كل يوم · ينفع على معدة فاضية أو بعد الأكل';
+      sLine='القرص هنا ٢٥٠ مجم — الجرعة اليومية للكبار = قرص واحد.';
+    } else {
+      big='٢٥٠ مجم مرة واحدة يوميًا = قرصين ١٢٥ مجم';
+      sub='القرص هنا ١٢٥ مجم، فالكبار بياخدوا قرصين مرة واحدة يوميًا (محسوب على قوة القرص)';
+      sLine='القرص هنا ١٢٥ مجم — ٢٥٠ مجم = '+tabs125(250)+' قرص (محسوب على قوة القرص).';
+    }
+    return head+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+      '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+      '<div class="ds-dose-sub" style="margin-top:6px;">'+esc(sLine)+'</div>'+
+      '<div style="margin-top:10px;font-weight:600;font-size:14px;">مدة العلاج حسب الحالة:</div>'+
+      ul(doses)+
+      '<div style="margin-top:10px;font-weight:600;font-size:14px;">تحذيرات:</div>'+
+      ul(safety)+
+      ref(srcEMC,uEMC,[q1,q2,q18])+
+      ref(srcEFDA,uEFDA,[q11,q12,q13,q14,q15]);
+  }
+
+  if(a>0 && a<2){
+    return head+
+      '<div class="ds-dose-big" style="font-size:17px;">'+esc('تحت سنتين — مفيش بيانات')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('النشرة: مفيش بيانات تحت سنتين (الوزن عادة أقل من ١٢ كجم) — راجع الطبيب')+'</div>'+
+      ul(['النشرة: «'+esc(q5)+'»']) +
+      ref(srcEMC,uEMC,[q5]);
+  }
+  var band=null;
+  if(w>0){
+    if(w<20) band='lt20'; else if(w<=40) band='20_40'; else band='gt40';
+  }
+  var need=null, needNote='';
+  if(band==='lt20'){ need=62.5; needNote='أقل من ٢٠ كجم — نص قرص ١٢٥ مجم مرة واحدة يوميًا'; }
+  if(band==='20_40'){ need=125; needNote='٢٠–٤٠ كجم — قرص ١٢٥ مجم واحد مرة واحدة يوميًا'; }
+  if(band==='gt40'){ need=250; needNote='أكثر من ٤٠ كجم — ٢٥٠ مجم مرة واحدة يوميًا'; }
+
+  if(!band){
+    var top = (strMg===250) ? 'أكثر من ٤٠ كجم = قرص ٢٥٠ مجم مرة واحدة يوميًا'
+                            : 'أكثر من ٤٠ كجم = قرصين ١٢٥ مجم (٢٥٠ مجم) مرة واحدة يوميًا';
+    var b2 = (strMg===250) ? '٢٠–٤٠ كجم = ١٢٥ مجم — لازم أقراص ١٢٥ مجم (القرص ٢٥٠ مش بيتقسم لنصين متساويين)'
+                           : '٢٠–٤٠ كجم = قرص ١٢٥ مجم واحد مرة واحدة يوميًا';
+    var b3 = (strMg===250) ? 'أقل من ٢٠ كجم = ٦٢٫٥ مجم = نص قرص ١٢٥ مجم (مش من القرص ده)'
+                           : 'أقل من ٢٠ كجم = نص قرص ١٢٥ مجم (٦٢٫٥ مجم) مرة واحدة يوميًا';
+    return head+
+      '<div class="ds-dose-big" style="font-size:18px;">'+esc(top)+'</div>'+
+      '<div class="ds-dose-sub">'+esc('جرعة الطفل في النشرة على الوزن — اكتب الوزن فوق يتحسب لك على القرص ده')+'</div>'+
+      ul([esc(b2),esc(b3),esc('أقل من سنتين (عادة أقل من ١٢ كجم) = مفيش بيانات — راجع الطبيب')])+
+      '<div class="ds-dose-sub" style="margin-top:6px;">'+esc('القرص هنا '+fmt(strMg)+' مجم.')+'</div>'+
+      ul(['النشرة: «'+esc(q7)+'»','النشرة: «'+esc(q8)+'»','النشرة: «'+esc(q9)+'»'])+
+      ref(srcEFDA,uEFDA,[q7,q8,q9]);
+  }
+
+  var ok=null, why='';
+  if(need===62.5){ ok=(strMg===125)?'نص قرص ١٢٥ مجم (٦٢٫٥ مجم) مرة واحدة يوميًا':null;
+    if(!ok) why='القرص هنا ٢٥٠ مجم — الجرعة ٦٢٫٥ مجم = ربع قرص، والنشرة بتقول نص قرص ١٢٥ مجم. استخدم أقراص ١٢٥ مجم.'; }
+  if(need===125){ ok=(strMg===125)?'قرص ١٢٥ مجم واحد مرة واحدة يوميًا':null;
+    if(!ok) why='القرص هنا ٢٥٠ مجم — النشرة بتقول الجرعة دي (١٢٥ مجم) بأقراص ١٢٥ مجم، والقرص ٢٥٠ مش بيتقسم لنصين متساويين.'; }
+  if(need===250){ ok=(strMg===250)?'قرص ٢٥٠ مجم واحد مرة واحدة يوميًا':('قرصين ١٢٥ مجم مرة واحدة يوميًا (محسوب على قوة القرص)'); }
+
+  var body='';
+  if(ok){
+    body='<div class="ds-dose-big" style="font-size:19px;">'+esc(ok)+'</div>'+
+      '<div class="ds-dose-sub">'+esc(needNote)+' · محسوب على وزن '+esc(w)+' كجم</div>';
+  } else {
+    body='<div class="ds-dose-big" style="font-size:17px;">'+esc('القرص ده مش مناسب للجرعة')+'</div>'+
+      '<div class="ds-dose-sub">'+esc(why)+'</div>'+
+      '<div class="ds-dose-sub" style="margin-top:6px;">'+esc('الجرعة في الأطفال محسوبة على الوزن — راجع النشرة أو الطبيب.')+'</div>';
+  }
+  return head+body+
+    '<div style="margin-top:10px;font-weight:600;font-size:14px;">مدة العلاج حسب الحالة:</div>'+
+    ul(doses)+
+    '<div style="margin-top:10px;font-weight:600;font-size:14px;">تحذيرات:</div>'+
+    ul(strMg===250? safety.concat(['⚠ النشرة (٢٥٠ مجم): «'+esc(q4)+'»']) : safety)+
+    ref(srcEFDA,uEFDA,[q7,q8,q9,q10])+
+    ref(srcEMC,uEMC,[q4,q5,q6]);
+}
