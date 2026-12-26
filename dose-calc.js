@@ -16322,7 +16322,7 @@ function dsChildRdaHtml(row){
    let _r='both';
    try{
     const svW=DS.weight, svA=DS.age, svU=DS.ageUnit;
-    const T=(w,a)=>{ DS.weight=w; DS.age=a; DS.ageUnit='year'; let h=''; try{ h=String(_prev(row,(typeof dsWhoFor==='function')?dsWhoFor(row.active):null)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); }catch(e){ h='ERR'; } return h; };
+    const T=(w,a)=>{ DS.weight=w; DS.age=a; DS.ageUnit='year'; let h=''; try{ h=String(dsResultHtml(row,(typeof dsWhoFor==='function')?dsWhoFor(row.active):null)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); }catch(e){ h='ERR'; } return h; };
     const t0=T('',''), tw=T('20',''), ta=T('','5');
     _r = (tw!==t0) ? 'both' : ((ta!==t0) ? 'age' : 'none');
     DS.weight=svW; DS.age=svA; DS.ageUnit=svU;
@@ -16336,7 +16336,7 @@ function dsChildRdaHtml(row){
    if(!row) return true;
    if(DS.__cgRow===row.i) return DS.__cgVal;
    const prevMode=DS.mode; DS.mode='child';
-   const h=_prev(row,(typeof dsWhoFor==='function')?dsWhoFor(row.active):null);
+   const h=dsResultHtml(row,(typeof dsWhoFor==='function')?dsWhoFor(row.active):null);
    DS.mode=prevMode;
    const g=window.dsChildGateInfo(row,h);
    DS.__cgRow=row.i; DS.__cgVal=!g.adult;
