@@ -13965,6 +13965,7 @@ function dsResultHtmlRaw(row, who){
   try{ const _cg=dsComboGroupHtml(row); if(_cg) return _cg; }catch(e){}
   // كو-أموكسيكلاف 625 (500/125) — نشرة Augmentin 625 (emc) قبل أي نص WHO قديم
   try{ var _ca=dsCoAmox625Card(row); if(_ca) return _ca; }catch(e){}
+  try{ var _cb=dsCoAmox1gCard(row); if(_cb) return _cb; }catch(e){}
   // مونتيلوكاست — جدول السن من نشرة الصنف نفسه (قبل كارت الجرعات العام)
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _mk=dsMontelukastLeaflet(row); if(_mk) return _mk; } }catch(e){}
   // جنتاميسين حقن — SmPC 4.2 (emc)
@@ -27747,7 +27748,7 @@ function dsVitD4kTabCard(row){
       if(!isInj) return h;
       var txt=s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
       var head=txt.slice(0,220);
-      var oralHead=/5 times daily|times daily|times a day|مرات يوميًا|مرات يوميا|by mouth|orally|oral (maintenance )?dose|tablet|capsule|قرص|كبسولة|\btake\b|swallow|يتاخد|يتبلع/i.test(head);
+      var oralHead=/5 times daily|times daily|times a day|2 to 4 times|2-4 times|at night|في الليل|ليلًا|مرات يوميًا|مرات يوميا|by mouth|orally|oral (maintenance )?dose|tablet|capsule|قرص|كبسولة|\btake\b|swallow|يتاخد|يتبلع/i.test(head);
       if(!oralHead) return h;
       return '<div class="ds-rule" data-dev="routegate" data-dsband="1"></div>'+
         '<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div>'+
@@ -27781,6 +27782,53 @@ function dsCoAmox625Card(row){
       ? '<div class="ds-dose-big" style="font-size:19px;">الجرعة دي للكبار — راجع الطبيب</div><div class="ds-dose-sub">الكارت ده لجرعة الكبار: قرص ٦٢٥ مجم (٥٠٠/١٢٥) ٣ مرات يوميًا — جرعة الأطفال بالوزن ومحتاجة حساب مع الطبيب.</div>'
       : '<div class="ds-dose-big" style="font-size:19px;">قرص ٦٢٥ مجم (٥٠٠/١٢٥) ٣ مرات يوميًا</div><div class="ds-dose-sub">الجرعة معبّر عنها بالأموكسيسيلين/كلافولانيك — مش مجموع المادتين.</div>';
     return '<div class="ds-rule" data-dev="coamox625" data-dsband="1"></div>'+head+
+      '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+items+'</ul>'+
+      src+'<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';
+  }catch(e){ return null; }
+}
+
+/* __dsCoAmoxSafetyNet — أي كو-أموكسيكلاف لسه بيعرض جرعة WHO 2008 “250 mg every 8 hours” → تحت المراجعة */
+(function(){
+  if(typeof dsResultHtml!=='function') return;
+  var _f=dsResultHtml;
+  dsResultHtml=function(row,who){
+    var h=_f(row,who);
+    try{
+      var act=String((row&&row.active)||'').toLowerCase();
+      if(act.indexOf('amoxicillin')<0 || act.indexOf('clavulan')<0) return h;
+      var s=String(h||'');
+      if(s.indexOf('250 mg every 8 hours')<0) return h;
+      return '<div class="ds-rule" data-dev="coamoxnet" data-dsband="1"></div>'+
+        '<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div>'+
+        '<div class="ds-hint">الجرعة المنقولة من WHO 2008 (250 مجم كل 8 ساعات) مش بتاعة التركيز ده — محتاجين نشرة بنفس التركيز والشكل. راجع النشرة.</div>'+
+        '<div class="ds-src" style="margin-top:8px;">مفيش رقم بيتعرض لحد ما نراجع نشرة التركيز ده.</div>';
+    }catch(e){ return h; }
+  };
+})();
+
+function dsCoAmox1gCard(row){
+  try{
+    var act=String((row&&row.active)||'').toLowerCase();
+    if(!/(^|[^a-z])amoxicillin([^a-z]|$)/.test(act)) return null;
+    if(!/clavulan/.test(act)) return null;
+    var form=String((row&&row.form)||'')+' '+String((row&&row.en)||'');
+    if(!/أقراص|اقراص|tab|tablet/i.test(form)) return null;
+    if(/susp|معلق|شراب|syrup|sachet|كيس|vial|فيال|amp|أمبول/i.test(form)) return null;
+    var st=String((row&&row.st)||(row&&row.strength)||'');
+    var is1g=/875/.test(st) || /(^|\D)(1\s*gm|1\s*g\b|1000\s*mg|1\s*جم)/i.test(st);
+    if(!is1g) return null;
+    var q='Adults and children \u2265 40 kg \u2014 Recommended doses: \u2022 standard dose: (for all indications) 875 mg/125 mg two times a day; \u2022 higher dose - (particularly for infections such as otitis media, sinusitis, lower respiratory tract infections and urinary tract infections): 875 mg/125 mg three times a day.';
+    var src='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من SmPC — Co-amoxiclav 875 mg/125 mg film-coated Tablets — emc، المملكة المتحدة · <a href="https://www.medicines.org.uk/emc/product/10877/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>';
+    var items=[
+      'الجرعة المعتادة (كل الاستطبابات): قرص ٨٧٥/١٢٥ مجم مرتين يوميًا.',
+      'الجرعة الأعلى (التهاب أذن وسطى، جيوب أنفية، عدوى صدرية، عدوى مسالك بولية): قرص ٨٧٥/١٢٥ مجم ٣ مرات يوميًا.',
+      'المدة بتتحدد بالاستجابة، وممنوع تمديد العلاج أكتر من ١٤ يوم من غير مراجعة.'
+    ].map(function(x){ return '<li style="margin-bottom:4px;">'+esc(x)+'</li>'; }).join('');
+    var child=(typeof DS!=='undefined' && DS.mode==='child');
+    var head=child
+      ? '<div class="ds-dose-big" style="font-size:19px;">الجرعة دي للكبار — راجع الطبيب</div><div class="ds-dose-sub">الكارت ده لجرعة الكبار: قرص ٨٧٥/١٢٥ مجم مرتين يوميًا (أو ٣ مرات في العدوى الأشد).</div>'
+      : '<div class="ds-dose-big" style="font-size:19px;">قرص ١ جم (٨٧٥/١٢٥) مرتين يوميًا</div><div class="ds-dose-sub">العدوى الأشد: ٣ مرات يوميًا — الجرعة معبّر عنها بالأموكسيسيلين/كلافولانيك.</div>';
+    return '<div class="ds-rule" data-dev="coamox1g" data-dsband="1"></div>'+head+
       '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+items+'</ul>'+
       src+'<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';
   }catch(e){ return null; }
