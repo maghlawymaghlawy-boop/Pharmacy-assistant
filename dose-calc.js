@@ -6946,7 +6946,7 @@ function dsLevetiracetamXRCard(row){
   }
   var lines=['البداية ١٠٠٠ مجم مرة واحدة في اليوم، وتزيد ١٠٠٠ مجم كل أسبوعين لحد ٣٠٠٠ مجم في اليوم.',
    'عدد الأقراص بيتحدد على حسب تركيز قرصك (٥٠٠ / ٧٥٠ / ١٠٠٠ مجم) — الجرعة بالملّيجْرام هي المرجع.',
-   'القرص بيتاخد مرة واحدة في اليوم ويتبلع كامل — ممنوع يتحطم أو يتكسر أو يتكسر.',
+   'القرص بيتاخد مرة واحدة في اليوم ويتبلع كامل — ممنوع يتحطم أو يتكسر أو يتطحن.',
    'القصور الكلوي (كبار): كليرنس أكثر من ٨٠ → ١٠٠٠–٣٠٠٠ مجم/يوم؛ ٥٠–٨٠ → ١٠٠٠–٢٠٠٠؛ ٣٠–٥٠ → ٥٠٠–١٥٠٠؛ أقل من ٣٠ → ٥٠٠–١٠٠٠ — كلها مرة واحدة كل ٢٤ ساعة.',
    'ممنوع إيقافه فجأة — لازم سحب تدريجي.'];
   return '<div class="ds-rule" data-dev="levxr"></div>'+
@@ -7150,7 +7150,7 @@ function dsCarbamazepineCRCard(row){
   } else {
    lines=['البداية ١٠٠–٢٠٠ مجم مرة أو مرتين في اليوم، وبعدها زيادة بطيئة لحد ما توصل للاستجابة — وغالبًا ٨٠٠–١٢٠٠ مجم في اليوم على جرعتين.',
     'في بعض الحالات ممكن توصل لـ١٦٠٠ أو ٢٠٠٠ مجم في اليوم — تحت متابعة طبية ومستوى الدواء في الدم.',
-    'القرص يتبلع كامل أو نصف (لو فيه خط تقسيم) — ممنوع يتكسر أو يتكسر بالضغط عليه.',
+    'القرص يتبلع كامل أو نصف (لو فيه خط تقسيم) — ممنوع يتكسر أو يتطحن بالضغط عليه.',
     'كبار السن (٦٥ سنة وأكثر): الجرعة تختار بحرص بسبب التفاعلات الدوائية.',
     '⚠ ممنوع إيقاف الدواء فجأة — السحب تدريجي.'];
   }
@@ -26123,7 +26123,7 @@ function dsGabaERCard(row){
   }
   return '<div class="ds-rule" data-dev="gaba-er" data-dsband="1"></div>'+
     '<div class="ds-dose-big" style="font-size:22px;">'+esc('١٨٠٠ مجم مرة واحدة يوميًا — مع العشاء')+'</div>'+
-    '<div class="ds-dose-sub">'+esc('شكل ممتد (XR) · القرص كامل — ممنوع يتقسم أو يتكسر أو يتكسر')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('شكل ممتد (XR) · القرص كامل — ممنوع يتقسم أو يتكسر أو يمضغ')+'</div>'+
     ul(['التدرّج: يوم ١ = ٣٠٠ · يوم ٢ = ٦٠٠ · أيام ٣–٦ = ٩٠٠ · أيام ٧–١٠ = ١٢٠٠ · أيام ١١–١٤ = ١٥٠٠ · من يوم ١٥ = ١٨٠٠ مجم.','⚠ الشكل الممتد ماينفعش يتبدل بكبسولات جابابنتين عادية — تركيبتهم مختلفة.','⚠ الوقف أو التقليل يتم بالتدريج على أسبوع على الأقل.'])+ref;
 }
 function dsPantoIVCard(row){
@@ -26225,37 +26225,4 @@ function dsMetroVagCard(row){
     '<div class="ds-dose-big" style="font-size:22px;">'+esc('قرص واحد ٥٠٠ مجم في المهبل مساءً — ١٠ أيام')+'</div>'+
     '<div class="ds-dose-sub">'+esc('مراهقين وكبار · يُدخل عاليًا في المهبل')+'</div>'+
     ul(['⚠ القرص مهبلي — مش للفم ولا للبلع.','⚠ في التريكوموناس لازم الطرفين يتعالجوا مع بعض.','⚠ في التهاب المهبل البكتيري مش لازم علاج الطرف الآخر.'])+ref;
-}
-/* إعادة تعريف كارت جابابنتين الممتد بعد تصحيح تكرار «يتكسر» في v954 */
-function dsGabaERCard(row){
-  if(typeof row==='undefined' || !row) return null;
-  var act=String(row.active||'').toLowerCase();
-  if(/\+|\/|&/.test(act)) return null;
-  if(!/^gabapentin/.test(act.trim())) return null;
-  var formS=String(row.form||'').toLowerCase();
-  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
-  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
-  if(/معلق|susp|نقط|قطرة|drop|شراب|syrup|solution|محلول|فيال|vial|capsul|كبسول/.test(hay)) return null;
-  if(!/xr|er\b|extended|ممتد|prolonged|retard/.test(hay)) return null;
-  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
-  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
-    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
-  var u='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=466273b1-c9fc-3930-c94b-aa11394d5140';
-  var src='FDA label via DailyMed — GRALISE (gabapentin) extended-release tablets (section 2.1)';
-  var q1='GRALISE should be titrated to an 1,800 mg dose taken orally, once-daily, with the evening meal. GRALISE tablets should be swallowed whole. Do not crush, split, or chew the tablets.';
-  var q2='Table 1: GRALISE Recommended Titration Schedule Day 1 Day 2 Days 3-6 Days 7-10 Days 11-14 Day 15 Daily Dose 300 mg 600 mg 900 mg 1,200 mg 1,500 mg 1,800 mg';
-  var q3='GRALISE is not substitutable with other gabapentin products because of differing pharmacokinetic profiles that affect the frequency of administration.';
-  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
-    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
-    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
-  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
-  if(child){
-    return '<div class="ds-rule" data-dev="gaba-er" data-dsband="1"></div>'+
-      '<div class="ds-dose-big" style="font-size:19px;">'+esc('الجرعة في الأطفال بالمجم/كجم — راجع النشرة')+'</div>'+
-      '<div class="ds-dose-sub">'+esc('النشرة دي للكبار ١٨ سنة وأكبر · جرعة الأطفال مش متأسسة على الشكل الممتد')+'</div>'+ref;
-  }
-  return '<div class="ds-rule" data-dev="gaba-er" data-dsband="1"></div>'+
-    '<div class="ds-dose-big" style="font-size:22px;">'+esc('١٨٠٠ مجم مرة واحدة يوميًا — مع العشاء')+'</div>'+
-    '<div class="ds-dose-sub">'+esc('شكل ممتد (XR) · القرص كامل — ممنوع يتقسم أو يتكسر أو يمضغ')+'</div>'+
-    ul(['التدرّج: يوم ١ = ٣٠٠ · يوم ٢ = ٦٠٠ · أيام ٣–٦ = ٩٠٠ · أيام ٧–١٠ = ١٢٠٠ · أيام ١١–١٤ = ١٥٠٠ · من يوم ١٥ = ١٨٠٠ مجم.','⚠ الشكل الممتد ماينفعش يتبدل بكبسولات جابابنتين عادية — تركيبتهم مختلفة.','⚠ الوقف أو التقليل يتم بالتدريج على أسبوع على الأقل.'])+ref;
 }
