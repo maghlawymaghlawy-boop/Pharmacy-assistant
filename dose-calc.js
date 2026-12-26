@@ -26422,3 +26422,38 @@ function dsDomCapsuleCard(row){
     '<div class="ds-dose-sub">'+esc('أقصى ٣٠ مجم في اليوم · قبل الأكل · والمدة عادةً ماتعديش أسبوع')+'</div>'+
     ul(['⚠ أقل جرعة وأقصر مدة تكفي.','⚠ ممنوع لو فيه مشكلة في القلب أو إطالة QT.','⚠ للكبار وأكبر من ١٢ سنة وأكثر من ٣٥ كجم.'])+ref;
 }
+/* v961 — كلوتريمازول: رشّ جلدي ١٪ */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsClotSprayCard(row); if(_a) return _a; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsClotSprayCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^clotrimazole/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/لبوس|ovule|مهبل|vaginal|كريم|cream|بودرة|powder/.test(hay)) return null;
+  if(!/بخاخ|spray|aerosol/.test(hay)) return null;
+  if(!/1\s*%|10\s*mg\/?ml/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/2207/smpc';
+  var src='emc (UK) SmPC — Canesten Dermatological Spray 1% w/w (section 4.2)';
+  var q1='The spray should be applied thinly 2-3 times daily for at least one month for dermatophyte infections, and at least two weeks for candidal and Pityriasis versicolor infections.';
+  var q2='There is no separate dosage schedule for the young or elderly.';
+  var q3='If the feet are infected they should be washed and dried, especially between the toes, before applying.';
+  return '<div class="ds-rule" data-dev="clot-spray" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('رشّة رقيقة ٢–٣ مرات يوميًا')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('فطريات جلدية: شهر على الأقل · كانديدا/نخالية مبرقشة: أسبوعين على الأقل · مفيش جدول منفصل للصغار أو الكبار')+'</div>'+
+    ul(['⚠ للجلد بس — مش للعين ولا للأغشية المخاطية.','⚠ اغسل وجفّف القدمين كويس (خصوصًا بين الصوابع) قبل الرش.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
