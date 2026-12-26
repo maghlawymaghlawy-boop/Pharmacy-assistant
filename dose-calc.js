@@ -1897,13 +1897,15 @@ function dsMontelukastLeaflet(row){
   if(/نقط|قطرة|شراب|suspension|syrup|oral solution|لبوس/i.test(txt)) return null;
   const isChew=/مضغ|chewable/i.test(txt);
   const isGran=/جرانول|granul|sachet|أكياس|اكياس/i.test(txt);
-  if(!isChew && !isGran && Math.abs(have-10)>0.01) return null;
+  if(!isChew && !isGran && Math.abs(have-10)>0.01 && Math.abs(have-5)>0.01) return null;
   const ageM=(typeof dsAgeMonths==='function')?dsAgeMonths():null;
   const L1="Adults 15 years of age and older : 10 mg (one Asmakast 10 tablet) daily to be taken at bedtime.";
   const L2="Pediatric patients 6 to 14 years of age: 5 mg (one Asmakast 5 chewable tablet or half Asmakast 10 tablet) daily to be taken at bedtime. No dosage adjustment within this age group is necessary.";
   const L3="Pediatric patients 2 to 5 years of age: 5 mg (one Asmakast 5 chewable tablet) daily to be taken at bedtime.";
   const L4="The recommended dose for paediatric patients 2-5 years of age is one 4 mg chewable tablet daily to be taken in the evening. If taken in connection with food, Singulair should be taken 1 hour before or 2 hours after food.";
   const src4=`<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من نشرة Singulair Paediatric 4 mg chewable (emc — MHRA) · <a href="https://www.medicines.org.uk/emc/product/6500/smpc" target="_blank" rel="noopener">افتح النشرة</a> · ونشرة الصنف المصرية (Asmakast) بتقول 5 مجم للفئة دي</div>`;
+  const L5="The recommended dose for paediatric patients 6 months to 5 years of age is one sachet of 4 mg granules daily to be taken in the evening.";
+  const src5=`<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من نشرة Montelukast 4 mg sachet granules (emc — MHRA) · <a href="https://www.medicines.org.uk/emc/product/100604/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>`;
   const src=`<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من نشرة الصنف المصرية (Asmakast) · <a href="https://www.pharmatop1.com/asmakast-montelukast-to-control-the-symptoms-of-seasonal-allergic-rhinitis/" target="_blank" rel="noopener">افتح النشرة</a> · و BNFc <a href="https://bnfc.nice.org.uk/drugs/montelukast/" target="_blank" rel="noopener">BNFc</a></div>`;
   const head=`<div class="ds-dose-big" style="font-size:17px;">جرعة Montelukast — ${esc(st||'')}</div>`;
   if(ageM===null) return head+`<div class="empty-state">اكتب السن عشان نختار الجرعة الصح.</div>`+src;
@@ -1912,20 +1914,22 @@ function dsMontelukastLeaflet(row){
   // جرعة السن بتتقرأ من نشرة الصنف نفسه حسب تركيز القرص وشكله
   const is10=Math.abs(have-10)<0.01, is5=Math.abs(have-5)<0.01, is4=Math.abs(have-4)<0.01;
   let need=null, reason='';
+  const formLabel = isGran ? 'كيس' : (isChew ? 'قرص مضغ' : 'قرص');
   if(ageY>=15){ need=10; }
   else if(ageY>=6){
-    if(isChew && is4){ reason='قرص المضغ 4 مجم مش للفئة دي — النشرة بتاعته 2–5 سنين بس؛ الجرعة للسن ده 5 مجم بشكل 5 مجم.'; }
+    if(is4 && (isChew || isGran)){ reason='الشكل ده (4 مجم) مش للفئة دي — النشرة بتاعته لحد 5 سنين؛ الجرعة للسن ده 5 مجم بشكل 5 مجم.'; }
     else { need=5; }
   } else if(ageY>=2){
-    if(isChew && is4){ need=4; }
+    if(is4 && (isChew || isGran)){ need=4; }
     else { need=5; }
   } else if(ageM>=6 && isGran){ need=4; }
   else { reason='مفيش جرعة معتمدة للسن ده في النشرة — راجع الطبيب.'; }
   if(reason){ body=`<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div><div class="ds-hint">${reason}</div>`; quote=(ageY>=6)?L2:L3; }
-  else if(Math.abs(have-need)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص ${isChew?'مضغ ':''}${need} مجم · مرة يوميًا مساءً</div>`; quote=(ageY>=15)?L1:((ageY>=6)?L2:L3); }
+  else if(Math.abs(have-need)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> ${formLabel} ${need} مجم · مرة يوميًا مساءً</div>`; quote=isGran?L5:((ageY>=15)?L1:((ageY>=6)?L2:L3)); }
   else if(is10 && need===5){ body=`<div class="ds-ml" style="margin-top:4px;">نصف قرص 10 مجم (= 5 مجم) · مرة يوميًا مساءً</div>`; quote=(ageY>=15)?L1:L2; }
   else { body=`<div class="ds-dose-big" style="font-size:16px;">الجرعة للسن ده ${need} مجم — الشكل اللي في إيدك ${esc(String(have))} مجم</div><div class="ds-hint">استخدم ${need} مجم بشكل ${need} مجم، أو راجع الطبيب.</div>`; quote=(ageY>=15)?L1:((ageY>=6)?L2:L3); }
   var quoteSrc=src;
+  if(isGran){ quoteSrc=src5; }
   if(is4 && isChew && ageY<6){ quote=L4; quoteSrc=src4; note=`<div class="ds-hint">نشرة الصنف المصرية بتقول 5 مجم للفئة دي — الكارت ماشي على نشرة القرص 4 مجم اللي في إيدك.</div>`; }
   if(is5 && ageY>=2 && ageY<6){ note=`<div class="ds-hint">BNFc (المملكة المتحدة) بيقول 4 مجم للفئة دي — اتبع نشرة الصنف اللي في إيدك.</div>`; }
   else if(ageY>=6 && ageY<15 && is5){ note=`<div class="ds-hint">جرعة الفئة دي 5 مجم — النشرة المصرية وBNFc متفقين.</div>`; }
@@ -13957,6 +13961,8 @@ function dsResultHtmlRaw(row, who){
   try{ const _ce=dsComboExactHtml(row); if(_ce) return _ce; }catch(e){}
   try{ const _fc=dsFamilyCardHtml(row); if(_fc) return _fc; }catch(e){}
   try{ const _cg=dsComboGroupHtml(row); if(_cg) return _cg; }catch(e){}
+  // مونتيلوكاست — جدول السن من نشرة الصنف نفسه (قبل كارت الجرعات العام)
+  try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _mk=dsMontelukastLeaflet(row); if(_mk) return _mk; } }catch(e){}
   // جنتاميسين حقن — SmPC 4.2 (emc)
   try{ const _gn=dsGentHtml(row); if(_gn) return _gn; }catch(e){}
   // ديكلوفيناك بوتاسيوم فموي — SmPC 4.2 (emc)
@@ -14043,7 +14049,6 @@ function dsResultHtmlRaw(row, who){
       }
     }
   }catch(e){}
-  try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _mk=dsMontelukastLeaflet(row); if(_mk) return _mk; } }catch(e){}
   try{
     const _ad=(()=>{ const B=window.BNF_DOSE||{}; for(const b of dsBaseActives(row.active)){ const k=DS_SYN[b]||b; if(B[k]&&B[k].ageDose) return B[k]; } return null; })();
     if(_ad && DS.mode!=='adult') return dsAgeDoseHtml(row,_ad);
