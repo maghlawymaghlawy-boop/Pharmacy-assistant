@@ -17808,37 +17808,41 @@ function dsVitD10000TabCard(row){
   if(!/أقراص|اقراص|tab/.test(formS+' '+nml)) return null;
   var hay=(String(row&&(row.strength||row.st)||'')+' '+nm).toLowerCase().replace(/\s+/g,'');
   if(!/(^|[^0-9.,])(10000|10,000|10\.000)iu/.test(hay)) return null;
-  var url='https://cima.aemps.es/cima/dochtml/ft/89177/FT_89177.html';
-  var src='AEMPS (وكالة الأدوية الإسبانية) — Ficha técnica: Vitamina D3 Farmasierra 10.000 UI comprimidos';
-  var quote='4.2 Posología y forma de administración — Posología — La dosis debe ser establecida individualmente por un médico. La dosis debe ajustarse en función de los niveles séricos deseables de 25-hidroxicolecalciferol (25 (OH) D), de la gravedad de la enfermedad y la respuesta de los pacientes al tratamiento. Adultos — Tratamiento inicial de la deficiencia de vitamina D (niveles séricos < 25 nmol/l (< 10 ng/ml)) en adultos: 1 o 2 comprimidos a la semana, según criterio médico. Después del primer mes tras la dosis de carga, se debe de considerar una dosis de mantenimiento más baja. Poblaciones especiales — Insuficiencia hepática: No se requiere un ajuste de dosis en pacientes con insuficiencia hepática. Insuficiencia renal: Este medicamento no se debe utilizar en pacientes con insuficiencia renal grave (ver sección 4.3). Población pediátrica: Este medicamento no debe utilizarse en niños menores de 18 años. Forma de administración — Uso por vía oral. Los comprimidos se pueden tragar enteros o triturados. Los comprimidos se pueden tomar con alimentos. Se debe advertir a los pacientes que tomen el medicamento preferentemente con las comidas. 4.3 Contraindicaciones — Hipersensibilidad al principio activo o a alguno de los excipientes incluidos en la sección 6.1. Enfermedades y/o trastornos que den lugar a hipercalcemia o hipercalciuria. Nefrolitiasis cálcica y nefrocalcinosis. Hipervitaminosis D. Insuficiencia renal grave. 4.4 Advertencias y precauciones especiales de empleo — En el caso del tratamiento terapéutico, la dosis debe establecerse de forma individual para los pacientes mediante la monitorización regular de los niveles de calcio en plasma. Durante el tratamiento deben controlarse los valores de calcio en suero, la excreción de calcio urinario y la función renal, especialmente en los pacientes de edad avanzada pacientes inmovilizados y en el caso de tratamiento concomitante con glucósidos cardiacos o diuréticos (ver sección 4.5). En caso de hipercalcemia o insuficiencia renal, la dosis debe reducirse o el tratamiento debe interrumpirse. Se recomienda reducir la dosis o interrumpir el tratamieno si el calcio contenido en la orina excede de 7,5 mmol / 24 horas (300 mg/24 horas).';
-  var adult=(String(DS.mode)==='adult');
+  var urlA='https://cima.aemps.es/cima/dochtml/ft/89177/FT_89177.html';
+  var urlP='https://rejestrymedyczne.ezdrowie.gov.pl/api/rpl/medicinal-products/44918/characteristic';
+  var src='URPL (بولندا) — Soligamma 10 000 IU tabletki powlekane · AEMPS (إسبانيا) — Vitamina D3 Farmasierra 10.000 UI comprimidos';
+  var quoteP='Soligamma tabletki powlekane 10 000 IU 2 tabletki tygodniowo (co odpowiada 20 000 IU tygodniowo) przez 4 do 5 tygodni';
+  var quoteP2='Po pierwszym miesiącu leczenia należy rozważyć niższą dawkę podtrzymującą, w zależności od pożądanego stężenia 25-hydroksycholekalcyferolu (25(OH)D), nasilenia choroby i odpowiedzi pacjenta na leczenie.';
+  var quoteA='4.2 Posología y forma de administración — Posología — La dosis debe ser establecida individualmente por un médico. La dosis debe ajustarse en función de los niveles séricos deseables de 25-hidroxicolecalciferol (25 (OH) D), de la gravedad de la enfermedad y la respuesta de los pacientes al tratamiento. Adultos — Tratamiento inicial de la deficiencia de vitamina D (niveles séricos < 25 nmol/l (< 10 ng/ml)) en adultos: 1 o 2 comprimidos a la semana, según criterio médico. Después del primer mes tras la dosis de carga, se debe de considerar una dosis de mantenimiento más baja. Poblaciones especiales — Insuficiencia hepática: No se requiere un ajuste de dosis en pacientes con insuficiencia hepática. Insuficiencia renal: Este medicamento no se debe utilizar en pacientes con insuficiencia renal grave (ver sección 4.3). Población pediátrica: Este medicamento no debe utilizarse en niños menores de 18 años. Forma de administración — Uso por vía oral. Los comprimidos se pueden tragar enteros o triturados. Los comprimidos se pueden tomar con alimentos. Se debe advertir a los pacientes que tomen el medicamento preferentemente con las comidas. 4.3 Contraindicaciones — Hipersensibilidad al principio activo o a alguno de los excipientes incluidos en la sección 6.1. Enfermedades y/o trastornos que den lugar a hipercalcemia o hipercalciuria. Nefrolitiasis cálcica y nefrocalcinosis. Hipervitaminosis D. Insuficiencia renal grave. 4.4 Advertencias y precauciones especiales de empleo — En el caso del tratamiento terapéutico, la dosis debe establecerse de forma individual para los pacientes mediante la monitorización regular de los niveles de calcio en plasma. Durante el tratamiento deben controlarse los valores de calcio en suero, la excreción de calcio urinario y la función renal, especialmente en los pacientes de edad avanzada pacientes inmovilizados y en el caso de tratamiento concomitante con glucósidos cardiacos o diuréticos (ver sección 4.5). En caso de hipercalcemia o insuficiencia renal, la dosis debe reducirse o el tratamiento debe interrumpirse. Se recomienda reducir la dosis o interrumpir el tratamieno si el calcio contenido en la orina excede de 7,5 mmol / 24 horas (300 mg/24 horas).';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
   var big, items;
-  if(adult){
-   big='قرص واحد أو قرصين في الأسبوع — حسب رأي الطبيب (١٠٠٠٠–٢٠٠٠٠ وحدة/أسبوع)';
-   items=['الجرعة بيحددها الطبيب فرديًا، وبتتظبط على مستوى 25(OH)D وشدة الحالة واستجابة المريض.',
+  if(!child){
+   big='قرصان (٢٠٠٠٠ وحدة) في الأسبوع لمدة ٤–٥ أسابيع';
+   items=['مرحلة العلاج (URPL بولندا): قرصان أسبوعيًا = ٢٠٠٠٠ وحدة في الأسبوع، لمدة ٤–٥ أسابيع.',
+     'بعدها الصيانة (AEMPS إسبانيا): قرص واحد أو قرصين في الأسبوع حسب رأي الطبيب (١٠٠٠٠–٢٠٠٠٠ وحدة/أسبوع).',
      'الاستطباب: علاج مبدئي لنقص فيتامين د الواضح في الكبار (25(OH)D أقل من ٢٥ نانومول/ل = أقل من ١٠ نانوجرام/مل).',
-     'الجرعة: قرص واحد أو قرصين في الأسبوع، حسب رأي الطبيب.',
-     'بعد أول شهر من جرعة التحميل: يُنظر في جرعة صيانة أقل.',
      'الجرعة أسبوعية مش يومية — متحوّلهاش لجرعة يومية.',
      'القرص ١٠٠٠٠ وحدة = ٢٥٠ ميكروجرام كوليكالسيفيرول (من النشرة).',
      'قصور كبدي: مفيش تعديل جرعة. قصور كلوي شديد: ممنوع الاستخدام.',
      'تحت ١٨ سنة: ممنوع الاستخدام.',
      'القرص يتاخد كامل أو مجروش، والأفضل مع الأكل.',
      'ممنوع: حساسية، أمراض بتسبب فرط كالسيوم أو كالسيوم في البول، حصوات كالسيوم وتكلس الكلى، فرط فيتامين د، قصور كلوي شديد.',
-     'متابعة الكالسيوم في الدم والكالسيوم في البول ووظايف الكلى — أهم في كبار السن وغير المتحركين واللي بياخدوا جليكوسيدات قلب أو مدرات. فرط كالسيوم أو تدهور كلوي: تقليل أو وقف. كالسيوم بول أكتر من ٧.٥ مليمول/٢٤ ساعة (٣٠٠ مجم/٢٤ ساعة): تقليل أو وقف.'];
+     'متابعة الكالسيوم في الدم والكالسيوم في البول ووظايف الكلى — أهم في كبار السن وغير المتحركين واللي بياخدوا جليكوسيدات قلب أو مدرات. فرط كالسيوم أو تدهور كلوي: تقليل أو وقف.'];
   } else {
    big='تحت ١٨ سنة: ممنوع الاستخدام';
    items=['النشرة بتقول الدواء ما يتستعملش في الأطفال تحت ١٨ سنة — مفيش رقم جرعة ليهم.',
-     'الجرعة الأسبوعية دي للكبار بس.'];
+     'الكارت ده لجرعة الكبار: قرصان (٢٠٠٠٠ وحدة) في الأسبوع لمدة ٤–٥ أسابيع، وبعدها صيانة قرص واحد أو قرصين أسبوعيًا.'];
   }
   return '<div class="ds-rule" data-dev="vd10000" data-dsband="1"></div>'+
    '<div class="ds-dose-big" style="font-size:17px;">'+esc(big)+'</div>'+
    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+
    '</ul>'+
-   '<div class="ds-src" style="margin-top:8px;">ملخص عربي فوق، والاقتباس الحرفي باللغة الإسبانية تحت — من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
-   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>'+
-   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+   '<div class="ds-src" style="margin-top:8px;">ملخص عربي فوق، والاقتباسين الحرفيين تحت — من '+esc(src)+' · <a href="'+urlP+'" target="_blank" rel="noopener">نشرة URPL</a> · <a href="'+urlA+'" target="_blank" rel="noopener">نشرة AEMPS</a></div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quoteP)+'</div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quoteP2)+'</div>'+
+   '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quoteA)+'</div>'+
+   '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطفات حرفية — راجع النشرتين</span></div>';
  }catch(e){ return null; }
 }
 
