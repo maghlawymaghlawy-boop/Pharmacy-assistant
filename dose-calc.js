@@ -26704,6 +26704,7 @@ function dsLanso15Card(row){
     try{ var _d50=dsVitD50kTabCard(row); if(_d50) return _d50; }catch(e){}
     try{ var _d200=dsVitD200kAmpCard(row); if(_d200) return _d200; }catch(e){}
     try{ var _d2k=dsVitD2kTabCard(row); if(_d2k) return _d2k; }catch(e){}
+    try{ var _d4k=dsVitD4kTabCard(row); if(_d4k) return _d4k; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -27569,6 +27570,40 @@ function dsVitD2kTabCard(row){
     '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(big)+'</div>'+
     '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
     ul(['⚠ القرص مش بيتقسم — لو محتاج جرعة أصغر استخدم تركيز تاني.','⚠ تحت ١٢ سنة: مش متثبت أمانه ولا فعاليته.','⚠ قصور كلوي شديد: ممنوع.','⚠ الجرعة بتتظبط على تحليل 25(OH)D.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3,q4].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsVitD4kTabCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  var actTrim=act.replace(/\s+/g,' ').replace(/\(\s+/g,'(').replace(/\s+\)/g,')').trim();
+  if(!/^(cholecalciferol|colecalciferol|vitamin d3|vitamin d|vitamin d3 \(cholecalciferol\)|vitamin d \(cholecalciferol\)|cholecalciferol\(vitamin d3\)|cholecalciferol \(vitamin d3\)|vitamin d3 cholecalciferol|cholecalciferol vitamin d3)$/.test(actTrim)) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(/كبسول|capsul|أمبول|amp|فيال|vial|حقن|inject|نقط|drop|بخاخ|spray|كريم|cream|serum|سيروم|gumm|شراب|syrup|susp|معلق|فوار|fizz|eff|sachet|كيس|مضغ|chew/.test(hay)) return null;
+  if(!/أقراص|اقراص|tab/.test(hay)) return null;
+  if(!/(^|[^0-9])4[.,\s]?000\s*(iu|i\.u|وحدة|وحده)/.test(hay)) return null;
+  if(/(^|[^0-9])(10|20|25|50|100)[.,\s]000\s*(iu|i\.u)/.test(hay)) return null;
+  var esc=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/7263/smpc';
+  var src='emc (المملكة المتحدة) — Desunin 4000 IU Tablets، القسم 4.2';
+  var q1='Recommended dose: One tablet per day.';
+  var q2='The daily dose should not exceed 4000 IU (one tablet per day).';
+  var q3='The tablets can be swallowed whole or crushed. The tablets can be taken with food.';
+  var q4='The safety and efficacy of Desunin in children under 12 years have not been established.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  var big = child ? 'الجرعة دي للكبار — راجع الطبيب' : 'قرص واحد (٤٠٠٠ وحدة) يوميًا';
+  var sub = child ? 'الكارت ده لجرعة الكبار: قرص واحد (٤٠٠٠ وحدة) يوميًا، وممنوع تزيد عن كده.' : 'للنقص (أقل من ٢٥ نانومول/لتر) · ممنوع تزيد عن قرص واحد في اليوم';
+  return '<div class="ds-rule" data-dev="vitd4k" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(big)+'</div>'+
+    '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+    ul(['⚠ القرص ممكن يتكسر للبلع، وممكن مع الأكل.','⚠ ممنوع مع ارتفاع كالسيوم الدم أو البول، أو حصوات كلى، أو تكلس كلى، أو فرط فيتامين د.','⚠ تحت ١٢ سنة: مش متثبت أمانه ولا فعاليته.'])+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2,q3,q4].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
