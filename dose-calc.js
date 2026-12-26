@@ -26697,6 +26697,8 @@ function dsLanso15Card(row){
     try{ var _cn25=dsCinnarizine25Card(row); if(_cn25) return _cn25; }catch(e){}
     try{ var _cn75=dsCinnarizine75Card(row); if(_cn75) return _cn75; }catch(e){}
     try{ var _bt=dsBetaxololTabCard(row); if(_bt) return _bt; }catch(e){}
+    try{ var _cal=dsCalcitoninInjCard(row); if(_cal) return _cal; }catch(e){}
+    try{ var _ch=dsChloramphenicol250Card(row); if(_ch) return _ch; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -27340,4 +27342,61 @@ function dsBetaxololTabCard(row){
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q1)+'</div>'+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع الملصق</span></div>';
+}
+function dsCalcitoninInjCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/calcitonin/.test(act)) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(/بخاخ|spray|nasal|أنف/.test(hay)) return null;
+  if(!/أمبول|amp|فيال|vial|inject|حقن|i\.m|i\.v|s\.c/.test(hay)) return null;
+  if(!/50|100/.test(hay)) return null;
+  var esc=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/12868/smpc';
+  var src='emc — Calcitonin 100 IU/ml solution for injection and infusion SmPC، القسم 4.2';
+  var q1='The recommended dosage is 100 IU daily or 50 IU twice daily, administered subcutaneously or intramuscularly.';
+  var q2='Paget\'s disease — The recommended dosage is 100 IU per day administered subcutaneously or intramuscularly';
+  var q3='The recommended starting dose is 100 IU every 6 to 8 hours by subcutaneous or intramuscular injection.';
+  var q4='the dose may be increased to a maximum of 400 IU every 6 to 8 hours';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="calc-inj" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(child?'مش موصى بيه للأطفال — راجع الطبيب':'١٠٠ وحدة يوميًا (أو ٥٠ وحدة مرتين) تحت الجلد أو العضل')+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?'النشرة: الاستخدام تحت ١٨ سنة مش موصى بيه':'فقد العظم الحاد بعد التثبيت: أسبوعين · باجيت: ١٠٠ وحدة يوميًا · فرط كالسيوم الأورام: ١٠٠ وحدة كل ٦–٨ ساعات')+'</div>'+
+    ul(['⚠ الأمبول ٥٠ أو ١٠٠ وحدة/مل — ١٠٠ وحدة = ١ أو ٢ أمبول حسب التركيز.','⚠ أقصر مدة علاج ممكنة (خطر أورام مع الاستخدام الطويل)، وممنوع في نقص الكالسيوم.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3,q4].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsChloramphenicol250Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^chloramphenicol/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/كبسول|capsul|caps\b/.test(hay)) return null;
+  if(!/250\s*mg|٢٥٠\s*مجم/.test(hay)) return null;
+  if(/(^|[^0-9])500\s*mg/.test(hay)) return null;
+  var esc=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/12893/smpc';
+  var src='emc — Chloramphenicol Capsules BP 250 mg SmPC، القسم 4.2';
+  var q1='The normal dose is 50 mg/kg body weight daily in 4 divided doses. For severe infections (meningitis, septicaemia) this dose may be doubled initially, but it must be reduced as soon as clinically practical.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="chloram-250" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(child?'الجرعة بالوزن — راجع الطبيب':'٥٠ مجم/كجم في اليوم على ٤ جرعات')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('محسوب: ٧٠ كجم ← ٨٧٥ مجم كل ٦ ساعات ≈ ٣٫٥ كبسولة ٢٥٠ مجم · العدوى الشديدة: الضعف في البداية')+'</div>'+
+    ul(['⚠ الجرعة بالوزن — لازم وزن المريض قبل الحساب.','⚠ مراقبة الدم واجبة (تأثير على النخاع).'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q1)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
