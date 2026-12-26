@@ -23909,3 +23909,88 @@ function dsMetroIvCard(row){
    ref([q1,q2,q4,q7,q8,q9]);
  }catch(e){ return null; }
 }
+/* __dsMetroSuspWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsMetroSuspCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsMetroSuspCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='metronidazole') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  if(!/معلق|شراب|susp|syrup/.test(all)) return null;
+  if(/قراص|tab|كبسول|caps|لبوس|supp|ovul|جل\b|\bgel\b|فيال|vial|محلول|solution|infus/.test(all)) return null;
+  var conc=null;
+  if(/125\s*(mg|مجم)?\s*\/\s*5\s*(ml|مل)/.test(all)) conc=125;
+  else if(/200\s*(mg|مجم)?\s*\/\s*5\s*(ml|مل)/.test(all)) conc=200;
+  if(!conc) return null;
+  var is125=(conc===125);
+  var url=is125?'https://www.efda.gov.et/wp-content/uploads/2024/02/Metronidazole-Oral-Suspension-125-mg-per-5ml_MEDICAMEN-BIOTECH-LIMITED.pdf':'https://assets.hpra.ie/products/Human/18027/Licence_PA0814-003-001_19092025103931.pdf';
+  var src=is125?'SmPC — Metronidazole Oral Suspension 125 mg/5 ml (EFDA, Ethiopia)':'SmPC — Flagyl-S 200 mg/5 ml Oral Suspension (HPRA, Ireland)';
+  var a1='Anaerobic infections Treatment Adults: 800 mg followed by 400 mg 8 hourly.';
+  var a2='Prophylaxis against postoperative infections caused by anaerobic bacteria: Adults: 400 mg at 8 hourly intervals during the 24 hours immediately preceding operation';
+  var a3='Urogential trichomoniasis Adults and children over 10 years: 2000mg as a single dose or 200 mg 3 times daily for 7 days or 400mg twice daily for 5-7 days';
+  var a4='Amoebiasis Adults and children over 10 years: 400 to 800mg 3 times daily for 5-10 days.';
+  var a5='Giardiasis Adults and children over 10 years: 2000 mg once daily for 3 days, or 400mg three times daily for 5 days, or 500mg twice daily for 7 to 10 days.';
+  var a6='Dental Infections The usual total daily dose is 600 to 800 mg in divided doses.';
+  var c1='Children > 8 weeks to 12 years of age: The usual daily dose is 20-30mg/kg/day as a single dose or divided into 7.5mg/kg every 8 hours. The daily dose may be increased to 40mg/kg, depending on the severity of the infection. Duration of treatment is usually 7 days.';
+  var c2='Children < 8 weeks of age: 15mg/kg as a single dose daily or divided into 7.5mg/kg every 12 hours.';
+  var c3='Children < 12 years: 20-30 mg/kg as a single dose given 2-3 hours before surgery';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var mgPerMl=conc/5;
+  var ml=function(mg){ var v=mg/mgPerMl; return Math.round(v*10)/10; };
+  var f=function(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var child=String(DS.mode)==='child';
+  var concLine='التركيز: '+f(conc)+' مجم لكل ٥ مل ('+f(mgPerMl)+' مجم/مل) — كل الأرقام بالمل محسوبة على التركيز ده (محسوب).';
+  var wRaw=String(DS.weight==null?'':DS.weight).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+  var w=parseFloat(wRaw);
+  if(child){
+    if(!(w>0)){
+      return '<div class="ds-rule" data-dev="metrosusp-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('الجرعة بالوزن — '+conc+' مجم/٥ مل')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('اكتب الوزن فوق والكارت هيحوّلها لمل')+'</div>'+
+       ul(['النشرة: «20-30mg/kg/day as a single dose or divided into 7.5mg/kg every 8 hours» من ٨ أسابيع لـ١٢ سنة، وممكن تزيد لـ٤٠ مجم/كجم، والمدة عادةً ٧ أيام.',
+           'أقل من ٨ أسابيع: ١٥ مجم/كجم مرة يوميًا أو ٧٫٥ مجم/كجم كل ١٢ ساعة.',
+           'وقاية قبل الجراحة (أقل من ١٢ سنة): ٢٠–٣٠ مجم/كجم جرعة واحدة قبل العملية بـ٢–٣ ساعات.',
+           '⚠ ممنوع كحول ٤٨ ساعة بعد آخر جرعة.',
+           concLine])+
+       ref([c1,c2,c3]);
+    }
+    var lo=Math.round(20*w), hi=Math.round(30*w), hi2=Math.round(40*w);
+    var loMl=Math.round((lo/mgPerMl)*10)/10, hiMl=Math.round((hi/mgPerMl)*10)/10, hi2Ml=Math.round((hi2/mgPerMl)*10)/10;
+    return '<div class="ds-rule" data-dev="metrosusp-child" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:22px;">'+esc(f(loMl)+'–'+f(hiMl)+' مل/يوم')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('محسوب على وزن '+String(DS.weight)+' كجم = '+lo+'–'+hi+' مجم/يوم · مقسّمة على جرعات')+'</div>'+
+     ul(['النشرة: «20-30mg/kg/day as a single dose or divided into 7.5mg/kg every 8 hours» — على وزن '+String(DS.weight)+' كجم = '+lo+'–'+hi+' مجم/يوم (محسوب) = '+f(loMl)+'–'+f(hiMl)+' مل/يوم (محسوب).',
+         'وممكن تزيد لـ٤٠ مجم/كجم = '+hi2+' مجم/يوم = '+f(hi2Ml)+' مل/يوم (محسوب).',
+         'لو هتتقسم على ٣ جرعات: ٧٫٥ مجم/كجم كل ٨ ساعات = '+f(Math.round((7.5*w/mgPerMl)*10)/10)+' مل كل ٨ ساعات (محسوب).',
+         'وقاية قبل الجراحة: ٢٠–٣٠ مجم/كجم جرعة واحدة قبل العملية بـ٢–٣ ساعات.',
+         '⚠ ممنوع كحول ٤٨ ساعة بعد آخر جرعة.',
+         concLine])+
+     ref([c1,c2,c3]);
+  }
+  return '<div class="ds-rule" data-dev="metrosusp" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:22px;">'+esc(f(ml(400))+' مل كل ٨ ساعات')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('= ٤٠٠ مجم · محسوب على '+conc+' مجم/٥ مل · والأولى ٨٠٠ مجم = '+f(ml(800))+' مل')+'</div>'+
+   ul(['العدوى اللاهوائية المستتبة (كبار): ٨٠٠ مجم كأول جرعة = '+f(ml(800))+' مل، ثم ٤٠٠ مجم كل ٨ ساعات = '+f(ml(400))+' مل (محسوب).',
+       'وقاية قبل جراحة البطن/الحوض (كبار): ٤٠٠ مجم كل ٨ ساعات في الـ٢٤ ساعة اللي قبل العملية = '+f(ml(400))+' مل (محسوب).',
+       'داء المشعرات (١٠ سنين+): ٢ جم جرعة واحدة = '+f(ml(2000))+' مل (محسوب)، أو ٢٠٠ مجم ٣ مرات يوميًا ٧ أيام = '+f(ml(200))+' مل (محسوب)، أو ٤٠٠ مجم مرتين يوميًا ٥–٧ أيام = '+f(ml(400))+' مل (محسوب).',
+       'الدوسنتاريا الأميبية (١٠ سنين+): ٤٠٠–٨٠٠ مجم ٣ مرات يوميًا ٥–١٠ أيام = '+f(ml(400))+'–'+f(ml(800))+' مل (محسوب).',
+       'الجيارديا (١٠ سنين+): ٢ جم مرة يوميًا ٣ أيام = '+f(ml(2000))+' مل (محسوب)، أو ٤٠٠ مجم ٣ مرات ٥ أيام، أو ٥٠٠ مجم مرتين ٧–١٠ أيام = '+f(ml(500))+' مل (محسوب).',
+       'التهابات الأسنان: إجمالي يومي ٦٠٠–٨٠٠ مجم مقسمة = '+f(ml(600))+'–'+f(ml(800))+' مل (محسوب).',
+       'كبار السن: يُستخدم بحذر خصوصًا في الجرعات العالية.',
+       '⚠ ممنوع كحول لمدة ٤٨ ساعة على الأقل بعد آخر جرعة.',
+       '⚠ حساسية الميترونيدازول أو أي نيتروإيميدازول = ممنوع.',
+       concLine])+
+   ref([a1,a2,a3,a4,a5,a6]);
+ }catch(e){ return null; }
+}
