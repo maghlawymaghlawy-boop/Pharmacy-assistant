@@ -27659,7 +27659,7 @@ function dsVitD4kTabCard(row){
       var _qm=String(h).match(/<div class="ds-quote"[^>]*>([\s\S]*?)<\/div>/g)||[];
       var _qt=_qm.join(' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
       if(!_qt){
-        var _e=String(h).replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g,'').replace(/<div class="ds-src"[^>]*>[\s\S]*?<\/div>/g,'').replace(/نص المرجع/g,'مفيش نص متحقق من الشكل ده');
+        var _e=String(h).replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g,'').replace(/<div class="ds-src"[^>]*>[\s\S]*?<\/div>/g,'').replace(/<div class="ds-ref"[^>]*>[^<]*جرعة من المصدر[^<]*<\/div>/g,'').replace(/نص المرجع/g,'مفيش نص متحقق من الشكل ده');
         return _e+'<div class="ds-hint" style="margin-top:6px;">مفيش نص جرعة متحقق من مصدر مناسب للشكل ده — راجع النشرة.</div>';
       }
       var qtxt=(String(h).match(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g)||[]).join(' ').replace(/<[^>]+>/g,' ').toLowerCase();
