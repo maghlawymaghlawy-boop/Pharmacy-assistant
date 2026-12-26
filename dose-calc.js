@@ -24572,3 +24572,71 @@ function dsLevoCard(row){
    ref([t1,tbl,box,mya,reserve,contra,chel,food,ren1,ren2,ren3]);
  }catch(e){ return null; }
 }
+/* __dsPregWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsPregCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsPregCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='pregabalin') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  if(/شراب|syrup|محلول|solution|susp|معلق/.test(all)) return null;
+  if(/أقراص|tab|قرص/.test(all)) return null;
+  if(!/كبسول|caps/.test(all)) return null;
+  var strMg=0;
+  var m2=st.match(/(\d{2,3})\s*(mg|مجم)/); if(m2) strMg=parseInt(m2[1],10);
+  if([25,50,75,100,150,200,300].indexOf(strMg)<0) return null;
+  var map={25:5539,50:10301,75:10302,100:10303,150:10306,200:10307,300:10310};
+  var url='https://www.medicines.org.uk/emc/product/'+map[strMg]+'/smpc';
+  var src='SmPC — Lyrica '+strMg+' mg hard capsules (pregabalin), emc (UK)';
+  var q1='The dose range is 150 to 600 mg per day given in either two or three divided doses.';
+  var q2='Pregabalin treatment can be started at a dose of 150 mg per day given as two or three divided doses. Based on individual patient response and tolerability, the dose may be increased to 300 mg per day after an interval of 3 to 7 days, and if needed, to a maximum dose of 600 mg per day after an additional 7-day interval.';
+  var q3='Pregabalin treatment can be started with a dose of 150 mg per day given as two or three divided doses. Based on individual patient response and tolerability, the dose may be increased to 300 mg per day after 1 week. The maximum dose of 600 mg per day may be achieved after an additional week.';
+  var q4='Pregabalin treatment can be started with a dose of 150 mg per day. Based on individual patient response and tolerability, the dose may be increased to 300 mg per day after 1 week. Following an additional week the dose may be increased to 450 mg per day. The maximum dose of 600 mg per day may be achieved after an additional week.';
+  var q5='if pregabalin has to be discontinued, it is recommended this should be done gradually considering individual patients\' dosing regime and time taken to reach the effective therapeutic dose, e.g. over a minimum of 1 week for 150-300 mg/day or a minimum of 3 weeks for 600 mg/day, independent of the indication';
+  var q6='| Creatinine clearance (CLcr) (mL/min) | Starting dose (mg/day) | Maximum dose (mg/day) | Dose regimen | ≥ 60 | 150 | 600 | BID or TID | ≥ 30 - < 60 | 75 | 300 | BID or TID | ≥ 15 - < 30 | 25 – 50 | 150 | Once Daily or BID | < 15 | 25 | 75 | Once Daily | Supplementary dosage following haemodialysis (mg) | 25 | 100 | Single dose';
+  var q7='No dose adjustment is required for patients with hepatic impairment';
+  var q8='The safety and efficacy of Lyrica in children below the age of 12 years and in adolescents (12-17 years of age) have not been established. Currently available data are described in sections 4.8, 5.1 and 5.2 but no recommendation on a posology can be made.';
+  var q9='Elderly patients may require a dose reduction of pregabalin due to a decreased renal function';
+  var q10='Lyrica may be taken with or without food.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var fmt=function(n){ var s=String(n); return s.replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var child=String(DS.mode)==='child';
+  var per=function(mg){ var n=mg/strMg; return (Math.abs(n-Math.round(n))<1e-9)?(fmt(Math.round(n))+' كبسولة'):null; };
+  var strengthLine='الكبسولة هنا '+fmt(strMg)+' مجم — '+
+    [150,300,600].map(function(d){ var p=per(d); return fmt(d)+' مجم = '+(p?p:'مش من الكبسولة دي'); }).join(' · ')+' (محسوب على قوة الكبسولة).';
+  if(child){
+    return '<div class="ds-rule" data-dev="preg-child" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش معتمد تحت ١٨ سنة')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('بريجابالين كبسولات '+fmt(strMg)+' مجم — السلامة والفاعلية مش مثبتة')+'</div>'+
+     ul(['النشرة: «'+q8+'»',
+         '⚠ ممنوع في الحمل إلا لو الضرورة واضحة · وممنوع في الرضاعة (النشرة بتقول ماترضعش أثناء العلاج).',
+         '⚠ سحب الدواء لازم تدريجي — «over a minimum of 1 week for 150-300 mg/day or a minimum of 3 weeks for 600 mg/day».',
+         strengthLine]) +
+     ref([q8,q5]);
+  }
+  return '<div class="ds-rule" data-dev="preg" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:22px;">'+esc('١٥٠ مجم/يوم بداية — على جرعتين أو ٣')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('المدى ١٥٠–٦٠٠ مجم/يوم · الأقصى ٦٠٠ · والزيادة بالتدريج حسب الاستطباب والكلى')+'</div>'+
+   ul(['الألم العصبي: بداية ١٥٠ مجم/يوم على جرعتين أو ٣ — بعد ٣–٧ أيام ٣٠٠ مجم — وبعد ٧ أيام كمان ممكن ٦٠٠ مجم (الأقصى).',
+       'الصرع: بداية ١٥٠ مجم/يوم على جرعتين أو ٣ — بعد أسبوع ٣٠٠ مجم — وبعد أسبوع كمان ٦٠٠ مجم.',
+       'القلق العام (GAD): ١٥٠ → ٣٠٠ بعد أسبوع → ٤٥٠ بعد أسبوع كمان → ٦٠٠ بعد أسبوع كمان.',
+       '⚠ الوقف لازم تدريجي: «'+q5+'»',
+       '⚠ القصور الكلوي (حسب تصفية الكرياتينين): ٦٠ وأكثر بداية ١٥٠ وأقصى ٦٠٠ · ٣٠–أقل من ٦٠ بداية ٧٥ وأقصى ٣٠٠ · ١٥–أقل من ٣٠ بداية ٢٥–٥٠ وأقصى ١٥٠ (مرة يوميًا أو مرتين) · أقل من ١٥ بداية ٢٥ وأقصى ٧٥ مرة يوميًا · وغسيل دموي: جرعة إضافية ٢٥–١٠٠ مجم بعد كل ٤ ساعات غسيل.',
+       '⚠ ضعف الكبد: «'+q7+'».',
+       '⚠ كبار السن: «'+q9+'».',
+       'طريقة التناول: «'+q10+'» — فموي بس.',
+       strengthLine])+
+   ref([q1,q2,q3,q4,q5,q6,q7,q9,q10]);
+ }catch(e){ return null; }
+}
