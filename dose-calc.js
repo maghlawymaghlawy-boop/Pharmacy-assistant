@@ -23264,3 +23264,80 @@ function dsTamsComboCard(row){
   return null;
  }catch(e){ return null; }
 }
+/* __dsSpironolactoneWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsSpironolactoneCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsSpironolactoneCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='spironolactone') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  if(/محلول|solution|susp|معلق|شراب|syr|كبسول|caps|فيال|vial/.test(all)) return null;
+  var str=null;
+  if(/(^|[^0-9])100\s*(mg|مجم)/.test(all)) str='100';
+  else if(/(^|[^0-9])25\s*(mg|مجم)/.test(all)) str='25';
+  if(!str) return null;
+  var urls={'25':'https://www.medicines.org.uk/emc/product/1619/smpc','100':'https://www.medicines.org.uk/emc/product/2898/smpc'};
+  var url=urls[str];
+  var src='SmPC — Aldactone '+str+' mg film-coated tablets (spironolactone, emc, UK)';
+  var q1='Severe heart failure (New York Heart Association Class III-IV) — treatment in conjunction with standard therapy should be initiated at a dose of spironolactone 25 mg once daily if serum potassium is \u22645.0 mEq/L and serum creatinine is \u22642.5 mg/dL. Patients who tolerate 25 mg once daily may have their dose increased to 50 mg once daily as clinically indicated.';
+  var q2='Congestive cardiac failure with oedema — For management of oedema an initial daily dose of 100 mg of spironolactone administered in either single or divided doses is recommended, but may range from 25 mg to 200 mg daily.';
+  var q3='Hepatic cirrhosis with ascites and oedema — If urinary Na/K ratio is greater than 1.0, 100 mg/day. If the ratio is less than 1.0, 200 mg/day to 400 mg/day.';
+  var q4='Malignant ascites — Initial dose usually 100 mg/day to 200 mg/day. In severe cases the dosage may be gradually increased up to 400 mg/day.';
+  var q5='Nephrotic syndrome — Usual dose 100 mg/day to 200 mg/day.';
+  var q6='Administration of Aldactone once daily with a meal is recommended.';
+  var q7='Paediatric population — Initial daily dosage should provide 1-3 mg of spironolactone per kilogram body weight given in divided doses. Dosage should be adjusted on the basis of response and tolerance';
+  var q8='Children should only be treated under guidance of a paediatric specialist.';
+  var q9='Spironolactone is contraindicated in adult and paediatric patients with the following: acute renal insufficiency, significant renal compromise, anuria; Addison\'s disease; hyperkalaemia; hypersensitivity to spironolactone or to any of the excipients; concomitant use of eplerenone or other potassium sparing diuretics.';
+  var q10='Hyperkalaemia may occur in patients with impaired renal function or excessive potassium intake and can cause cardiac irregularities which may be fatal.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var child=String(DS.mode)==='child';
+  var raw=String(DS.age==null?'':DS.age).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+  var age=parseFloat(raw);
+  if(DS.ageUnit==='month' && age>0) age=age/12;
+  if(child){
+    if(!(age>0)){
+      return '<div class="ds-rule" data-dev="spirochild" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('اكتب السن والوزن الأول')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('جرعة الأطفال بالوزن: ١–٣ مجم/كجم/يوم')+'</div>'+
+       ul(['النشرة: «Initial daily dosage should provide 1-3 mg of spironolactone per kilogram body weight given in divided doses.»',
+           'اكتب السن والوزن فوق وهيتحسب على أساسهم.'])+
+       ref([q7]);
+    }
+    return '<div class="ds-rule" data-dev="spirochild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('١–٣ مجم/كجم/يوم على جرعات مقسمة')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('أطفال — والجرعة بتتظبط على الاستجابة والتحمل')+'</div>'+
+     ul(['جرعة البداية للأطفال: ١–٣ مجم/كجم/يوم على جرعات مقسمة.',
+         'الجرعة بتتظبط على الاستجابة والتحمل.',
+         'الأطفال يتعالجوا تحت إشراف أخصائي أطفال بس — البيانات في الأطفال محدودة.',
+         '⚠ ممنوع في القصور الكلوي المتوسط أو الشديد للأطفال.',
+         '⚠ ممنوع مع إبليرينون أو أي مدر بولي حافظ للبوتاسيوم، وممنوع مكملات بوتاسيوم روتينية.',
+         '⚠ راقب البوتاسيوم والكرياتينين — فرط البوتاسيوم ممكن يسبب اضطراب نظم خطير.'])+
+     ref([q7,q8,q9,q10]);
+  }
+  var extra = (str==='100') ? ['⚠ البداية في قصور القلب ٢٥ مجم — والقرص ده ١٠٠ مجم: الجرعة دي محتاجة قرص ٢٥ مجم أو تقسيم معتمد من الطبيب؛ متقسمش من نفسك.'] : [];
+  return '<div class="ds-rule" data-dev="spiro" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('قصور القلب: ٢٥ مجم يوميًا · الوذمة: ١٠٠ مجم يوميًا')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('قرص '+str+' مجم · مرة واحدة يوميًا مع الأكل')+'</div>'+
+   ul(['قصور القلب الشديد (NYHA III–IV): ابدأ ٢٥ مجم مرة يوميًا لو البوتاسيوم أقل من أو يساوي ٥٫٠ mEq/L والكرياتينين أقل من أو يساوي ٢٫٥ mg/dL — وممكن تزيد لـ٥٠ مجم لو اتحمل.',
+       'قصور القلب المصحوب بوذمة: البداية ١٠٠ مجم يوميًا (مرة أو مقسمة) — والمدى من ٢٥ لـ٢٠٠ مجم يوميًا.',
+       'تليف كبدي مع استسقى ووذمة: لو نسبة الصوديوم/البوتاسيوم في البول أكبر من ١٫٠ → ١٠٠ مجم/يوم · ولو أقل من ١٫٠ → ٢٠٠–٤٠٠ مجم/يوم.',
+       'استسقى خبيث: ١٠٠–٢٠٠ مجم/يوم، وممكن تزيد تدريجيًا لحد ٤٠٠ مجم/يوم.',
+       'متلازمة الكلى (nephrotic): ١٠٠–٢٠٠ مجم/يوم.',
+       'الأقراص تتاخد مرة واحدة يوميًا مع وجبة.',
+       '⚠ ممنوع: قصور كلوي حاد أو شديد · انقطاع البول · داء أديسون · فرط بوتاسيوم · حساسية · مع إبليرينون أو مدرات حافظة للبوتاسيوم.',
+       '⚠ راقب البوتاسيوم والكرياتينين — فرط البوتاسيوم ممكن يسبب اضطراب نظم خطير.'].concat(extra))+
+   ref([q1,q2,q3,q4,q5,q6,q9,q10]);
+ }catch(e){ return null; }
+}
