@@ -26691,6 +26691,7 @@ function dsLanso15Card(row){
     try{ var _r10=dsRivaroxaban10Card(row); if(_r10) return _r10; }catch(e){}
     try{ var _r15=dsRivaroxaban15Card(row); if(_r15) return _r15; }catch(e){}
     try{ var _r20=dsRivaroxaban20Card(row); if(_r20) return _r20; }catch(e){}
+    try{ var _fx=dsFexofenadine60Card(row); if(_fx) return _fx; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -27155,4 +27156,34 @@ function dsRivaroxaban20Card(row){
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsFexofenadine60Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^fexofenadine/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(/كبسول|capsul|caps\b|susp|معلق|شراب|syrup|مل\b|\bml\b/.test(hay)) return null;
+  if(!/أقراص|اقراص|tab/.test(hay)) return null;
+  if(!/60\s*mg|٦٠\s*مجم/.test(hay)) return null;
+  if(/(^|[^0-9])(120|180)\s*mg/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=e5a207e4-472b-4bf9-8cd3-a018ef3a82bb&type=display';
+  var src='FDA label via DailyMed — Fexofenadine hydrochloride tablets، section 2.1';
+  var q1='Adults and children ≥ 12 years: 60 mg twice daily, or 180 mg once daily';
+  var q2='Children 6 to 11 years: 30 mg twice daily';
+  var q3='A dose of 60 mg once daily is recommended as the starting dose in patients with decreased renal function';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="fexo-60" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'٦٠ مجم مرتين يوميًا')+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?'الكارت ده لجرعة الكبار: ٦٠ مجم مرتين يوميًا (أو ١٨٠ مرة واحدة) · ٦–١١ سنة: ٣٠ مجم مرتين':'كبار وأطفال ١٢ سنة وأكبر · القصور الكلوي: ٦٠ مجم مرة واحدة يوميًا')+'</div>'+
+    ul(['⚠ القرص ٦٠ مجم — الجرعة قرصين في اليوم، مش قرص.','⚠ ٦–١١ سنة ليهم ٣٠ مجم مرتين — مش القرص ده كامل.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع الملصق</span></div>';
 }
