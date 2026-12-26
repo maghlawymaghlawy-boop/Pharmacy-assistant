@@ -26694,6 +26694,9 @@ function dsLanso15Card(row){
     try{ var _fx=dsFexofenadine60Card(row); if(_fx) return _fx; }catch(e){}
     try{ var _lc=dsLercanidipineCard(row); if(_lc) return _lc; }catch(e){}
     try{ var _bz=dsBromazepamCard(row); if(_bz) return _bz; }catch(e){}
+    try{ var _cn25=dsCinnarizine25Card(row); if(_cn25) return _cn25; }catch(e){}
+    try{ var _cn75=dsCinnarizine75Card(row); if(_cn75) return _cn75; }catch(e){}
+    try{ var _bt=dsBetaxololTabCard(row); if(_bt) return _bt; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -27251,4 +27254,90 @@ function dsBromazepamCard(row){
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsCinnarizine25Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^cinnarizine/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/أقراص|اقراص|tab/.test(hay)) return null;
+  if(!/25\s*mg|٢٥\s*مجم/.test(hay)) return null;
+  if(/75\s*mg|٧٥\s*مجم/.test(hay)) return null;
+  var esc=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://assets.hpra.ie/products/Human/22249/LicenseSPC_PA0823-055-002_10082018154036.pdf';
+  var src='HPRA (أيرلندا) — Stugeron 25 mg Tablets SmPC، القسم 4.2';
+  var q1='Peripheral Vascular Disease: The usual dose is 50 to 75 mg (2-3 tablets) two to three times daily. Stugeron should preferably be taken after meals. These doses should not be exceeded.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="cinn-25" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'٥٠–٧٥ مجم (قرصين–٣) ٢–٣ مرات يوميًا')+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?'الكارت ده لجرعة الكبار: ٥٠–٧٥ مجم (قرصين–٣ أقراص ٢٥ مجم) ٢–٣ مرات يوميًا بعد الأكل':'بعد الأكل · القرص ٢٥ مجم — يعني ٤ لـ٩ أقراص في اليوم')+'</div>'+
+    ul(['⚠ الجرعات دي ممنوع تتعداها.','⚠ ممنوع في مرض باركنسون أو الأعراض خارج الهرمية.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q1)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsCinnarizine75Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^cinnarizine/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/75\s*mg|٧٥\s*مجم/.test(hay)) return null;
+  if(/25\s*mg|٢٥\s*مجم/.test(hay)) return null;
+  var esc=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://cima.aemps.es/cima/dochtml/ft/53025/FT_53025.html';
+  var src='AEMPS (إسبانيا) — Stugeron 75 mg cápsulas duras، القسم 4.2';
+  var q1='La dosis diaria recomendada es de 75 mg (1 cápsula) al día tomados preferiblemente tras las comidas.';
+  var q2='La dosis máxima diaria recomendada no debe exceder de 225 mg (3 cápsulas al día).';
+  var q3='Generalmente, la duración del tratamiento no deberá exceder las cuatro semanas.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="cinn-75" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'كبسولة واحدة (٧٥ مجم) مرة واحدة يوميًا')+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?'الكارت ده لجرعة الكبار: كبسولة ٧٥ مجم مرة واحدة يوميًا بعد الأكل':'بعد الأكل · أقصى ٣ كبسولات (٢٢٥ مجم) في اليوم · المدة عادةً لحد ٤ أسابيع')+'</div>'+
+    ul(['⚠ الكبسولة تتاخد كاملة من غير مضغ.','⚠ ممنوع في مرض باركنسون أو الأعراض خارج الهرمية.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsBetaxololTabCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^betaxolol/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(/قطرة|eye|ophth|نقط|drops/.test(hay)) return null;
+  if(!/أقراص|اقراص|tab/.test(hay)) return null;
+  var is10=/10\s*mg|١٠\s*مجم/.test(hay), is20=/20\s*mg|٢٠\s*مجم/.test(hay);
+  if(!is10 && !is20) return null;
+  if(is10 && is20) return null;
+  var esc=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://dailymed.nlm.nih.gov/dailymed/downloadpdffile.cfm?setId=bf716efe-0a9f-43b1-9d8a-c69330b82e18';
+  var src='FDA label via DailyMed — Betaxolol tablets، DOSAGE AND ADMINISTRATION';
+  var q1='The initial dose of betaxolol in hypertension is ordinarily 10 mg once daily either alone or added to diuretic therapy. The full antihypertensive effect is usually seen within 7 to 14 days. If the desired response is not achieved the dose can be doubled after 7 to 14 days. Increasing the dose beyond 20 mg has not been shown to produce a statistically significant additional antihypertensive effect';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  var big = is10 ? '١٠ مجم مرة واحدة يوميًا — بداية' : '٢٠ مجم مرة واحدة يوميًا';
+  var sub = is10 ? 'التأثير الكامل بعد ٧–١٤ يوم، والزيادة لـ٢٠ مجم بعدها حسب الاستجابة' : 'ده أقصى جرعة ليها فايدة إضافية — فوق ٢٠ مجم مش بيزوّد تأثير';
+  return '<div class="ds-rule" data-dev="betax-tab" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':big)+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?('الكارت ده لجرعة الكبار: '+big+' · '+sub):sub)+'</div>'+
+    ul(['⚠ بيتا بلوكر — ممنوع يتوقف فجأة.','⚠ حذر في الربو وضيق النفس.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q1)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع الملصق</span></div>';
 }
