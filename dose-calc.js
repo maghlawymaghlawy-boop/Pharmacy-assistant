@@ -26185,3 +26185,77 @@ function dsLevoEyeCard(row){
     [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
+/* v955 — مترونيدازول أقراص مهبلية ٥٠٠ مجم + تصحيح صياغة كارت جابابنتين الممتد */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsMetroVagCard(row); if(_a) return _a; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsMetroVagCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^metronidazole/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(!/vag|مهبل|دوبوخ/.test(hay)) return null;
+  if(!/500\s*mg|500\s*مجم/.test(hay)) return null;
+  if(/جل|gel|كريم|cream|لبوس|ovule|suppos/.test(hay) && !/tab|قرص/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://rejestry.ezdrowie.gov.pl/api/rpl/medicinal-products/4353/characteristic';
+  var src='Urząd Rejestracji Produktów Leczniczych (Poland) — Charakterystyka Produktu Leczniczego: Metronidazol Polpharma 500 mg tabletki dopochwowe, section 4.2';
+  var q1='Młodzież i dorośli Dopochwowo 1 tabletkę (500 mg) wieczorem przez 10 dni.';
+  var q2='Leczenie rzęsistkowicy przeprowadza się równocześnie u obojga partnerów seksualnych, gdyż bezobjawowa rzęsistkowica u mężczyzny jest częstym źródłem ponownego zakażenia u kobiet.';
+  var q3='W przypadku bakteryjnego zapalenia pochwy jednoczesne leczenie u mężczyzn zasadniczo nie jest konieczne.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    return '<div class="ds-rule" data-dev="metro-vag" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('الجرعة في الأطفال بالمجم/كجم — راجع النشرة')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('النشرة دي جرعاتها للمراهقين والكبار')+'</div>'+ref;
+  }
+  return '<div class="ds-rule" data-dev="metro-vag" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('قرص واحد ٥٠٠ مجم في المهبل مساءً — ١٠ أيام')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('مراهقين وكبار · يُدخل عاليًا في المهبل')+'</div>'+
+    ul(['⚠ القرص مهبلي — مش للفم ولا للبلع.','⚠ في التريكوموناس لازم الطرفين يتعالجوا مع بعض.','⚠ في التهاب المهبل البكتيري مش لازم علاج الطرف الآخر.'])+ref;
+}
+/* إعادة تعريف كارت جابابنتين الممتد بعد تصحيح تكرار «يتكسر» في v954 */
+function dsGabaERCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^gabapentin/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/معلق|susp|نقط|قطرة|drop|شراب|syrup|solution|محلول|فيال|vial|capsul|كبسول/.test(hay)) return null;
+  if(!/xr|er\b|extended|ممتد|prolonged|retard/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=466273b1-c9fc-3930-c94b-aa11394d5140';
+  var src='FDA label via DailyMed — GRALISE (gabapentin) extended-release tablets (section 2.1)';
+  var q1='GRALISE should be titrated to an 1,800 mg dose taken orally, once-daily, with the evening meal. GRALISE tablets should be swallowed whole. Do not crush, split, or chew the tablets.';
+  var q2='Table 1: GRALISE Recommended Titration Schedule Day 1 Day 2 Days 3-6 Days 7-10 Days 11-14 Day 15 Daily Dose 300 mg 600 mg 900 mg 1,200 mg 1,500 mg 1,800 mg';
+  var q3='GRALISE is not substitutable with other gabapentin products because of differing pharmacokinetic profiles that affect the frequency of administration.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    return '<div class="ds-rule" data-dev="gaba-er" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('الجرعة في الأطفال بالمجم/كجم — راجع النشرة')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('النشرة دي للكبار ١٨ سنة وأكبر · جرعة الأطفال مش متأسسة على الشكل الممتد')+'</div>'+ref;
+  }
+  return '<div class="ds-rule" data-dev="gaba-er" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('١٨٠٠ مجم مرة واحدة يوميًا — مع العشاء')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('شكل ممتد (XR) · القرص كامل — ممنوع يتقسم أو يتكسر أو يمضغ')+'</div>'+
+    ul(['التدرّج: يوم ١ = ٣٠٠ · يوم ٢ = ٦٠٠ · أيام ٣–٦ = ٩٠٠ · أيام ٧–١٠ = ١٢٠٠ · أيام ١١–١٤ = ١٥٠٠ · من يوم ١٥ = ١٨٠٠ مجم.','⚠ الشكل الممتد ماينفعش يتبدل بكبسولات جابابنتين عادية — تركيبتهم مختلفة.','⚠ الوقف أو التقليل يتم بالتدريج على أسبوع على الأقل.'])+ref;
+}
