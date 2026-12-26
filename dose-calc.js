@@ -26349,3 +26349,76 @@ function dsSertaSprayCard(row){
     ul(['⚠ لو مفيش تحسّن بعد ١٠–١٤ يوم، لازم يتأكد التشخيص.','⚠ للاستخدام الخارجي — مش للعين ولا للأغشية المخاطية.','⚠ أقل من ١٢ سنة: السلامة والفاعلية مش متأسسة.'])+
     ref;
 }
+/* v960 — دومبيريدون: أكياس ١٠ مجم (EMA) + كبسولات ١٠ مجم (AEMPS) */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsDomSachetCard(row); if(_a) return _a; }catch(e){}
+    try{ var _b=dsDomCapsuleCard(row); if(_b) return _b; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsDomSachetCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^domperidone/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(!/أكياس|sachet|granul|powder|efferv/.test(hay)) return null;
+  if(!/10\s*mg|10\s*مجم/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.ema.europa.eu/en/documents/referral/domperidone-article-31-referral-annex-iii_en.pdf';
+  var src='European Medicines Agency — Domperidone Article 31 referral, Annex III (harmonised SmPC), section 4.2';
+  var q1='Effervescent granules 10 mg: One sachet (containing 10 mg domperidone per sachet) up to three times per day with a maximum dose of 3 sachets per day.';
+  var q2='Usually, the maximum treatment duration should not exceed one week.';
+  var q3='Due to the need for accurate dosing, tablets, effervescent granules and suppositories are unsuitable for use in children and adolescents weighing less than 35 kg.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    return '<div class="ds-rule" data-dev="dom-sachet" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('الأكياس مش مناسبة للأطفال أقل من ٣٥ كجم')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('الجرعة للأطفال في المعلق: ٠٫٢٥ مجم/كجم لحد ٣ مرات يوميًا (أقصى ٠٫٧٥ مجم/كجم في اليوم) — راجع النشرة')+'</div>'+ref;
+  }
+  return '<div class="ds-rule" data-dev="dom-sachet" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('كيس واحد ١٠ مجم — لحد ٣ مرات يوميًا')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('أقصى ٣ أكياس في اليوم (٣٠ مجم) · قبل الأكل · والمدة عادةً ماتعديش أسبوع')+'</div>'+
+    ul(['⚠ للغثيان والقيء بس — أقل جرعة ولأقصر مدة.','⚠ ممنوع لو فيه مشكلة في القلب أو إطالة QT أو بياخد أدوية بتأثر على QT.','⚠ أقل من ١٢ سنة أو أقل من ٣٥ كجم: استخدم المعلق بالجرعة الوزنية.'])+ref;
+}
+function dsDomCapsuleCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^domperidone/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(!/كبسول|capsul|caps/.test(hay)) return null;
+  if(!/10\s*mg|10\s*مجم/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://cima.aemps.es/cima/dochtml/ft/57096/FT_57096.html';
+  var src='AEMPS (إسبانيا) — Ficha Técnica: DOMPERIDONA GAMIR 10 mg cápsulas duras (sección 4.2.1)';
+  var q1='Adultos y adolescentes (12 o más años de edad y que pesan 35 kg o más): Cápsulas: Una cápsula de 10 mg hasta tres veces al día con una dosis máxima de 30 mg al día.';
+  var q2='Normalmente, la duración máxima del tratamiento no debe exceder de una semana.';
+  var q3='Domperidona Gamir se debe utilizar en la dosis efectiva más baja durante el menor tiempo posible necesario para controlar las náuseas y los vómitos.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    return '<div class="ds-rule" data-dev="dom-caps" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('الجرعة في الأطفال بالمجم/كجم — راجع النشرة')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('النشرة دي للكبار وأكبر من ١٢ سنة وأكثر من ٣٥ كجم · الأطفال ليهم المعلق ٠٫٢٥ مجم/كجم')+'</div>'+ref;
+  }
+  return '<div class="ds-rule" data-dev="dom-caps" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('كبسولة ١٠ مجم — لحد ٣ مرات يوميًا')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('أقصى ٣٠ مجم في اليوم · قبل الأكل · والمدة عادةً ماتعديش أسبوع')+'</div>'+
+    ul(['⚠ أقل جرعة وأقصر مدة تكفي.','⚠ ممنوع لو فيه مشكلة في القلب أو إطالة QT.','⚠ للكبار وأكبر من ١٢ سنة وأكثر من ٣٥ كجم.'])+ref;
+}
