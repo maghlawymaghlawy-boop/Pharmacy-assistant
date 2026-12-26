@@ -28012,6 +28012,9 @@ function dsMlNote(row,h){
     if(!s) return h;
     if(s.indexOf('data-dsml')>=0) return h;
     if(/تحت المراجعة|غير مناسب/.test(s)) return h;
+    if(/(?:مجم|mg)[^<]{0,40}?=[^<]{0,24}?(?:مل|ml)/i.test(s)) return h;
+    var _q=s.match(/<div class="ds-quote"[\s\S]*?<\/div>/g)||[];
+    if(/(\d+(?:\.\d+)?)\s*(?:ml|مل)/i.test(_q.join(' '))) return h;
     var form=String((row&&row.form)||'')+' '+String((row&&row.en)||'')+' '+String((row&&row.ar)||'');
     if(!/شراب|معلق|نقط|syrup|susp|drops|oral sol|محلول فموي/i.test(form)) return h;
     if(/أقراص|اقراص|كبسول|أمبول|امبول|فيال|لبوس|تحاميل|tablet|capsul|ampoul|vial|suppos|مرهم|كريم|قطرة عين|قطرة أنف/i.test(form)) return h;
