@@ -25262,3 +25262,124 @@ function dsTerbTabCard(row){
     ref(srcEFDA,uEFDA,[q7,q8,q9,q10])+
     ref(srcEMC,uEMC,[q4,q5,q6]);
 }
+/* v940 — تيربينافين موضعي: بخاخ ١٪ · محلول ١٪ · Lamisil Once 4 جم */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _c=dsTerbTopCard(row); if(_c) return _c; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsTerbTopCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^terbinafine/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||'');
+  var st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  /* الكريم والجل والقطرة والمهبل ليهم كروت تانية */
+  if(/كريم|cream|جل\b|gel\b|مرهم|ointment|لوشن|lotion|قطرة|eye|vaginal|مهبل|لبوس/.test(formS+' '+en)) return null;
+  var isSpray=/بخاخ|spray|فوم|foam/.test(formS+' '+en);
+  var isSol=/محلول|solution/.test(formS+' '+en);
+  if(!isSpray && !isSol) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var fmt=function(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var ref=function(src,url,qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+
+  /* ===== Lamisil Once 4 جم ===== */
+  var isOnce=/(^|[^0-9])4\s*g/.test(st) || /once/.test(hay);
+  if(isOnce){
+    var uO='https://www.medicines.org.uk/emc/product/179/smpc';
+    var sO='SmPC — Lamisil Once 1% cutaneous solution (terbinafine), emc (UK)';
+    var o1='Adults 18 years of age and over: single administration.';
+    var o2='Lamisil Once 1% cutaneous solution should be applied once on both feet, even if lesions are visible on one foot only.';
+    var o3='The product should be left to dry to a film for 1-2 minutes.';
+    var o4='the treated area should not be washed for 24 hours after application.';
+    var o5='There are no data on repeated treatment with Lamisil Once 1% cutaneous solution. Therefore a second treatment cannot be recommended within a particular episode of athlete\'s foot.';
+    var o6='Lamisil Once 1% cutaneous solution has not been studied in the paediatric population. Its use is therefore not recommended in patients below 18 years of age.';
+    var o7='Lamisil Once 1% cutaneous solution is not recommended to treat hyperkeratotic chronic plantar tinea pedis (moccasin type).';
+    if(child){
+      return '<div class="ds-rule" data-dev="terb-once" data-dsband="1"></div>'+
+        '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش للأطفال — ١٨ سنة وأكثر')+'</div>'+
+        ul(['النشرة: «'+esc(o6)+'»']) + ref(sO,uO,[o6]);
+    }
+    return '<div class="ds-rule" data-dev="terb-once" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:20px;">'+esc('دهان واحد بس — مرة واحدة على القدمين')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('كبار ١٨ سنة وأكثر · على القدمين الاتنين حتى لو الأعراض في قدم واحدة')+'</div>'+
+      ul([
+        'خطوات الاستخدام: اغسل وجفّف القدمين والإيدين → ابدأ بين الأصابع → غطّي بطبقة رقيقة بين وحول كل الأصابع + باطن القدم وجوانبها لحد ١٫٥ سم → نفس الحاجة للقدم التانية → سيبها تجف وتكوّن طبقة ١–٢ دقيقة → اغسل إيديك.',
+        '⚠ مايفركش: «should not be massaged into skin».',
+        '⚠ مايغسلش المكان قبل ٢٤ ساعة من الدهان — «'+esc(o4)+'»',
+        '⚠ مايتكررش في نفس النوبة: «'+esc(o5)+'»',
+        '⚠ مش مخصص للنوع الهايبركيراتوتيك المزمن (moccasin): «'+esc(o7)+'»',
+        '⚠ للاستخدام الخارجي بس · ممنوع على الوجه · فيه كحول وممكن يحرق على الجلد المتشقق.'
+      ])+
+      ref(sO,uO,[o1,o2,o3,o4,o5,o6,o7]);
+  }
+
+  /* ===== بخاخ ١٪ ===== */
+  if(isSpray){
+    if(!/1\s*%/.test(hay)) return null;
+    var uS='https://www.medicines.org.uk/emc/product/6324/smpc';
+    var sS='SmPC — Lamisil AT 1% Spray (terbinafine), emc (UK)';
+    var p1='Lamisil AT 1% Spray is applied once daily, for one week.';
+    var p2='Interdigital type tinea pedis, and tinea cruris: Once a day for one week.';
+    var p3='Not to be used in children under 16 years of age.';
+    var p4='Cleanse and dry the affected areas thoroughly before applying Lamisil AT 1% Spray from a distance of 5 to 10 cm. A sufficient amount of spray solution should be applied to wet the treatment area(s) thoroughly, and to cover the affected skin and surrounding area.';
+    var p5='Lamisil AT 1% Spray should not be used on the face.';
+    var p6='Lamisil AT 1% Spray contains 46.56 mg alcohol (ethanol) in each daily dose which is equivalent to 250 mg/g of 96% ethanol. It may cause burning sensation on damaged skin.';
+    if(child){
+      return '<div class="ds-rule" data-dev="terb-spray" data-dsband="1"></div>'+
+        '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش تحت ١٦ سنة')+'</div>'+
+        ul(['النشرة: «'+esc(p3)+'»']) + ref(sS,uS,[p3]);
+    }
+    return '<div class="ds-rule" data-dev="terb-spray" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:20px;">'+esc('مرة واحدة يوميًا لمدة أسبوع — بخاخ ١٪')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('بين أصابع القدم (interdigital) وتينيا الأربية · من ١٦ سنة وأكثر')+'</div>'+
+      ul([
+        'الطريقة: نضّف وجفّف المنطقة كويس، ورشّ من مسافة ٥–١٠ سم لحد ما المنطقة والجلد اللي حواليها يتبللوا.',
+        'لو مفيش تحسّن بعد أسبوعين من نهاية العلاج — راجع طبيب.',
+        '⚠ ممنوع على الوجه · للاستخدام الخارجي بس · ممنوع يلمس العين.',
+        '⚠ فيه كحول (إيثانول) — ممكن يحرق على الجلد المتشقق أو الملتهب.'
+      ])+
+      ref(sS,uS,[p1,p2,p3,p4,p5,p6]);
+  }
+
+  /* ===== محلول ١٪ موضعي ===== */
+  if(isSol){
+    if(!/1\s*%/.test(hay)) return null;
+    var uL='https://docetp.mpa.se/LMF/Lamisil%20cutaneous%20solution%20ENG%20SmPC_09001bee807a45f9.pdf';
+    var sL='SmPC — Lamisil 1% cutaneous solution (terbinafine) — Läkemedelsverket (MPA, Sweden)';
+    var l1='Adults only.';
+    var l2='Lamisil solution is applied once or twice daily, depending on the indication.';
+    var l3='Interdigital type tinea pedis: Once a day for 1 week';
+    var l4='Tinea corporis, cruris: Once a day for 1 week';
+    var l5='Pityriasis versicolor: Twice a day for 1 week';
+    var l6='Lamisil solution is not recommended for use in children due to insufficient data on safety and efficacy.';
+    var l7='A sufficient amount of product should be applied to wet the treatment area(s) thoroughly, and to cover the affected skin and surrounding area.';
+    var l8='It should not be used on the face.';
+    if(child){
+      return '<div class="ds-rule" data-dev="terb-sol" data-dsband="1"></div>'+
+        '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش موصى به للأطفال')+'</div>'+
+        ul(['النشرة: «'+esc(l6)+'»']) + ref(sL,uL,[l6]);
+    }
+    return '<div class="ds-rule" data-dev="terb-sol" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:20px;">'+esc('مرة يوميًا لمدة أسبوع — محلول ١٪')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('مرتين يوميًا في النخالية المبرقشة (pityriasis versicolor) · كبار بس')+'</div>'+
+      ul([
+        'بين أصابع القدم: مرة يوميًا لمدة أسبوع · تينيا الجسم والأربية: مرة يوميًا لمدة أسبوع · النخالية المبرقشة: مرتين يوميًا لمدة أسبوع.',
+        'الطريقة: نضّف وجفّف المنطقة، وادهن كمية كافية تغطّي المنطقة والجلد اللي حواليها.',
+        '⚠ ممنوع على الوجه · للاستخدام الخارجي بس · فيه كحول وممكن يحرق على الجلد المتشقق.',
+        '⚠ مفيش بيانات كفاية للأطفال — النشرة مش بتوصي بيه تحت ١٨ سنة.'
+      ])+
+      ref(sL,uL,[l1,l2,l3,l4,l5,l6,l7,l8]);
+  }
+  return null;
+}
