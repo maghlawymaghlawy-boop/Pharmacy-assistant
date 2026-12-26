@@ -26703,6 +26703,7 @@ function dsLanso15Card(row){
     try{ var _aa=dsAscorbic500Card(row); if(_aa) return _aa; }catch(e){}
     try{ var _d50=dsVitD50kTabCard(row); if(_d50) return _d50; }catch(e){}
     try{ var _d200=dsVitD200kAmpCard(row); if(_d200) return _d200; }catch(e){}
+    try{ var _d2k=dsVitD2kTabCard(row); if(_d2k) return _d2k; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -27536,5 +27537,39 @@ function dsVitD200kAmpCard(row){
     ul(['⚠ حقن عضلي (IM) فقط، والنشرة بتسمح كمان إنها تتشرب صافية في معلقة صغيرة.','⚠ ممنوع مع ارتفاع كالسيوم في الدم أو البول، أو حصوات كالسيوم، أو فرط فيتامين د.','⚠ احسب مجموع فيتامين د من كل المصادر قبل تكرار الأمبول.'])+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsVitD2kTabCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  var actTrim=act.trim();
+  if(!/^(cholecalciferol|colecalciferol|vitamin d3|vitamin d|vitamin d3 \(cholecalciferol\)|vitamin d \(cholecalciferol\)|cholecalciferol\(vitamin d3\)|cholecalciferol \(vitamin d3\)|vitamin d3 cholecalciferol|cholecalciferol vitamin d3)$/.test(actTrim)) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(/كبسول|capsul|أمبول|amp|فيال|vial|حقن|inject|نقط|drop|بخاخ|spray|كريم|cream|serum|سيروم|gumm|شراب|syrup|susp|معلق|فوار|eff|sachet|كيس|مضغ|chew/.test(hay)) return null;
+  if(!/أقراص|اقراص|tab/.test(hay)) return null;
+  if(!/(^|[^0-9])2[.,\s]?000\s*(iu|i\.u|وحدة|وحده)/.test(hay)) return null;
+  if(/(^|[^0-9])(20|25|50|100)[.,\s]?000\s*(iu|i\.u)/.test(hay)) return null;
+  var esc=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://assets.hpra.ie/products/Human/36815/Licence_PA22981-001-002_08082025121759.pdf';
+  var src='HPRA (أيرلندا) — Colecalciferol EQL Pharma 2000 IU tablet، القسم 4.2';
+  var q1='Treatment of vitamin D deficiency: 800 – 4000 IU per day.';
+  var q2='The daily dose should not exceed 4000 IU (two tablets).';
+  var q3='A lower maintenance dose of 800 – 1600 IU/day or weekly or monthly equivalent should be considered one month after';
+  var q4='The tablets cannot be divided for dosing';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  var big = child ? 'الجرعة دي للكبار — راجع الطبيب' : 'قرصان (٤٠٠٠ وحدة) يوميًا كحد أقصى';
+  var sub = child ? 'الكارت ده لجرعة الكبار: ٨٠٠–٤٠٠٠ وحدة يوميًا، والحد الأقصى ٤٠٠٠ وحدة (قرصان).' : 'العلاج ٨٠٠–٤٠٠٠ وحدة يوميًا · الصيانة ٨٠٠–١٦٠٠ وحدة بعد شهر';
+  return '<div class="ds-rule" data-dev="vitd2k" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(big)+'</div>'+
+    '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+    ul(['⚠ القرص مش بيتقسم — لو محتاج جرعة أصغر استخدم تركيز تاني.','⚠ تحت ١٢ سنة: مش متثبت أمانه ولا فعاليته.','⚠ قصور كلوي شديد: ممنوع.','⚠ الجرعة بتتظبط على تحليل 25(OH)D.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3,q4].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
