@@ -27967,11 +27967,17 @@ function dsEslicarbazepineCard(row){
 function dsParaSrcCell(c, isDose){
   var s=String(c==null?'':c);
   if(!isDose) return s;
-  var ml=0, found=false, re=/(\d+(?:\.\d+)?)\s*mL/gi, m;
-  while((m=re.exec(s))){ ml+=parseFloat(m[1]); found=true; }
+  var mult={one:1,two:2,three:3,four:4,a:1};
+  var total=0, found=false;
+  var re=/([A-Za-z]+)?\s*(\d+(?:\.\d+)?)\s*mL/gi, m;
+  while((m=re.exec(s))){
+    var w=(m[1]||'').toLowerCase();
+    var k=mult[w]||1;
+    total+=k*parseFloat(m[2]);
+    found=true;
+  }
   if(!found) return s;
-  var mg=Math.round(ml*24);
-  return String(mg)+' mg';
+  return String(Math.round(total*24))+' mg';
 }
 function dsMlAr(n){
   var s=String(n);
