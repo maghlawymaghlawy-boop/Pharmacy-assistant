@@ -26699,6 +26699,7 @@ function dsLanso15Card(row){
     try{ var _bt=dsBetaxololTabCard(row); if(_bt) return _bt; }catch(e){}
     try{ var _cal=dsCalcitoninInjCard(row); if(_cal) return _cal; }catch(e){}
     try{ var _ch=dsChloramphenicol250Card(row); if(_ch) return _ch; }catch(e){}
+    try{ var _vp=dsVinpocetineCard(row); if(_vp) return _vp; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -27398,5 +27399,37 @@ function dsChloramphenicol250Card(row){
     ul(['⚠ الجرعة بالوزن — لازم وزن المريض قبل الحساب.','⚠ مراقبة الدم واجبة (تأثير على النخاع).'])+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q1)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsVinpocetineCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^vinpocetine/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(/أمبول|amp|فيال|vial|حقن|inject|i\.v|i\.m/.test(hay)) return null;
+  if(/كبسول|capsul/.test(hay)) return null;
+  if(!/أقراص|اقراص|tab/.test(hay)) return null;
+  if(!/5\s*mg|٥\s*مجم/.test(hay)) return null;
+  var esc=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://rejestrymedyczne.ezdrowie.gov.pl/api/rpl/medicinal-products/7059/characteristic';
+  var src='URPL (بولندا) — VINPOTON 5 mg tabletki، القسم 4.2';
+  var q1='1 do 2 tabletek (5 - 10 mg) trzy razy na dobę (15 - 30 mg).';
+  var q2='Dawka podtrzymująca: 1 tabletka 3 razy na dobę.';
+  var q3='Tabletki należy przyjmować po posiłkach.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  var big = '١–٢ قرص (٥–١٠ مجم) ٣ مرات يوميًا';
+  var sub = 'الجرعة المستمرة: قرص واحد ٣ مرات يوميًا · بعد الأكل';
+  return '<div class="ds-rule" data-dev="vinpo" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(child?'ممنوع تحت ١٨ سنة — راجع الطبيب':big)+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?'النشرة: ممنوع في الأطفال لنقص البيانات':'القرص ٥ مجم · '+sub)+'</div>'+
+    ul(['⚠ بعد الأكل.','⚠ ممنوع تحت ١٨ سنة لنقص البيانات.','⚠ ممنوع في الحمل والرضاعة.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
