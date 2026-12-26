@@ -25907,3 +25907,105 @@ function dsAziEyeCard(row){
     [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع الملصق</span></div>';
 }
+/* v952 — أزيثرومايسين: أقراص ٦٠٠ مجم + أقراص ١٠٠٠ مجم + نقط عين ١٫٥٪ */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsAziTab600Card(row); if(_a) return _a; }catch(e){}
+    try{ var _b=dsAziTab1000Card(row); if(_b) return _b; }catch(e){}
+    try{ var _c=dsAziEye15Card(row); if(_c) return _c; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsAziTab600Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^azithromycin/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/معلق|susp|نقط|قطرة|drop|vial|فيال|i\.v\.|infus|capsul|كبسول/.test(hay)) return null;
+  if(!/أقراص|tab/.test(hay)) return null;
+  if(!/600\s*mg|600\s*مجم/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://pdf.hres.ca/dpd_pm/00073625.PDF';
+  var src='Health Canada product monograph — IPG-AZITHROMYCIN tablets, 250 mg and 600 mg (section 4.2)';
+  var q1='FOR PREVENTION OF DISSEMINATED MYCOBACTERIUM AVIUM COMPLEX (MAC) DISEASE: The recommended dose of IPG-AZITHROMYCIN for the prevention of disseminated Mycobacterium avium complex (MAC) disease is 1200 mg (two 600 mg tablets) taken once weekly.';
+  var q2='TABLETS: IPG-AZITHROMYCIN Tablets can be taken with or without food.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    return '<div class="ds-rule" data-dev="azi-tab600" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('الجرعة في الأطفال بالمجم/كجم — راجع النشرة')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('النشرة دي جرعاتها للكبار ١٦ سنة وأكبر · جرعة الأطفال في النشرة مكتوبة للمعلق مش للأقراص')+'</div>'+
+      ref;
+  }
+  return '<div class="ds-rule" data-dev="azi-tab600" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('١٢٠٠ مجم مرة واحدة أسبوعيًا (قرصين ٦٠٠ مجم)')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('كبار · للوقاية من عدوى المتفطرات MAC المنتشرة · مع أو بدون أكل')+'</div>'+
+    ul(['⚠ الجرعة أسبوعية — مش يومية.','⚠ مايتكررش ولا يتغير بدون وصفة — راجع الطبيب.'])+ref;
+}
+function dsAziTab1000Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^azithromycin/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/معلق|susp|نقط|قطرة|drop|vial|فيال|i\.v\.|infus|capsul|كبسول/.test(hay)) return null;
+  if(!/أقراص|tab/.test(hay)) return null;
+  if(!/1000\s*mg|1000\s*مجم|1\s*gm\b/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://pdf.hres.ca/dpd_pm/00073625.PDF';
+  var src='Health Canada product monograph — IPG-AZITHROMYCIN tablets, 250 mg and 600 mg (section 4.2)';
+  var q1='The recommended dose of IPG-AZITHROMYCIN for the treatment of genital ulcer disease due to Haemophilus ducreyi (chancroid) and non-gonococcal urethritis and cervicitis due to C. trachomatis is: a single 1 gram (1000 mg) oral dose of IPG-AZITHROMYCIN.';
+  var q2='TABLETS: IPG-AZITHROMYCIN Tablets can be taken with or without food.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    return '<div class="ds-rule" data-dev="azi-tab1000" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('الجرعة في الأطفال بالمجم/كجم — راجع النشرة')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('النشرة دي جرعاتها للكبار ١٦ سنة وأكبر · جرعة الأطفال في النشرة مكتوبة للمعلق مش للأقراص')+'</div>'+
+      ref;
+  }
+  return '<div class="ds-rule" data-dev="azi-tab1000" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('١٠٠٠ مجم جرعة واحدة بس')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('كبار · قرص واحد ١٠٠٠ مجم مرة واحدة · قرحة الحبلان (chancroid) والتهاب المجرى/عنق الرحم بالكلاميديا')+'</div>'+
+    ul(['⚠ جرعة واحدة — مش كورس أسبوع.','⚠ مايتكررش بدون وصفة — راجع الطبيب.'])+ref;
+}
+function dsAziEye15Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^azithromycin/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(!/نقط|قطرة|drop|ophthal|عين/.test(hay)) return null;
+  if(!/1\.5\s*%|15\s*mg\/g/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/4671/smpc';
+  var src='emc (UK) SmPC — Azyter 15 mg/g eye drops, solution (section 4.2)';
+  var q1='Instil one drop in the conjunctival fornix twice a day, morning and evening, during three days.';
+  var q2='It is unnecessary to prolong treatment beyond three days.';
+  var q3='Paediatric population: No dose adjustment is necessary.';
+  return '<div class="ds-rule" data-dev="azi-eye15" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('قطرة واحدة في العين مرتين يوميًا — ٣ أيام')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('صباح ومساء · ١٥ مجم/جم (١٫٥٪) · مفيش تعديل جرعة للأطفال ولا للمسنين')+'</div>'+
+    ul(['⚠ ٣ أيام بس — مفيش فايدة من الزيادة.','⚠ للعين بس — مش للفم ولا الحقن.','⚠ راجع الطبيب لو مفيش تحسن.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
