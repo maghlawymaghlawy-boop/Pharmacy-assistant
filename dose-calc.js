@@ -25383,3 +25383,127 @@ function dsTerbTopCard(row){
   }
   return null;
 }
+/* v941 — أسيكلوفير: مرهم العين ٣٪ + كبسولات ٢٠٠ مجم */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsAcyEyeCard(row); if(_a) return _a; }catch(e){}
+    try{ var _b=dsAcyCapCard(row); if(_b) return _b; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsAcyEyeCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^acyclovir|^aciclovir/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(!/مرهم|ointment|eye|عين|ophthal/.test(hay)) return null;
+  if(!/3\s*%|30\s*mg\s*\/\s*g/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/12988/smpc';
+  var src='SmPC — Aciclovir Agepha 30 mg/g eye ointment (aciclovir 3%), emc (UK)';
+  var q1='Unless otherwise prescribed, a 1cm ribbon of ointment should be placed inside the lower conjunctival sac five times a day (at approximately 4 hourly intervals).';
+  var q2='The treatment should continue for at least 3 days after the healing is complete.';
+  var q3='Paediatric population: As for adults';
+  var q4='Patients should avoid wearing contact lenses when using Aciclovir Agepha eye ointment.';
+  var q5='For ocular use only. Not for injection or oral intake.';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  var body = child
+    ? '<div class="ds-dose-big" style="font-size:19px;">'+esc('نفس جرعة الكبار — شريط ١ سم في العين ٥ مرات يوميًا')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('النشرة: الأطفال زي الكبار بالظبط · كل ٤ ساعات تقريبًا')+'</div>'
+    : '<div class="ds-dose-big" style="font-size:19px;">'+esc('شريط ١ سم جوّ العين ٥ مرات يوميًا')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('كل ٤ ساعات تقريبًا · وفي العين السفلى (lower conjunctival sac) · كبار وأطفال زي بعض')+'</div>';
+  return '<div class="ds-rule" data-dev="acy-eye" data-dsband="1"></div>'+body+
+    ul([
+      'المدة: العلاج يستمر لحد ٣ أيام على الأقل بعد ما الالتهاب يخف تمامًا.',
+      '⚠ للعين بس: «'+esc(q5)+'»',
+      '⚠ ممنوع لبس العدسات اللاصقة أثناء العلاج: «'+esc(q4)+'»',
+      '⚠ ممكن إحساس لسعة بسيطة بعد الاستخدام · ولو فيه التهاب بكتيري مصاحب لازم مضاد حيوي معاه.'
+    ])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsAcyCapCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^acyclovir|^aciclovir/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), st=String(row.st||row.strength||'').toLowerCase();
+  if(!/كبسول|caps/.test(formS+' '+en)) return null;
+  if(/tab|قرص|أقراص/.test(formS)) return null;
+  var m=st.match(/(\d{3})\s*(mg|مجم)/); if(!m) return null;
+  var strMg=parseInt(m[1],10);
+  if(strMg!==200) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var fmt=function(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=ff18ddde-a07d-47b6-86bc-92d0e80ccde1';
+  var src='FDA label via DailyMed — Acyclovir Capsules USP, 200 mg';
+  var q1='Acute Treatment of Herpes Zoster: 800 mg every 4 hours orally, 5 times daily for 7 to 10 days.';
+  var q2='Treatment of Initial Genital Herpes: 200 mg every 4 hours, 5 times daily for 10 days.';
+  var q3='Chronic Suppressive Therapy for Recurrent Disease: 400 mg 2 times daily for up to 12 months, followed by re-evaluation.';
+  var q4='Intermittent Therapy: 200 mg every 4 hours, 5 times daily for 5 days.';
+  var q5='Treatment of Chickenpox: Children (2 years of age and older): 20 mg/kg per dose orally 4 times daily (80 mg/kg/day) for 5 days. Children over 40 kg should receive the adult dose for chickenpox. Adults and Children over 40 kg: 800 mg 4 times daily for 5 days.';
+  var q6='Bioequivalence of Dosage Forms: 1 acyclovir 800 mg tablet was shown to be bioequivalent to 4 acyclovir 200 mg capsules (n = 24).';
+  var num=function(v){ return String(v==null?'':v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.'); };
+  var w=parseFloat(num(typeof DS!=='undefined'?DS.weight:''));
+  var a=parseFloat(num(typeof DS!=='undefined'?DS.age:''));
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  var capsOf=function(mg){ var n=mg/200; return (Math.abs(n-Math.round(n))<1e-9)?fmt(Math.round(n)):null; };
+
+  if(!child){
+    return '<div class="ds-rule" data-dev="acy-cap" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('الجرعة حسب الحالة — الكبسولة ٢٠٠ مجم')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('كل الجرعات تحت بعدد الكبسولات (محسوب على قوة الكبسولة ٢٠٠ مجم)')+'</div>'+
+      ul([
+        'هيربس زوستر (الحزام الناري): ٨٠٠ مجم = '+capsOf(800)+' كبسولات كل ٤ ساعات، ٥ مرات يوميًا، ٧–١٠ أيام.',
+        'هيربس تناسلي أول مرة: ٢٠٠ مجم = كبسولة واحدة كل ٤ ساعات، ٥ مرات يوميًا، ١٠ أيام.',
+        'وقاية من التكرار (suppressive): ٤٠٠ مجم = كبسولتين مرتين يوميًا، لحد ١٢ شهر ثم إعادة تقييم.',
+        'علاج متقطع لنوبة متكررة: ٢٠٠ مجم = كبسولة كل ٤ ساعات، ٥ مرات يوميًا، ٥ أيام — يبدأ مع أول إحساس.',
+        'جدري الماء (chickenpox) للكبار وأي طفل فوق ٤٠ كجم: ٨٠٠ مجم = '+capsOf(800)+' كبسولات ٤ مرات يوميًا ٥ أيام.',
+        '⚠ القصور الكلوي: الجرعة بتتعدل حسب التصفية (النشرة فيها جدول) — راجع الطبيب.',
+        '⚠ ٨٠٠ مجم = ٤ كبسولات من ٢٠٠ مجم (النشرة بتقول ١ قرص ٨٠٠ = ٤ كبسولات ٢٠٠).'
+      ])+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+      [q1,q2,q3,q4,q6].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+      '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع الملصق</span></div>';
+  }
+
+  /* طفل */
+  if(a>0 && a<2){
+    return '<div class="ds-rule" data-dev="acy-cap-child" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:17px;">'+esc('تحت سنتين — مفيش جرعة في الملصق')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('الملصق بيغطي جرعة جدري الماء من سنتين وطالع بس')+'</div>'+
+      ul(['الملصق: «'+esc(q5)+'»'])+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+      '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q5)+'</div>';
+  }
+  if(!(w>0)){
+    return '<div class="ds-rule" data-dev="acy-cap-child" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:18px;">'+esc('جدري الماء: ٢٠ مجم/كجم للجرعة ٤ مرات يوميًا ٥ أيام')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('اكتب الوزن فوق يتحسب لك بعدد الكبسولات · فوق ٤٠ كجم = جرعة الكبار ٨٠٠ مجم ٤ مرات يوميًا')+'</div>'+
+      ul(['الملصق: «'+esc(q5)+'»'])+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+      '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q5)+'</div>';
+  }
+  var dose=Math.round(20*w*10)/10;
+  if(w>40) dose=800;
+  var caps=capsOf(dose);
+  var big='جدري الماء: '+fmt(dose)+' مجم ٤ مرات يوميًا لمدة ٥ أيام';
+  var sub='محسوب على وزن '+esc(w)+' كجم (٢٠ مجم/كجم للجرعة)'+(w>40?' · فوق ٤٠ كجم = جرعة الكبار ٨٠٠ مجم':'');
+  return '<div class="ds-rule" data-dev="acy-cap-child" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+    '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+    '<div class="ds-dose-sub" style="margin-top:6px;">'+esc(caps? ('= '+caps+' '+((+caps.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})>=3)?'كبسولات':'كبسولة')+' ٢٠٠ مجم للجرعة (محسوب على قوة الكبسولة)') : ('الكبسولة ٢٠٠ مجم — الجرعة دي مش عدد كبسولات صحيح، راجع الطبيب للتقريب.'))+'</div>'+
+    ul(['الملصق: «'+esc(q5)+'»'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q5)+'</div>';
+}
