@@ -26084,3 +26084,104 @@ function dsMicoTinctureCard(row){
     [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
+/* v954 — جابابنتين ممتد (XR) + بانتوبرازول وريد ٤٠ مجم + ليفوفلوكساسين نقط عين ٠٫٥٪ */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsGabaERCard(row); if(_a) return _a; }catch(e){}
+    try{ var _b=dsPantoIVCard(row); if(_b) return _b; }catch(e){}
+    try{ var _c=dsLevoEyeCard(row); if(_c) return _c; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsGabaERCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^gabapentin/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/معلق|susp|نقط|قطرة|drop|شراب|syrup|solution|محلول|فيال|vial|capsul|كبسول/.test(hay)) return null;
+  if(!/xr|er\b|extended|ممتد|prolonged|retard/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=466273b1-c9fc-3930-c94b-aa11394d5140';
+  var src='FDA label via DailyMed — GRALISE (gabapentin) extended-release tablets (section 2.1)';
+  var q1='GRALISE should be titrated to an 1,800 mg dose taken orally, once-daily, with the evening meal. GRALISE tablets should be swallowed whole. Do not crush, split, or chew the tablets.';
+  var q2='Table 1: GRALISE Recommended Titration Schedule Day 1 Day 2 Days 3-6 Days 7-10 Days 11-14 Day 15 Daily Dose 300 mg 600 mg 900 mg 1,200 mg 1,500 mg 1,800 mg';
+  var q3='GRALISE is not substitutable with other gabapentin products because of differing pharmacokinetic profiles that affect the frequency of administration.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    return '<div class="ds-rule" data-dev="gaba-er" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('الجرعة في الأطفال بالمجم/كجم — راجع النشرة')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('النشرة دي للكبار ١٨ سنة وأكبر · جرعة الأطفال مش متأسسة على الشكل الممتد')+'</div>'+ref;
+  }
+  return '<div class="ds-rule" data-dev="gaba-er" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('١٨٠٠ مجم مرة واحدة يوميًا — مع العشاء')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('شكل ممتد (XR) · القرص كامل — ممنوع يتقسم أو يتكسر أو يتكسر')+'</div>'+
+    ul(['التدرّج: يوم ١ = ٣٠٠ · يوم ٢ = ٦٠٠ · أيام ٣–٦ = ٩٠٠ · أيام ٧–١٠ = ١٢٠٠ · أيام ١١–١٤ = ١٥٠٠ · من يوم ١٥ = ١٨٠٠ مجم.','⚠ الشكل الممتد ماينفعش يتبدل بكبسولات جابابنتين عادية — تركيبتهم مختلفة.','⚠ الوقف أو التقليل يتم بالتدريج على أسبوع على الأقل.'])+ref;
+}
+function dsPantoIVCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^pantoprazole/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/أقراص|tab\b|tabs|كبسول|capsul/.test(hay) && !/i\.?v|infus|فيال|vial|أمبول|amp/.test(hay)) return null;
+  if(!/i\.?v|infus|فيال|vial|أمبول|amp|حقن|وريد/.test(hay)) return null;
+  if(!/40\s*mg|40\s*مجم/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/15409/smpc';
+  var src='emc (UK) SmPC — Pantoprazole 40 mg powder for solution for injection (section 4.2)';
+  var q1='The recommended dose is 40 mg pantoprazole daily.';
+  var q2='Data are available on intravenous use for up to 7 days. Therefore, as soon as oral therapy is possible, intravenous treatment with pantoprazole should be discontinued and 40 mg of pantoprazole should be administered orally instead.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    return '<div class="ds-rule" data-dev="panto-iv" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('الجرعة في الأطفال بالمجم/كجم — راجع النشرة')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('النشرة دي جرعاتها للكبار · جرعة الأطفال لازم تتحدد من النشرة المخصصة ليهم')+'</div>'+ref;
+  }
+  return '<div class="ds-rule" data-dev="panto-iv" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('٤٠ مجم مرة واحدة يوميًا — وريد')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('حقن وريد ببطء · لحد ٧ أيام، وبعدها أقراص ٤٠ مجم')+'</div>'+
+    ul(['⚠ الوريد بس لو الأقراص مش ممكنة.','⚠ أول ما يقدر يبلع، يتحول لأقراص ٤٠ مجم.'])+ref;
+}
+function dsLevoEyeCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^levofloxacin/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(!/نقط|قطرة|drop|ophthal|عين/.test(hay)) return null;
+  if(/1\.5\s*%/.test(hay)) return null;
+  if(!/0\.5\s*%|0\.5\b|5\s*mg\/?ml?|5\s*mg/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6987500a-2feb-48a9-9d29-89693333a801';
+  var src='FDA label via DailyMed — levofloxacin ophthalmic solution 0.5% (section 2)';
+  var q1='Days 1 and 2: Instill one to two drops in the affected eye(s) every 2 hours while awake, up to 8 times per day.';
+  var q2='Days 3 through 7: Instill one to two drops in the affected eye(s) every 4 hours while awake, up to 4 times per day.';
+  var q3='Safety and effectiveness in children below the age of six years have not been established.';
+  return '<div class="ds-rule" data-dev="levo-eye" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('١–٢ نقطة في العين المصابة كل ساعتين — أول يومين')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('لحد ٨ مرات في اليوم (وانت صاحي) · من يوم ٣ لـ٧: كل ٤ ساعات لحد ٤ مرات')+'</div>'+
+    ul(['⚠ للعين بس — مش للفم ولا الحقن.','⚠ معتمد من ٦ سنين وأكبر.','⚠ كمل الكورس كامل حتى لو العين بقت أحسن.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
