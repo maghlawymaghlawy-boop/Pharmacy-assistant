@@ -26692,6 +26692,7 @@ function dsLanso15Card(row){
     try{ var _r15=dsRivaroxaban15Card(row); if(_r15) return _r15; }catch(e){}
     try{ var _r20=dsRivaroxaban20Card(row); if(_r20) return _r20; }catch(e){}
     try{ var _fx=dsFexofenadine60Card(row); if(_fx) return _fx; }catch(e){}
+    try{ var _lc=dsLercanidipineCard(row); if(_lc) return _lc; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -27186,4 +27187,35 @@ function dsFexofenadine60Card(row){
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
     [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع الملصق</span></div>';
+}
+function dsLercanidipineCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^lercanidipine/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/أقراص|اقراص|tab/.test(hay)) return null;
+  var is10=/10\s*mg|١٠\s*مجم/.test(hay), is20=/20\s*mg|٢٠\s*مجم/.test(hay);
+  if(!is10 && !is20) return null;
+  if(is10 && is20) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/191/smpc';
+  var src='emc — Zanidip 10 mg tablets (lercanidipine) SmPC، القسم 4.2';
+  var q1='The recommended dosage is 10 mg orally once a day at least 15 minutes before meals; the dose may be increased to 20 mg depending on the individual patient\'s response.';
+  var q2='Dose titration should be gradual, because it may take about 2 weeks before the maximal antihypertensive effect is apparent.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  var big = is10 ? '١٠ مجم مرة واحدة يوميًا — قبل الأكل بـ١٥ دقيقة' : '٢٠ مجم مرة واحدة يوميًا — قبل الأكل بـ١٥ دقيقة';
+  var sub = is10 ? 'الزيادة لـ٢٠ مجم حسب الاستجابة، والتصعيد تدريجي على أسبوعين' : 'ده سقف الجرعة المعتاد · فوق ٢٠ مجم مش بيزوّد الفايدة';
+  return '<div class="ds-rule" data-dev="lercan" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':big)+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?('الكارت ده لجرعة الكبار: '+big+' · '+sub):sub)+'</div>'+
+    ul(['⚠ قبل الأكل بـ١٥ دقيقة على الأقل — الأكل بيقلل الامتصاص.','⚠ التصعيد تدريجي، والتأثير الكامل بياخد أسبوعين.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
