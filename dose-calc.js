@@ -26701,6 +26701,7 @@ function dsLanso15Card(row){
     try{ var _ch=dsChloramphenicol250Card(row); if(_ch) return _ch; }catch(e){}
     try{ var _vp=dsVinpocetineCard(row); if(_vp) return _vp; }catch(e){}
     try{ var _aa=dsAscorbic500Card(row); if(_aa) return _aa; }catch(e){}
+    try{ var _d50=dsVitD50kTabCard(row); if(_d50) return _d50; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -27464,5 +27465,40 @@ function dsAscorbic500Card(row){
     ul(['⚠ للعلاج من نقص فيتامين سي (الإسقربوط) — مش فيتامين يومي وقائي.','⚠ ممنوع لو فيه زيادة أوكسالات في البول.','⚠ ممنوع لو فيه عدم تحمّل لاكتوز (القرص فيه لاكتوز).','⚠ خط الشق للبلع بس، مش لتقسيم جرعة متساوية.'])+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsVitD50kTabCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  var actTrim=act.trim();
+  if(!/^(cholecalciferol|colecalciferol|vitamin d3|vitamin d|vitamin d3 \(cholecalciferol\)|vitamin d \(cholecalciferol\)|cholecalciferol\(vitamin d3\)|cholecalciferol \(vitamin d3\)|vitamin d3 \(cholecalciferol\)|vitamin d3 cholecalciferol|cholecalciferol vitamin d3)$/.test(actTrim)) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(/كبسول|capsul|أمبول|amp|فيال|vial|حقن|inject|نقط|drop|بخاخ|spray|كريم|cream|serum|سيروم|gumm|شراب|syrup|susp|معلق|فوار|eff|sachet|كيس|مضغ|chew/.test(hay)) return null;
+  if(!/أقراص|اقراص|tab/.test(hay)) return null;
+  if(!/(^|[^0-9])50[.,]?000\s*(iu|i\.u|i\.e|وحدة|وحده)/.test(hay)) return null;
+  if(/(^|[^0-9])[0-9]{3}[.,]?[0-9]{3}\s*(iu)/.test(hay.replace(/(^|[^0-9])50[.,]?000\s*(iu|i\.u)/g,''))) return null;
+  var esc=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.efda.gov.et/wp-content/uploads/2023/12/Vitamin-D3-Cholecalciferol-50000-I.U.-Tablets-J-DEE-Jerusalem-Pharmaceuticals-Co.LTD-SMPC.pdf';
+  var src='EFDA (إثيوبيا — هيئة الغذاء والدواء) — J-DEE فيتامين د٣ ٥٠٠٠٠ وحدة أقراص، القسم 4.2';
+  var q1='Treatment of vitamin D3 deficiency (<25 nmol/l) 50,000 IU/week (1 Tabet) for 6-8 weeks,';
+  var q2='followed by maintenance therapy (1400-2000 IU/day may be required, such as 1 Tablet per';
+  var q3='month; follow up 25(OH)D measurements should be made approximately three to four months';
+  var q4='after initiating maintenance therapy to confirm that the target level has been achieved.)';
+  var q5='Oral – The tablet should be swallowed whole with water..';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  var big = child ? 'ممنوع تحت ١٨ سنة — راجع الطبيب' : 'قرص واحد (٥٠٠٠٠ وحدة) مرة في الأسبوع لمدة ٦–٨ أسابيع';
+  var sub = child ? 'النشرة: مش موصى به للأطفال ولا للحمل والرضاعة لنقص البيانات' : 'للنقص (أقل من ٢٥ نانومول/لتر) · بعدها صيانة ١٤٠٠–٢٠٠٠ وحدة يوميًا';
+  return '<div class="ds-rule" data-dev="vitd50k" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'20px')+';">'+esc(big)+'</div>'+
+    '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+    ul(['⚠ يُبلع كامل مع الماء، والأفضل مع وجبة.','⚠ ممنوع في الحمل والرضاعة وتحت ١٨ سنة (نقص بيانات).','⚠ ممنوع لو فيه ارتفاع كالسيوم في الدم أو البول، أو حصوات كلى، أو فرط فيتامين د.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3,q4,q5].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
