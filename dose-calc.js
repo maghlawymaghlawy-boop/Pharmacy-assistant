@@ -24938,3 +24938,36 @@ function dsGabaTabCard(row){
    ref([q1,q2,q3,q4,q5,q6,q7,q9,q10,q11,q12,q13]);
  }catch(e){ return null; }
 }
+/* v937 — إصلاحات عرض: (١) شيل الملاحظة التحريرية بين قوسين من الكارت (٢) توحيد صياغة أطفال ليفوفلوكساسين (٣) بريجابالين: فرق الكبسولات/الشراب صريح على الكارت */
+function dsImpossibleUnitNote(html){ return html; }
+;(function(){
+  var _prev = window.dsResultHtml;
+  var esc2 = function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  window.dsResultHtml = function(row, r2){
+    var h = _prev.apply(this, arguments);
+    if(!h || typeof h!=='string') return h;
+    try{
+      /* ١ — أي ملاحظة تحريرية داخل أقواس مربعة مش بتظهر للصيدلي */
+      h = h.replace(/\[[^\]]*كذا في المرجع[^\]]*\]/g, '');
+
+      /* ٢ — ليفوفلوكساسين: صياغة واحدة للمادة */
+      var L1='ممنوع في الأطفال والمراهقين أقل من 18 سنة (SmPC 4.3) — مفيش جرعة أطفال للمستحضر ده.';
+      var L1N='ممنوع في الأطفال والمراهقين أقل من ١٨ سنة في النشرة الأوروبية (SmPC 4.3) — والملصق الأمريكي بيسمح بجرعة أطفال في الجمرة الخبيثة (بعد التعرض) والطاعون بس، ومفيش استطباب أطفال تاني.';
+      var L2='ممنوع في الأطفال والمراهقين في سن النمو (SmPC 4.3) — مفيش جرعة أطفال للمستحضر ده.';
+      var L2N='ممنوع في الأطفال والمراهقين في سن النمو في النشرة الأوروبية (SmPC 4.3) — والملصق الأمريكي بيسمح بجرعة أطفال في الجمرة الخبيثة (بعد التعرض) والطاعون بس.';
+      if(h.indexOf(L1)>=0) h = h.split(L1).join(L1N);
+      if(h.indexOf(L2)>=0) h = h.split(L2).join(L2N);
+      if(h.indexOf('data-dev="levo-child"')>=0 && h.indexOf('فرق المصدر: النشرة الأوروبية بتمنع ليفوفلوكساسين')<0){
+        var lineL='<div class="ds-ref" style="color:#B8443A;font-weight:800;margin-top:6px;">'+esc2('⚠ فرق المصدر: النشرة الأوروبية بتمنع ليفوفلوكساسين تحت ١٨ سنة (SmPC 4.3) — الجرعة اللي فوق من الملصق الأمريكي، ومخصصة للجمرة الخبيثة (بعد التعرض) والطاعون بس.')+'</div>';
+        h = h.replace('<div class="ds-src"', lineL+'<div class="ds-src"');
+      }
+
+      /* ٣ — بريجابالين كبسولات: الفرق عن الشراب مكتوب صريح */
+      if(h.indexOf('data-dev="preg-child"')>=0 && h.indexOf('فرق الشكل: الكبسولات')<0){
+        var lineP='<div class="ds-ref" style="color:#B8443A;font-weight:800;margin-top:6px;">'+esc2('⚠ فرق الشكل: الكبسولات (نشرة أوروبية) مش معتمدة تحت ١٨ سنة. الشراب/المحلول (ملصق أمريكي) ليه جرعة أطفال للصرع من عمر شهر — الكارت ده للكبسولات بس، والفرق في المصدر مش في الجرعة.')+'</div>';
+        h = h.replace('<div class="ds-src"', lineP+'<div class="ds-src"');
+      }
+    }catch(e){}
+    return h;
+  };
+})();
