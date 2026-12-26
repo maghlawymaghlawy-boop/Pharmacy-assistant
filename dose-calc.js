@@ -26673,3 +26673,73 @@ function dsLanso15Card(row){
     '<div class="ds-dose-sub">'+esc('ده تركيز ١٥ مجم — للوقاية من ارتجاع المريء · الجرعة ممكن تزيد لـ٣٠ مجم لو الطبيب قرر (كبسولتين ١٥ أو كبسولة ٣٠)')+'</div>'+
     ul(['⚠ قرحة الاثني عشر/المعدة والارتجاع النشط: جرعتهم ٣٠ مجم — مش الكبسولة دي لوحدها.','⚠ قبل الأكل · والكبسولة تتبلع كاملة ماتتكسرش.'])+ref;
 }
+/* v967 — تصحيح تركيز: فوليك أسيد ٠٫٥ مجم + باروكستين CR (١٢٫٥/٢٥/٣٧٫٥) */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsFolic05Card(row); if(_a) return _a; }catch(e){}
+    try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsFolic05Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^folic acid/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(!/0\.5\s*mg|500\s*(mcg|micro)/.test(hay)) return null;
+  if(/(^|[^0-9.])5\s*mg|(^|[^0-9.])٥\s*مجم/.test(hay)) return null;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.geneesmiddeleninformatiebank.nl/smpc/h55655_smpc.pdf';
+  var src='College ter Beoordeling van Geneesmiddelen (CBG-MEB، هولندا) — SmPC FOLIUMZUUR TEVA 0,5 mg tabletten, rubriek 4.2';
+  var q1='Ter reductie van het risico op een kind met een neuraalbuisdefect is de dagdosis 0,5 mg. Foliumzuur dient ten minste vanaf 4 weken voor tot 8 weken na de conceptie te worden ingenomen.';
+  var q2='De maximale dagdosis is 1 mg, zo mogelijk verdeeld over de dag (tweemaal 0,5 mg) toe te dienen. De aanvangsdosis is 0,5-1 mg per dag.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  return '<div class="ds-rule" data-dev="folic-05" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('قرص ٠٫٥ مجم (٥٠٠ ميكروجرام) مرة واحدة يوميًا')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('لتقليل خطر عيوب الأنبوب العصبي: من ٤ أسابيع قبل الحمل لـ٨ أسابيع بعده · أقصى جرعة ١ مجم في اليوم')+'</div>'+
+    ul(['⚠ ده تركيز ٠٫٥ مجم — مش قرص الـ٥ مجم.','⚠ مش بديل عن علاج نقص فيتامين B12.'])+ref;
+}
+function dsParoxCRCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^paroxetine/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  var isCR=/cr\b|\bcr|prolong|extended|ext\.?\s*rel|12\.5|37\.5/.test(hay);
+  if(!isCR) return null;
+  if(!/12\.5|25|37\.5/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=483bd97f-c4d0-4e23-aaa8-6334f4471e0c';
+  var src='FDA label via DailyMed — PAXIL CR (paroxetine) extended-release tablets, section 2';
+  var q1='MDD 25 mg/day starting, 62.5 mg/day maximum. PD 12.5 mg/day starting, 75 mg/day maximum. SAD 12.5 mg/day starting, 37.5 mg/day maximum. PMDD 12.5 mg/day starting, 25 mg/day maximum.';
+  var q2='Administer PAXIL CR once daily in the morning, with or without food. Swallow extended-release tablets whole; do not chew or crush.';
+  var q3='Geriatric patients, patients with severe renal impairment or severe hepatic impairment: Starting dosage is 12.5 mg/day.';
+  var q4='Extended-release tablets: 12.5 mg, 25 mg, and 37.5 mg.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3,q4].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    return '<div class="ds-rule" data-dev="parox-cr" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('مش معتمد للأطفال')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('النشرة بتقول السلامة والفاعلية في الأطفال مش متأسستين — راجع الطبيب')+'</div>'+ref;
+  }
+  return '<div class="ds-rule" data-dev="parox-cr" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('٢٥ مجم مرة واحدة يوميًا — بداية الاكتئاب (CR)')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('الـCR تركيزاته ١٢٫٥ / ٢٥ / ٣٧٫٥ بس · الهلع والرهاب الاجتماعي: بداية ١٢٫٥ · كبار السن أو قصور كلوي/كبدي شديد: بداية ١٢٫٥')+'</div>'+
+    ul(['⚠ القرص كامل — ممنوع يتقسم أو يتكسر أو يمضغ.','⚠ الزيادة بخطوة ١٢٫٥ مجم كل أسبوع حسب التحمل.','⚠ الوقف بالتدريج مش مرة واحدة.'])+ref;
+}
