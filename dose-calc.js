@@ -28023,8 +28023,10 @@ function dsMlNote(row,h){
     var big=s.match(/<div class="ds-dose-big"[^>]*>([\s\S]*?)<\/div>/);
     if(!big) return h;
     var bigTxt=String(big[1]).replace(/<[^>]+>/g,' ');
-    if(bigTxt.indexOf('مل')>=0) return h;
-    var t=dsMlNorm(bigTxt);
+    var t0=dsMlNorm(bigTxt);
+    t0=t0.replace(/(\d+(?:\.\d+)?)\s*(?:مجم|mg)\s*\/\s*(?:\d+(?:\.\d+)?)?\s*(?:مل|ml|كجم|kg)/gi,' ');
+    if(/\d+(?:\.\d+)?\s*مل/.test(t0)) return h;
+    var t=t0;
     var mgs=[], re=/(\d+(?:\.\d+)?)\s*(?:مجم|mg)/gi, m;
     while((m=re.exec(t))){ var v=parseFloat(m[1]); if(v>0 && mgs.indexOf(v)<0) mgs.push(v); }
     if(!mgs.length || mgs.length>2) return h;
