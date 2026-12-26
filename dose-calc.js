@@ -24640,3 +24640,105 @@ function dsPregCard(row){
    ref([q1,q2,q3,q4,q5,q6,q7,q9,q10]);
  }catch(e){ return null; }
 }
+/* __dsGabaWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsGabaCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsGabaCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='gabapentin') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  /* الشكل من خانة الشكل الأول — الاسم العربي ممكن يقول «قرص» على كبسولة */
+  if(/أقراص|tab|شراب|syrup|محلول|solution|معلق|susp/.test(formS)) return null;
+  var isCaps=/كبسول|caps/.test(formS);
+  if(!isCaps && !formS.trim()) isCaps=/كبسول|caps/.test(nm);
+  if(!isCaps) return null;
+  var strMg=0;
+  var m2=st.match(/(\d{3})\s*(mg|مجم)/); if(m2) strMg=parseInt(m2[1],10);
+  if([100,300,400].indexOf(strMg)<0) return null;
+  var map={100:158,300:3195,400:3196};
+  var url='https://www.medicines.org.uk/emc/product/'+map[strMg]+'/smpc';
+  var src='SmPC — Neurontin '+strMg+' mg hard capsules (gabapentin), emc (UK)';
+  var q1='DOSING CHART – INITIAL TITRATION: Day 1 300 mg once a day · Day 2 300 mg two times a day · Day 3 300 mg three times a day';
+  var q2='In clinical trials, the effective dosing range was 900 to 3600 mg/day.';
+  var q3='the dose can be further increased in 300 mg/day increments every 2-3 days up to a maximum dose of 3600 mg/day';
+  var q4='The total daily dose should be divided in three single doses, the maximum time interval between the doses should not exceed 12 hours to prevent breakthrough convulsions.';
+  var q5='The minimum time to reach a dose of 1800 mg/day is one week, to reach 2400 mg/day is a total of 2 weeks, and to reach 3600 mg/day is a total of 3 weeks.';
+  var q6='if gabapentin has to be discontinued it is recommended this should be done gradually considering individual patients\' dosing regime and time taken to reach the effective therapeutic dose, e.g. over a minimum of 1 week for 900-1,800 mg/day or minimum of 3 weeks for 3,600 mg/day, independent of the indication.';
+  var q7='Alternatively, the starting dose is 900 mg/day given as three equally divided doses.';
+  var q8='The starting dose should range from 10 to 15 mg/kg/day and the effective dose is reached by upward titration over a period of approximately three days. The effective dose of gabapentin in children aged 6 years and older is 25 to 35 mg/kg/day. Dosages up to 50 mg/kg/day have been well tolerated in a long-term clinical study. The total daily dose should be divided in three single doses, the maximum time interval between doses should not exceed 12 hours.';
+  var q9='| Creatinine Clearance (mL/min) | Total Daily Dose (mg/day) | ≥80 | 900-3600 | 50-79 | 600-1800 | 30-49 | 300-900 | 15-29 | 150-600 | <15 | 150-300';
+  var q10='The 150 mg daily dose to be administered as 300 mg every other day.';
+  var q11='For anuric patients undergoing haemodialysis who have never received gabapentin, a loading dose of 300 to 400 mg, then 200 to 300 mg of gabapentin following each 4 hours of haemodialysis, is recommended. On dialysis-free days, there should be no treatment with gabapentin.';
+  var q12='Elderly patients may require dosage adjustment because of declining renal function with age';
+  var q13='Gabapentin can be given with or without food and should be swallowed whole with sufficient fluid-intake (e.g. a glass of water).';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var fmt=function(n){ var s=String(n); return s.replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var rd=function(x){ return Math.round(x*10)/10; };
+  var child=String(DS.mode)==='child';
+  var wRaw=String(DS.weight==null?'':DS.weight).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+  var w=parseFloat(wRaw);
+  var aRaw=String(DS.age==null?'':DS.age).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+  var a=parseFloat(aRaw);
+  var per=function(mg){ var n=mg/strMg; return (Math.abs(n-Math.round(n))<1e-9)?(fmt(Math.round(n))+' كبسولة'):null; };
+  var strengthLine='الكبسولة هنا '+fmt(strMg)+' مجم — '+
+    [300,900,1800,3600].map(function(d){ var p=per(d); return fmt(d)+' مجم = '+(p?p:'مش من الكبسولة دي'); }).join(' · ')+' (محسوب على قوة الكبسولة).';
+  if(child){
+    if(a>0 && a<6){
+      return '<div class="ds-rule" data-dev="gaba-child6" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('تحت ٦ سنين — مفيش جرعة موصى بها')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('النشرة بتدي جرعة الأطفال من ٦ سنين وطالع بس')+'</div>'+
+       ul(['النشرة: «The starting dose should range from 10 to 15 mg/kg/day … The effective dose of gabapentin in children aged 6 years and older is 25 to 35 mg/kg/day» — يعني من ٦ سنين.',
+           '⚠ أقل من ٦ سنين: مفيش جرعة موصى بها في النشرة — راجع الطبيب.',
+           '⚠ ممنوع الوقف فجأة: «over a minimum of 1 week for 900-1,800 mg/day or minimum of 3 weeks for 3,600 mg/day».']) +
+       ref([q8,q6]);
+    }
+    if(!(w>0)){
+      return '<div class="ds-rule" data-dev="gaba-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('الجرعة بالوزن — كبسولات '+fmt(strMg)+' مجم')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('اكتب الوزن فوق · جرعة الأطفال من ٦ سنين')+'</div>'+
+       ul(['النشرة: «The starting dose should range from 10 to 15 mg/kg/day … the effective dose … is 25 to 35 mg/kg/day. Dosages up to 50 mg/kg/day have been well tolerated».',
+           'الجرعة اليومية بتتقسم على ٣ جرعات، وأقصى فاصل بين الجرعات ١٢ ساعة.',
+           '⚠ أقل من ٦ سنين: مفيش جرعة موصى بها.',
+           '⚠ القصور الكلوي بيحتاج تعديل — راجع جدول الكلى في وضع «كبير».',
+           strengthLine]) +
+       ref([q8,q4,q6]);
+    }
+    var s1=rd(10*w), s2=rd(15*w), e1=rd(25*w), e2=rd(35*w), mx=rd(50*w);
+    return '<div class="ds-rule" data-dev="gaba-child" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:22px;">'+esc(fmt(e1)+'–'+fmt(e2)+' مجم/يوم')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('محسوب على وزن '+String(DS.weight)+' كجم · الجرعة الفعّالة ٢٥–٣٥ مجم/كجم/يوم على ٣ جرعات')+'</div>'+
+     ul(['النشرة: «The starting dose should range from 10 to 15 mg/kg/day» — على وزن '+String(DS.weight)+' كجم = '+fmt(s1)+'–'+fmt(s2)+' مجم/يوم بداية (محسوب).',
+         'الجرعة الفعّالة «25 to 35 mg/kg/day» = '+fmt(e1)+'–'+fmt(e2)+' مجم/يوم (محسوب) · وأقصى «up to 50 mg/kg/day» = '+fmt(mx)+' مجم/يوم (محسوب).',
+         'التقسيم: «The total daily dose should be divided in three single doses, the maximum time interval between doses should not exceed 12 hours.»',
+         '⚠ أقل من ٦ سنين: مفيش جرعة موصى بها في النشرة.',
+         strengthLine])+
+     ref([q8,q4,q6]);
+  }
+  return '<div class="ds-rule" data-dev="gaba" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:22px;">'+esc('٣٠٠ مجم يوم ١ · ٣٠٠ مرتين يوم ٢ · ٣٠٠ ٣ مرات يوم ٣')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('التدرج الأولي · والمدى الفعّال ٩٠٠–٣٦٠٠ مجم/يوم على ٣ جرعات')+'</div>'+
+   ul(['التدرج: يوم ١ = ٣٠٠ مجم مرة · يوم ٢ = ٣٠٠ مجم مرتين · يوم ٣ = ٣٠٠ مجم ٣ مرات.',
+       'الصرع: المدى الفعّال ٩٠٠–٣٦٠٠ مجم/يوم · الزيادة ٣٠٠ مجم/يوم كل ٢–٣ أيام · الأقصى ٣٦٠٠ (واتحملت لحد ٤٨٠٠ في دراسات مفتوحة).',
+       'الألم العصبي الطرفي: ممكن البدء بـ٩٠٠ مجم/يوم على ٣ جرعات متساوية، والزيادة ٣٠٠ مجم/يوم كل ٢–٣ أيام لأقصى ٣٦٠٠ مجم/يوم.',
+       'التقسيم: «'+q4+'»',
+       '⚠ الوقت الأدنى للوصول: ١٨٠٠ مجم/يوم أسبوع · ٢٤٠٠ مجم/يوم أسبوعين · ٣٦٠٠ مجم/يوم ٣ أسابيع.',
+       '⚠ الوقف تدريجي: «'+q6+'»',
+       '⚠ القصور الكلوي (الجرعة اليومية على ٣ جرعات): تصفية ٨٠+ = ٩٠٠–٣٦٠٠ · ٥٠–٧٩ = ٦٠٠–١٨٠٠ · ٣٠–٤٩ = ٣٠٠–٩٠٠ · ١٥–٢٩ = ١٥٠–٦٠٠ (والـ١٥٠ بتتاخد ٣٠٠ مجم يوم بعد يوم) · أقل من ١٥ = ١٥٠–٣٠٠.',
+       '⚠ غسيل دموي: «loading dose of 300 to 400 mg, then 200 to 300 mg … following each 4 hours of haemodialysis» — ومفيش جرعة في الأيام اللي مفيش فيها غسيل.',
+       '⚠ كبار السن: «'+q12+'».',
+       'طريقة التناول: «'+q13+'»',
+       strengthLine])+
+   ref([q1,q2,q3,q4,q5,q6,q7,q9,q10,q11,q12,q13]);
+ }catch(e){ return null; }
+}
