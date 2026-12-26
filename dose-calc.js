@@ -27677,3 +27677,19 @@ function dsVitD4kTabCard(row){
     }catch(e){ return h; }
   };
 })();
+
+/* __dsOldSourceNote — أي كارت نصه منقول من WHO Model Formulary 2008 لازم يقول للمستخدم إن المصدر قديم */
+(function(){
+  if(typeof dsResultHtml!=='function') return;
+  var _f=dsResultHtml;
+  dsResultHtml=function(row,who){
+    var h=_f(row,who);
+    try{
+      if(!h) return h;
+      var s=String(h);
+      if(s.indexOf('WHO Model Formulary 2008')<0) return h;
+      if(s.indexOf('مصدر قديم')>=0) return h;
+      return s+'<div class="ds-hint" style="margin-top:6px;color:#8a6d3b;font-weight:700;">⚠ المصدر ده WHO Model Formulary 2008 — مصدر قديم. الجرعة معروضة زي ما هي في المصدر، وراجع نشرة أحدث أو ملصق الشركة قبل الاعتماد عليها.</div>';
+    }catch(e){ return h; }
+  };
+})();
