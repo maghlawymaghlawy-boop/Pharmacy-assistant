@@ -27693,3 +27693,44 @@ function dsVitD4kTabCard(row){
     }catch(e){ return h; }
   };
 })();
+
+/* __dsOldSourceNoteRaw — نفس تحذير المصدر القديم على المسار الخام كمان (لو حاجة بتنادي dsResultHtmlRaw) */
+(function(){
+  if(typeof dsResultHtmlRaw!=='function') return;
+  var _r=dsResultHtmlRaw;
+  dsResultHtmlRaw=function(row,who){
+    var h=_r(row,who);
+    try{
+      if(!h) return h;
+      var s=String(h);
+      if(s.indexOf('WHO Model Formulary 2008')<0) return h;
+      if(s.indexOf('مصدر قديم')>=0) return h;
+      return s+'<div class="ds-hint" style="margin-top:6px;color:#8a6d3b;font-weight:700;">⚠ المصدر ده WHO Model Formulary 2008 — مصدر قديم. الجرعة معروضة زي ما هي في المصدر، وراجع نشرة أحدث أو ملصق الشركة قبل الاعتماد عليها.</div>';
+    }catch(e){ return h; }
+  };
+})();
+
+/* __dsRouteTextGate — شكل وريدي/حقن مايعرضش نص جرعة فموي */
+(function(){
+  if(typeof dsResultHtml!=='function') return;
+  var _f=dsResultHtml;
+  dsResultHtml=function(row,who){
+    var h=_f(row,who);
+    try{
+      if(!h) return h;
+      var s=String(h);
+      if(s.indexOf('تحت المراجعة')>=0) return h;
+      var nm=(String((row&&row.en)||'')+' '+String((row&&row.form)||'')).toLowerCase();
+      var isInj=/فيال|أمبول|امبول|vial|ampoule|i\.v\.|iv inf|intravenous|injection|حقن/.test(nm);
+      if(!isInj) return h;
+      var txt=s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+      var head=txt.slice(0,220);
+      var oralHead=/5 times daily|by mouth|orally|oral (maintenance )?dose/i.test(head);
+      if(!oralHead) return h;
+      return '<div class="ds-rule" data-dev="routegate" data-dsband="1"></div>'+
+        '<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div>'+
+        '<div class="ds-hint">نص المرجع اللي عندنا فموي (عن طريق الفم / ٥ مرات يوميًا) والشكل ده وريدي أو حقن — المسار مختلف. جرعة الوريد بتتقرا من نشرة الشكل الوريدي نفسه، ومفيش رقم بيتعرض من نص مسار تاني.</div>'+
+        '<div class="ds-src" style="margin-top:8px;">مفيش اقتباس بيتعرض لحد ما نراجع نشرة الشكل الوريدي.</div>';
+    }catch(e){ return h; }
+  };
+})();
