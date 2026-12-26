@@ -16160,7 +16160,7 @@ function dsChildRdaHtml(row){
   const rows=D.bands.map((b,i)=>{
    const on=(i===hit);
    const st=on?'background:#E8F3EF;font-weight:800;border-radius:6px;padding:2px 4px;':'';
-   return `<div class="dg-kv" style="${st}"><span>${esc(b[0])}${on?' ← الفئة المختارة':''}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(b[1])} ${esc(D.unit)}</b></div>`;
+   return `<div class="dg-kv" style="${st}"><span>${esc(b[0])}${on?' ← الفئة المختارة':''}</span><b dir="ltr" style="unicode-bidi:isolate;">${esc(b[1])}${/[()]/.test(String(b[1]))?'':' '+esc(D.unit)}</b></div>`;
   }).join('');
   const quote=D.en.map(r=>r[0]+' '+r[1]).join(' · ');
   const stg=String(row&&row.strength||'').trim();
