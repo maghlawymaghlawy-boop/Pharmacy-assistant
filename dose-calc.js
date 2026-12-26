@@ -26693,6 +26693,7 @@ function dsLanso15Card(row){
     try{ var _r20=dsRivaroxaban20Card(row); if(_r20) return _r20; }catch(e){}
     try{ var _fx=dsFexofenadine60Card(row); if(_fx) return _fx; }catch(e){}
     try{ var _lc=dsLercanidipineCard(row); if(_lc) return _lc; }catch(e){}
+    try{ var _bz=dsBromazepamCard(row); if(_bz) return _bz; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -27217,5 +27218,37 @@ function dsLercanidipineCard(row){
     ul(['⚠ قبل الأكل بـ١٥ دقيقة على الأقل — الأكل بيقلل الامتصاص.','⚠ التصعيد تدريجي، والتأثير الكامل بياخد أسبوعين.'])+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsBromazepamCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^bromazepam/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/أقراص|اقراص|tab/.test(hay)) return null;
+  var m=hay.match(/(1\.5|3|6)\s*mg/) || hay.match(/(١٫٥|٣|٦)\s*مجم/);
+  if(!m) return null;
+  var s=String(m[1]).replace('١٫٥','1.5').replace('٣','3').replace('٦','6');
+  var esc=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://assets.hpra.ie/products/Human/30762/Licence_PA2239-008-002_03072025152535.pdf';
+  var src='HPRA (أيرلندا) — Lexotan 3mg Tablets SmPC، القسم 4.2';
+  var q1='The usual dosage in general practice is from 3 mg to 18 mg daily in divided doses.';
+  var q2='In exceptional circumstances, in hospitalised patients, up to the maximum daily dosage of 60 mg in divided doses, may be given.';
+  var q3='Elderly patients require lower doses because of individual variations in sensitivity and pharmacokinetics; doses should not exceed half those normally recommended';
+  var sAr = s==='1.5' ? '١٫٥' : (s==='3' ? '٣' : '٦');
+  var per = s==='1.5' ? '٣ مجم = قرصين ١٫٥ مجم · ١٨ مجم = ١٢ قرص' : (s==='3' ? '٣ مجم = قرص واحد · ١٨ مجم = ٦ أقراص' : '٦ مجم = قرص واحد · ١٨ مجم = ٣ أقراص');
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="bromaz" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(child?'مش للأطفال أقل من ١٢ سنة — راجع الطبيب':'٣–١٨ مجم في اليوم مقسّمة على جرعات')+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?'النشرة: ممنوع الاستخدام تحت ١٢ سنة، والسلامة والفاعلية مش متأسستين':'القرص '+sAr+' مجم — '+per)+'</div>'+
+    ul(['⚠ بنزوديازيبين — أقصر مدة ممكنة، والوقف بالتدريج.','⚠ كبار السن: نص الجرعة المعتادة بالكتير.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
