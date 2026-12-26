@@ -7803,6 +7803,9 @@ function dsResultHtml(row, who){
   try{ const _ps=dsPiracetamSolutionCard(row); if(_ps) return _ps; }catch(e){}
   try{ const _pij=dsPiracetamInjCard(row); if(_pij) return _pij; }catch(e){}
   try{ const _psd=dsPiracetamSolidCard(row); if(_psd) return _psd; }catch(e){}
+  try{ const _hi=dsHaloperidolInjCard(row); if(_hi) return _hi; }catch(e){}
+  try{ const _dz=dsDiazepamInjCard(row); if(_dz) return _dz; }catch(e){}
+  try{ const _cz=dsChlorpromazineInjCard(row); if(_cz) return _cz; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -27856,7 +27859,7 @@ function dsHaloperidolInjCard(row){
     if(/tablet|أقراص|اقراص|قطرة|drops|syrup|شراب/i.test(form)) return null;
     var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
     var nm=String((row&&row.en)||'').toLowerCase();
-    var dep=/decanoas|decanoate|retard|depot/.test(nm) || /(^|\D)(50|100)\s*mg\s*\/?\s*ml/.test(st);
+    var m=st.match(/([\d.]+)\s*mg/); if(!m) return null; var mgv=parseFloat(m[1]); var dep=/decanoas|decanoate|retard|depot/.test(nm) || mgv>=50;
     if(dep){
       return dsInjCardCommon('ديبو إطلاق ممتد: ٥٠–٢٠٠ مجم عضل كل ٤ أسابيع',
         ['الديبو بيتحسب من جرعة الفم اليومية: ١٠–١٥ ضعف الجرعة اليومية الفموية.',
