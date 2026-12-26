@@ -22505,3 +22505,55 @@ function dsCetirizineCard(row){
    ref([q1,q2,q3,q5]);
  }catch(e){ return null; }
 }
+
+
+/* __dsNitazoxanideWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsNitazoxanideCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsNitazoxanideCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='nitazoxanide') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|محلول|solution|نقط|drop|أكياس|اكياس|sachet|بودرة|powder/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=40a7cc30-76cd-49fe-965a-7823c4140d0f';
+  var src='Prescribing Information — Nitazoxanide Tablets 500 mg — إدارة الغذاء والدواء الأمريكية (FDA / DailyMed)';
+  var q1='One nitazoxanide tablet (500 mg nitazoxanide) taken orally every 12 hours with food';
+  var q2='The safety and efficacy of nitazoxanide for the treatment of diarrhea caused by G. lamblia or C. parvum in pediatric patients 12 to 17 years of age has been established based on three (3) randomized controlled studies with 47 pediatric subjects treated with nitazoxanide tablets 500 mg.';
+  var q3='Nitazoxanide tablets and ALINIA for Oral Suspension are contraindicated in patients with a prior hypersensitivity to nitazoxanide or any other ingredient in the formulations.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    var age=parseFloat(String(DS.age||'').replace(',','.'));
+    if(age>0 && age<12){
+      return '<div class="ds-rule" data-dev="nitachildref" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('القرص للأطفال من ١٢ سنة وأكثر — تحت كده استخدم المعلق')+'</div>'+
+       ul(['الملصق بيقول إن فاعلية وأمان الأقراص اتأسست للأطفال من ١٢ لـ١٧ سنة.',
+           'الأطفال أقل من ١٢ سنة ليهم الشكل المعلق بجرعات حسب السن — راجع الصيدلي.'])+
+       ref([q2]);
+    }
+    return '<div class="ds-rule" data-dev="nitateen" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('٥٠٠ مجم (قرص) كل ١٢ ساعة مع الأكل')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('٣ أيام — للأطفال من ١٢ لـ١٧ سنة نفس جرعة الكبار')+'</div>'+
+     ul(['قرص ٥٠٠ مجم كل ١٢ ساعة مع الأكل لمدة ٣ أيام.',
+         'الملصق أثبت الفاعلية للأطفال من ١٢ لـ١٧ سنة بنفس القرص ٥٠٠ مجم.',
+         '⚠ ممنوع لو فيه حساسية سابقة من نييتازوكسانيد أو أي مكوّن في المستحضر.'])+
+     ref([q1,q2,q3]);
+  }
+  return '<div class="ds-rule" data-dev="nitazoxanide" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٥٠٠ مجم (قرص) كل ١٢ ساعة مع الأكل')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('لمدة ٣ أيام · مع الأكل')+'</div>'+
+   ul(['قرص ٥٠٠ مجم كل ١٢ ساعة — يعني قرص الصبح وقرص بالليل.',
+       'المدة ٣ أيام — ومع الأكل.',
+       '⚠ ممنوع لو فيه حساسية سابقة من نييتازوكسانيد أو أي مكوّن في المستحضر.',
+       'الأطفال أقل من ١٢ سنة ليهم الشكل المعلق بجرعات حسب السن — راجع الصيدلي.'])+
+   ref([q1,q3]);
+ }catch(e){ return null; }
+}
