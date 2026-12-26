@@ -26702,6 +26702,7 @@ function dsLanso15Card(row){
     try{ var _vp=dsVinpocetineCard(row); if(_vp) return _vp; }catch(e){}
     try{ var _aa=dsAscorbic500Card(row); if(_aa) return _aa; }catch(e){}
     try{ var _d50=dsVitD50kTabCard(row); if(_d50) return _d50; }catch(e){}
+    try{ var _d200=dsVitD200kAmpCard(row); if(_d200) return _d200; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -27500,5 +27501,40 @@ function dsVitD50kTabCard(row){
     ul(['⚠ يُبلع كامل مع الماء، والأفضل مع وجبة.','⚠ ممنوع في الحمل والرضاعة وتحت ١٨ سنة (نقص بيانات).','⚠ ممنوع لو فيه ارتفاع كالسيوم في الدم أو البول، أو حصوات كلى، أو فرط فيتامين د.'])+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2,q3,q4,q5].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsVitD200kAmpCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  var actTrim=act.trim();
+  if(!/^(cholecalciferol|colecalciferol|vitamin d3|vitamin d|vitamin d3 \(cholecalciferol\)|vitamin d \(cholecalciferol\)|cholecalciferol\(vitamin d3\)|cholecalciferol \(vitamin d3\)|vitamin d3 cholecalciferol|cholecalciferol vitamin d3)$/.test(actTrim)) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/أمبول|amp/.test(hay)) return null;
+  if(/d2|ergocalciferol|drinkable|لشرب/.test(hay)) return null;
+  var is200=/(^|[^0-9])200[.,\s]?000([^0-9]|$)/.test(hay);
+  var otherDose=/(^|[^0-9])(100|300|500|600|800)[.,\s]?000([^0-9]|$)/.test(hay);
+  if(!is200 || otherDose) return null;
+  var esc=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0426689.htm';
+  var src='ANSM (فرنسا) — VITAMINE D3 BON 200 000 UI/1 ml solution injectable IM، القسم 4.2';
+  var q1='Traitement de la carence en vitamine D (rachitisme, ostéomalacie, hypocalcémie néonatale) : 1 ampoule (soit 200 000 UI) éventuellement répétée une fois après 1 à 6 mois.';
+  var q2='Voie IM.';
+  var q3='Le contenu de l’ampoule peut également être administré par voie orale, pur dans une petite cuillère ou mélangé dans un aliment liquide ou semi-liquide.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  var adultLine='الكارت ده لجرعة الكبار: أمبول واحد (٢٠٠٠٠٠ وحدة) مرة واحدة، وتتكرر مرة واحدة بعد شهر إلى ٦ شهور.';
+  var big = child ? 'الجرعة دي للكبار — راجع الطبيب' : 'أمبول واحد (٢٠٠٠٠٠ وحدة) مرة واحدة';
+  var sub = child ? adultLine : 'تتكرر مرة واحدة بعد شهر إلى ٦ شهور · حقن عضلي (IM)';
+  return '<div class="ds-rule" data-dev="vitd200kamp" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(big)+'</div>'+
+    '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+    ul(['⚠ حقن عضلي (IM) فقط، والنشرة بتسمح كمان إنها تتشرب صافية في معلقة صغيرة.','⚠ ممنوع مع ارتفاع كالسيوم في الدم أو البول، أو حصوات كالسيوم، أو فرط فيتامين د.','⚠ احسب مجموع فيتامين د من كل المصادر قبل تكرار الأمبول.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
