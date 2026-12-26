@@ -13963,6 +13963,8 @@ function dsResultHtmlRaw(row, who){
   try{ const _ce=dsComboExactHtml(row); if(_ce) return _ce; }catch(e){}
   try{ const _fc=dsFamilyCardHtml(row); if(_fc) return _fc; }catch(e){}
   try{ const _cg=dsComboGroupHtml(row); if(_cg) return _cg; }catch(e){}
+  // كو-أموكسيكلاف 625 (500/125) — نشرة Augmentin 625 (emc) قبل أي نص WHO قديم
+  try{ var _ca=dsCoAmox625Card(row); if(_ca) return _ca; }catch(e){}
   // مونتيلوكاست — جدول السن من نشرة الصنف نفسه (قبل كارت الجرعات العام)
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _mk=dsMontelukastLeaflet(row); if(_mk) return _mk; } }catch(e){}
   // جنتاميسين حقن — SmPC 4.2 (emc)
@@ -27734,3 +27736,32 @@ function dsVitD4kTabCard(row){
     }catch(e){ return h; }
   };
 })();
+
+function dsCoAmox625Card(row){
+  try{
+    var act=String((row&&row.active)||'').toLowerCase();
+    if(!/(^|[^a-z])amoxicillin([^a-z]|$)/.test(act)) return null;
+    if(!/clavulan/.test(act)) return null;
+    var form=String((row&&row.form)||'')+' '+String((row&&row.en)||'');
+    if(!/أقراص|اقراص|tab|tablet/i.test(form)) return null;
+    if(/susp|معلق|شراب|syrup|sachet|كيس|vial|فيال|amp|أمبول/i.test(form)) return null;
+    var st=String((row&&row.st)||(row&&row.strength)||'');
+    var is625=/625/.test(st) || (/500/.test(st) && /125/.test(st));
+    if(!is625) return null;
+    var q='Adults and children \u2265 40 kg \u2014 One 500 mg/125 mg dose taken three times a day. | Renal impairment: CrCl: 10-30 ml/min \u2014 500 mg/125 mg twice daily; CrCl < 10 ml/min \u2014 500 mg/125 mg once daily; Haemodialysis \u2014 500 mg/125 mg every 24 hours, plus 500 mg/125 mg during dialysis, to be repeated at the end of dialysis. | Children < 40 kg \u2014 20 mg/5 mg/kg/day to 60 mg/15 mg/kg/day given in three divided doses.';
+    var src='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من SmPC — Augmentin 625 mg Tablets (amoxicillin/clavulanic acid 500 mg/125 mg) — emc، المملكة المتحدة · <a href="https://www.medicines.org.uk/emc/product/281/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>';
+    var items=[
+      'الكبار والأطفال ٤٠ كجم أو أكثر: قرص ٥٠٠/١٢٥ مجم ٣ مرات يوميًا.',
+      'قصور كلوي (كبار): كرياتينين كلييرنس ١٠–٣٠ مل/دقيقة → قرص مرتين يوميًا · أقل من ١٠ مل/دقيقة → قرص مرة واحدة يوميًا · غسيل كلوي → قرص كل ٢٤ ساعة + قرص أثناء الغسيل ويتكرر بعد انتهائه.',
+      'الأطفال أقل من ٤٠ كجم: ٢٠–٦٠ مجم/كجم/يوم (أموكسيسيلين) مقسّمة على ٣ جرعات — والأقراص ممنوع تحت ٢٥ كجم.',
+      'المدة بتتحدد بالاستجابة، وممنوع تمديد العلاج أكتر من ١٤ يوم من غير مراجعة.'
+    ].map(function(x){ return '<li style="margin-bottom:4px;">'+esc(x)+'</li>'; }).join('');
+    var child=(typeof DS!=='undefined' && DS.mode==='child');
+    var head=child
+      ? '<div class="ds-dose-big" style="font-size:19px;">الجرعة دي للكبار — راجع الطبيب</div><div class="ds-dose-sub">الكارت ده لجرعة الكبار: قرص ٦٢٥ مجم (٥٠٠/١٢٥) ٣ مرات يوميًا — جرعة الأطفال بالوزن ومحتاجة حساب مع الطبيب.</div>'
+      : '<div class="ds-dose-big" style="font-size:19px;">قرص ٦٢٥ مجم (٥٠٠/١٢٥) ٣ مرات يوميًا</div><div class="ds-dose-sub">الجرعة معبّر عنها بالأموكسيسيلين/كلافولانيك — مش مجموع المادتين.</div>';
+    return '<div class="ds-rule" data-dev="coamox625" data-dsband="1"></div>'+head+
+      '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+items+'</ul>'+
+      src+'<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';
+  }catch(e){ return null; }
+}
