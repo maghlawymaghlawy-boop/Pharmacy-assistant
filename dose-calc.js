@@ -24362,3 +24362,111 @@ function dsAmoxHighCard(row){
   return null;
  }catch(e){ return null; }
 }
+/* __dsAmoxVialWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsAmoxVialCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsAmoxVialCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='amoxicillin' && actCore!=='amoxycillin') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  if(!/فيال|vial/.test(all)) return null;
+  var strMg=0;
+  var mm=st.match(/(\d+(?:[.,]\d+)?)\s*(gm|g|جم)/); if(mm) strMg=Math.round(parseFloat(mm[1].replace(',','.'))*1000);
+  if(!strMg){ var m2=st.match(/(\d{3,4})\s*(mg|مجم)/); if(m2) strMg=parseInt(m2[1],10); }
+  if(strMg!==250 && strMg!==500 && strMg!==1000) return null;
+  var url=(strMg===250)?'https://www.medicines.org.uk/emc/product/8741/smpc':((strMg===500)?'https://www.medicines.org.uk/emc/product/8743/smpc':'https://www.medicines.org.uk/emc/product/102596/smpc');
+  var src='SmPC — Amoxicillin '+strMg+' mg powder for solution for injection/infusion vials (emc, UK)';
+  var a1='750 mg to 2 g every 8 hours, or 2 g every 12 hours, maximum of 12 g/day';
+  var a2='2 g single dose 30 to 60 minutes before procedure.';
+  var a3='1 g to 2 g every 4 to 6 hours, maximum of 12 g/day';
+  var a4='2 g every 8 hours';
+  var a5='1 g to 2 g every 4, 6 or 8 hours, maximum of 12 g/day';
+  var a6='Maximum daily dosage: 4 g/day.';
+  var a7='Maximum single dose: 1 g.';
+  var a8='Amoxicillin may be administered either by slow intravenous injection over a period of 3 to 4 minutes directly into a vein or via a drip tube or by infusion over 20 to 30 minutes.';
+  var a9='Do not inject more than 60 mg/kg at one time in children < 40 kg.';
+  var c1='20 to 200 mg/kg/day given in 2 to 4 equally divided doses of up to 25 mg/kg or infusions of up to 50 mg/kg';
+  var c2='50 mg/kg single dose 30 to 60 minutes before procedure';
+  var c3='200 mg/kg/day in 3 to 4 equally divided does of up to 25 mg/kg or infusions of up to 50 mg/kg';
+  var c4='100 to 200 mg/kg/day in 3 to 4 equally divided doses of up to 25 mg/kg or infusions of up to 50 mg/kg';
+  var c5='50 to 150 mg/kg/day given in 3 equally divided doses of up to 25 mg/kg or infusions of up to 50 mg/kg';
+  var c6='Usual daily dose of 20 to 150 mg/kg/day given in 3 equally divided doses of up to 25 mg/kg or infusions of up to 50 mg/kg';
+  var r1='1g stat, then 500 mg to 1g twice daily';
+  var r2='1g stat, then 500mg/day';
+  var r3='25mg/kg twice daily';
+  var r4='25mg/kg/day given as a single dose';
+  var r5='1 g at the end of dialysis, then 500 mg every 24 hours';
+  var r6='25 mg/kg stat and 12.5 mg/kg at the end of the dialysis, then 25 mg/kg/day';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var fmt=function(n){ var s=String(n); return s.replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var rd=function(x){ return Math.round(x*10)/10; };
+  var child=String(DS.mode)==='child';
+  var wRaw=String(DS.weight==null?'':DS.weight).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+  var w=parseFloat(wRaw);
+  var vFor=function(mg){ return rd(mg/strMg); };
+  var vLine='الزجاجة هنا '+fmt(strMg)+' مجم — ١ جم = '+fmt(vFor(1000))+' زجاجة · ٢ جم = '+fmt(vFor(2000))+' زجاجة (محسوب على قوة الزجاجة). والجرعة بتتسحب من محلول الزجاجة بعد الحل — مش تقسيم زجاجة بودرة.';
+  if(child){
+    if(!(w>0)){
+      return '<div class="ds-rule" data-dev="amoxvial-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('الجرعة بالوزن — فيال '+fmt(strMg)+' مجم')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('اكتب الوزن فوق — الجرعة بالوريد محسوبة بالوزن، مش بالزجاجة')+'</div>'+
+       ul(['النشرة: «20 to 200 mg/kg/day given in 2 to 4 equally divided doses of up to 25 mg/kg or infusions of up to 50 mg/kg».',
+           'التهاب السحايا: «100 to 200 mg/kg/day in 3 to 4 equally divided doses».',
+           'التهاب الشغاف (علاج): «200 mg/kg/day in 3 to 4 equally divided doses».',
+           'وقاية التهاب الشغاف: «50 mg/kg single dose 30 to 60 minutes before procedure».',
+           'تجرثم الدم: «50 to 150 mg/kg/day given in 3 equally divided doses».',
+           'حديث الولادة (≥٤ كجم) وحتى ٣ شهور: «20 to 150 mg/kg/day given in 3 equally divided doses».',
+           '⚠ «Do not inject more than 60 mg/kg at one time in children < 40 kg.»',
+           '⚠ القصور الكلوي: GFR ١٠–٣٠ «25mg/kg twice daily» · أقل من ١٠ «25mg/kg/day given as a single dose» · غسيل: «25 mg/kg stat and 12.5 mg/kg at the end of the dialysis, then 25 mg/kg/day».',
+           vLine])+
+       ref([c1,c2,c3,c4,c5,c6,a9]);
+    }
+    if(w>=40){
+      return '<div class="ds-rule" data-dev="amoxvial-child40" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('الوزن ٤٠ كجم أو أكثر — جرعة الكبار')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('٧٥٠ مجم–٢ جم كل ٨ ساعات = '+fmt(vFor(750))+'–'+fmt(vFor(2000))+' زجاجة (محسوب)')+'</div>'+
+       ul(['النشرة: «Adults and children ≥ 40 kg … 750 mg to 2 g every 8 hours, or 2 g every 12 hours, maximum of 12 g/day».',
+           'الوزن المدخل '+String(DS.weight)+' كجم — التفاصيل الكاملة في وضع «كبير».',
+           vLine])+
+       ref([a1]);
+    }
+    var lo=rd(20*w), hi=rd(200*w), mid=rd(100*w);
+    return '<div class="ds-rule" data-dev="amoxvial-child" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:20px;">'+esc(fmt(lo)+'–'+fmt(hi)+' مجم/يوم')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('محسوب على وزن '+String(DS.weight)+' كجم · على ٢–٤ جرعات · كل جرعة لا تزيد عن ٢٥ مجم/كجم حقنًا أو ٥٠ مجم/كجم تنقيط')+'</div>'+
+     ul(['النشرة: «20 to 200 mg/kg/day given in 2 to 4 equally divided doses of up to 25 mg/kg or infusions of up to 50 mg/kg» — على وزن '+String(DS.weight)+' كجم = '+fmt(lo)+'–'+fmt(hi)+' مجم/يوم (محسوب).',
+         'التهاب السحايا: «100 to 200 mg/kg/day» = '+fmt(mid)+'–'+fmt(hi)+' مجم/يوم (محسوب).',
+         'التهاب الشغاف (علاج): «200 mg/kg/day» = '+fmt(hi)+' مجم/يوم (محسوب) · والوقاية «50 mg/kg single dose» = '+fmt(rd(50*w))+' مجم مرة واحدة (محسوب).',
+         'تجرثم الدم: «50 to 150 mg/kg/day» = '+fmt(rd(50*w))+'–'+fmt(rd(150*w))+' مجم/يوم (محسوب).',
+         '⚠ «Do not inject more than 60 mg/kg at one time in children < 40 kg.» — يعني أقصى '+fmt(rd(60*w))+' مجم في المرة على الوزن ده (محسوب).',
+         '⚠ القصور الكلوي: GFR ١٠–٣٠ «25mg/kg twice daily» · أقل من ١٠ «25mg/kg/day given as a single dose» · غسيل: «25 mg/kg stat and 12.5 mg/kg at the end of the dialysis, then 25 mg/kg/day».',
+         vLine])+
+     ref([c1,c2,c3,c4,c5,a9,r3,r4,r6]);
+  }
+  return '<div class="ds-rule" data-dev="amoxvial" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:22px;">'+esc('٧٥٠ مجم–٢ جم كل ٨ ساعات')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('= '+fmt(vFor(750))+'–'+fmt(vFor(2000))+' زجاجة '+fmt(strMg)+' مجم (محسوب) · أو ٢ جم كل ١٢ ساعة · أقصى ١٢ جم/يوم')+'</div>'+
+   ul(['العدوى الشديدة (أذن/أنف/حلق · تفاقم الشعب المزمن · رئة مجتمعية · مثانة · حويضة · خراج أسنان · مفصل صناعي): «750 mg to 2 g every 8 hours, or 2 g every 12 hours, maximum of 12 g/day» = '+fmt(vFor(750))+'–'+fmt(vFor(2000))+' زجاجة كل ٨ ساعات (محسوب).',
+       'التهاب السحايا وعلاج التهاب الشغاف: «1 g to 2 g every 4 to 6 hours, maximum of 12 g/day» = '+fmt(vFor(1000))+'–'+fmt(vFor(2000))+' زجاجة كل ٤–٦ ساعات (محسوب).',
+       'وقاية التهاب الشغاف: «2 g single dose 30 to 60 minutes before procedure.» = '+fmt(vFor(2000))+' زجاجة مرة واحدة قبل الإجراء (محسوب).',
+       'تجرثم الدم: «1 g to 2 g every 4, 6 or 8 hours, maximum of 12 g/day» = '+fmt(vFor(1000))+'–'+fmt(vFor(2000))+' زجاجة (محسوب).',
+       'مرض لايم (المرحلة المتأخرة): «2 g every 8 hours» = '+fmt(vFor(2000))+' زجاجة كل ٨ ساعات (محسوب).',
+       'العضل: «Maximum daily dosage: 4 g/day.» و«Maximum single dose: 1 g.» — يعني العضل أقصى جرعة واحدة ١ جم وأقصى ٤ جم في اليوم.',
+       'طريقة الحقن: «Amoxicillin may be administered either by slow intravenous injection over a period of 3 to 4 minutes directly into a vein or via a drip tube or by infusion over 20 to 30 minutes.»',
+       '⚠ القصور الكلوي: GFR أكبر من ٣٠ مفيش تعديل · ١٠–٣٠ «1g stat, then 500 mg to 1g twice daily» · أقل من ١٠ «1g stat, then 500mg/day» · غسيل دموي: «1 g at the end of dialysis, then 500 mg every 24 hours».',
+       '⚠ حساسية البنسلين أو أي بيتا-لاكتام = ممنوع.',
+       vLine])+
+   ref([a1,a2,a3,a4,a5,a6,a7,a8,r1,r2,r5]);
+ }catch(e){ return null; }
+}
