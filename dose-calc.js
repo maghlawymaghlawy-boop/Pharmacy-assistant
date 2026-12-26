@@ -13966,6 +13966,9 @@ function dsResultHtmlRaw(row, who){
   // كو-أموكسيكلاف 625 (500/125) — نشرة Augmentin 625 (emc) قبل أي نص WHO قديم
   try{ var _ca=dsCoAmox625Card(row); if(_ca) return _ca; }catch(e){}
   try{ var _cb=dsCoAmox1gCard(row); if(_cb) return _cb; }catch(e){}
+  try{ var _hi=dsHaloperidolInjCard(row); if(_hi) return _hi; }catch(e){}
+  try{ var _dz=dsDiazepamInjCard(row); if(_dz) return _dz; }catch(e){}
+  try{ var _cz=dsChlorpromazineInjCard(row); if(_cz) return _cz; }catch(e){}
   // مونتيلوكاست — جدول السن من نشرة الصنف نفسه (قبل كارت الجرعات العام)
   try{ if(dsBaseActives(row.active).map(b=>DS_SYN[b]||b).indexOf('montelukast')>=0){ const _mk=dsMontelukastLeaflet(row); if(_mk) return _mk; } }catch(e){}
   // جنتاميسين حقن — SmPC 4.2 (emc)
@@ -27832,5 +27835,81 @@ function dsCoAmox1gCard(row){
     return '<div class="ds-rule" data-dev="coamox1g" data-dsband="1"></div>'+head+
       '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+items+'</ul>'+
       src+'<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';
+  }catch(e){ return null; }
+}
+
+function dsInjCardCommon(head, items, src, q, childLine){
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  var h=child
+    ? '<div class="ds-dose-big" style="font-size:19px;">الجرعة دي للكبار — راجع الطبيب</div><div class="ds-dose-sub">الكارت ده لجرعة الكبار: '+esc(childLine||head)+'</div>'
+    : '<div class="ds-dose-big" style="font-size:19px;">'+esc(head)+'</div>';
+  return h+'<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){ return '<li style="margin-bottom:4px;">'+esc(x)+'</li>'; }).join('')+'</ul>'+
+    src+'<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';
+}
+function dsHaloperidolInjCard(row){
+  try{
+    var act=String((row&&row.active)||'').toLowerCase();
+    if(!/(^|[^a-z])haloperidol([^a-z]|$)/.test(act)) return null;
+    var form=String((row&&row.form)||'')+' '+String((row&&row.en)||'');
+    if(!/أمبول|امبول|فيال|vial|amp|i\.m\.|i\.v\.|injection|حقن/i.test(form)) return null;
+    if(/tablet|أقراص|اقراص|قطرة|drops|syrup|شراب/i.test(form)) return null;
+    var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+    var nm=String((row&&row.en)||'').toLowerCase();
+    var dep=/decanoas|decanoate|retard|depot/.test(nm) || /(^|\D)(50|100)\s*mg\s*\/?\s*ml/.test(st);
+    if(dep){
+      return dsInjCardCommon('ديبو إطلاق ممتد: ٥٠–٢٠٠ مجم عضل كل ٤ أسابيع',
+        ['الديبو بيتحسب من جرعة الفم اليومية: ١٠–١٥ ضعف الجرعة اليومية الفموية.',
+         'معظم المرضى: ٢٥–١٥٠ مجم، والمدى الفعّال المتوقع ٥٠–٢٠٠ مجم.',
+         'الضبط بزيادات لحد ٥٠ مجم كل ٤ أسابيع حسب الاستجابة.',
+         'أقصى جرعة ٣٠٠ مجم كل ٤ أسابيع — الزيادة عنها ممنوعة.',
+         '⚠ ده أمبول إطلاق ممتد (ديبو) — مش جرعة يومية.'],
+        '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من SmPC — HALDOL Decanoate 50 mg/ml solution for injection — emc، المملكة المتحدة · <a href="https://www.medicines.org.uk/emc/product/15245/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>',
+        'A haloperidol decanoate dose of 10 to 15 times the previous daily dose of oral haloperidol is recommended. The most effective dose is expected to range between 50 and 200 mg. It is recommended to adjust the haloperidol decanoate dose by up to 50 mg every 4 weeks. A maximum dose of 300 mg every 4 weeks must not be exceeded.',
+        'ديبو ٥٠–٢٠٠ مجم عضل كل ٤ أسابيع (أقصى ٣٠٠ مجم)');
+    }
+    return dsInjCardCommon('٥ مجم عضل للهياج الحاد — تتكرر كل ساعة لو لزم',
+      ['الهياج الحاد المصحوب بذهان أو نوبة هوس: ٥ مجم عضل.',
+       'ممكن تتكرر كل ساعة لحد السيطرة على الأعراض.',
+       'في معظم المرضى لحد ١٥ مجم/يوم كافية — وأقصى جرعة ٢٠ مجم/يوم.',
+       'الهذيان (delirium): ١–١٠ مجم عضل، بزيادات كل ٢–٤ ساعات، وأقصى ١٠ مجم/يوم.',
+       'الأمبول ده مش ديبو — الجرعة اليومية مش كل ٤ أسابيع.'],
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من SmPC — Haloperidol 5 mg/ml solution for injection — emc، المملكة المتحدة · <a href="https://www.medicines.org.uk/emc/product/101458/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>',
+      '5 mg intramuscularly. May be repeated hourly until sufficient symptom control is achieved. In the majority of patients, doses of up to 15 mg/day are sufficient. The maximum dose is 20 mg/day.',
+      '٥ مجم عضل، وتتكرر كل ساعة لو لزم — أقصى ٢٠ مجم/يوم');
+  }catch(e){ return null; }
+}
+function dsDiazepamInjCard(row){
+  try{
+    var act=String((row&&row.active)||'').toLowerCase();
+    if(!/(^|[^a-z])diazepam([^a-z]|$)/.test(act)) return null;
+    var form=String((row&&row.form)||'')+' '+String((row&&row.en)||'');
+    if(!/أمبول|امبول|فيال|vial|amp|i\.m\.|i\.v\.|injection|حقن/i.test(form)) return null;
+    if(/tablet|أقراص|اقراص|syrup|شراب|rectal|لبوس/i.test(form)) return null;
+    return dsInjCardCommon('١٠ مجم وريد أو عضل ببطء — تتكرر بعد ٤ ساعات',
+      ['القلق الحاد الشديد أو الهياج: ١٠ مجم حقن وريد بطيء أو عضل، وتتكرر بعد ٤ ساعات.',
+       'هذيان الارتعاش (DTs): ١٠–٢٠ مجم وريد أو عضل، وجرعات أعلى حسب شدة الأعراض.',
+       'تشنج عضلي حاد: ١٠ مجم وريد بطيء أو عضل، وتتكرر بعد ٤ ساعات لو لزم.',
+       'الحقن الوريدي لازم يكون بطيء — ده مش جرعة فموية.'],
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من SmPC — Diazepam Injection BP — emc، المملكة المتحدة · <a href="https://www.medicines.org.uk/emc/product/6274/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>',
+      'Severe acute anxiety or agitation: 10 mg by slow IV injection or IM injection which may be repeated after 4 hours. Delirium Tremens: 10 \u2013 20 mg by IV or IM injection.',
+      '١٠ مجم وريد بطيء أو عضل، وتتكرر بعد ٤ ساعات');
+  }catch(e){ return null; }
+}
+function dsChlorpromazineInjCard(row){
+  try{
+    var act=String((row&&row.active)||'').toLowerCase();
+    if(!/(^|[^a-z])chlorpromazine([^a-z]|$)/.test(act)) return null;
+    var form=String((row&&row.form)||'')+' '+String((row&&row.en)||'');
+    if(!/أمبول|امبول|فيال|vial|amp|i\.m\.|injection|حقن/i.test(form)) return null;
+    if(/tablet|أقراص|اقراص|syrup|شراب/i.test(form)) return null;
+    return dsInjCardCommon('٢٥ مجم عضل عميق — ولو لزم ٢٥–٥٠ مجم إضافية بعد ساعة',
+      ['الجرعة العضلية للكبار: ٢٥ مجم (١ مل) عضل عميق.',
+       'لو لزم: ٢٥–٥٠ مجم إضافية بعد ساعة.',
+       'الزيادة بعد كده تدريجيًا على مدى أيام — لحد ٤٠٠ مجم كل ٤–٦ ساعات في الحالات الشديدة جدًا.',
+       'الحقن عضل عميق بس — وممنوع الحقن في الوريد بسرعة.'],
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من ملصق Chlorpromazine Hydrochloride Injection USP (25 mg/mL) — DailyMed/openFDA · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c0f1fcfd-8863-4032-bf80-185df60a4ba0" target="_blank" rel="noopener">افتح الملصق</a></div>',
+      'IM: 25 mg (1 mL). If necessary, give additional 25 to 50 mg injection in 1 hour. Increase subsequent IM doses gradually over several days\u2013up to 400 mg q4-6h in exceptionally severe cases\u2013until patient is controlled.',
+      '٢٥ مجم عضل عميق، ولو لزم ٢٥–٥٠ مجم إضافية بعد ساعة');
   }catch(e){ return null; }
 }
