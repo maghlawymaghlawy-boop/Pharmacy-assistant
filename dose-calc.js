@@ -1916,9 +1916,10 @@ function dsMontelukastLeaflet(row){
   const is10=Math.abs(have-10)<0.01, is5=Math.abs(have-5)<0.01, is4=Math.abs(have-4)<0.01;
   let need=null, reason='';
   const formLabel = isGran ? 'كيس' : (isChew ? 'قرص مضغ' : 'قرص');
-  if(ageY>=15){ need=10; }
+  if(isGran && ageY>=6){ reason='الكيس ٤ مجم مخصص من ٦ شهور لـ٥ سنين بس — الجرعة للسن ده ١٠ مجم بشكل ١٠ مجم، راجع الطبيب.'; }
+  else if(ageY>=15){ need=10; }
   else if(ageY>=6){
-    if(is4 && (isChew || isGran)){ reason='الشكل ده (4 مجم) مش للفئة دي — النشرة بتاعته لحد 5 سنين؛ الجرعة للسن ده 5 مجم بشكل 5 مجم.'; }
+    if(is4 && isChew){ reason='الشكل ده (4 مجم) مش للفئة دي — النشرة بتاعته لحد 5 سنين؛ الجرعة للسن ده 5 مجم بشكل 5 مجم.'; }
     else { need=5; }
   } else if(ageY>=2){
     if(is4 && (isChew || isGran)){ need=4; }
