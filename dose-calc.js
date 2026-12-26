@@ -23040,3 +23040,149 @@ function dsAcyclovirTabCard(row){
    ref([q1,q2,q3,q4,q5,q9,q10,q11,q12]);
  }catch(e){ return null; }
 }
+/* __dsTacrolimusWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsTacrolimusCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsTacrolimusCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='tacrolimus') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(src,url,qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var child=String(DS.mode)==='child';
+  var isOint=/مرهم|ointment/.test(all) || (/كريم|cream/.test(all) && !/كبسول|caps/.test(all));
+  if(isOint){
+    var urlO='https://www.medicines.org.uk/emc/product/1608/smpc';
+    var srcO='SmPC — Protopic 0.1% ointment (tacrolimus, emc, UK)';
+    var o1='Adults and adolescents (16 years of age and above) — Treatment should be started with Protopic 0.1% twice a day and treatment should be continued until clearance of the lesion. If symptoms recur, twice daily treatment with Protopic 0.1% should be restarted. An attempt should be made to reduce the frequency of application or to use the lower strength Protopic 0.03% ointment if the clinical condition allows.';
+    var o2='Generally, improvement is seen within one week of starting treatment. If no signs of improvement are seen after two weeks of treatment, further treatment options should be considered.';
+    var o3='Only Protopic 0.03 % ointment should be used in children from the age of 2 to 16 years.';
+    var o4='Protopic ointment should not be used in children aged below 2 years.';
+    var o5='Each affected region of the skin should be treated with Protopic until lesions are cleared, almost cleared or mildly affected.';
+    if(child){
+      var rawO=String(DS.age==null?'':DS.age).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+      var ageO=parseFloat(rawO); if(DS.ageUnit==='month'&&ageO>0) ageO=ageO/12;
+      if(!(ageO>0)){
+        return '<div class="ds-rule" data-dev="tacrochild" data-dsband="1"></div>'+
+         '<div class="ds-dose-big" style="font-size:17px;">'+esc('اكتب السن بالسنين الأول')+'</div>'+
+         '<div class="ds-dose-sub">'+esc('النشرة بتفرّق عند سنتين و١٦ سنة — من غير سن مفيش شريحة')+'</div>'+
+         ul(['تحت سنتين ممنوع · من ٢ لـ١٦ سنة قوة ٠٫٠٣٪ بس · ١٦ سنة وأكثر قوة ٠٫١٪.'])+
+         ref(srcO,urlO,[o3,o4]);
+      }
+      if(ageO<2){
+        return '<div class="ds-rule" data-dev="tacrochild" data-dsband="1"></div>'+
+         '<div class="ds-dose-big" style="font-size:17px;">'+esc('ممنوع تحت سنتين')+'</div>'+
+         '<div class="ds-dose-sub">'+esc('مرهم التاكروليمس — الاستخدام من سنتين وأكثر')+'</div>'+
+         ul(['النشرة: «Protopic ointment should not be used in children aged below 2 years.»',
+             'راجع الطبيب لبديل مناسب.'])+
+         ref(srcO,urlO,[o4]);
+      }
+      if(ageO<16){
+        return '<div class="ds-rule" data-dev="tacrochild" data-dsband="1"></div>'+
+         '<div class="ds-dose-big" style="font-size:17px;">'+esc('٠٫٠٣٪ مرتين يوميًا — لحد ما الأعراض تروح')+'</div>'+
+         '<div class="ds-dose-sub">'+esc('من ٢ لـ١٦ سنة — القوة الأعلى ٠٫١٪ مش للأطفال')+'</div>'+
+         ul(['في الأطفال من ٢ لـ١٦ سنة: قوة ٠٫٠٣٪ بس، مرتين يوميًا.',
+             'الدهان على المنطقة المصابة لحد ما الجلد يصفى أو يتحسن بشكل واضح.',
+             'لو مفيش تحسّن بعد أسبوعين: راجع الطبيب وخيارات تانية.',
+             '⚠ ممنوع تحت سنتين.'])+
+         ref(srcO,urlO,[o3,o2]);
+      }
+    }
+    var isLow=/0\.03/.test(all);
+    if(isLow){
+      return '<div class="ds-rule" data-dev="tacro" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:18px;">'+esc('٠٫٠٣٪ مرتين يوميًا — لحد ما الأعراض تروح')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('مرهم موضعي · المنتج ده قوة ٠٫٠٣٪ · طبقة رقيقة على المنطقة المصابة')+'</div>'+
+       ul(['المنتج ده قوة ٠٫٠٣٪: الدهان مرتين يوميًا لحد ما الأعراض تروح.',
+           'النشرة بتبدأ الكبار (١٦ سنة وأكثر) بـ٠٫١٪ مرتين يوميًا، وتنزل لـ٠٫٠٣٪ لو الحالة سامحة أو لتقليل عدد المرات — يعني القوة دي هي الأقل.',
+           'لو رجعت الأعراض: ارجع للدهان مرتين يوميًا.',
+           'التحسّن عادة بيبان في أول أسبوع — لو مفيش تحسّن بعد أسبوعين، فكّر في خيارات تانية.',
+           'دهان على المناطق المصابة بس، لحد ما تتحسن.',
+           '⚠ في الأطفال ٢–١٦ سنة: القوة دي (٠٫٠٣٪) هي المسموحة · وممنوع تحت سنتين.'])+
+       ref(srcO,urlO,[o1,o2,o5,o3,o4]);
+    }
+    return '<div class="ds-rule" data-dev="tacro" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('٠٫١٪ مرتين يوميًا — لحد ما الأعراض تروح')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('مرهم موضعي · ١٦ سنة وأكثر · طبقة رقيقة على المنطقة المصابة')+'</div>'+
+     ul(['ابدأ بـ٠٫١٪ مرتين يوميًا، واستمر لحد ما الأعراض تروح.',
+         'لو رجعت الأعراض: ارجع لـ٠٫١٪ مرتين يوميًا.',
+         'حاول تقلل عدد المرات أو تنزل لقوة ٠٫٠٣٪ لو الحالة سامحة.',
+         'التحسّن عادة بيبان في أول أسبوع — لو مفيش تحسّن بعد أسبوعين، فكّر في خيارات تانية.',
+         'دهان على المناطق المصابة بس، لحد ما تتحسن.',
+         '⚠ في الأطفال ٢–١٦ سنة: قوة ٠٫٠٣٪ بس · وممنوع تحت سنتين.'])+
+     ref(srcO,urlO,[o1,o2,o5,o3,o4]);
+  }
+  if(!/كبسول|caps/.test(all)) return null;
+  var isPR=/prolonged|advagraf|ادفاجراف|adport|أدبورت|ادبورت/.test(all);
+  if(isPR){
+    var urlP='https://www.medicines.org.uk/emc/product/7526/smpc';
+    var srcP='SmPC — Advagraf 1 mg prolonged-release hard capsules (tacrolimus, emc, UK)';
+    var p1='Advagraf is a once-a-day oral formulation of tacrolimus.';
+    var p2='Prophylaxis of kidney transplant rejection — Advagraf therapy should commence at a dose of 0.20 - 0.30 mg/kg/day administered once daily in the morning.';
+    var p3='Prophylaxis of liver transplant rejection — Advagraf therapy should commence at a dose of 0.10 - 0.20 mg/kg/day administered once daily in the morning.';
+    var p4='Allograft transplant patients maintained on twice daily Prograf capsules dosing requiring conversion to once daily Advagraf should be converted on a 1:1 (mg:mg) total daily dose basis. Advagraf should be administered in the morning.';
+    var p5='Inadvertent, unintentional or unsupervised switching between different oral formulations of tacrolimus with different release characteristics is unsafe.';
+    var p6='Advagraf dosing should primarily be based on clinical assessments of rejection and tolerability in each patient individually aided by blood level monitoring';
+    var p7='The safety and efficacy of Advagraf in children under 18 years of age have not yet been established. Limited data are available but no recommendation on a posology can be made.';
+    if(child){
+      return '<div class="ds-rule" data-dev="tacro-pr-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('تحت المراجعة — جرعة الأطفال')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('كبسولات prolonged-release (Advagraf/Adport) — مفيش جرعة أطفال معتمدة')+'</div>'+
+       ul(['النشرة: «The safety and efficacy of Advagraf in children under 18 years of age have not yet been established. Limited data are available but no recommendation on a posology can be made.»',
+           'الجرعة اليومية الواحدة للكبار بس — راجع أخصائي زرع.'])+
+       ref(srcP,urlP,[p7]);
+    }
+    return '<div class="ds-rule" data-dev="tacro-pr" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('مرة واحدة يوميًا — الصبح')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('كبسولات prolonged-release · الجرعة على وزن المريض ونوع الزرع')+'</div>'+
+     ul(['كبسولات prolonged-release: مرة واحدة يوميًا في الصبح.',
+         'زرع كلى — البداية: ٠٫٢٠–٠٫٣٠ مجم/كجم/يوم مرة واحدة يوميًا.',
+         'زرع كبد — البداية: ٠٫١٠–٠٫٢٠ مجم/كجم/يوم مرة واحدة يوميًا.',
+         'التحويل من Prograf (مرتين يوميًا) لـAdvagraf: ١:١ على إجمالي الجرعة اليومية، وتتاخد الصبح.',
+         'الجرعة النهائية بتتظبط على مستوى الدواء في الدم (TDM) — مش على رقم ثابت.',
+         '⚠ ممنوع تبديل الشكل (immediate ↔ prolonged) من غير إشراف أخصائي زرع — الخطر رفض للطعم.',
+         '⚠ الدواء ده بيتوصف ويتظبط بواسطة أطباء زراعة بس.'])+
+     ref(srcP,urlP,[p1,p2,p3,p4,p5,p6]);
+  }
+  var urlI='https://www.medicines.org.uk/emc/product/7489/smpc';
+  var srcI='SmPC — Prograf 1 mg hard capsules (tacrolimus, emc, UK)';
+  var i1='Liver transplantation — Oral Prograf therapy should commence at 0.10 - 0.20 mg/kg/day administered as two divided doses (e.g., morning and evening).';
+  var i2='Kidney transplantation — Oral Prograf therapy should commence at 0.20 - 0.30 mg/kg/day administered as two divided doses (e.g., morning and evening).';
+  var i3='Heart transplantation — Following antibody induction, oral Prograf therapy should commence at a dose of 0.075 mg/kg/day administered as two divided doses (e.g., morning and evening).';
+  var i4='Prophylaxis of transplant rejection – children oral dose — An initial oral dose of 0.30 mg/kg/day should be administered in two divided doses';
+  var i5='The recommended initial dosages presented below are intended to act solely as a guideline. Prograf dosing should primarily be based on clinical assessments of rejection and tolerability in each patient individually aided by blood level monitoring';
+  var i6='Inadvertent, unintentional or unsupervised switching of immediate- or prolonged-release formulations of tacrolimus is unsafe.';
+  var i7='In general, dosing may commence orally; if necessary, by administering the capsule contents suspended in water, via nasogastric tubing.';
+  if(child){
+    return '<div class="ds-rule" data-dev="tacro-ir-child" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('أطفال: ٠٫٣٠ مجم/كجم/يوم على جرعتين')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('كبسولات Prograf · البداية — والتظبيط على تحليل الدم')+'</div>'+
+     ul(['البداية في الأطفال: ٠٫٣٠ مجم/كجم/يوم على جرعتين (الصبح وبالليل).',
+         'الجرعة بتتظبط على مستوى الدواء في الدم ووزن الطفل — مش رقم ثابت.',
+         '⚠ الدواء ده بيتوصف ويتظبط بواسطة أطباء زراعة بس.'])+
+     ref(srcI,urlI,[i4,i5]);
+  }
+  return '<div class="ds-rule" data-dev="tacro-ir" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٠٫١٠–٠٫٣٠ مجم/كجم/يوم على جرعتين')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('كبسولات Prograf · حسب نوع الزرع — والتظبيط على تحليل الدم')+'</div>'+
+   ul(['زرع كبد — البداية: ٠٫١٠–٠٫٢٠ مجم/كجم/يوم على جرعتين.',
+       'زرع كلى — البداية: ٠٫٢٠–٠٫٣٠ مجم/كجم/يوم على جرعتين.',
+       'زرع قلب (بعد تحفيز الأجسام المضادة): ٠٫٠٧٥ مجم/كجم/يوم على جرعتين.',
+       'أطفال — البداية: ٠٫٣٠ مجم/كجم/يوم على جرعتين.',
+       'الجرعة النهائية بتتظبط على مستوى الدواء في الدم (TDM) — الأرقام دي إرشادية بس.',
+       'ممكن تتاخد كبسولات لو مش ممكن فمويًا: محتوى الكبسولة معلّق في ماء عن طريق أنبوبة أنف-معدة.',
+       '⚠ ممنوع تبديل الشكل (immediate ↔ prolonged) من غير إشراف أخصائي زرع.',
+       '⚠ الدواء بيتوصف ويتظبط بواسطة أطباء زراعة بس.'])+
+   ref(srcI,urlI,[i1,i2,i3,i4,i5,i6,i7]);
+ }catch(e){ return null; }
+}
