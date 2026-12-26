@@ -26705,6 +26705,7 @@ function dsLanso15Card(row){
     try{ var _d200=dsVitD200kAmpCard(row); if(_d200) return _d200; }catch(e){}
     try{ var _d2k=dsVitD2kTabCard(row); if(_d2k) return _d2k; }catch(e){}
     try{ var _d4k=dsVitD4kTabCard(row); if(_d4k) return _d4k; }catch(e){}
+    try{ var _d10k=dsVitD10kTabCard(row); if(_d10k) return _d10k; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -27604,6 +27605,40 @@ function dsVitD4kTabCard(row){
     '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(big)+'</div>'+
     '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
     ul(['⚠ القرص ممكن يتكسر للبلع، وممكن مع الأكل.','⚠ ممنوع مع ارتفاع كالسيوم الدم أو البول، أو حصوات كلى، أو تكلس كلى، أو فرط فيتامين د.','⚠ تحت ١٢ سنة: مش متثبت أمانه ولا فعاليته.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3,q4].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsVitD10kTabCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  var actBase=act.replace(/\([^)]*\)/g,' ').replace(/[0-9][0-9.,\s]*/g,' ').replace(/\s+/g,' ').trim();
+  if(!/^(cholecalciferol|colecalciferol|vitamin d|vitamin d3|vitamin d3 cholecalciferol|cholecalciferol vitamin d3|vitamin d cholecalciferol)$/.test(actBase)) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(/كبسول|capsul|softgel|gel|أمبول|amp|فيال|vial|حقن|inject|نقط|drop|بخاخ|spray|كريم|cream|serum|سيروم|gumm|شراب|syrup|susp|معلق|فوار|fizz|eff|sachet|كيس|مضغ|chew|sublingual|تحت اللسان/.test(hay)) return null;
+  if(!/أقراص|اقراص|tab/.test(hay)) return null;
+  if(!/(^|[^0-9])10[.,\s]?000\s*(iu|i\.u|وحدة|وحده)/.test(hay)) return null;
+  if(/(^|[^0-9])(20|25|50|100)[.,\s]000\s*(iu|i\.u)/.test(hay)) return null;
+  var esc=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://rejestrymedyczne.ezdrowie.gov.pl/api/rpl/medicinal-products/44918/characteristic';
+  var src='URPL (بولندا) — Soligamma 10 000 IU tabletki powlekane، القسم 4.2';
+  var q1='Soligamma tabletki powlekane 10 000 IU 2 tabletki tygodniowo (co odpowiada 20 000 IU tygodniowo) przez 4 do 5 tygodni';
+  var q2='Po pierwszym miesiącu leczenia należy rozważyć niższą dawkę podtrzymującą, w zależności od pożądanego stężenia 25-hydroksycholekalcyferolu (25(OH)D), nasilenia choroby i odpowiedzi pacjenta na leczenie.';
+  var q3='Tabletkę należy połknąć w całości, popijając wodą, najlepiej z głównym posiłkiem dnia.';
+  var q4='Nie należy stosować produktu leczniczego Soligamma u dzieci i młodzieży w wieku poniżej 18 lat.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  var big = child ? 'ممنوع تحت ١٨ سنة — راجع الطبيب' : 'قرصان (٢٠٠٠٠ وحدة) في الأسبوع لمدة ٤–٥ أسابيع';
+  var sub = child ? 'النشرة: التركيزات دي مش مناسبة تحت ١٨ سنة' : 'للنقص الواضح (أقل من ٢٥ نانومول/لتر) · بعدها جرعة صيانة أقل';
+  return '<div class="ds-rule" data-dev="vitd10k" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'20px')+';">'+esc(big)+'</div>'+
+    '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+    ul(['⚠ يُبلع كامل مع ماء، والأفضل مع الوجبة الرئيسية.','⚠ ممنوع تحت ١٨ سنة.','⚠ ممنوع مع فرط فيتامين د، أو ارتفاع كالسيوم الدم/البول، أو قصور كلوي شديد، أو تكلس أو حصوات كلى.','⚠ راقب الكالسيوم في الدم والبول أثناء العلاج.'])+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2,q3,q4].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
