@@ -22829,3 +22829,98 @@ function dsSertaconazoleCard(row){
    quote('Apply ERTACZO cream, 2% twice daily for 4 weeks.');
  }catch(e){ return null; }
 }
+/* __dsCelecoxib100Wrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsCelecoxibCard100(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+/* __dsFluoxetineDR90Wrap */ (function(){var _f2=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c2=dsFluoxetineDR90Card(row); if(_c2) return _c2; }catch(e){}
+  return _f2.apply(this,arguments);
+};})();
+function dsCelecoxibCard100(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='celecoxib') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  if(!/كبسول|caps|أقراص|اقراص|tab/.test(all)) return null;
+  var url='https://www.medicines.org.uk/emc/product/5533/smpc';
+  var src='SmPC — Celebrex 100 mg capsule (celecoxib, emc, UK)';
+  var q1='Osteoarthritis — The usual recommended daily dose is 200 mg taken once daily or in two divided doses. In some patients, with insufficient relief from symptoms, an increased dose of 200 mg twice daily may increase efficacy.';
+  var q2='Rheumatoid arthritis — The initial recommended daily dose is 200 mg taken in two divided doses. The dose may, if needed, later be increased to 200 mg twice daily.';
+  var q3='Ankylosing spondylitis — The recommended daily dose is 200 mg taken once daily or in two divided doses.';
+  var q4='The maximum recommended daily dose is 400 mg for all indications.';
+  var q5='Elderly — As in younger adults, 200 mg per day should be used initially.';
+  var q6='Treatment should be initiated at half the recommended dose in patients with established moderate liver impairment with a serum albumin of 25-35 g/l.';
+  var q7='Patients who are known, or suspected to be CYP2C9 poor metabolisers ... Consider reducing the dose to half the lowest recommended dose';
+  var qCi='Known hypersensitivity to sulfonamides. Active peptic ulceration or gastrointestinal (GI) bleeding. ... Congestive heart failure (NYHA II-IV). ... Established ischaemic heart disease, peripheral arterial disease and/or cerebrovascular disease.';
+  var qCh='Celecoxib is not indicated for use in children.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    return '<div class="ds-rule" data-dev="celechild100" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش معتمد للأطفال — راجع النشرة')+'</div>'+
+     ul(['النشرة بتقول صريح: سيليكوكسيب مش مخصص للأطفال — في كل القوى والأشكال.',
+         'مفيش جرعة أطفال محسوبة هنا — راجع الطبيب.'])+
+     ref([qCh]);
+  }
+  if(!/(^|[^0-9])100\s*mg|(^|[^0-9])100\s*مجم/.test(st)) return null;
+  return '<div class="ds-rule" data-dev="celecoxib100" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٢٠٠ مجم يوميًا = ١٠٠ مجم مرتين')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('خشونة المفاصل: مرة واحدة أو على جرعتين · أقصى ٤٠٠ مجم في اليوم')+'</div>'+
+   ul(['الجرعة المعتادة ٢٠٠ مجم يوميًا = وحدتين ١٠٠ مجم (مرة واحدة، أو واحدة الصبح وواحدة بالليل).',
+       'خشونة المفاصل: ٢٠٠ مجم يوميًا — وممكن ٢٠٠ مجم مرتين يوميًا لو الاستجابة ضعيفة.',
+       'التهاب المفاصل الروماتويدي: ٢٠٠ مجم يوميًا على جرعتين، وممكن تزيد لـ٢٠٠ مجم مرتين يوميًا.',
+       'الروماتويد الفقاري: ٢٠٠ مجم يوميًا، وممكن ٤٠٠ مجم يوميًا.',
+       'أقصى جرعة في اليوم ٤٠٠ مجم — وأقل جرعة فعّالة لأقصر مدة.',
+       'كبار السن: يبدأوا بـ٢٠٠ مجم يوميًا — وحذر خاص لو الوزن أقل من ٥٠ كجم.',
+       'ضعف كبد متوسط (ألبومين ٢٥–٣٥ جم/لتر): البداية بنص الجرعة الموصى بها.',
+       'لو المريض CYP2C9 poor metaboliser: فكّر في نص أقل جرعة موصى بها.',
+       '⚠ ممنوع: حساسية سلفوناميد · قرحة معدة نشطة أو نزيف هضمي · قصور قلب NYHA II–IV · جلطات/قصور شرايين معروف · حساسية من الأسبرين أو NSAID · قصور كلوي أقل من ٣٠ مل/دقيقة · مرض التهاب أمعاء · حمل ورضاعة.'])+
+   ref([q1,q2,q3,q4,q5,q6,q7,qCi]);
+ }catch(e){ return null; }
+}
+function dsFluoxetineDR90Card(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='fluoxetine') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  if(!/(delayed|weekly|اسبوع|أسبوع|ديلاييد)/.test(all)) return null;
+  if(!/(^|[^0-9])90\s*mg|(^|[^0-9])90\s*مجم/.test(st)) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=887fc670-db67-4cfe-967b-46b38375dae5';
+  var src='FDA label (DailyMed) — Fluoxetine hydrochloride delayed-release capsules, 90 mg (weekly)';
+  var q1='Weekly Dosing — Initiate fluoxetine delayed-release capsules (once-weekly) 7 days after the last daily dose of fluoxetine 20 mg';
+  var q2='If satisfactory response is not maintained with fluoxetine delayed-release capsules once-weekly, consider reestablishing a daily dosing regimen';
+  var q3='Weekly capsules: 90 mg';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    return '<div class="ds-rule" data-dev="flxdr90child" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('تحت المراجعة — جرعة أسبوعية للأطفال')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('كبسولة ٩٠ مجم delayed release — الجرعة الأسبوعية للكبار بس')+'</div>'+
+     ul(['الملصق بيحدد الجرعة الأسبوعية للكبار: كبسولة ٩٠ مجم مرة واحدة في الأسبوع، بعد ٧ أيام من آخر جرعة يومية ٢٠ مجم.',
+         'مفيش جرعة أسبوعية مذكورة للأطفال في الملصق — راجع الطبيب.'])+
+     ref([q1,q3]);
+  }
+  return '<div class="ds-rule" data-dev="flxdr90" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('كبسولة ٩٠ مجم — مرة واحدة في الأسبوع')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('تبدأ بعد ٧ أيام من آخر جرعة يومية ٢٠ مجم')+'</div>'+
+   ul(['الجرعة الأسبوعية: كبسولة واحدة ٩٠ مجم delayed release كل أسبوع.',
+       'البداية: بعد ٧ أيام من آخر جرعة يومية فلوكستين ٢٠ مجم — مش من أول يوم.',
+       'لو الاستجابة مش محفوظة على الأسبوعي: ارجع للجرعة اليومية.',
+       'الشكل ده (٩٠ مجم delayed release) غير الجرعة اليومية ١٠/٢٠/٤٠ مجم — متخلطش بينهم.',
+       '⚠ قبل ما تبدأ أو توقف: راجع الطبيب — سحب الدواء تدريجي، وفيه تفاعلات خطيرة مع MAOI.'])+
+   ref([q1,q2,q3]);
+ }catch(e){ return null; }
+}
