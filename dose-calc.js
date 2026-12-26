@@ -1902,6 +1902,8 @@ function dsMontelukastLeaflet(row){
   const L1="Adults 15 years of age and older : 10 mg (one Asmakast 10 tablet) daily to be taken at bedtime.";
   const L2="Pediatric patients 6 to 14 years of age: 5 mg (one Asmakast 5 chewable tablet or half Asmakast 10 tablet) daily to be taken at bedtime. No dosage adjustment within this age group is necessary.";
   const L3="Pediatric patients 2 to 5 years of age: 5 mg (one Asmakast 5 chewable tablet) daily to be taken at bedtime.";
+  const L4="The recommended dose for paediatric patients 2-5 years of age is one 4 mg chewable tablet daily to be taken in the evening. If taken in connection with food, Singulair should be taken 1 hour before or 2 hours after food.";
+  const src4=`<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من نشرة Singulair Paediatric 4 mg chewable (emc — MHRA) · <a href="https://www.medicines.org.uk/emc/product/6500/smpc" target="_blank" rel="noopener">افتح النشرة</a> · ونشرة الصنف المصرية (Asmakast) بتقول 5 مجم للفئة دي</div>`;
   const src=`<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من نشرة الصنف المصرية (Asmakast) · <a href="https://www.pharmatop1.com/asmakast-montelukast-to-control-the-symptoms-of-seasonal-allergic-rhinitis/" target="_blank" rel="noopener">افتح النشرة</a> · و BNFc <a href="https://bnfc.nice.org.uk/drugs/montelukast/" target="_blank" rel="noopener">BNFc</a></div>`;
   const head=`<div class="ds-dose-big" style="font-size:17px;">جرعة Montelukast — ${esc(st||'')}</div>`;
   if(ageM===null) return head+`<div class="empty-state">اكتب السن عشان نختار الجرعة الصح.</div>`+src;
@@ -1923,9 +1925,11 @@ function dsMontelukastLeaflet(row){
   else if(Math.abs(have-need)<0.01){ body=`<div class="ds-ml" style="margin-top:4px;"><span dir="ltr" style="unicode-bidi:isolate;">1</span> قرص ${isChew?'مضغ ':''}${need} مجم · مرة يوميًا مساءً</div>`; quote=(ageY>=15)?L1:((ageY>=6)?L2:L3); }
   else if(is10 && need===5){ body=`<div class="ds-ml" style="margin-top:4px;">نصف قرص 10 مجم (= 5 مجم) · مرة يوميًا مساءً</div>`; quote=(ageY>=15)?L1:L2; }
   else { body=`<div class="ds-dose-big" style="font-size:16px;">الجرعة للسن ده ${need} مجم — الشكل اللي في إيدك ${esc(String(have))} مجم</div><div class="ds-hint">استخدم ${need} مجم بشكل ${need} مجم، أو راجع الطبيب.</div>`; quote=(ageY>=15)?L1:((ageY>=6)?L2:L3); }
+  var quoteSrc=src;
+  if(is4 && isChew && ageY<6){ quote=L4; quoteSrc=src4; note=`<div class="ds-hint">نشرة الصنف المصرية بتقول 5 مجم للفئة دي — الكارت ماشي على نشرة القرص 4 مجم اللي في إيدك.</div>`; }
   if(is5 && ageY>=2 && ageY<6){ note=`<div class="ds-hint">BNFc (المملكة المتحدة) بيقول 4 مجم للفئة دي — اتبع نشرة الصنف اللي في إيدك.</div>`; }
   else if(ageY>=6 && ageY<15 && is5){ note=`<div class="ds-hint">جرعة الفئة دي 5 مجم — النشرة المصرية وBNFc متفقين.</div>`; }
-  return head+`<div class="dg-kv"><span>السن</span><b>${Math.round(ageY*10)/10} سنة</b></div>${body}${note}${src}
+  return head+`<div class="dg-kv"><span>السن</span><b>${Math.round(ageY*10)/10} سنة</b></div>${body}${note}${quoteSrc}
     <div class="ds-quote">${esc(quote)}</div>
     <div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>`;
 }
