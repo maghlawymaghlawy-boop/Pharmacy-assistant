@@ -26678,6 +26678,7 @@ function dsLanso15Card(row){
   var _prev = window.dsResultHtml;
   window.dsResultHtml = function(row, r2){
     try{ var _a=dsFolic05Card(row); if(_a) return _a; }catch(e){}
+    try{ var _s=dsFolicStrengthCard(row); if(_s) return _s; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -26696,18 +26697,31 @@ function dsFolic05Card(row){
   var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
   var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
     items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var isCap=/كبسول|capsul|caps\b/.test(hay);
+  var isTab=/أقراص|اقراص|tab/.test(hay) && !isCap;
+  var src='College ter Beoordeling van Geneesmiddelen (CBG-MEB، هولندا) — SmPC FOLIUMZUUR TEVA 0,5 mg tabletten، rubriek 4.2';
   var u='https://www.geneesmiddeleninformatiebank.nl/smpc/h55655_smpc.pdf';
-  var src='College ter Beoordeling van Geneesmiddelen (CBG-MEB، هولندا) — SmPC FOLIUMZUUR TEVA 0,5 mg tabletten, rubriek 4.2';
   var q1='Ter reductie van het risico op een kind met een neuraalbuisdefect is de dagdosis 0,5 mg. Foliumzuur dient ten minste vanaf 4 weken voor tot 8 weken na de conceptie te worden ingenomen.';
   var q2='De maximale dagdosis is 1 mg, zo mogelijk verdeeld over de dag (tweemaal 0,5 mg) toe te dienen. De aanvangsdosis is 0,5-1 mg per dag.';
   var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  if(isCap){
+    return '<div class="ds-rule" data-dev="folic-05" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('تحت المراجعة')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('النشرة المتاحة للـ٠٫٥ مجم أقراص — مفيش نشرة كبسولات بنفس التركيز في مصادرنا.')+'</div>'+
+      ul(['⚠ مفيش رقم جرعة بيتعرض لحد ما يبقى فيه مصدر بنفس الشكل والتركيز.']);
+  }
+  if(!isTab) return null;
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  var big=child?'الجرعة دي للكبار — راجع الطبيب':'قرص ٠٫٥ مجم (٥٠٠ ميكروجرام) مرة واحدة يوميًا';
+  var sub=child?'الكارت ده لجرعة الحمل/قبل الحمل: قرص ٠٫٥ مجم (٥٠٠ ميكروجرام) مرة واحدة يوميًا':'لتقليل خطر عيوب الأنبوب العصبي: من ٤ أسابيع قبل الحمل لـ٨ أسابيع بعده · أقصى جرعة ١ مجم في اليوم';
   return '<div class="ds-rule" data-dev="folic-05" data-dsband="1"></div>'+
-    '<div class="ds-dose-big" style="font-size:22px;">'+esc('قرص ٠٫٥ مجم (٥٠٠ ميكروجرام) مرة واحدة يوميًا')+'</div>'+
-    '<div class="ds-dose-sub">'+esc('لتقليل خطر عيوب الأنبوب العصبي: من ٤ أسابيع قبل الحمل لـ٨ أسابيع بعده · أقصى جرعة ١ مجم في اليوم')+'</div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(big)+'</div>'+
+    '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
     ul(['⚠ ده تركيز ٠٫٥ مجم — مش قرص الـ٥ مجم.','⚠ مش بديل عن علاج نقص فيتامين B12.'])+ref;
 }
+
 function dsParoxCRCard(row){
   if(typeof row==='undefined' || !row) return null;
   var act=String(row.active||'').toLowerCase();
@@ -26742,4 +26756,58 @@ function dsParoxCRCard(row){
     '<div class="ds-dose-big" style="font-size:22px;">'+esc('٢٥ مجم مرة واحدة يوميًا — بداية الاكتئاب (CR)')+'</div>'+
     '<div class="ds-dose-sub">'+esc('الـCR تركيزاته ١٢٫٥ / ٢٥ / ٣٧٫٥ بس · الهلع والرهاب الاجتماعي: بداية ١٢٫٥ · كبار السن أو قصور كلوي/كبدي شديد: بداية ١٢٫٥')+'</div>'+
     ul(['⚠ القرص كامل — ممنوع يتقسم أو يتكسر أو يمضغ.','⚠ الزيادة بخطوة ١٢٫٥ مجم كل أسبوع حسب التحمل.','⚠ الوقف بالتدريج مش مرة واحدة.'])+ref;
+}
+function dsFolicStrengthCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^folic acid/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(/(^|[^0-9.])5\s*mg|(^|[^0-9.])٥\s*مجم|5000\s*mcg/.test(hay)) return null;
+  if(/0\.5\s*mg|500\s*(mcg|micro)/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var isTab=/أقراص|اقراص|tab/.test(hay) && !/كبسول|capsul|caps\b/.test(hay);
+  var isLiq=/شراب|syrup|liquid|susp|مل\b|\bml\b/.test(hay) && !isTab;
+  var ref=function(src,u,qs){
+    return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+      qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+      '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  };
+  var hold=function(reason){
+    return '<div class="ds-rule" data-dev="folic-strength" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('تحت المراجعة')+'</div>'+
+      '<div class="ds-dose-sub">'+esc(reason)+'</div>'+
+      ul(['⚠ مفيش رقم جرعة بيتعرض لحد ما يبقى فيه مصدر بنفس التركيز والشكل.']);
+  };
+  var is400=/0\.4\s*mg|400\s*(mcg|micro)|٤٠٠\s*ميكرو/.test(hay);
+  var is08=/0\.8\s*mg|800\s*(mcg|micro)|٨٠٠\s*ميكرو/.test(hay);
+  var is25=/2\.5\s*mg|2500\s*(mcg|micro)/.test(hay);
+  if(isLiq) return hold('الشرب تركيزه بالمل مش بالقرص — مفيش نشرة بنفس الشكل والتركيز في مصادرنا.');
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  if(is400 && isTab){
+    return '<div class="ds-rule" data-dev="folic-strength" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'قرص ٠٫٤ مجم (٤٠٠ ميكروجرام) مرة واحدة يوميًا')+'</div>'+
+      '<div class="ds-dose-sub">'+esc(child?'الكارت ده لجرعة الحمل/قبل الحمل: قرص ٠٫٤ مجم (٤٠٠ ميكروجرام) مرة واحدة يوميًا':'تبدأ قبل الحمل وتكمل أول ١٢ أسبوع من الحمل')+'</div>'+
+      ul(['⚠ ده تركيز ٠٫٤ مجم للوقاية من عيوب الأنبوب العصبي — مش قرص الـ٥ مجم.','⚠ مش بديل عن علاج أنيميا نقص الفولات.'])+
+      ref('Health Products Regulatory Authority (HPRA، أيرلندا) — SmPC Folic Acid 400 microgram Tablets، 4.2',
+        'https://assets.hpra.ie/products/Human/29674/Licence_PA23155-001-001_21042023143105.pdf',
+        ['One tablet (0.4mg) daily. Supplementation should begin by taking one tablet (0.4 mg) daily prior to conception and be continued for at least the first 12 weeks of pregnancy.']);
+  }
+  if(is08 && isTab){
+    return '<div class="ds-rule" data-dev="folic-strength" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'قرص ٠٫٨ مجم (٨٠٠ ميكروجرام) مرة واحدة يوميًا')+'</div>'+
+      '<div class="ds-dose-sub">'+esc(child?'الكارت ده لجرعة الحمل/قبل الحمل: قرص ٠٫٨ مجم (٨٠٠ ميكروجرام) مرة واحدة يوميًا':'من ٤ أسابيع قبل الحمل وخلال الثلث الأول')+'</div>'+
+      ul(['⚠ ده تركيز ٠٫٨ مجم — مش قرص الـ٥ مجم.','⚠ مخصص للوقاية من عيوب الأنبوب العصبي للنساء في سن الإنجاب.'])+
+      ref('Medsafe (نيوزيلندا) — New Zealand Data Sheet، Folic Acid 0.8 mg tablets، 4.2',
+        'https://medsafe.govt.nz/profs/Datasheet/a/Apo-Folic0.8mgtab.pdf',
+        ['Prophylaxis of neural tube defects: One tablet (0.8 mg) taken daily for 4 weeks before conception and during the first trimester of pregnancy.']);
+  }
+  if(is25) return hold('مفيش نشرة بـ٢٫٥ مجم فوليك أسيد في مصادرنا — محتاج مصدر بنفس التركيز.');
+  if(/0\.5\s*mg|500\s*(mcg|micro)/.test(hay)) return hold('النشرة المتاحة للـ٠٫٥ مجم أقراص — مفيش نشرة بالتركيز ده للكبسولات.');
+  return hold('التركيز مش مسجل في الكتالوج — مفيش مصدر يتطابق معاه.');
 }
