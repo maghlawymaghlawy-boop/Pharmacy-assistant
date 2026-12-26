@@ -22442,3 +22442,66 @@ function dsCelecoxibCard2(row){
    ref([q1,q2,q3,q4,q5,q6,q7,qCi]);
  }catch(e){ return null; }
 }
+
+
+/* __dsCetirizineWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsCetirizineCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsCetirizineCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='cetirizine') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/chew|مضغ|شراب|syr|susp|معلق|محلول|solution|نقط|drop|أمبول|امبول|amp|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var st=String((row&&row.st)||(row&&row.strength)||'');
+  if(!/10/.test(st)) return null;
+  var url='https://www.medicines.org.uk/emc/product/12956/smpc';
+  var src='SmPC — Cetirizine hydrochloride 10 mg film-coated tablets (emc, UK)';
+  var q1='10 mg once daily (1 tablet).';
+  var q2='Children aged 6 to 12 years: 5 mg twice daily (a half tablet twice daily).';
+  var q3='Adolescents above 12 years: 10 mg once daily (1 tablet).';
+  var q4='The tablet formulation should not be used in children under 6 years of age as it does not allow the necessary dose adjustments.';
+  var q5='Data do not suggest that the dose needs to be reduced in elderly subjects provided that the renal function is normal.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    var age=parseFloat(String(DS.age||'').replace(',','.'));
+    if(age>0 && age<6){
+      return '<div class="ds-rule" data-dev="cetirchildref" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('القرص مش مناسب تحت ٦ سنين — استخدم نقط/شراب الأطفال')+'</div>'+
+       ul(['النشرة: شكل الأقراص مايتستعملش في الأطفال أقل من ٦ سنين لأنه مايسمحش بتعديل الجرعة.',
+           'استخدم الشكل المخصص للأطفال (نقط أو شراب) بعد مراجعة الصيدلي.'])+
+       ref([q4]);
+    }
+    if(age>=6 && age<=12){
+      return '<div class="ds-rule" data-dev="cetirchild" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:18px;">'+esc('٥ مجم (نص قرص) مرتين يوميًا — ٦–١٢ سنة')+'</div>'+
+       ul(['الجرعة للأطفال من ٦ لـ١٢ سنة: ٥ مجم مرتين يوميًا (نص قرص ١٠ مجم مرتين).',
+           'لو فيه ضعف كلى: الجرعة تتعدل حسب وظايف الكلى والوزن مع الطبيب.'])+
+       ref([q2]);
+    }
+    return '<div class="ds-rule" data-dev="cetirteen" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('١٠ مجم مرة واحدة يوميًا — أكبر من ١٢ سنة')+'</div>'+
+     ul(['المراهقين أكبر من ١٢ سنة: ١٠ مجم مرة واحدة يوميًا (قرص واحد).',
+         'ضعف الكلى: الجرعة بتتعدل حسب وظايف الكلى مع الطبيب.'])+
+     ref([q3]);
+  }
+  return '<div class="ds-rule" data-dev="cetirizine" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('١٠ مجم مرة واحدة يوميًا — قرص واحد')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('٦–١٢ سنة: ٥ مجم (نص قرص) مرتين · أكبر من ١٢ سنة: ١٠ مجم مرة')+'</div>'+
+   ul(['الكبار: ١٠ مجم مرة واحدة يوميًا (قرص واحد).',
+       'الأطفال ٦–١٢ سنة: ٥ مجم مرتين يوميًا (نص قرص مرتين).',
+       'أكبر من ١٢ سنة: ١٠ مجم مرة واحدة يوميًا.',
+       'كبار السن: مفيش داعي لتقليل الجرعة لو وظايف الكلى طبيعية.',
+       'ضعف الكلى: الجرعة والفواصل بتتعدل حسب معدل الفلترة (eGFR) — راجع الطبيب.',
+       '⚠ مضاد هيستامين ممكن يعمل نعاس — خد بالك في السواقة.'])+
+   ref([q1,q2,q3,q5]);
+ }catch(e){ return null; }
+}
