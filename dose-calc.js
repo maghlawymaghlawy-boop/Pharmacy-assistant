@@ -25795,3 +25795,31 @@ function dsAziIvCard(row){
     [q1,q2,q3,q4,q5].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
+/* v950 — بوابة الشكل على نصوص WHO الـsystemic: ممنوع نص حقن/تخدير نخاعي على كريم/جل/لبوس/نقط/بخاخ */
+;(function(){
+  var _prev = window.dsResultHtml;
+  var TOP=/كريم|جل\b|مرهم|لبوس|تحاميل|نقط|قطرة|بخاخ|لوشن|فوم|جل فموي|معجون|lotion|cream|gel|ointment|pessar|suppos|suppositor|drop|spray|foam|paste|paint|emulsion|لبوس مهبلي/i;
+  var INJ=/فيال|أمبول|امبول|vial|ampoul|inject|حقن|infusion|تسريب|سرنجة|syringe/i;
+  var SYSTEMIC=/Local infiltration and peripheral nerve block|Spinal anaesthesia|Surface anaesthesia of/i;
+  function isTopicalOral(row){
+    var f=String((row&&row.form)||'')+' '+String((row&&row.en)||'')+' '+String((row&&row.ar)||'');
+    if(INJ.test(f)) return false;
+    return TOP.test(f);
+  }
+  window.dsResultHtml = function(row, r2){
+    var h = _prev.apply(this, arguments);
+    try{
+      if(h && typeof h==='string' && SYSTEMIC.test(h) && isTopicalOral(row)){
+        var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+        var form=String((row&&row.form)||'').trim();
+        return '<div class="ds-rule" data-dev="who-form-gate" data-dsband="1"></div>'+
+          '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">'+
+          '<span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">تحت المراجعة</span>'+
+          '<span style="font-size:13px;font-weight:800;color:var(--primary-dark);">مفيش جرعة بالشكل ده</span></div>'+
+          '<div class="empty-state">'+esc('مرجع WHO اللي عندنا للمادة دي بيتكلم عن محاليل الحقن والتخدير بالحقن (local infiltration / spinal anaesthesia) — مش عن '+(form||'الشكل اللي في إيدك')+'. عشان كده النص مش بيتعرض هنا.')+'</div>'+
+          '<div class="ds-ref">مفيش رقم بيتعرض لحد ما نلاقي مصدر بنفس الشكل — راجع النشرة.</div>';
+      }
+    }catch(e){}
+    return h;
+  };
+})();
