@@ -19149,8 +19149,8 @@ function dsEsomeprazoleCapCard(row){
   }
   return '<div class="ds-rule" data-dev="esoc" data-dsband="1"></div>'+
    '<div class="ds-hint" style="color:#8a6d3b;font-weight:700;margin-bottom:6px;">'+esc(warn)+'</div>'+
-   '<div class="ds-dose-big" style="font-size:19px;">٢٠ مجم مرة واحدة يوميًا</div>'+
-   '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc('كبسولة ٢٠ أو ٤٠ مجم — تُبلع كاملة بماء، وممنوع تمضغ أو تتكسر')+'</div>'+
+   '<div class="ds-dose-big" style="font-size:19px;">'+((st===40)?'٤٠ مجم مرة واحدة يوميًا':'٢٠ مجم مرة واحدة يوميًا')+'</div>'+
+   '<div style="font-size:12.5px;color:#555;margin-top:2px;">'+esc((st===40)?'كبسولة ٤٠ مجم — تُبلع كاملة بماء، وممنوع تمضغ أو تتكسر':'كبسولة ٢٠ مجم — تُبلع كاملة بماء، وممنوع تمضغ أو تتكسر')+'</div>'+
    '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
    ['ارتجاع المريء بدون التهاب: ٢٠ مجم مرة يوميًا؛ ولو الأعراض مستمرة بعد ٤ أسابيع لازم فحص.',
     'التهاب المريء التآكلي: ٤٠ مجم مرة يوميًا ٤ أسابيع، وممكن ٤ أسابيع كمان لو ما التئمش.',
