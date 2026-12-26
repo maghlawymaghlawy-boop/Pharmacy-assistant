@@ -26009,3 +26009,78 @@ function dsAziEye15Card(row){
     [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
+/* v953 — بوابة الإفراج الممتد للأقراص/الكبسولات بس + ميكونازول: رشاش بودرة ٢٪ + صبغة ٢٪ */
+;(function(){
+  var _g = window.dsERGate;
+  if(typeof _g==='function'){
+    var ORAL=/أقراص|كبسول|تابلت|tab|capsul|قرص|كبسولة|أكياس|sachet/i;
+    window.dsERGate = function(row, html){
+      try{
+        var f=String(row&&row.form||'');
+        var en=String(row&&row.en||'');
+        var oralRow = ORAL.test(f) || (f.trim()==='' && ORAL.test(en));
+        if(!oralRow) return html;
+      }catch(e){}
+      return _g.apply(this, arguments);
+    };
+  }
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsMicoSprayPowderCard(row); if(_a) return _a; }catch(e){}
+    try{ var _b=dsMicoTinctureCard(row); if(_b) return _b; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsMicoSprayPowderCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^miconazole/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/tincture|paint|صبغة|دهان/.test(hay)) return null;
+  if(/liquid|solution|سائل|محلول|oral|فم|لبوس|ovule|مهبل|vaginal|كريم|cream/.test(hay)) return null;
+  if(!/بخاخ|spray/.test(hay)) return null;
+  if(!/2\s*%/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/1318/smpc';
+  var src='emc (UK) SmPC — Daktarin Aktiv Spray Powder 2% w/w (section 4.2)';
+  var q1='Apply to infected area twice daily until the lesions are healed.';
+  var q2='Not to be used on hair infections, nail infections or broken skin.';
+  return '<div class="ds-rule" data-dev="mico-spray" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('بخّة رقيقة على المكان المصاب مرتين يوميًا')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('رشاش بودرة ٢٪ · لحد ما الأعراض تختفي · للجلد بس')+'</div>'+
+    ul(['⚠ ممنوع على الشعر أو الأظافر أو الجلد المفتوح.','⚠ رجّ العلبة كويس وابعدها عن الجسم شوية قبل الرش.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsMicoTinctureCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^miconazole/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(!/tincture|paint|صبغة|دهان/.test(hay)) return null;
+  if(/oral|فم|لبوس|ovule|مهبل|vaginal|بخاخ|spray/.test(hay)) return null;
+  if(!/2\s*%/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://medsinfo.com.au/api/documents/Daktarin_PI?format=pdf';
+  var src='TGA (Australia) product information — DAKTARIN cream, powder, spray powder, tincture (section 4.2)';
+  var q1='Nail Infections: before treatment commences, the nail should be cut as short as possible. A thin layer of DAKTARIN Tincture should be applied to the affected nail, the area around it and if possible under it twice daily.';
+  var q2='After the infected nail has come off, the treatment should be continued without interruption until a new nail has grown and the lesions are completely cured (usually for at least 2 months).';
+  return '<div class="ds-rule" data-dev="mico-tinct" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('طبقة رقيقة على الضفر المصاب مرتين يوميًا')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('صبغة ٢٪ · على الضفر والجلد حواليه وتحته لو ممكن · قصّ الضفر قصير الأول')+'</div>'+
+    ul(['⚠ للفطريات اللي في الضفر — مش للجلد العادي.','⚠ التكملة بدون انقطاع لحد ما يطلع ضفر جديد (غالبًا شهرين على الأقل).'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
