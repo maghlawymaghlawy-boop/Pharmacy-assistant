@@ -23832,3 +23832,80 @@ function dsMetroCard(row){
    ref([q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q14,q15]);
  }catch(e){ return null; }
 }
+/* __dsMetroIvWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsMetroIvCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsMetroIvCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='metronidazole') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  if(!/فيال|vial|محلول|solution|infus|أمبول|ampoul|i\.v|وريد/.test(all)) return null;
+  if(/قراص|tab|كبسول|caps|معلق|susp|لبوس|supp|ovul|جل\b|gel/.test(all)) return null;
+  var is500 = /500\s*(mg|مجم)?\s*\/\s*100\s*(ml|مل)/.test(all) || /0\.5\s*%/.test(all);
+  if(!is500) return null;
+  var url='https://www.medicines.org.uk/emc/product/15925/smpc';
+  var src='SmPC — Metronidazole 500 mg/100 ml Solution for infusion (emc, UK)';
+  var q1='Metronidazole 500 mg/100 ml Solution for infusion should be infused intravenously at an approximate rate of 5 ml/minute (or one bottle infused over 20 to 60 minutes). Oral medication should be substituted as soon as feasible.';
+  var q2='Adults: Intra-venous injection of single dose of 1000 mg - 1500 mg, 30-60 minutes preoperatively or alternatively 500 mg immediately before, during or after operation, then 500 mg 8 hourly.';
+  var q3='Children < 12 years: 20-30 mg/kg as a single dose given 1-2 hours before surgery.';
+  var q4='Adults: 1000 mg – 1500 mg daily as a single dose or alternatively 500 mg every 8 hours.';
+  var q5='Children > 8 weeks to 12 years of age: The usual daily dose is 20-30mg/kg/day as a single dose or divided into 7.5 mg/kg every 8 hours. The daily dose may be increased to 40 mg/kg, depending on the severity of the infection. Duration of treatment is usually 7 days.';
+  var q6='Children < 8 weeks of age: 15 mg/kg as a single dose daily or divided into 7.5 mg/kg every 12 hours.';
+  var q7='Antibiotic prophylaxis duration should be short, mostly limited to the post-operative period (24 hours but never more than 48 hours).';
+  var q8='The Elderly: Caution is advised in the elderly, particularly at high doses, although there is limited information available on modification of dosage.';
+  var q9='Patients should abstain from alcohol for at least 48 hours following discontinuation of therapy with metronidazole.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var child=String(DS.mode)==='child';
+  var vol='الزجاجة ١٠٠ مل فيها ٥٠٠ مجم (٥ مجم/مل) — يعني ١ جم = ٢ زجاجة (٢٠٠ مل) و١٫٥ جم = ٣ زجاجات (٣٠٠ مل) — محسوب على تركيز الزجاجة.';
+  var wRaw=String(DS.weight==null?'':DS.weight).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+  var w=parseFloat(wRaw);
+  if(child){
+    if(!(w>0)){
+      return '<div class="ds-rule" data-dev="metroiv-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('الجرعة بالوزن (مجم/كجم)')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('اكتب الوزن فوق والكارت هيحسب لك')+'</div>'+
+       ul(['وقاية قبل الجراحة (أقل من ١٢ سنة): ٢٠–٣٠ مجم/كجم جرعة واحدة قبل العملية بـ١–٢ ساعة.',
+           'عدوى لاهوائية (٨ أسابيع–١٢ سنة): ٢٠–٣٠ مجم/كجم/يوم على جرعة واحدة أو ٧٫٥ مجم/كجم كل ٨ ساعات — وممكن تزيد لـ٤٠ مجم/كجم.',
+           'أقل من ٨ أسابيع: ١٥ مجم/كجم مرة يوميًا أو ٧٫٥ مجم/كجم كل ١٢ ساعة.',
+           'الحديث (عمر حمل أقل من ٤٠ أسبوع): ١٠ مجم/كجم جرعة واحدة قبل العملية — ومستويات الدواء في الدم تتابع بعد كام يوم.',
+           vol])+
+       ref([q3,q5,q6]);
+    }
+    var lo=Math.round(20*w), hi=Math.round(30*w), hi2=Math.round(40*w);
+    var ml=function(mg){ return Math.round((mg/5)*10)/10; };
+    return '<div class="ds-rule" data-dev="metroiv-child" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('٢٠–٣٠ مجم/كجم/يوم')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('محسوب على وزن '+String(DS.weight)+' كجم: '+lo+'–'+hi+' مجم/يوم = '+ml(lo)+'–'+ml(hi)+' مل/يوم')+'</div>'+
+     ul(['النشرة: «20-30mg/kg/day as a single dose or divided into 7.5 mg/kg every 8 hours» — على وزن '+String(DS.weight)+' كجم = '+lo+'–'+hi+' مجم/يوم (محسوب) = '+ml(lo)+'–'+ml(hi)+' مل/يوم (محسوب على ٥ مجم/مل).',
+         'وممكن تزيد لـ٤٠ مجم/كجم = '+hi2+' مجم/يوم = '+ml(hi2)+' مل/يوم (محسوب).',
+         'وقاية قبل الجراحة: ٢٠–٣٠ مجم/كجم جرعة واحدة قبل العملية بـ١–٢ ساعة.',
+         vol])+
+     ref([q5,q3]);
+  }
+  return '<div class="ds-rule" data-dev="metroiv" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٥٠٠ مجم كل ٨ ساعات (زجاجة ١٠٠ مل)')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('تنقيط وريدي ٥ مل/دقيقة · الزجاجة على ٢٠–٦٠ دقيقة · وحوّل لفموي أول ما تقدر')+'</div>'+
+   ul(['طريقة الإعطاء: تنقيط وريدي بمعدل ٥ مل/دقيقة تقريبًا (الزجاجة على ٢٠–٦٠ دقيقة) — والنشرة بتقول حوّل للدواء الفموي أول ما يكون ممكن.',
+       'العدوى اللاهوائية (كبار): ١٠٠٠–١٥٠٠ مجم يوميًا جرعة واحدة، أو ٥٠٠ مجم كل ٨ ساعات.',
+       'وقاية من عدوى ما بعد الجراحة (كبار): جرعة واحدة ١٠٠٠–١٥٠٠ مجم قبل العملية بـ٣٠–٦٠ دقيقة، أو ٥٠٠ مجم قبل/أثناء/بعد العملية ثم ٥٠٠ مجم كل ٨ ساعات.',
+       'مدة الوقاية قصيرة: ٢٤ ساعة بعد العملية وبحد أقصى ٤٨ ساعة.',
+       'مدة العلاج في العدوى: ٧–١٠ أيام عادةً، وممكن تطول حسب التقييم السريري والميكروبيولوجي.',
+       'كبار السن: يُستخدم بحذر خصوصًا في الجرعات العالية.',
+       '⚠ ممنوع مع حساسية الميترونيدازول أو أي نيتروإيميدازول · وفي أول ٣ شهور حمل لحالات المشعرات والتهاب المهبل الجرثومي.',
+       '⚠ الرضاعة: تتوقف ١٢–٢٤ ساعة لو الجرعة العالية مرة واحدة (زي ٢ جم).',
+       '⚠ ممنوع كحول لمدة ٤٨ ساعة على الأقل بعد آخر جرعة.',
+       vol])+
+   ref([q1,q2,q4,q7,q8,q9]);
+ }catch(e){ return null; }
+}
