@@ -27618,3 +27618,27 @@ function dsVitD4kTabCard(row){
     [q1,q2,q3,q4].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
+
+/* __dsCapsuleVsTabletGate — كبسولة ≠ قرص: لو الشكل كبسولة والمصدر المتاح بيوصف أقراص بس، مفيش رقم بيتعرض */
+(function(){
+  if(typeof dsResultHtml!=='function') return;
+  var _f=dsResultHtml;
+  dsResultHtml=function(row,who){
+    var h=_f(row,who);
+    try{
+      if(!h || String(h).indexOf('تحت المراجعة')>=0) return h;
+      var form=String((row&&row.form)||'');
+      if(!/كبسول|caps/i.test(form)) return h;
+      var txt=String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+      var hasTab=/tablet|أقراص|اقراص|\btabs\b/i.test(txt);
+      var hasCap=/capsule|كبسول/i.test(txt);
+      if(hasTab && !hasCap){
+        return '<div class="ds-rule" data-dev="capvstab" data-dsband="1"></div>'+
+          '<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div>'+
+          '<div class="ds-hint">الشكل اللي في إيدك كبسولة، والمصدر المتاح بيوصف أقراص — كبسولة ≠ قرص، فمش بنعرض رقم من نشرة شكل تاني. راجع نشرة الكبسولة.</div>'+
+          '<div class="ds-src" style="margin-top:8px;">مفيش رقم بيتعرض لحد ما نراجع نشرة الشكل ده.</div>';
+      }
+    }catch(e){}
+    return h;
+  };
+})();
