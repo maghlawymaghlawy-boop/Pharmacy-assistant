@@ -24519,7 +24519,17 @@ function dsLevoCard(row){
   var strengthLine='القرص هنا '+fmt(strMg)+' مجم — '+
     [250,500,750].map(function(d){ var p=per(d); return fmt(d)+' مجم = '+(p?p:'مش من القرص ده'); }).join(' · ')+' (محسوب على قوة القرص).';
   if(child){
-    if(!(w>=30)){
+    if(!(w>0)){
+      return '<div class="ds-rule" data-dev="levo-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('الجرعة بالوزن — ليفوفلوكساسين أقراص '+fmt(strMg)+' مجم')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('اكتب الوزن فوق · ٣٠ كجم أو أكثر للقرص · أقل من ٣٠ كجم ممنوع')+'</div>'+
+       ul(['النشرة: «Pediatric patients weighing 50 kg or greater | 500 mg | every 24 hours» و«Pediatric patients weighing 30 kg to less than 50 kg | 250 mg | every 12 hours».',
+           '«'+kidTab+'» — يعني أقل من ٣٠ كجم ممنوع بالقرص.',
+           'الاستطباب للأطفال: الجمرة الخبيثة بعد التعرض والطاعون بس — «'+kidInd+'».',
+           '⚠ ممنوع في حساسية الكينولونات.']) +
+       ref([kid50,kid30,kidTab,kidInd]);
+    }
+    if(w<30){
       return '<div class="ds-rule" data-dev="levo-child" data-dsband="1"></div>'+
        '<div class="ds-dose-big" style="font-size:17px;">'+esc('الأقراص مش للأوزان أقل من ٣٠ كجم')+'</div>'+
        '<div class="ds-dose-sub">'+esc('ليفوفلوكساسين أقراص '+fmt(strMg)+' مجم — النشرة بتمنع الأقراص تحت ٣٠ كجم')+'</div>'+
