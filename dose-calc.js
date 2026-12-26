@@ -26301,3 +26301,39 @@ function dsLevoEye15Card(row){
     [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
+/* v958 — سيرتاكونازول: محلول رشّ جلدي ٢٪ */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsSertaSprayCard(row); if(_a) return _a; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsSertaSprayCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^sertaconazole/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/لبوس|ovule|مهبل|vaginal|كريم|cream|جل\b|gel/.test(hay)) return null;
+  if(!/بخاخ|spray|soln|solution|محلول/.test(hay)) return null;
+  if(!/2\s*%|20\s*mg\/?m?l/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://cima.aemps.es/cima/pdfs/es/ft/59804/59804_ft.pdf';
+  var src='AEMPS (إسبانيا) — Ficha Técnica: DERMOFIX 20 mg/ml solución cutánea (sección 4.2)';
+  var q1='Aplicar una o dos veces al día (preferentemente por la noche o mañana y noche), sobre las zonas afectadas, abarcando la zona adyacente.';
+  var q2='La duración usual del tratamiento es de 3 a 4 semanas.';
+  var q3='En el caso de no observarse mejoría clínica después de 10-14 días de tratamiento, deberá comprobarse que el diagnóstico efectuado es correcto.';
+  var q4='Forma de administración Uso cutáneo.';
+  return '<div class="ds-rule" data-dev="serta-spray" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('مرة أو مرتين يوميًا — من ٣ لـ٤ أسابيع')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('محلول رشّ جلدي ٢٠ مجم/مل (٢٪) · على المنطقة المصابة واللي حواليها · للجلد بس')+'</div>'+
+    ul(['⚠ لو مفيش تحسّن بعد ١٠–١٤ يوم، لازم يتأكد التشخيص.','⚠ للاستخدام الخارجي — مش للعين ولا للأغشية المخاطية.','⚠ أقل من ١٢ سنة: السلامة والفاعلية مش متأسسة.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3,q4].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
