@@ -27668,8 +27668,9 @@ function dsVitD4kTabCard(row){
       var rowSolid=/قرص|كبسول|tab\b|caps|sachet|كيس/.test(nm);
       var qSolid=/tablet|capsule|granul|أقراص|كبسول|sachet|كيس/.test(qtxt);
       var qLiquid=/syrup|suspension|solution|oral drops|شراب|معلق|نقط/.test(qtxt);
-      var mismatch=(rowLiquid && qSolid && !qLiquid) || (rowSolid && qLiquid && !qSolid);
-      if(!mismatch) return h;
+      // قرار مين: كارت الرفض مابيعرضش اقتباس إلا لو الاقتباس نفسه بيسمّي شكل الصنف
+      var okForm=(rowLiquid && qLiquid) || (rowSolid && qSolid);
+      if(okForm) return h;
       var out=String(h).replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g,'').replace(/<div class="ds-src"[^>]*>[\s\S]*?<\/div>/g,'');
       out+='<div class="ds-hint" style="margin-top:6px;">النص المنقول اتشال: المرجع اللي عندنا بيوصف شكل تاني غير شكل الصنف ده، ومفيش اقتباس بيتعرض على شكل غلط.</div>';
       return out;
