@@ -26700,6 +26700,7 @@ function dsLanso15Card(row){
     try{ var _cal=dsCalcitoninInjCard(row); if(_cal) return _cal; }catch(e){}
     try{ var _ch=dsChloramphenicol250Card(row); if(_ch) return _ch; }catch(e){}
     try{ var _vp=dsVinpocetineCard(row); if(_vp) return _vp; }catch(e){}
+    try{ var _aa=dsAscorbic500Card(row); if(_aa) return _aa; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -27429,6 +27430,38 @@ function dsVinpocetineCard(row){
     '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(child?'ممنوع تحت ١٨ سنة — راجع الطبيب':big)+'</div>'+
     '<div class="ds-dose-sub">'+esc(child?'النشرة: ممنوع في الأطفال لنقص البيانات':'القرص ٥ مجم · '+sub)+'</div>'+
     ul(['⚠ بعد الأكل.','⚠ ممنوع تحت ١٨ سنة لنقص البيانات.','⚠ ممنوع في الحمل والرضاعة.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsAscorbic500Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  var actTrim=act.trim();
+  if(!(actTrim==='vitamin c' || actTrim==='ascorbic acid')) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(/retard|prolonged|sustained|مديد|مضغ|chew|lozenge|استحلاب|فوار|eff|sachet|كيس|كبسول|capsul|أمبول|amp|فيال|vial|حقن|inject|نقط|drop|كريم|cream|serum|سيروم|gumm/.test(hay)) return null;
+  if(!/أقراص|اقراص|tab/.test(hay)) return null;
+  if(!/500\s*mg|٥٠٠\s*مجم/.test(hay)) return null;
+  var esc=function(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/101277/smpc';
+  var src='emc (المملكة المتحدة) — Ascorbic Acid 500mg Tablets، القسم 4.2';
+  var q1='Adults and children over 4 years: Treatment: Not less than 250 mg daily in divided doses.';
+  var q2='Adults and children over 12 years, 1000 mg.';
+  var q3='Children 4 - 11 years, 500 mg.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  var big = child ? 'الأطفال ٤–١١ سنة: أقصى ٥٠٠ مجم في اليوم' : '٢٥٠ مجم على الأقل يوميًا، على جرعات';
+  var sub = child ? 'واللي فوق ١٢ سنة زي الكبار: أقصى ١٠٠٠ مجم — راجع الطبيب' : 'الحد الأقصى للكبار ١٠٠٠ مجم يوميًا = قرصان ٥٠٠ مجم (محسوب)';
+  return '<div class="ds-rule" data-dev="ascorbic500" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(big)+'</div>'+
+    '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+    ul(['⚠ للعلاج من نقص فيتامين سي (الإسقربوط) — مش فيتامين يومي وقائي.','⚠ ممنوع لو فيه زيادة أوكسالات في البول.','⚠ ممنوع لو فيه عدم تحمّل لاكتوز (القرص فيه لاكتوز).','⚠ خط الشق للبلع بس، مش لتقسيم جرعة متساوية.'])+
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
     [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
