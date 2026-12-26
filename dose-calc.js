@@ -22633,3 +22633,100 @@ function dsClonazepamCard(row){
    ref([q1,q2,q3,q4]);
  }catch(e){ return null; }
 }
+/* __dsClonazepamWrap2 */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsClonazepamCard2(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+/* __dsAgeNorm */ (function(){var _r=dsRender; dsRender=function(){
+  var out=_r.apply(this,arguments);
+  try{
+    var norm=function(v){ return String(v==null?'':v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.'); };
+    var a=document.querySelector('#dsAge');
+    if(a){ a.oninput=function(){ DS.age=norm(a.value); dsUpdate(); }; }
+    var w=document.querySelector('#dsWeight');
+    if(w){ w.oninput=function(){ DS.weight=norm(w.value); dsUpdate(); }; }
+  }catch(e){}
+  return out;
+};})();
+function dsClonazepamCard2(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='clonazepam') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/نقط|drop|شراب|syr|susp|معلق|محلول|solution|أمبول|امبول|amp|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var url='https://www.medicines.org.uk/emc/product/13633/smpc';
+  var src='SmPC — Clonazepam Neuraxpharm 0.5 mg tablets (emc, UK)';
+  var q1='Initial dosage should not exceed 1 mg/day.';
+  var q2='The maintenance dosage for adults normally falls within the range 4 to 8 mg.';
+  var q3='These are total daily dosages which should be divided into 3 or 4 doses taken at intervals throughout the day. If necessary, larger doses may be given at the discretion of the physician, up to a maximum of 20 mg daily. The maintenance dose should be attained after 2 to 4 weeks of treatment.';
+  var q4='The elderly are particularly sensitive to the effects of centrally depressant drugs and may experience confusion. It is recommended that the initial dose should not exceed 0.5 mg/day.';
+  var q5='Initial dosage should not exceed 0.25 mg/day for infants and small children (1 to 5 years) and 0.5 mg/day for older children.';
+  var q6='Infants (0 to 1 year) 0.5 to 1 mg/day; Small children (1 to 5 years) 1 to 3 mg/day; School children (5 to 12 years) 3 to 6 mg/day';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    var raw=String(DS.age==null?'':DS.age).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+    var age=parseFloat(raw);
+    if(DS.ageUnit==='month' && age>0) age=age/12;
+    var head, sub, items;
+    if(!(age>0)){
+      return '<div class="ds-rule" data-dev="clonazepamchild" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('اكتب السن بالسنين الأول')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('من غير سن مفيش شريحة — ومش بنعرض جدول الكبار على طفل')+'</div>'+
+       ul(['النشرة بتقسم جرعة الأطفال على ٣ شرائح سن: ٠–١ · ١–٥ · ٥–١٢ سنة، والكبار من بعد ١٢ سنة.',
+           'اكتب السن في الخانة فوق وهتظهر شريحته.'])+
+       ref([q5,q6]);
+    }
+    if(age<=1){
+      head='بداية لا تزيد عن ٠٫٢٥ مجم/يوم — صيانة ٠٫٥–١ مجم/يوم';
+      sub='الرضع (٠–١ سنة) — على ٣–٤ جرعات';
+      items=['البداية في الرضع والأطفال الصغار لا تزيد عن ٠٫٢٥ مجم/يوم.',
+             'الصيانة للرضع (٠–١ سنة): ٠٫٥–١ مجم/يوم.',
+             'الجرعة اليومية بتتقسم على ٣–٤ جرعات.'];
+    } else if(age<=5){
+      head='بداية لا تزيد عن ٠٫٢٥ مجم/يوم — صيانة ١–٣ مجم/يوم';
+      sub='الأطفال الصغار (١–٥ سنين) — على ٣–٤ جرعات';
+      items=['البداية في الأطفال الصغار (١–٥ سنين) لا تزيد عن ٠٫٢٥ مجم/يوم.',
+             'الصيانة: ١–٣ مجم/يوم.',
+             'الجرعة اليومية بتتقسم على ٣–٤ جرعات.'];
+    } else if(age<=12){
+      head='بداية لا تزيد عن ٠٫٥ مجم/يوم — صيانة ٣–٦ مجم/يوم';
+      sub='أطفال المدرسة (٥–١٢ سنة) — على ٣–٤ جرعات · ١٢ سنة بالظبط على الشريحة دي';
+      items=['البداية للأطفال الأكبر: ٠٫٥ مجم/يوم بحد أقصى.',
+             'الصيانة: ٣–٦ مجم/يوم.',
+             'شريحة النشرة «School children (5 to 12 years)» سارية لحد ١٢ سنة بالظبط — التحويل لجدول الكبار بعد ما يعدّي ١٢.',
+             'الجرعة اليومية بتتقسم على ٣–٤ جرعات.'];
+    } else {
+      head='بداية لا تزيد عن ١ مجم/يوم — صيانة ٤–٨ مجم/يوم';
+      sub='أكبر من ١٢ سنة — نفس جدول الكبار';
+      items=['البداية لا تزيد عن ١ مجم/يوم.',
+             'الصيانة عادة ٤–٨ مجم/يوم، والجرعة اليومية على ٣–٤ جرعات.',
+             'النشرة مافيهاش شريحة أطفال بعد ١٢ سنة — اللي فوق ١٢ بيتحسب على جدول الكبار.'];
+    }
+    items.push('⚠ بنزوديازيبين: ممكن يعمل اعتماد — ممنوع الوقف المفاجئ، والسحب تدريجي بإشراف الطبيب.');
+    items.push('⚠ في الرضع والأطفال الصغار ممكن يزوّد اللعاب والإفرازات الشعبية — لازم متابعة مجرى التنفس.');
+    return '<div class="ds-rule" data-dev="clonazepamchild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc(head)+'</div>'+
+     '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+     ul(items)+
+     ref([q5,q6]);
+  }
+  return '<div class="ds-rule" data-dev="clonazepam" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('بداية لا تزيد عن ١ مجم/يوم — صيانة ٤–٨ مجم/يوم')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('على ٣–٤ جرعات · أقصى ٢٠ مجم/يوم · كبار السن بداية ٠٫٥ مجم/يوم')+'</div>'+
+   ul(['الجرعة الابتدائية للكبار لا تزيد عن ١ مجم في اليوم.',
+       'الصيانة عادة ٤–٨ مجم/يوم — والوصول ليها بعد ٢–٤ أسابيع.',
+       'الجرعة اليومية بتتقسم على ٣–٤ جرعات على مدار اليوم.',
+       'أقصى جرعة ٢٠ مجم/يوم — بقرار الطبيب.',
+       'كبار السن: بداية لا تزيد عن ٠٫٥ مجم/يوم (حساسية أعلى وتشوش).',
+       '⚠ بنزوديازيبين: اعتماد ممكن — ممنوع الوقف المفاجئ، والسحب تدريجي.',
+       '⚠ ممنوع مع الكحول، وممنوع السواقة في أول العلاج.'])+
+   ref([q1,q2,q3,q4]);
+ }catch(e){ return null; }
+}
