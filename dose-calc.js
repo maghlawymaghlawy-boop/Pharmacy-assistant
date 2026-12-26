@@ -24470,3 +24470,95 @@ function dsAmoxVialCard(row){
    ref([a1,a2,a3,a4,a5,a6,a7,a8,r1,r2,r5]);
  }catch(e){ return null; }
 }
+/* __dsLevoWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsLevoCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsLevoCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='levofloxacin') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  if(/فيال|vial|نقط|drop|محلول|solution|infus|حقن|inject|لبوس|supp|مرهم|ointment|كريم|cream|قطرة/.test(all)) return null;
+  if(!/أقراص|tab|قرص/.test(all)) return null;
+  var strMg=0;
+  var m2=st.match(/(\d{3,4})\s*(mg|مجم)/); if(m2) strMg=parseInt(m2[1],10);
+  if(strMg!==250 && strMg!==500 && strMg!==750) return null;
+  var url='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b43e9b51-568c-4d84-bbd1-d237120056c4';
+  var src='FDA label via DailyMed — Levofloxacin tablets 250 mg, 500 mg, 750 mg';
+  var t1='The usual dose of levofloxacin tablets is 250 mg, 500 mg, or 750 mg administered orally every 24 hours, as indicated by infection and described in Table 1.';
+  var tbl='Table 1 — Nosocomial Pneumonia | 750 mg | 7 to 14 · Community Acquired Pneumonia | 500 mg | 7 to 14 · Community Acquired Pneumonia | 750 mg | 5 · Complicated Skin and Skin Structure Infections (SSSI) | 750 mg | 7 to 14 · Uncomplicated SSSI | 500 mg | 7 to 10 · Chronic Bacterial Prostatitis | 500 mg | 28 · Inhalational Anthrax (Post-Exposure) 50 kg or greater | 500 mg | 60 · Plague 50 kg or greater | 500 mg | 10 to 14 · Complicated Urinary Tract Infection (cUTI) or Acute Pyelonephritis (AP) | 750 mg | 5 · Complicated UTI or AP | 250 mg | 10 · Uncomplicated Urinary Tract Infection | 250 mg | 3 · Acute Bacterial Exacerbation of Chronic Bronchitis (ABECB) | 500 mg | 7 · Acute Bacterial Sinusitis (ABS) | 750 mg | 5 · Acute Bacterial Sinusitis (ABS) | 500 mg | 10 to 14';
+  var box='Fluoroquinolones, including levofloxacin, have been associated with disabling and potentially irreversible serious adverse reactions that have occurred together (5.1), including: Tendinitis and tendon rupture (5.2), Peripheral neuropathy (5.3), Central nervous system effects (5.4). Discontinue levofloxacin immediately and avoid the use of fluoroquinolones, including levofloxacin, in patients who experience any of these serious adverse reactions.';
+  var mya='Fluoroquinolones, including levofloxacin, may exacerbate muscle weakness in patients with myasthenia gravis. Avoid levofloxacin in patients with a known history of myasthenia gravis.';
+  var reserve='reserve levofloxacin for use in patients who have no alternative treatment options for the following indications: Uncomplicated urinary tract infection (1.12), Acute bacterial exacerbation of chronic bronchitis (1.13), Acute bacterial sinusitis (1.14)';
+  var contra='Known hypersensitivity to levofloxacin or other quinolones';
+  var chel='Levofloxacin tablets should be administered at least two hours before or two hours after antacids containing magnesium, aluminum, as well as sucralfate, metal cations such as iron, and multivitamin preparations with zinc or didanosine chewable/buffered tablets or the pediatric powder for oral solution';
+  var food='Levofloxacin tablets can be administered without regard to food. If patients miss a dose, they should take it as soon as possible anytime up to 8 hours prior to their next scheduled dose. If less than 8 hours remain before the next dose, wait until their next scheduled dose.';
+  var ren1='750 mg every 24 hours | 750 mg every 48 hours | 750 mg initial dose, then 500 mg every 48 hours | 750 mg initial dose, then 500 mg every 48 hours';
+  var ren2='500 mg every 24 hours | 500 mg initial dose, then 250 mg every 24 hours | 500 mg initial dose, then 250 mg every 48 hours | 500 mg initial dose, then 250 mg every 48 hours';
+  var ren3='250 mg every 24 hours | No dosage adjustment required | 250 mg every 48 hours. If treating uncomplicated UTI, then no dosage adjustment is required | No information on dosing adjustment is available';
+  var kidTab='Levofloxacin tablets cannot be administered to pediatric patients who weigh less than 30 kg because of the limitations of the available strength.';
+  var kid30='Pediatric patients weighing 30 kg to less than 50 kg | 250 mg | every 12 hours';
+  var kid50='Pediatric patients weighing 50 kg or greater | 500 mg | every 24 hours';
+  var kidInd='Risk-benefit appropriate only for the treatment of inhalational anthrax (post-exposure) (1.7, 2.2, 8.4, 14.9) and plague (1.8, 2.2, 8.4, 14.10)';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var fmt=function(n){ var s=String(n); return s.replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var child=String(DS.mode)==='child';
+  var wRaw=String(DS.weight==null?'':DS.weight).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+  var w=parseFloat(wRaw);
+  var per=function(mg){ var n=mg/strMg; return (Math.abs(n-Math.round(n))<1e-9)?(fmt(Math.round(n))+' قرص'):null; };
+  var strengthLine='القرص هنا '+fmt(strMg)+' مجم — '+
+    [250,500,750].map(function(d){ var p=per(d); return fmt(d)+' مجم = '+(p?p:'مش من القرص ده'); }).join(' · ')+' (محسوب على قوة القرص).';
+  if(child){
+    if(!(w>=30)){
+      return '<div class="ds-rule" data-dev="levo-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('الأقراص مش للأوزان أقل من ٣٠ كجم')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('ليفوفلوكساسين أقراص '+fmt(strMg)+' مجم — النشرة بتمنع الأقراص تحت ٣٠ كجم')+'</div>'+
+       ul(['النشرة: «'+kidTab+'»',
+           'الأقراص مش معتمدة للأطفال إلا في حالتين: الجمرة الخبيثة بعد التعرض والطاعون — «'+kidInd+'».',
+           '⚠ حديثي الولادة والأطفال: خطر اضطرابات العضلات والمفاصل أعلى من مجموعة المقارنة (arthralgia, arthritis, tendinopathy, gait abnormality).',
+           '⚠ ممنوع في حساسية الكينولونات.']) +
+       ref([kidTab,kidInd]);
+    }
+    var dose=(w>=50)?500:250, freq=(w>=50)?'كل ٢٤ ساعة':'كل ١٢ ساعة';
+    var cnt=per(dose);
+    return '<div class="ds-rule" data-dev="levo-child" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:22px;">'+esc(fmt(dose)+' مجم '+freq)+'</div>'+
+     '<div class="ds-dose-sub">'+esc('محسوب على وزن '+String(DS.weight)+' كجم · '+(cnt?('= '+cnt):'')+' · الجمرة الخبيثة (بعد التعرض) والطاعون بس')+'</div>'+
+     ul(['النشرة: «Pediatric patients weighing 50 kg or greater | 500 mg | every 24 hours» و«Pediatric patients weighing 30 kg to less than 50 kg | 250 mg | every 12 hours».',
+         'مدة العلاج: الجمرة الخبيثة ٦٠ يوم · الطاعون ١٠–١٤ يوم.',
+         '⚠ «Risk-benefit appropriate only for the treatment of inhalational anthrax (post-exposure) … and plague» — مفيش استطباب تاني للأطفال.',
+         '⚠ أمان الاستخدام فوق ١٤ يوم في الأطفال مش مدروس — «The safety of levofloxacin tablets in pediatric patients for durations of therapy beyond 14 days has not been studied.»',
+         '⚠ ممنوع في حساسية الكينولونات.',
+         strengthLine]) +
+     ref([kid50,kid30,kidInd,kidTab,contra]);
+  }
+  return '<div class="ds-rule" data-dev="levo" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:22px;">'+esc('مرة واحدة كل ٢٤ ساعة — الجرعة حسب الاستطباب')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('٢٥٠ مجم (٣–١٠ أيام) · ٥٠٠ مجم (٧–٢٨ يوم) · ٧٥٠ مجم (٥–١٤ يوم) · كلوية أقل من ٥٠ مل/دقيقة = تعديل')+'</div>'+
+   ul(['الالتهاب الرئوي بالمستشفى: ٧٥٠ مجم مرة يوميًا ٧–١٤ يوم · الالتهاب الرئوي المجتمعي: ٥٠٠ مجم ٧–١٤ يوم أو ٧٥٠ مجم ٥ أيام.',
+       'الجلد والأنسجة تحت الجلد المعقد: ٧٥٠ مجم ٧–١٤ يوم · غير المعقد: ٥٠٠ مجم ٧–١٠ أيام.',
+       'التهاب البروستاتا البكتيري المزمن: ٥٠٠ مجم ٢٨ يوم.',
+       'مسالك بولية معقدة أو التهاب حويضة حاد: ٧٥٠ مجم ٥ أيام أو ٢٥٠ مجم ١٠ أيام · التهاب مثانة غير معقد: ٢٥٠ مجم ٣ أيام.',
+       'تفاقم الشعب المزمن: ٥٠٠ مجم ٧ أيام · التهاب الجيوب البكتيري: ٧٥٠ مجم ٥ أيام أو ٥٠٠ مجم ١٠–١٤ يوم.',
+       'الجمرة الخبيثة (بعد التعرض) والطاعون: ٥٠٠ مجم كل ٢٤ ساعة (٦٠ يوم للجمرة، ١٠–١٤ يوم للطاعون).',
+       '⚠ تحذير الصندوق: «'+box+'» — التهاب الأوتار وتمزقها، اعتلال الأعصاب الطرفية، تأثيرات على الجهاز العصبي المركزي؛ توقف فورًا لو حصل أي منها.',
+       '⚠ «'+mya+'»',
+       '⚠ الاستخدام محجوز للحالات اللي مفيش بديل فيها: «'+reserve+'» — يعني التهاب المثانة غير المعقد وتفاقم الشعب والتهاب الجيوب.',
+       '⚠ ممنوع: «'+contra+'».',
+       '⚠ يتاخد على الأقل ساعتين قبل أو بعد مضادات الحموضة (ماغنسيوم/ألومنيوم) والسكرالفيت والحديد والزنك والفيتامينات المتعددة: «'+chel+'».',
+       'طريقة التناول: «'+food+'»',
+       '⚠ القصور الكلوي (كرياتينين أقل من ٥٠ مل/دقيقة) لازم تعديل: ٧٥٠ كل ٤٨ ساعة · ٥٠٠ أول جرعة ثم ٢٥٠ كل ٢٤ ساعة (٢٠–٤٩) أو ٢٥٠ كل ٤٨ ساعة (١٠–١٩) · أقل من ١٠ أو غسيل: جرعة أولى ثم ٢٥٠ كل ٤٨ ساعة.',
+       strengthLine])+
+   ref([t1,tbl,box,mya,reserve,contra,chel,food,ren1,ren2,ren3]);
+ }catch(e){ return null; }
+}
