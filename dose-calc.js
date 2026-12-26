@@ -24742,3 +24742,97 @@ function dsGabaCard(row){
    ref([q1,q2,q3,q4,q5,q6,q7,q9,q10,q11,q12,q13]);
  }catch(e){ return null; }
 }
+/* __dsPantoWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsPantoCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsPantoCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='pantoprazole') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  if(/فيال|vial|أمبول|ampoul|محلول|solution|حقن|inject/.test(formS)) return null;
+  if(!/أقراص|tab|قرص/.test(formS)) return null;
+  var strMg=0;
+  var m2=st.match(/(\d{2})\s*(mg|مجم)/);
+  if(m2 && /^\s*\d{2}\s*(mg|مجم)\s*$/.test(st)) strMg=parseInt(m2[1],10);
+  if([20,40].indexOf(strMg)<0) return null;
+  var url=(strMg===20)?'https://www.medicines.org.uk/emc/product/14643/smpc':'https://www.medicines.org.uk/emc/product/14644/smpc';
+  var src='SmPC — Pantoprazole '+strMg+' mg gastro-resistant tablets, emc (UK)';
+  var a1='One tablet of Pantoprazole per day. In individual cases the dose may be doubled (increase to 2 tablets Pantoprazole daily) especially when there has been no response to other treatment. A 4-week period is usually required for the treatment of reflux oesophagitis. If this is not sufficient, healing will usually be achieved within a further 4 weeks.';
+  var a2='Twice daily one tablet Pantoprazole';
+  var a3='The combination therapy is implemented for 7 days in general and can be prolonged for a further 7 days to a total duration of up to two weeks.';
+  var a4='For the long-term management of Zollinger-Ellison-Syndrome and other pathological hyper secretory conditions patients should start their treatment with a daily dose of 80 mg (2 tablets of Pantoprazole 40 mg). Thereafter, the dose can be titrated up or down as needed using measurements of gastric acid secretion to guide. With doses above 80 mg daily, the dose should be divided and given twice daily.';
+  var a5='A daily dose of 20 mg Pantoprazole (1 tablet of 20 mg Pantoprazole) should not be exceeded in patients with severe liver impairment.';
+  var a6='No dose adjustment is necessary in patients with impaired renal function.';
+  var a7='No dose adjustment is necessary in the elderly';
+  var a8='Pantoprazole is not recommended for use in children below 12 years of age because of limited data on safety and efficacy in this age group';
+  var a9='The tablets should not be chewed or crushed, and should be swallowed whole 1 hour before a meal with some water.';
+  var a10='A duodenal ulcer generally heals within 2 weeks. If a 2-week period of treatment is not sufficient, healing will be achieved in almost all cases within a further 2 weeks.';
+  var b1='The recommended oral dose is one Pantoprazole 20 mg tablet per day. Symptom relief is generally accomplished within 2-4 weeks. If this is not sufficient, symptom relief will normally be achieved within a further 4 weeks. When symptom relief has been achieved, reoccurring symptoms can be controlled using an on-demand regimen of 20 mg once daily, taking one tablet when required.';
+  var b2='For long-term management, a maintenance dose of one Pantoprazole 20 mg tablet per day is recommended, increasing to 40 mg Pantoprazole per day if a relapse occurs.';
+  var b3='The recommended oral dose is one Pantoprazole 20 mg tablet per day.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var fmt=function(n){ var s=String(n); return s.replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var child=String(DS.mode)==='child';
+  var aRaw=String(DS.age==null?'':DS.age).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.');
+  var a=parseFloat(aRaw);
+  var strengthLine='القرص هنا '+fmt(strMg)+' مجم — جرعة ٤٠ مجم = '+((40%strMg===0)?(fmt(40/strMg)+' قرص'):'مش من القرص ده')+' · وجرعة ٨٠ مجم = '+((80%strMg===0)?(fmt(80/strMg)+' قرص'):'مش من القرص ده')+' (محسوب).';
+  if(child){
+    if(a>0 && a<12){
+      return '<div class="ds-rule" data-dev="panto-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش موصى به تحت ١٢ سنة')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('بانتوبرازول أقراص '+fmt(strMg)+' مجم — بيانات قليلة تحت ١٢ سنة')+'</div>'+
+       ul(['النشرة: «'+a8+'»',
+           'من ١٢ سنة وطالع: «Adults and adolescents 12 years of age and above» — بنفس جرعة الكبار.',
+           '⚠ «'+a9+'»']) +
+       ref([a8,a9]);
+    }
+    return '<div class="ds-rule" data-dev="panto-child" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:20px;">'+esc('من ١٢ سنة وطالع: قرص واحد يوميًا')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('اكتب السن فوق · والقرص '+fmt(strMg)+' مجم · أقل من ١٢ سنة ممنوع')+'</div>'+
+     ul(['النشرة: «Adults and adolescents 12 years of age and above» — ارتجاع المرئ: قرص يوميًا، وممكن يتضاعف لو مفيش استجابة.',
+         '⚠ «'+a8+'»',
+         '⚠ «'+a9+'»',
+         strengthLine]) +
+     ref([a1,a8,a9]);
+  }
+  if(strMg===20){
+    return '<div class="ds-rule" data-dev="panto20" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:24px;">'+esc('قرص ٢٠ مجم مرة يوميًا')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('قبل الأكل بساعة · من غير مضغ أو تكسير · والارتجاع ٢–٤ أسابيع (وحتى ٨)')+'</div>'+
+     ul(['ارتجاع المرئ بأعراض (من ١٢ سنة وطالع): قرص ٢٠ مجم مرة يوميًا — «Symptom relief is generally accomplished within 2-4 weeks»؛ ولو محتاج، ممكن بعد كده «on-demand regimen of 20 mg once daily».',
+         'الصيانة ومنع الانتكاس: ٢٠ مجم يوميًا، ولو حصل انتكاس يتزود لـ٤٠ مجم (قرص ٤٠ مجم متاح للحالة دي) وبعد الشفاء يرجع ٢٠ مجم.',
+         'الوقاية من قرح المعدة والاثنا عشر بسبب مضادات الالتهاب غير الستيرويدية (للمرضى المعرضين للخطر): ٢٠ مجم يوميًا.',
+         '⚠ ضعف الكبد الشديد: «A daily dose of 20 mg Pantoprazole should not be exceeded».',
+         '⚠ الكلى: «'+a6+'» · كبار السن: «'+a7+'».',
+         '⚠ «'+a8+'»',
+         'طريقة التناول: «'+a9+'»',
+         strengthLine])+
+     ref([b1,b2,b3,a5,a6,a7,a8,a9]);
+  }
+  return '<div class="ds-rule" data-dev="panto40" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:24px;">'+esc('قرص ٤٠ مجم مرة يوميًا')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('قبل الأكل بساعة · من غير مضغ أو تكسير · والارتجاع ٤ أسابيع (وحتى ٨)')+'</div>'+
+   ul(['ارتجاع المرئ (من ١٢ سنة وطالع): قرص يوميًا، وممكن يتضاعف لقرصين لو مفيش استجابة — ٤ أسابيع، ولو مش كفاية ٤ أسابيع كمان.',
+       'قرحة المعدة: قرص يوميًا (وممكن يتضاعف) — ٤ أسابيع، ولو مش كفاية ٤ أسابيع كمان.',
+       'قرحة الاثنا عشر: قرص يوميًا — «A duodenal ulcer generally heals within 2 weeks» ولو مش كفاية أسبوعين كمان.',
+       'جرثومة المعدة (H. pylori) مع مضادين حيويين: قرص مرتين يوميًا + الأموكسيسيلين/كلاريثروميسين أو ميترونيدازول حسب البروتوكول — ٧ أيام ويمكن تمديدها لـ١٤ يوم. القرص التاني بيتاخد قبل العشا بساعة.',
+       'متلازمة زولينجر إليسون: بداية ٨٠ مجم/يوم (قرصين ٤٠ مجم)، والتعديل حسب إفراز الحمض — وأي جرعة فوق ٨٠ مجم/يوم تتقسم على مرتين.',
+       '⚠ ضعف الكبد الشديد: «A daily dose of 20 mg Pantoprazole (1 tablet of 20 mg Pantoprazole) should not be exceeded» — يعني أقصى ٢٠ مجم/يوم.',
+       '⚠ الكلى: «'+a6+'» — وممنوع استخدامه في علاج جرثومة المعدة لو فيه قصور كلوي.',
+       '⚠ كبار السن: «'+a7+'».',
+       '⚠ «'+a8+'»',
+       'طريقة التناول: «'+a9+'»',
+       strengthLine])+
+   ref([a1,a2,a3,a4,a5,a6,a7,a8,a9,a10]);
+ }catch(e){ return null; }
+}
