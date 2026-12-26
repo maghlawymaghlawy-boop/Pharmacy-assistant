@@ -26457,3 +26457,38 @@ function dsClotSprayCard(row){
     [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
+/* v962 — سيبروفلوكساسين نقط عين ٠٫٣٪ */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsCipEyeCard(row); if(_a) return _a; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsCipEyeCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^ciprofloxacin/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/مرهم|ointment|فم|oral|tab|قرص|كبسول|فيال|vial|infus|أذن|ear/.test(hay)) return null;
+  if(!/نقط|قطرة|drop|ophthal|عين/.test(hay)) return null;
+  if(!/0\.3\s*%|3\s*mg\/?ml/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/836/smpc';
+  var src='emc (UK) SmPC — Ciloxan 0.3% w/v eye drops solution (section 4.2)';
+  var q1='Superficial Ocular Infection: The usual dose is one or two drops in the affected eye(s) four times a day. In severe infections, the dosage for the first two days may be one or two drops every two hours during waking hours.';
+  var q2='Corneal Ulcers: On the first day, instil 2 drops into the affected eye every 15 minutes for the first six hours and then 2 drops into the affected eye every 30 minutes for the remainder of the day. On the second day, instil 2 drops in the affected eye hourly. On the third through the fourteenth day, place two drops in the affected eye every 4 hours.';
+  var q3='Adults, newborn infants (0-27 days), infants and toddlers (28 days to 23 months), children (2-11 years) and adolescents (12-16 years).';
+  return '<div class="ds-rule" data-dev="cip-eye" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('١–٢ نقطة في العين المصابة ٤ مرات يوميًا')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('في الحالات الشديدة: أول يومين ١–٢ نقطة كل ساعتين وانت صاحي · من غير فرق بين الأعمار (من حديثي الولادة)')+'</div>'+
+    ul(['⚠ للعين بس.','⚠ قرحة القرنية ليها نظام مكثّف مختلف (يوم ١ كل ١٥ دقيقة أول ٦ ساعات) — تحت إشراف طبيب.','⚠ كمل الكورس كامل حتى لو العين بقت أحسن.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
