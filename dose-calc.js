@@ -26329,11 +26329,23 @@ function dsSertaSprayCard(row){
   var q2='La duración usual del tratamiento es de 3 a 4 semanas.';
   var q3='En el caso de no observarse mejoría clínica después de 10-14 días de tratamiento, deberá comprobarse que el diagnóstico efectuado es correcto.';
   var q4='Forma de administración Uso cutáneo.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3,q4].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    var qc='No se ha establecido la seguridad y la eficacia de Dermofix solución cutánea en niños. No se dispone de datos.';
+    return '<div class="ds-rule" data-dev="serta-spray" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('تحت المراجعة — الأطفال')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('محلول رشّ جلدي ٢٠ مجم/مل (٢٪) — النشرة مابتقولش جرعة للأطفال خالص')+'</div>'+
+      '<div class="ds-dose-sub" style="margin-top:6px;">'+esc('السلامة والفاعلية في الأطفال مش متأسستين — راجع الطبيب')+'</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+      '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(qc)+'</div>'+
+      '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  }
   return '<div class="ds-rule" data-dev="serta-spray" data-dsband="1"></div>'+
     '<div class="ds-dose-big" style="font-size:22px;">'+esc('مرة أو مرتين يوميًا — من ٣ لـ٤ أسابيع')+'</div>'+
     '<div class="ds-dose-sub">'+esc('محلول رشّ جلدي ٢٠ مجم/مل (٢٪) · على المنطقة المصابة واللي حواليها · للجلد بس')+'</div>'+
     ul(['⚠ لو مفيش تحسّن بعد ١٠–١٤ يوم، لازم يتأكد التشخيص.','⚠ للاستخدام الخارجي — مش للعين ولا للأغشية المخاطية.','⚠ أقل من ١٢ سنة: السلامة والفاعلية مش متأسسة.'])+
-    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
-    [q1,q2,q3,q4].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
-    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+    ref;
 }
