@@ -25507,3 +25507,30 @@ function dsAcyCapCard(row){
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح الملصق</a></div>'+
     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q5)+'</div>';
 }
+/* v942 — إصلاح شرط السن في كارت تيربينافين ٢٥٠ القديم (كان am<24*12 = ٢٤ سنة) + تحويله للكارت الموحّد */
+function dsTerb250Html(row){
+  if(!dsIsTerb250Oral(row)) return null;
+  /* الكارت الموحّد (v939) هو المصدر الوحيد — فئات الوزن والجرعة منه */
+  try{ if(typeof dsTerbTabCard==='function'){ var _n=dsTerbTabCard(row); if(_n) return _n; } }catch(e){}
+  const d=window.DS_TERB250; if(!d) return null;
+  const isChild=(DS.mode!=='adult');
+  const am=isChild?((typeof dsAgeMonths==='function')?dsAgeMonths():null):null;
+  if(isChild && am!=null && am<24){
+    return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
+      '<div class="empty-state">مفيش بيانات للأطفال أقل من سنتين</div>'+
+      '<div class="ds-ref">النشرة بتقول: مفيش بيانات متاحة للأطفال أقل من سنتين (عادة أقل من 12 كجم).</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>';
+  }
+  const big=isChild?d.kidBig:d.big;
+  const cap=isChild?d.kidCap:d.cap;
+  const quote=isChild?d.kidQuote:d.quote;
+  const lab=isChild?'جرعة الأطفال':'جرعة الكبار';
+  return '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
+    '<div class="dg-kv"><span>مدة العلاج</span><b dir="auto">'+esc(cap)+'</b></div>'+
+    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
+    '<div class="ds-ref">أقراص فموية — مضاد فطري.</div>'+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — '+esc(lab)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
+    '<div class="ds-quote">'+esc(quote)+'</div>'+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
+}
