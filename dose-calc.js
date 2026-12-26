@@ -26629,3 +26629,47 @@ function dsFexoTabCard(row){
     '<div class="ds-dose-sub">'+esc('قبل الأكل · كبار وأطفال ١٢ سنة وأكبر · مفيش تعديل في كبار السن أو القصور الكلوي/الكبدي')+'</div>'+
     ul(['⚠ مش للأطفال أقل من ١٢ سنة بالتركيز ده — ليهم قرص ٣٠ مجم.','⚠ ممنوع مع عصير الفواكه — بيقلل الامتصاص.'])+ref;
 }
+/* v966 — لانسوبرازول ١٥ مجم: تصحيح جرعة الكبسولات ١٥ (كانت بتعرض ٣٠ مجم) */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsLanso15Card(row); if(_a) return _a; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsLanso15Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^lansoprazole/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/أقراص|tab\b|tabs|oro-?dispers|oro-?disp/.test(hay)) return null;
+  if(!/كبسول|caps/.test(hay)) return null;
+  if(/30\s*mg|30\s*مجم/.test(hay)) return null;
+  if(!/15\s*mg|15\s*مجم/.test(hay)) return null;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/14550/smpc';
+  var src='emc (UK) SmPC — Lansoprazole 15 mg gastro-resistant capsules, hard (section 4.2)';
+  var q1='Prophylaxis of reflux oesophagitis: 15 mg once daily. The dose may be increased up to 30 mg daily as necessary.';
+  var q2='For optimal effect, Lansoprazole should be taken once daily in the morning, except when used for H. pylori eradication when treatment should be twice a day, once in the morning and once in the evening.';
+  var q3='Treatment of duodenal ulcer: The recommended dose is 30 mg once daily for 2 weeks.';
+  var q4='Treatment of gastric ulcer: The recommended dose is 30 mg once daily for 4 weeks.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2,q3,q4].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    return '<div class="ds-rule" data-dev="lanso-15" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('الجرعة في الأطفال بالمجم/كجم — راجع النشرة')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('النشرة دي جرعاتها للكبار · جرعة الأطفال لازم من نشرة مخصصة ليهم')+'</div>'+ref;
+  }
+  return '<div class="ds-rule" data-dev="lanso-15" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc('كبسولة ١٥ مجم مرة واحدة يوميًا في الصباح')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('ده تركيز ١٥ مجم — للوقاية من ارتجاع المريء · الجرعة ممكن تزيد لـ٣٠ مجم لو الطبيب قرر (كبسولتين ١٥ أو كبسولة ٣٠)')+'</div>'+
+    ul(['⚠ قرحة الاثني عشر/المعدة والارتجاع النشط: جرعتهم ٣٠ مجم — مش الكبسولة دي لوحدها.','⚠ قبل الأكل · والكبسولة تتبلع كاملة ماتتكسرش.'])+ref;
+}
