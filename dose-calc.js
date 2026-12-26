@@ -26688,6 +26688,9 @@ function dsLanso15Card(row){
     try{ var _br=dsBrivaracetam10Card(row); if(_br) return _br; }catch(e){}
     try{ var _l=dsLacosamideVialCard(row); if(_l) return _l; }catch(e){}
     try{ var _am=dsAmoxicillin125Card(row); if(_am) return _am; }catch(e){}
+    try{ var _r10=dsRivaroxaban10Card(row); if(_r10) return _r10; }catch(e){}
+    try{ var _r15=dsRivaroxaban15Card(row); if(_r15) return _r15; }catch(e){}
+    try{ var _r20=dsRivaroxaban20Card(row); if(_r20) return _r20; }catch(e){}
     try{ var _b=dsParoxCRCard(row); if(_b) return _b; }catch(e){}
     return _prev.apply(this, arguments);
   };
@@ -27071,4 +27074,85 @@ function dsAmoxicillin125Card(row){
     '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح المرجع</a></div>'+
     [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
     '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع المرجع</span></div>';
+}
+function dsRivaroxaban10Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^rivaroxaban/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/10\s*mg|١٠\s*مجم/.test(hay)) return null;
+  if(/(^|[^0-9])(2\.5|15|20)\s*mg/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/6402/smpc';
+  var src='emc — Xarelto 10 mg film-coated tablets SmPC، القسم 4.2';
+  var q1='The recommended dose is 10 mg rivaroxaban taken orally once daily. The initial dose should be taken 6 to 10 hours after surgery, provided that haemostasis has been established.';
+  var q2='When extended prevention of recurrent DVT and PE is indicated (following completion of at least 6 months therapy for DVT or PE), the recommended dose is 10 mg once daily.';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="rivarox-10" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'١٠ مجم مرة واحدة يوميًا')+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?'الكارت ده لجرعة الكبار: ١٠ مجم مرة واحدة يوميًا — وقاية بعد جراحة المفصل أو استمرار الوقاية':'وقاية من الجلطة بعد جراحة المفصل (البداية ٦–١٠ ساعات بعد العملية) · أو استمرار الوقاية بعد ٦ شهور علاج')+'</div>'+
+    ul(['⚠ القرص ١٠ مجم — ده مش كارت الرجفان الأذيني (٢٠ مجم) ولا علاج الجلطة (١٥ مجم مرتين).','⚠ الجراحة: ٥ أسابيع بعد مفصل الورك، وحسب الطبيب بعد الركبة.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsRivaroxaban15Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^rivaroxaban/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/15\s*mg|١٥\s*مجم/.test(hay)) return null;
+  if(/(^|[^0-9])(2\.5|10|20)\s*mg/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/2793/smpc';
+  var src='emc — Xarelto 20 mg film-coated tablets SmPC، القسم 4.2 (جدول علاج الجلطة)';
+  var q1='The recommended dose for the initial treatment of acute DVT or PE is 15 mg twice daily for the first three weeks followed by 20 mg once daily for the continued treatment and prevention of recurrent DVT and PE.';
+  var q2='Treatment and prevention of recurrent DVT and PE — Day 1 - 21: 15 mg twice daily (30 mg)';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="rivarox-15" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'21px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'١٥ مجم مرتين يوميًا — أول ٣ أسابيع')+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?'الكارت ده لجرعة الكبار: ١٥ مجم مرتين يوميًا أول ٣ أسابيع، وبعدها ٢٠ مجم مرة واحدة':'بعد يوم ٢١: ٢٠ مجم مرة واحدة يوميًا (قرص ٢٠ أو قرصين ١٠)')+'</div>'+
+    ul(['⚠ ١٥ مجم مرتين يوميًا = ٣٠ مجم في اليوم — أعلى من جرعة الرجفان الأذيني.','⚠ ممنوع يتوقف فجأة قبل ٣ شهور على الأقل إلا بأمر الطبيب.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
+function dsRivaroxaban20Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^rivaroxaban/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/cancelled|ملغي|مسحوب/.test(hay)) return null;
+  if(!/20\s*mg|٢٠\s*مجم/.test(hay)) return null;
+  if(/(^|[^0-9])(2\.5|10|15)\s*mg/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/2793/smpc';
+  var src='emc — Xarelto 20 mg film-coated tablets SmPC، القسم 4.2';
+  var q1='The recommended dose is 20 mg once daily, which is also the recommended maximum dose.';
+  var q2='Day 22 onwards: 20 mg once daily (20 mg)';
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  return '<div class="ds-rule" data-dev="rivarox-20" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:'+(child?'19px':'22px')+';">'+esc(child?'الجرعة دي للكبار — راجع الطبيب':'٢٠ مجم مرة واحدة يوميًا — أقصى جرعة')+'</div>'+
+    '<div class="ds-dose-sub">'+esc(child?'الكارت ده لجرعة الكبار: ٢٠ مجم مرة واحدة يوميًا (أقصى جرعة)':'رجفان أذيني: وقاية من الجلطة · وبعد يوم ٢١ في علاج الجلطة أو الانسداد الرئوي')+'</div>'+
+    ul(['⚠ ٢٠ مجم هي أقصى جرعة — ممنوع تزوّد عليها.','⚠ الجرعة بتتظبط على وظايف الكلى، وممنوع يتوقف فجأة.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
 }
