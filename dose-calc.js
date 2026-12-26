@@ -14579,6 +14579,7 @@ function dsOralFormGate(row, html){
   try{
     if(!html) return html;
     if(/data-dsoralband="1"/.test(String(html))) return html;
+    if(String(html).indexOf('تحت المراجعة')>=0) return html;
     const nm=String(row&&row.en||'')+' '+String(row&&row.form||'')+' '+String(row&&row.strength||'');
     if(/tab|tabl|cap|قرص|كبسول|أقراص|caplet|كبسولة/i.test(nm)) return html;
     if(!/syrup|syr\b|susp|sachet|drops|drop|oral|شراب|معلق|أكياس|اكياس|نقط|بخاخ|spray|محلول|solution|لبوس|suppos/i.test(nm)) return html;
@@ -27632,7 +27633,8 @@ function dsVitD4kTabCard(row){
       var txt=String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
       var hasTab=/tablet|أقراص|اقراص|\btabs\b/i.test(txt);
       var hasCap=/capsule|كبسول/i.test(txt);
-      if(hasTab && !hasCap){
+      var generic=/حساب آلي|عرض النص الكامل والمرجع|DailyMed|openFDA/i.test(txt);
+      if((hasTab || generic) && !hasCap){
         return '<div class="ds-rule" data-dev="capvstab" data-dsband="1"></div>'+
           '<div class="ds-dose-big" style="font-size:16px;">تحت المراجعة</div>'+
           '<div class="ds-hint">الشكل اللي في إيدك كبسولة، والمصدر المتاح بيوصف أقراص — كبسولة ≠ قرص، فمش بنعرض رقم من نشرة شكل تاني. راجع نشرة الكبسولة.</div>'+
