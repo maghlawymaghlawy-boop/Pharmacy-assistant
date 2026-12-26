@@ -7806,6 +7806,7 @@ function dsResultHtml(row, who){
   try{ const _hi=dsHaloperidolInjCard(row); if(_hi) return _hi; }catch(e){}
   try{ const _dz=dsDiazepamInjCard(row); if(_dz) return _dz; }catch(e){}
   try{ const _cz=dsChlorpromazineInjCard(row); if(_cz) return _cz; }catch(e){}
+  try{ const _esl=dsEslicarbazepineCard(row); if(_esl) return _esl; }catch(e){}
   let _h=dsResultHtmlInner(row, who);
   try{ const _cc=dsComboConcFor(row); if(_cc && _cc.replace){ _h=''; } }catch(e){}
   // منع تكرار نفس سطر المصدر مرتين على نفس الكارت
@@ -27916,3 +27917,49 @@ function dsChlorpromazineInjCard(row){
       '٢٥ مجم عضل عميق، ولو لزم ٢٥–٥٠ مجم إضافية بعد ساعة');
   }catch(e){ return null; }
 }
+
+function dsEslicarbazepineCard(row){
+  try{
+    var act=String((row&&row.active)||'').toLowerCase();
+    if(act.indexOf('+')>=0) return null;
+    if(!/(^|[^a-z])eslicarbazepine([^a-z]|$)/.test(act)) return null;
+    var form=String((row&&row.form)||'')+' '+String((row&&row.en)||'');
+    if(!/أقراص|اقراص|tablet/i.test(form)) return null;
+    if(/شراب|syrup|susp|معلق|أمبول|امبول|فيال|injection|لبوس|rectal/i.test(form)) return null;
+    var child=(typeof DS!=='undefined' && DS.mode==='child');
+    var head=child
+      ? '<div class="ds-dose-big" style="font-size:19px;">الجرعة دي للكبار — راجع الطبيب</div><div class="ds-dose-sub">الكارت ده لجرعة الكبار: البداية ٤٠٠ مجم مرة يوميًا، وتترفع لـ٨٠٠ مجم بعد أسبوع أو أسبوعين</div><div class="ds-hint" style="margin-top:6px;">النشرة فيها جرعة أطفال من ٦ سنين، ولسه مش متحققة عندنا — راجع الطبيب.</div>'
+      : '<div class="ds-dose-big" style="font-size:19px;">البداية ٤٠٠ مجم مرة يوميًا — وتترفع لـ٨٠٠ مجم بعد أسبوع أو أسبوعين</div>';
+    var items=[
+      'البداية: ٤٠٠ مجم مرة واحدة يوميًا.',
+      'بعد أسبوع أو أسبوعين: تترفع لـ٨٠٠ مجم مرة واحدة يوميًا.',
+      'حسب الاستجابة: ممكن توصل ١٢٠٠ مجم مرة يوميًا، وفي المونوثيرابي لحد ١٦٠٠ مجم مرة يوميًا.',
+      '٤٠٠ مجم للبداية = قرص ٤٠٠ أو نص قرص ٨٠٠ (محسوب). نص قرص ٦٠٠ = ٣٠٠ مجم، مش جرعة بداية.'
+    ];
+    return head+'<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+      items.map(function(x){ return '<li style="margin-bottom:4px;">'+esc(x)+'</li>'; }).join('')+'</ul>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من SmPC — Zebinix 800 mg tablets (eslicarbazepine acetate) — emc، المملكة المتحدة · <a href="https://www.medicines.org.uk/emc/product/7872/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+      '<div class="ds-quote" dir="ltr" style="text-align:left;">The recommended starting dose is 400 mg once daily which should be increased to 800 mg once daily after one or two weeks. Based on individual response, the dose may be increased to 1,200 mg once daily Some patients on monotherapy regimen may benefit from a dose of 1,600 mg once daily.</div>';
+  }catch(e){ return null; }
+}
+(function(){
+  var WARN='<div class="ds-hint" style="margin-top:6px;color:#8a6d3b;font-weight:700;">⚠ المصدر ده WHO Model Formulary 2008 — مصدر قديم. الجرعة معروضة زي ما هي في المصدر، وراجع نشرة أحدث أو ملصق الشركة قبل الاعتماد عليها.</div>';
+  function _dsOldSrcWrap(h){
+    try{
+      var s=String(h||'');
+      if(!s) return h;
+      var flat=s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+      if(!/WHO Model Formulary\s*2008/i.test(flat)) return h;
+      if(flat.indexOf('مصدر قديم')>=0) return h;
+      return s+WARN;
+    }catch(e){ return h; }
+  }
+  if(typeof dsResultHtml==='function'){
+    var _p=dsResultHtml;
+    dsResultHtml=function(row,who){ return _dsOldSrcWrap(_p.apply(this,arguments)); };
+  }
+  if(typeof dsResultHtmlRaw==='function'){
+    var _q=dsResultHtmlRaw;
+    dsResultHtmlRaw=function(row,who){ return _dsOldSrcWrap(_q.apply(this,arguments)); };
+  }
+})();
