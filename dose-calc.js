@@ -22259,7 +22259,7 @@ function dsAtenololCard(row){
 function dsCelecoxibCard(row){
  try{
   var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
-  if(act!=='celecoxib') return null;
+  if(act!=='__retired_celecoxib') return null;
   var formS=String(row&&row.form||'').toLowerCase();
   var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
   var all=formS+' '+nm;
@@ -22307,7 +22307,7 @@ function dsCelecoxibCard(row){
 function dsIvabradineCard(row){
  try{
   var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
-  if(act!=='ivabradine') return null;
+  if(act!=='__retired_ivabradine') return null;
   var formS=String(row&&row.form||'').toLowerCase();
   var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
   var all=formS+' '+nm;
@@ -22340,5 +22340,105 @@ function dsIvabradineCard(row){
        'لو النبض فضل أقل من ٥٠ أو الأعراض مستمرة بعد التخفيض: الدواء يتوقف.',
        '⚠ ممنوع توقف الدواء من نفسك — القرار للطبيب مع قياس النبض.'])+
    ref([q1,q2,q3]);
+ }catch(e){ return null; }
+}
+
+
+/* __dsIvabradineWrap2 */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsIvabradineCard2(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsIvabradineCard2(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='ivabradine') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(/شراب|syr|susp|معلق|محلول|solution|أمبول|امبول|amp|كبسول|caps/.test(all)) return null;
+  if(!/أقراص|اقراص|tab/.test(all)) return null;
+  var url='https://www.medicines.org.uk/emc/product/9608/smpc';
+  var src='SmPC — Ivabradine 5mg film-coated tablets (emc, UK)';
+  var qInd='Ivabradine is indicated for the symptomatic treatment of chronic stable angina pectoris in coronary artery disease adults with normal sinus rhythm and heart rate \u2265 70 bpm';
+  var qInd2='Ivabradine is indicated in chronic heart failure NYHA II to IV class with systolic dysfunction, in patients in sinus rhythm and whose heart rate is \u2265 75 bpm, in combination with standard therapy including beta-blocker therapy or when beta-blocker therapy is contraindicated or not tolerated.';
+  var qAng='The starting dose of ivabradine should not exceed 5 mg twice daily in patients aged below 75 years. After three to four weeks of treatment, if the patient is still symptomatic, if the initial dose is well tolerated and if resting heart rate remains above 60 bpm, the dose may be increased to the next higher dose in patients receiving 2.5 mg twice daily or 5 mg twice daily. The maintenance dose should not exceed 7.5 mg twice daily.';
+  var qHF='The usual recommended starting dose of ivabradine is 5 mg twice daily. After two weeks of treatment, the dose can be increased to 7.5 mg twice daily if resting heart rate is persistently above 60 bpm or decreased to 2.5 mg twice daily (one half 5 mg tablet twice daily) if resting heart rate is persistently below 50 bpm';
+  var qDown='If, during treatment, heart rate decreases below 50 beats per minute (bpm) at rest or the patient experiences symptoms related to bradycardia such as dizziness, fatigue or hypotension, the dose must be titrated downward including the lowest dose of 2.5 mg twice daily (one half 5 mg tablet twice daily).';
+  var qCi='Resting heart rate below 70 beats per minute prior to treatment';
+  var qCh='The safety and efficacy of ivabradine for the treatment of chronic heart failure in children aged below 18 years have not been established.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    return '<div class="ds-rule" data-dev="ivabchild" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش معتمد تحت ١٨ سنة — راجع النشرة')+'</div>'+
+     ul(['النشرة: فاعلية وأمان إيفابرادين في قصور القلب المزمن عند الأطفال أقل من ١٨ سنة مش متأسسين.',
+         'مفيش جرعة أطفال محسوبة هنا — راجع طبيب القلب.'])+
+     ref([qCh]);
+  }
+  return '<div class="ds-rule" data-dev="ivabradine2" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٥ مجم مرتين يوميًا كبداية — بشرط النبض')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('ذبحة: نبض ٧٠ أو أكثر · قصور قلب: نبض ٧٥ أو أكثر مع بيتا بلوكر')+'</div>'+
+   ul(['شرط الذبحة المستقرة: نظم جيبي طبيعي ونبض وقت الراحة ٧٠ أو أكثر — البداية ٥ مجم مرتين (تحت ٧٥ سنة).',
+       'شرط قصور القلب: NYHA II–IV مع نبض ٧٥ أو أكثر، مع العلاج القياسي اللي فيه بيتا بلوكر — أو لو البيتا بلوكر ممنوع/مش متحمل.',
+       'الذبحة: الرفع للجرعة الأعلى بعد ٣–٤ أسابيع، لو لسه فيه أعراض والنبض أعلى من ٦٠ والجرعة متحملة.',
+       'قصور القلب: المراجعة بعد أسبوعين — ٧٫٥ مجم مرتين لو النبض أعلى من ٦٠، أو ٢٫٥ مجم مرتين لو النبض أقل من ٥٠.',
+       'أقصى جرعة صيانة ٧٫٥ مجم مرتين — وأقل جرعة ٢٫٥ مجم مرتين (نص قرص ٥ مجم).',
+       '⚠ ممنوع لو النبض قبل بدء العلاج أقل من ٧٠ · ومعاه صدمة قلبية أو احتشاء حديث أو ضغط أقل من ٩٠/٥٠ أو فشل كبدي شديد أو قصور قلب غير مستقر.'])+
+   ref([qInd,qInd2,qAng,qHF,qDown,qCi]);
+ }catch(e){ return null; }
+}
+
+/* __dsCelecoxibWrap2 */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsCelecoxibCard2(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsCelecoxibCard2(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(act!=='celecoxib') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var all=formS+' '+nm;
+  if(!/كبسول|caps|أقراص|اقراص|tab/.test(all)) return null;
+  var url='https://www.medicines.org.uk/emc/product/2945/smpc';
+  var src='SmPC — Celebrex 200 mg capsule (celecoxib, emc, UK)';
+  var q1='Osteoarthritis — The usual recommended daily dose is 200 mg taken once daily or in two divided doses. In some patients, with insufficient relief from symptoms, an increased dose of 200 mg twice daily may increase efficacy.';
+  var q2='Rheumatoid arthritis — The initial recommended daily dose is 200 mg taken in two divided doses. The dose may, if needed, later be increased to 200 mg twice daily.';
+  var q3='Ankylosing spondylitis — The recommended daily dose is 200 mg taken once daily or in two divided doses.';
+  var q4='The maximum recommended daily dose is 400 mg for all indications.';
+  var q5='Elderly — As in younger adults, 200 mg per day should be used initially.';
+  var q6='Treatment should be initiated at half the recommended dose in patients with established moderate liver impairment with a serum albumin of 25-35 g/l.';
+  var q7='Patients who are known, or suspected to be CYP2C9 poor metabolisers ... Consider reducing the dose to half the lowest recommended dose';
+  var qCi='Known hypersensitivity to sulfonamides. Active peptic ulceration or gastrointestinal (GI) bleeding. ... Congestive heart failure (NYHA II-IV). ... Established ischaemic heart disease, peripheral arterial disease and/or cerebrovascular disease.';
+  var qCh='Celecoxib is not indicated for use in children.';
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  if(String(DS.mode)==='child'){
+    return '<div class="ds-rule" data-dev="celechild2" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش معتمد للأطفال — راجع النشرة')+'</div>'+
+     ul(['النشرة بتقول صريح: سيليكوكسيب مش مخصص للأطفال — في كل القوى والأشكال.',
+         'مفيش جرعة أطفال محسوبة هنا — راجع الطبيب.'])+
+     ref([qCh]);
+  }
+  var st=String((row&&row.st)||(row&&row.strength)||'');
+  if(!/200/.test(st)) return null;
+  return '<div class="ds-rule" data-dev="celecoxib2" data-dsband="1"></div>'+
+   '<div class="ds-dose-big" style="font-size:18px;">'+esc('٢٠٠ مجم مرة واحدة يوميًا — خشونة المفاصل')+'</div>'+
+   '<div class="ds-dose-sub">'+esc('أو ٢٠٠ مجم على جرعتين · أقصى ٤٠٠ مجم في اليوم')+'</div>'+
+   ul(['خشونة المفاصل: ٢٠٠ مجم يوميًا مرة واحدة أو على جرعتين — وممكن ٢٠٠ مجم مرتين يوميًا لو الاستجابة ضعيفة.',
+       'التهاب المفاصل الروماتويدي: ٢٠٠ مجم يوميًا على جرعتين، وممكن تزيد لـ٢٠٠ مجم مرتين يوميًا.',
+       'الروماتويد الفقاري: ٢٠٠ مجم يوميًا، وممكن ٤٠٠ مجم يوميًا.',
+       'أقصى جرعة في اليوم ٤٠٠ مجم — وأقل جرعة فعّالة لأقصر مدة.',
+       'كبار السن: يبدأوا بـ٢٠٠ مجم يوميًا — وحذر خاص لو الوزن أقل من ٥٠ كجم.',
+       'ضعف كبد متوسط (ألبومين ٢٥–٣٥ جم/لتر): البداية بنص الجرعة الموصى بها.',
+       'لو المريض CYP2C9 poor metaboliser: فكّر في نص أقل جرعة موصى بها.',
+       '⚠ ممنوع: حساسية سلفوناميد · قرحة معدة نشطة أو نزيف هضمي · قصور قلب NYHA II–IV · جلطات/قصور شرايين معروف (قلب أو أطراف أو مخ) · حساسية من الأسبرين أو NSAID · قصور كلوي أقل من ٣٠ مل/دقيقة · مرض التهاب أمعاء · حمل ورضاعة.'])+
+   ref([q1,q2,q3,q4,q5,q6,q7,qCi]);
  }catch(e){ return null; }
 }
