@@ -27645,3 +27645,27 @@ function dsVitD4kTabCard(row){
     return h;
   };
 })();
+
+/* __dsRefusalQuoteGate — كارت رفض مابيعرضش اقتباس شكل تاني (قرار مين: الاقتباس الغلط أخطر من غياب الاقتباس) */
+(function(){
+  if(typeof dsResultHtml!=='function') return;
+  var _f=dsResultHtml;
+  dsResultHtml=function(row,who){
+    var h=_f(row,who);
+    try{
+      if(!h || String(h).indexOf('تحت المراجعة')<0) return h;
+      if(!/<div class="ds-quote"/.test(String(h))) return h;
+      var qtxt=(String(h).match(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g)||[]).join(' ').replace(/<[^>]+>/g,' ').toLowerCase();
+      var nm=(String((row&&row.en)||'')+' '+String((row&&row.form)||'')).toLowerCase();
+      var rowLiquid=/شراب|syrup|susp|معلق|نقط|drops|محلول|solution/.test(nm);
+      var rowSolid=/قرص|كبسول|tab\b|caps|sachet|كيس/.test(nm);
+      var qTablet=/tablet|capsule|أقراص|كبسول/.test(qtxt);
+      var qLiquid=/syrup|suspension|solution|oral drops|شراب|معلق|granules/.test(qtxt);
+      var mismatch=(rowLiquid && qTablet && !qLiquid) || (rowSolid && qLiquid && !qTablet);
+      if(!mismatch) return h;
+      var out=String(h).replace(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g,'').replace(/<div class="ds-src"[^>]*>[\s\S]*?<\/div>/g,'');
+      out+='<div class="ds-hint" style="margin-top:6px;">النص المنقول اتشال: المرجع اللي عندنا بيوصف شكل تاني غير شكل الصنف ده، ومفيش اقتباس بيتعرض على شكل غلط.</div>';
+      return out;
+    }catch(e){ return h; }
+  };
+})();
