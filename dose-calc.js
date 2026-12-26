@@ -23415,3 +23415,133 @@ function dsMebeverineCard(row){
   return null;
  }catch(e){ return null; }
 }
+/* __dsDomperidoneWrap */ (function(){var _f=dsResultHtml; dsResultHtml=function(row,who){
+  try{ var _c=dsDomperidoneCard(row); if(_c) return _c; }catch(e){}
+  return _f.apply(this,arguments);
+};})();
+function dsDomperidoneCard(row){
+ try{
+  var act=String(row&&row.active||'').toLowerCase().replace(/\s+/g,' ').trim();
+  if(/\+|\/|&/.test(act)) return null;
+  var actCore=act.replace(/\s+\d.*$/,'').trim();
+  if(actCore!=='domperidone') return null;
+  var formS=String(row&&row.form||'').toLowerCase();
+  var nm=(String(row&&row.en||'')+' '+String(row&&row.ar||'')).toLowerCase();
+  var st=String((row&&row.st)||(row&&row.strength)||'').toLowerCase();
+  var all=formS+' '+nm+' '+st;
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+esc(x)+'</li>';}).join('')+'</ul>'; };
+  var ref=function(src,url,qs){ return '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+url+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    qs.map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>'; };
+  var child=String(DS.mode)==='child';
+  var isSupp=/لبوس|supp/.test(formS+' '+nm);
+  var isLiq=/معلق|شراب|susp|syrup/.test(formS+' '+nm);
+  var isTab=!isLiq && !isSupp && /قرص|tab/.test(formS+' '+nm);
+  var isODT=/orodispers|orally disintegr|disp\.? tab|قابل للذوبان|يتشتت/.test(nm);
+
+  if(isSupp && /(^|[^0-9])30\s*(mg|مجم)/.test(all)){
+    var uS='https://assets.hpra.ie/products/Human/22239/LicenseSPC_PA0823-051-004_13032015102118.pdf';
+    var sS='SmPC — Motilium 30 mg Suppositories (HPRA, Ireland)';
+    var q1='Adults and adolescents (12 years of age and older and weighing 35kg or more) One 30 mg suppository inserted into the rectum up to two times per day.';
+    var q2='Neonates, infants, children (less than 12 years of age) and adolescents weighing less than 35 kg Due to the need for accurate dosing, suppositories are unsuitable for use in children and adolescents weighing less than 35kg. Use of the oral suspension is recommended in these patients.';
+    var q3='Usually, the maximum treatment duration should not exceed one week.';
+    if(child){
+      return '<div class="ds-rule" data-dev="domperidone-supp-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('اللبوس مش مناسب للأطفال')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('دومبيريدون لبوس ٣٠ مجم — النشرة بتقول استخدم المعلق بدل اللبوس تحت ١٢ سنة')+'</div>'+
+       ul(['النشرة: «Due to the need for accurate dosing, suppositories are unsuitable for use in children and adolescents weighing less than 35kg. Use of the oral suspension is recommended in these patients.»'])+
+       ref(sS,uS,[q2]);
+    }
+    return '<div class="ds-rule" data-dev="domperidone-supp" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('لبوسة ٣٠ مجم — لحد مرتين يوميًا')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('في المستقيم · أقصى جرعة يومية ٦٠ مجم')+'</div>'+
+     ul(['الجرعة: لبوسة ٣٠ مجم في المستقيم لحد مرتين في اليوم (١٢ سنة أو أكثر و٣٥ كجم أو أكثر).',
+         'مدة العلاج عادةً ما تزيدش عن أسبوع.',
+         '⚠ ممنوع في قصور الكبد المتوسط أو الشديد · وممنوع مع أدوية بتطوّل QT أو مثبطات CYP3A4 القوية.',
+         '⚠ القصور الكلوي الشديد: قلّل عدد المرات ليوم أو مرتين والجرعة ممكن تحتاج تخفيض.',
+         '⚠ فوق ٦٠ سنة: لازم يستشير الطبيب قبل ما ياخده.',
+         'اللبوس مش مناسب للأطفال أقل من ١٢ سنة أو أقل من ٣٥ كجم — استخدم المعلق.'])+
+     ref(sS,uS,[q1,q3]);
+  }
+
+  if(isLiq && /(1\s*mg\s*\/\s*ml|5\s*mg\s*\/\s*5\s*ml|100\s*mg\s*\/\s*100\s*ml)/.test(all)){
+    var uL='https://assets.hpra.ie/products/Human/22241/Licence_PA23490-039-001_30012026171855.pdf';
+    var sL='SmPC — Motilium 1 mg/ml Oral Suspension (HPRA, Ireland)';
+    var l1='Adults and adolescents (12 years of age and older and weighting 35 kg or more) 10 ml (of 1mg/ml oral suspension) up to three times per day with a maximum dose of 30 ml per day.';
+    var l2='It is recommended to take oral Motilium before meals. If taken after meals, absorption of the drug is somewhat delayed.';
+    var l3='The efficacy of MOTILIUM in children less than 12 years of age has not been established (see section 5.1).';
+    if(child){
+      return '<div class="ds-rule" data-dev="domperidone-susp-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش موصى به تحت ١٢ سنة')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('دومبيريدون معلق ١ مجم/مل — الفعالية مش مثبتة')+'</div>'+
+       ul(['النشرة: «The efficacy of MOTILIUM in children less than 12 years of age has not been established.»',
+           'ومراهق ١٢ سنة أو أكثر ووزنه أقل من ٣٥ كجم: الفعالية برضه مش مثبتة.',
+           'راجع الطبيب — مفيش جرعة أطفال معتمدة في النشرة.'])+
+       ref(sL,uL,[l3]);
+    }
+    return '<div class="ds-rule" data-dev="domperidone-susp" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:26px;">'+esc('١٠ مل')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('= ١٠ مجم دومبيريدون · لحد ٣ مرات يوميًا · أقصى ٣٠ مل/يوم')+'</div>'+
+     ul(['الجرعة: ١٠ مل من المعلق ١ مجم/مل لحد ٣ مرات في اليوم، وأقصى جرعة ٣٠ مل في اليوم (١٢ سنة أو أكثر و٣٥ كجم أو أكثر).',
+         'يتاخد قبل الأكل — لو اتاخد بعده الامتصاص بيبطأ شوية.',
+         'مدة العلاج عادةً ما تزيدش عن أسبوع.',
+         '⚠ ممنوع في قصور الكبد المتوسط أو الشديد · وممنوع مع أدوية بتطوّل QT أو مثبطات CYP3A4 القوية.',
+         '⚠ القصور الكلوي الشديد: قلّل عدد المرات ليوم أو مرتين.',
+         '⚠ فوق ٦٠ سنة: لازم يستشير الطبيب قبل ما ياخده.'])+
+     ref(sL,uL,[l1,l2]);
+  }
+
+  if(isTab && /(^|[^0-9])10\s*(mg|مجم)/.test(all)){
+    if(isODT){
+      var uO='https://www.medicines.org.uk/emc/product/101741/smpc';
+      var sO='SmPC — Epzit 10 mg Orodispersible Tablets (domperidone, emc, UK)';
+      var o1='Adults and adolescents (12 years of age and older and weighing 35 kg or more) One 10mg tablet up to three times per day with a maximum dose of 30 mg per day.';
+      var o2='The tablet should be placed on the tongue and allowed to disintegrate before swallowing with or without water, according to patient preference.';
+      var o3='The efficacy of Epzit in children less than 12 years of age has not been established (see section 5.1).';
+      if(child){
+        return '<div class="ds-rule" data-dev="domperidone-odt-child" data-dsband="1"></div>'+
+         '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش موصى به تحت ١٢ سنة')+'</div>'+
+         '<div class="ds-dose-sub">'+esc('دومبيريدون ١٠ مجم قرص يتشتت — الفعالية مش مثبتة')+'</div>'+
+         ul(['النشرة: «The efficacy of Epzit in children less than 12 years of age has not been established.»',
+             'راجع الطبيب — مفيش جرعة أطفال معتمدة في النشرة.'])+
+         ref(sO,uO,[o3]);
+      }
+      return '<div class="ds-rule" data-dev="domperidone-odt" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:18px;">'+esc('قرص ١٠ مجم — لحد ٣ مرات يوميًا')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('أقصى جرعة يومية ٣٠ مجم · يتشتت على اللسان')+'</div>'+
+       ul(['الجرعة: قرص ١٠ مجم لحد ٣ مرات في اليوم، وأقصى ٣٠ مجم في اليوم (١٢ سنة أو أكثر و٣٥ كجم أو أكثر).',
+           'القرص يتقرطس على اللسان لحد ما يتشتت وبعدين يتبلع — بماء أو من غيره.',
+           'يتاخد قبل الأكل · ومدة العلاج عادةً ما تزيدش عن أسبوع.',
+           '⚠ ممنوع في قصور الكبد المتوسط أو الشديد · وممنوع مع أدوية بتطوّل QT أو مثبطات CYP3A4 القوية.',
+           '⚠ القصور الكلوي الشديد: قلّل عدد المرات ليوم أو مرتين.'])+
+       ref(sO,uO,[o1,o2]);
+    }
+    var uT='https://assets.hpra.ie/products/Human/22237/Licence_PA23490-022-002_26012026113955.pdf';
+    var sT='SmPC — Motilium 10 mg Film-Coated Tablets (HPRA, Ireland)';
+    var t1='Adults, and adolescents (12 years of age and older and weighing 35kg or more): One 10mg tablet up to three times per day with a maximum dose of 30mg per day.';
+    var t2='Use in children under 12 years of age (and adolescents weighing less than 35kg): Not recommended.';
+    var t3='It is recommended to take Motilium Tablets before meals. If taken after meals, absorption of the drug is somewhat delayed.';
+    var t4='Usually, the maximum treatment duration should not exceed one week.';
+    if(child){
+      return '<div class="ds-rule" data-dev="domperidone-tab-child" data-dsband="1"></div>'+
+       '<div class="ds-dose-big" style="font-size:17px;">'+esc('مش موصى به تحت ١٢ سنة')+'</div>'+
+       '<div class="ds-dose-sub">'+esc('دومبيريدون أقراص ١٠ مجم — أو أقل من ٣٥ كجم')+'</div>'+
+       ul(['النشرة: «Use in children under 12 years of age (and adolescents weighing less than 35kg): Not recommended.»',
+           'مراهق ١٢ سنة أو أكثر ووزنه ٣٥ كجم أو أكثر = جرعة الكبار (قرص ١٠ مجم لحد ٣ مرات في اليوم).'])+
+       ref(sT,uT,[t2]);
+    }
+    return '<div class="ds-rule" data-dev="domperidone-tab" data-dsband="1"></div>'+
+     '<div class="ds-dose-big" style="font-size:18px;">'+esc('قرص ١٠ مجم — لحد ٣ مرات يوميًا')+'</div>'+
+     '<div class="ds-dose-sub">'+esc('أقصى جرعة يومية ٣٠ مجم · قبل الأكل · مدة العلاج أسبوع')+'</div>'+
+     ul(['الجرعة: قرص ١٠ مجم لحد ٣ مرات في اليوم، وأقصى ٣٠ مجم في اليوم (١٢ سنة أو أكثر و٣٥ كجم أو أكثر).',
+         'يتاخد قبل الأكل — لو اتاخد بعده الامتصاص بيبطأ شوية.',
+         'مدة العلاج عادةً ما تزيدش عن أسبوع.',
+         '⚠ ممنوع في قصور الكبد المتوسط أو الشديد · وممنوع مع أدوية بتطوّل QT أو مثبطات CYP3A4 القوية.',
+         '⚠ القصور الكلوي الشديد: قلّل عدد المرات ليوم أو مرتين والجرعة ممكن تحتاج تخفيض.',
+         '⚠ فوق ٦٠ سنة: لازم يستشير الطبيب قبل ما ياخده.'])+
+     ref(sT,uT,[t1,t3,t4]);
+  }
+  return null;
+ }catch(e){ return null; }
+}
