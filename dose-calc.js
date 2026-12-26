@@ -26226,3 +26226,78 @@ function dsMetroVagCard(row){
     '<div class="ds-dose-sub">'+esc('مراهقين وكبار · يُدخل عاليًا في المهبل')+'</div>'+
     ul(['⚠ القرص مهبلي — مش للفم ولا للبلع.','⚠ في التريكوموناس لازم الطرفين يتعالجوا مع بعض.','⚠ في التهاب المهبل البكتيري مش لازم علاج الطرف الآخر.'])+ref;
 }
+/* v957 — مترونيدازول أقراص ٥٠٠ مجم فموي + ليفوفلوكساسين نقط عين ١٫٥٪ */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _a=dsMetroTab500Card(row); if(_a) return _a; }catch(e){}
+    try{ var _b=dsLevoEye15Card(row); if(_b) return _b; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsMetroTab500Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^metronidazole/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(/vag|مهبل|دوبوخ|لبوس|ovule|suppos|جل|gel|كريم|cream|نقط|قطرة|drop|فيال|vial|infus|i\.?v|وريد/.test(hay)) return null;
+  if(!/أقراص|tab/.test(hay)) return null;
+  if(!/500\s*mg|500\s*مجم/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var fmt=function(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=40f5751c-2c96-435c-9e85-d5748f177540&type=display';
+  var src='FDA label via DailyMed — Metronidazole Tablets USP 500 mg';
+  var q1='The usual adult oral dosage is 7.5 mg/kg every six hours (approx. 500 mg for a 70 kg adult). A maximum of 4 g should not be exceeded during a 24-hour period.';
+  var q2='For amebic liver abscess: 500 mg or 750 mg orally three times daily for 5 to 10 days.';
+  var ref='<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  if(child){
+    return '<div class="ds-rule" data-dev="metro-tab500" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:19px;">'+esc('الجرعة في الأطفال بالمجم/كجم — راجع النشرة')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('جرعة الأطفال ٧٫٥ مجم/كجم كل ٨ ساعات في النشرة — ولازم الطبيب يحددها')+'</div>'+ref;
+  }
+  var num=function(v){ return String(v==null?'':v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.'); };
+  var w=parseFloat(num(typeof DS!=='undefined'?DS.weight:''));
+  var body='<div class="ds-rule" data-dev="metro-tab500" data-dsband="1"></div>';
+  if(w>0){
+    var mg=7.5*w;
+    body+='<div class="ds-dose-big" style="font-size:22px;">'+esc(fmt(Math.round(mg*10)/10)+' مجم كل ٦ ساعات')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('= '+fmt(Math.round(mg*10)/10)+' مجم للجرعة · محسوب على وزن '+w+' كجم (٧٫٥ مجم/كجم كل ٦ ساعات)')+'</div>';
+  }else{
+    body+='<div class="ds-dose-big" style="font-size:22px;">'+esc('٧٫٥ مجم/كجم كل ٦ ساعات (≈ ٥٠٠ مجم للكبار)')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('اكتب الوزن فوق يتحسب لك بالمجم · الحد الأقصى ٤ جم في اليوم')+'</div>';
+  }
+  return body+ul(['خراج الكبد الأميبي: ٥٠٠ مجم ٣ مرات يوميًا لمدة ٥–١٠ أيام.','⚠ ممنوع كحول أثناء العلاج وبعده ٣ أيام.','⚠ وقّف فورًا لو حصل تنميل أو اضطراب في الإحساس.'])+ref;
+}
+function dsLevoEye15Card(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^levofloxacin/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  if(!/نقط|قطرة|drop|ophthal|عين/.test(hay)) return null;
+  if(!/1\.5\s*%/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b6d9740b-2f9d-4f1c-bc9b-4c2150b22f10';
+  var src='FDA label via DailyMed — levofloxacin ophthalmic solution 1.5% (section 2)';
+  var q1='Days 1 through 3: Instill one to two drops in the affected eye(s) every 30 minutes to 2 hours while awake and approximately 4 and 6 hours after retiring.';
+  var q2='Day 4 through treatment completion: Instill one to two drops in the affected eye(s) every 1 to 4 hours while awake.';
+  return '<div class="ds-rule" data-dev="levo-eye15" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:21px;">'+esc('١–٢ نقطة في العين المصابة كل ٣٠ دقيقة لساعتين — أول ٣ أيام')+'</div>'+
+    '<div class="ds-dose-sub">'+esc('وانت صاحي · وكمان ٤ و٦ ساعات بعد ما تنام · من يوم ٤: كل ١–٤ ساعات لحد ما الكورس يخلص')+'</div>'+
+    ul(['⚠ ده تركيز ١٫٥٪ — كورس مكثّف، مش زي نقط ٠٫٥٪.','⚠ للعين بس — مش للفم ولا الحقن.','⚠ كمل لحد ما الطبيب يقول وقف.'])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q1,q2].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+}
