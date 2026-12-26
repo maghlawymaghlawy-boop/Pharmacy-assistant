@@ -276,18 +276,6 @@ function dsSuppFor(active){
   }
   return null;
 }
-function dsSegCap(seg){
-  const t=String(seg||'');
-  const m1=t.match(/\(\s*(?:usual\s+)?maximum\s+(?:dose\s+)?([\d.]+)\s*(mg|g|microgram|micrograms|mcg)\s*(?:\/\s*day|daily|per day)?\s*\)/i);
-  const m2=t.match(/maximum\s+(?:daily\s+)?(?:dose\s+)?([\d.]+)\s*(mg|g)\s*(?:\/\s*day|daily|per day)?/i);
-  const mm=m1||m2;
-  if(!mm) return null;
-  let v=parseFloat(mm[1]); const u=mm[2].toLowerCase();
-  if(u==='g') v*=1000;
-  if(u==='microgram'||u==='micrograms'||u==='mcg') v/=1000;
-  const perDay=/\/\s*day|daily|per day/i.test(mm[0]);
-  return {v, perDay};
-}
 function dsParseDose(text, ageMonths){
   const t = dsSegment(text, ageMonths);
   const m = t.match(/(\d+(?:\.\d+)?)(?:\s*[–\-]\s*(\d+(?:\.\d+)?))?\s*mg\/kg/i);
@@ -558,9 +546,6 @@ function dsAmtGet(row){ const k=dsAmtKeyOf(row); if(DS_AMT_MEM[k]) return DS_AMT
 function dsAmtSet(row,obj){ const k=dsAmtKeyOf(row); DS_AMT_MEM[k]=obj; const a=dsAmtAll(); a[k]=obj; try{ localStorage.setItem(DS_AMT_KEY,JSON.stringify(a)); }catch(e){} }
 function dsAmtConfirmed(row){ try{ return sessionStorage.getItem('ds_conf_'+dsAmtKeyOf(row))==='1'; }catch(e){ return false; } }
 function dsAmtConfirm(row){ try{ sessionStorage.setItem('ds_conf_'+dsAmtKeyOf(row),'1'); }catch(e){} }
-function dsUnitOf(v){ const m=String(v||'').match(/(mcg|µg|mg|g|iu)\b/i); return m? m[1].toLowerCase().replace('µg','mcg') : ''; }
-function dsNumOf(v){ const m=String(v||'').replace(/,/g,'').match(/([\d.]+)/); return m? parseFloat(m[1]) : null; }
-function dsMass(v,u){ if(u==='g') return v*1000; if(u==='mg') return v; if(u==='mcg') return v/1000; return null; }
 function dsCompAmountsHtml(row, items){
   const saved=dsAmtGet(row)||{};
   const editing=DS.amtEdit===true;
@@ -2851,53 +2836,6 @@ function dsFolic5Html(row){
 }
 
 // ===== تيربينافين أقراص 250 مجم — Terbinafine 250 mg Tablets SmPC 4.2 (emc 102562) =====
-window.DS_TERB250={
-  src:'Terbinafine 250 mg Tablets — SmPC 4.2 (emc)',
-  url:'https://www.medicines.org.uk/emc/product/102562/smpc',
-  big:'قرص واحد (250 مجم) مرة واحدة يوميًا',
-  cap:'مدة العلاج: 2–6 أسابيع لقدم الرياضي · 4 أسابيع لباقي الفطريات الجلدية',
-  extra:'مدة العلاج بتعتمد على نوع العدوى وشدتها · مش موصى بيه في مرضى الكبد المزمن أو الكلى.',
-  quote:'Adults: 250 mg once daily. The duration of treatment is varies according to the indication and the degree of severity of the infection. Skin infections — Tinea pedis (interdigital, plantar/moccasin-type): Tinea corporis: Tinea cruris: 2 to 6 weeks; 4 weeks.',
-  kidBig:'قرص واحد (250 مجم) مرة واحدة يوميًا (للأطفال أكثر من 40 كجم)',
-  kidCap:'مش موصى بيه للأطفال 20–40 كجم بالشكل ده',
-  kidQuote:'Paediatric population: There is no data available in children under 2 years of age (usually <12kg). Children weighing >40kg 250mg (one 250mg tablet) once daily. This formulation is not recommended in children weighing 20-40kg (dose of 125mg) as the tablets cannot be broken into two equal halves, and other formulations should be used.'
-};
-function dsIsTerb250Oral(row){
-  const a=String(row&&row.active||'').toLowerCase();
-  if(!/terbinafine/.test(a)) return false;
-  try{ if(dsIngredientList(row.active).length!==1) return false; }catch(e){ return false; }
-  const t=(String(row&&row.form||'')+' '+String(row&&row.en||'')).toLowerCase();
-  if(/كريم|مرهم|جل|\bgel\b|لوشن|lotion|cream|ointment|بخاخ|spray|قطرة|نقط|drops|powder|بودرة/i.test(t)) return false;
-  if(!/أقراص|اقراص|\btabs?\b|tablet/i.test(t)) return false;
-  let st=String(row&&row.strength||'').toLowerCase();
-  if(!/\d/.test(st)) st=String(row&&row.en||'').toLowerCase();
-  return /(^|[^0-9])250\s*mg/.test(st);
-}
-function dsTerb250Html(row){
-  if(!dsIsTerb250Oral(row)) return null;
-  const d=window.DS_TERB250; if(!d) return null;
-  const isChild=(DS.mode!=='adult');
-  const am=isChild?((typeof dsAgeMonths==='function')?dsAgeMonths():null):null;
-  if(isChild && am!=null && am<24*12){
-    return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
-      '<div class="empty-state">مفيش بيانات للأطفال أقل من سنتين</div>'+
-      '<div class="ds-ref">النشرة بتقول: مفيش بيانات متاحة للأطفال أقل من سنتين (عادة أقل من 12 كجم).</div>'+
-      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
-      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>';
-  }
-  const big=isChild?d.kidBig:d.big;
-  const cap=isChild?d.kidCap:d.cap;
-  const quote=isChild?d.kidQuote:d.quote;
-  const lab=isChild?'جرعة الأطفال':'جرعة الكبار';
-  return '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
-    '<div class="dg-kv"><span>مدة العلاج</span><b dir="auto">'+esc(cap)+'</b></div>'+
-    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
-    '<div class="ds-ref">أقراص فموية — مضاد فطري.</div>'+
-    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — '+esc(lab)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
-    '<div class="ds-quote">'+esc(quote)+'</div>'+
-    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
-}
-
 // ===== كليندامايسين كبسولات — Clindamycin 150 mg Capsules SmPC 4.2 (emc 1210) =====
 window.DS_CLINDA={
   src:'Clindamycin 150 mg Capsules — SmPC 4.2 (emc)',
@@ -14036,8 +13974,6 @@ function dsResultHtmlRaw(row, who){
   try{ const _fl=dsFluc150Html(row); if(_fl) return _fl; }catch(e){}
   // كليندامايسين كبسولات — SmPC 4.2 (emc)
   try{ const _cl=dsClindaHtml(row); if(_cl) return _cl; }catch(e){}
-  // تيربينافين أقراص 250 مجم — SmPC 4.2 (emc)
-  try{ const _tb=dsTerb250Html(row); if(_tb) return _tb; }catch(e){}
   // حمض فوليك 5 مجم أقراص — SmPC 4.2 (emc)
   try{ const _fo=dsFolic5Html(row); if(_fo) return _fo; }catch(e){}
   // مضاد فطري موضعي (كلوتريمازول/ميكونازول) — SmPC 4.2
@@ -14406,12 +14342,6 @@ function dsConcLine(mgPerMl, ml, mg, mlLo, mgLo){
   const mgTxt=(mgLo && mgLo!==mg)? (Math.round(mgLo*10)/10+'–'+m) : String(m);
   return `<div class="ds-ml-sub" style="font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;">التركيز ${c} مجم/مل — <span dir="ltr" style="unicode-bidi:isolate;">${mlTxt}</span> مل = <span dir="ltr" style="unicode-bidi:isolate;">${mgTxt}</span> مجم</div>`;
 }
-function dsMgPerMl(strength){
-  const m=String(strength||'').match(/(\d+(?:\.\d+)?)\s*mg\s*(?:\/\s*(\d+(?:\.\d+)?)\s*ml|\/\s*ml)/i);
-  if(!m) return null;
-  const mg=parseFloat(m[1]), ml=m[2]?parseFloat(m[2]):1;
-  return (mg>0&&ml>0)? mg/ml : null;
-}
 function dsLiquidFirst(html, isLiquid){
   if(!isLiquid) return html;
   let out=html;
@@ -14479,23 +14409,6 @@ function dsRowConcPct(row){
     for(const c of cands){ if(/(\d+(?:\.\d+)?)\s*%/.test(String(c)) && !/mg|مجم|mcg|µg/i.test(String(c))) return true; }
     return false;
   }catch(e){ return false; }
-}
-function dsConcAudit(){
-  try{
-    if(typeof DG_ROWS==='undefined' || !DG_ROWS.length) return null;
-    let liq=0, readable=0, missing=0; const missNames=[];
-    for(let i=0;i<DG_ROWS.length;i++){
-      const r=DG_ROWS[i];
-      const form=String(r[4]||'');
-      if(!/شراب|معلق|نقط|قطرة|محلول/.test(form)) continue;
-      if(/(عين|أذن|اذن|أنف|انف|ophthalmic|otic|nasal|eye drop|ear drop|كريم|مرهم|جل|لوشن|شامبو|غسول|بخاخ|سبراي|لبوس|تحاميل)/i.test(form+' '+String(r[0]||'')+' '+String(r[1]||''))) continue;
-      liq++;
-      const row={en:r[0],ar:r[1],form:form,strength:r[5]};
-      const c=dsRowConc(row);
-      if(c>0) readable++; else { missing++; if(missNames.length<40) missNames.push(String(r[0])); }
-    }
-    return {liquids:liq, readable:readable, missing:missing, sample:missNames};
-  }catch(e){ return {err:String(e&&e.message||e)}; }
 }
 function dsConcRefuseHtml(row){
   return `<div class="ds-prod">
@@ -25508,29 +25421,3 @@ function dsAcyCapCard(row){
     '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q5)+'</div>';
 }
 /* v942 — إصلاح شرط السن في كارت تيربينافين ٢٥٠ القديم (كان am<24*12 = ٢٤ سنة) + تحويله للكارت الموحّد */
-function dsTerb250Html(row){
-  if(!dsIsTerb250Oral(row)) return null;
-  /* الكارت الموحّد (v939) هو المصدر الوحيد — فئات الوزن والجرعة منه */
-  try{ if(typeof dsTerbTabCard==='function'){ var _n=dsTerbTabCard(row); if(_n) return _n; } }catch(e){}
-  const d=window.DS_TERB250; if(!d) return null;
-  const isChild=(DS.mode!=='adult');
-  const am=isChild?((typeof dsAgeMonths==='function')?dsAgeMonths():null):null;
-  if(isChild && am!=null && am<24){
-    return '<div class="ds-dose-big" style="font-size:17px;">جرعة الأطفال</div>'+
-      '<div class="empty-state">مفيش بيانات للأطفال أقل من سنتين</div>'+
-      '<div class="ds-ref">النشرة بتقول: مفيش بيانات متاحة للأطفال أقل من سنتين (عادة أقل من 12 كجم).</div>'+
-      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
-      '<div class="ds-quote">'+esc(d.kidQuote)+'</div>';
-  }
-  const big=isChild?d.kidBig:d.big;
-  const cap=isChild?d.kidCap:d.cap;
-  const quote=isChild?d.kidQuote:d.quote;
-  const lab=isChild?'جرعة الأطفال':'جرعة الكبار';
-  return '<div class="ds-dose-big" style="font-size:19px;">'+esc(big)+'</div>'+
-    '<div class="dg-kv"><span>مدة العلاج</span><b dir="auto">'+esc(cap)+'</b></div>'+
-    '<div class="ds-hint">'+esc(d.extra)+'</div>'+
-    '<div class="ds-ref">أقراص فموية — مضاد فطري.</div>'+
-    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(d.src)+' — '+esc(lab)+' · <a href="'+d.url+'" target="_blank" rel="noopener">افتح صفحة المستحضر</a></div>'+
-    '<div class="ds-quote">'+esc(quote)+'</div>'+
-    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
-}
