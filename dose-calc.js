@@ -25495,3 +25495,85 @@ function dsMicGelCard(row){
     '<div class="ds-dose-sub" style="margin-top:6px;">'+esc('٥ مل ≈ ١٢٢ مجم من الجل (النشرة) — الجرعة بالمعلقة المعيارية')+'</div>'+
     common;
 }
+/* v944 — ميكونازول جل فموي ٢٪ (Daktarin Oral Gel) */
+;(function(){
+  var _prev = window.dsResultHtml;
+  window.dsResultHtml = function(row, r2){
+    try{ var _c=dsMicGelCard(row); if(_c) return _c; }catch(e){}
+    return _prev.apply(this, arguments);
+  };
+})();
+function dsMicGelCard(row){
+  if(typeof row==='undefined' || !row) return null;
+  var act=String(row.active||'').toLowerCase();
+  if(/\+|\/|&/.test(act)) return null;
+  if(!/^miconazole/.test(act.trim())) return null;
+  var formS=String(row.form||'').toLowerCase();
+  var en=String(row.en||'').toLowerCase(), ar=String(row.ar||''), st=String(row.st||row.strength||'').toLowerCase();
+  var hay=formS+' '+en+' '+ar.toLowerCase()+' '+st;
+  /* جل فموي بس — مش الجل الموضعي ولا الكريم ولا اللبوس */
+  if(!/oral\s*gel|oral gel|فم|فموي/.test(hay)) return null;
+  if(/لبوس|ovule|pessar|vaginal|مهبل|كريم|cream|بخاخ|spray|بودرة|powder/.test(hay)) return null;
+  var isGel=/جل|\bgel\b/.test(hay);
+  if(!isGel) return null;
+  if(!/2\s*%|2\s*[.\/]\s*[.\/]?/.test(hay)) return null;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var ul=function(items){ return '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){return '<li style="margin-bottom:4px;">'+x+'</li>';}).join('')+'</ul>'; };
+  var u='https://www.medicines.org.uk/emc/product/14746/smpc';
+  var src='SmPC — Daktarin Oral Gel 20 mg/g (miconazole), emc (UK)';
+  var q1='Infants: 4-24 months: 1.25 ml (1/4 measuring spoon) of gel, applied four times a day after meals.';
+  var q2='Adults and children 2 years of age and older: 2.5 mL (1/2 measuring spoon) of gel, applied four times a day after meals.';
+  var q3='The gel should not be swallowed immediately, but kept in the mouth as long as possible.';
+  var q4='The treatment should be continued for at least a week after the symptoms have disappeared.';
+  var q5='The gel should not be applied to the back of the throat due to possible choking.';
+  var q6='In infants less than 4 months of age or in those whose swallowing reflex is not yet sufficiently developed';
+  var q7='For oral candidosis, dental prostheses should be removed at night and brushed with the gel.';
+  var q8='The provided measuring device is equivalent to 122 mg for 5 ml.';
+  var q9='In patients with liver dysfunction.';
+  var child=String((typeof DS!=='undefined'?DS.mode:'')||'')==='child';
+  var num=function(v){ return String(v==null?'':v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[٫،]/g,'.').replace(/,/g,'.'); };
+  var am=null;
+  try{ if(child && typeof dsAgeMonths==='function'){ var _m=dsAgeMonths(); if(_m!=null && !isNaN(_m)) am=_m; } }catch(e){}
+  if(child && am==null){ var _a=parseFloat(num(typeof DS!=='undefined'?DS.age:'')); if(_a>0){ var _u=String((typeof DS!=='undefined'?DS.ageUnit:'')||'year'); am=(/month|شهر/i.test(_u))?_a:_a*12; } }
+
+  var common = ul([
+      '⚠ مايبلعش على طول: «'+esc(q3)+'»',
+      '⚠ مايتحطش على آخر الزور (خطر الشرقة): «'+esc(q5)+'»',
+      'المدة: يفضل العلاج أسبوع على الأقل بعد اختفاء الأعراض.',
+      'لو فيه طقم أسنان: يتشال بالليل ويتفرش بالجل.'
+    ])+
+    '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+    [q3,q4,q5,q6,q7,q8,q9].map(function(q){return '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q)+'</div>';}).join('')+
+    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">الاقتباس بلغته الأصلية — راجع النشرة</span></div>';
+
+  if(child && am!=null && am<4){
+    return '<div class="ds-rule" data-dev="mic-gel" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:17px;">'+esc('ممنوع تحت ٤ شهور')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('النشرة بتمنعه لحد ما منعكس البلع يكتمل')+'</div>'+
+      '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(q6)+'</div>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من '+esc(src)+' · <a href="'+u+'" target="_blank" rel="noopener">افتح النشرة</a></div>';
+  }
+  if(child && am!=null && am<24){
+    return '<div class="ds-rule" data-dev="mic-gel" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:22px;">'+esc('١٫٢٥ مل ٤ مرات يوميًا')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('ربع المعلقة المعيارية · بعد الأكل · من ٤ شهور لحد سنتين')+'</div>'+
+      '<div class="ds-dose-sub" style="margin-top:6px;">'+esc('٥ مل ≈ ١٢٢ مجم من الجل (النشرة) — الجرعة بالمعلقة المعيارية، مش بالوزن')+'</div>'+
+      common;
+  }
+  if(child && am==null){
+    return '<div class="ds-rule" data-dev="mic-gel" data-dsband="1"></div>'+
+      '<div class="ds-dose-big" style="font-size:18px;">'+esc('من ٤ شهور لأقل من سنتين: ١٫٢٥ مل ٤ مرات يوميًا')+'</div>'+
+      '<div class="ds-dose-sub">'+esc('ومن سنتين وأكبر: ٢٫٥ مل ٤ مرات يوميًا · اكتب السن فوق يتحسب لك')+'</div>'+
+      '<div class="ds-dose-sub" style="margin-top:6px;">'+esc('ربع معلقة معيارية للرضع · نص معلقة للأطفال من سنتين والكبار · بعد الأكل')+'</div>'+
+      '<div class="ds-dose-sub" style="margin-top:6px;">'+esc('٥ مل ≈ ١٢٢ مجم من الجل (النشرة) — الجرعة بالمعلقة المعيارية')+'</div>'+
+      common;
+  }
+  var big = child ? '٢٫٥ مل ٤ مرات يوميًا' : '٢٫٥ مل ٤ مرات يوميًا';
+  var sub = child ? 'نص المعلقة المعيارية · بعد الأكل · من سنتين وأكبر' : 'نص المعلقة المعيارية · بعد الأكل · كبار وأطفال من سنتين';
+  return '<div class="ds-rule" data-dev="mic-gel" data-dsband="1"></div>'+
+    '<div class="ds-dose-big" style="font-size:22px;">'+esc(big)+'</div>'+
+    '<div class="ds-dose-sub">'+esc(sub)+'</div>'+
+    '<div class="ds-dose-sub" style="margin-top:6px;">'+esc('٥ مل ≈ ١٢٢ مجم من الجل (النشرة) — الجرعة بالمعلقة المعيارية')+'</div>'+
+    common;
+}
