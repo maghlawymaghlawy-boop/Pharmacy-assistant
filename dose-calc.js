@@ -28161,3 +28161,41 @@ function dsFerrousFumarateSyrupCard(row){
     };
   }
 })();
+
+function dsDoxycyclineCard(row){
+  try{
+    var act=String((row&&row.active)||'').toLowerCase();
+    if(act.indexOf('+')>=0) return null;
+    if(!/(^|[^a-z])doxycycline([^a-z]|$)/.test(act)) return null;
+    var form=String((row&&row.form)||'')+' '+String((row&&row.en)||'');
+    if(!/كبسول|أقراص|اقراص|قرص|capsul|tablet|cap\b|tab\b/i.test(form)) return null;
+    if(/شراب|معلق|syrup|susp|أمبول|امبول|فيال|injection|vial|قطرة|مرهم|كريم/i.test(form)) return null;
+    var child=(typeof DS!=='undefined' && DS.mode==='child');
+    if(child){
+      return '<div class="ds-dose-big" style="font-size:19px;">ممنوع تحت ٨ سنين — راجع الطبيب</div>'+
+        '<div class="ds-hint" style="margin-top:6px;">النشرة بتمنع استخدام الدوكسيسيكلين للأطفال أقل من ٨ سنين (خطر تلون الأسنان). من ٨ لأقل من ١٢ سنة: يُستخدم بحذر وبمجم/كجم بس لو مفيش بديل — راجع الطبيب.</div>'+
+        '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من SmPC — Doxycycline 100 mg Capsules (emc، المملكة المتحدة) · <a href="https://www.medicines.org.uk/emc/product/13082/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+        '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc('Doxycycline should not be used in children aged younger than 8 years due to the risk of teeth discolouration.')+'</div>';
+    }
+    return '<div class="ds-dose-big" style="font-size:19px;">٢٠٠ مجم أول يوم — بعدها ١٠٠ مجم يوميًا</div>'+
+      '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+      '<li style="margin-bottom:4px;">العدوى الحادة (كبار ومن ١٢ سنة): ٢٠٠ مجم أول يوم (مرة واحدة أو مقسمة)، بعدها ١٠٠ مجم/يوم صيانة.</li>'+
+      '<li style="margin-bottom:4px;">العدوى الشديدة: ٢٠٠ مجم يوميًا طول مدة العلاج.</li>'+
+      '<li style="margin-bottom:4px;">حب الشباب: ٥٠ مجم يوميًا مع الأكل لمدة ٦–١٢ أسبوع.</li>'+
+      '<li style="margin-bottom:4px;">الأمراض المنقولة جنسيًا: ١٠٠ مجم مرتين يوميًا لمدة ٧ أيام.</li>'+
+      '<li style="margin-bottom:4px;">الملاريا (علاج): ٢٠٠ مجم يوميًا ٧ أيام على الأقل مع كينين. الوقاية: ١٠٠ مجم يوميًا — تبدأ قبل السفر بيوم–يومين وتستمر ٤ أسابيع بعد الخروج من المنطقة.</li>'+
+      '<li style="margin-bottom:4px;">حُمّى الارتداد (قمل/قراد): جرعة واحدة ١٠٠ أو ٢٠٠ مجم حسب الشدة.</li>'+
+      '</ul>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من SmPC — Doxycycline 100 mg Capsules (emc، المملكة المتحدة) · <a href="https://www.medicines.org.uk/emc/product/13082/smpc" target="_blank" rel="noopener">افتح النشرة</a></div>'+
+      '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc('The usual dosage of Doxycycline capsules for the treatment of acute infections in adults and children aged 12 years to less than 18 years is 200 mg on the first day (as a single dose or in divided doses) followed by a maintenance dose of 100 mg/day. In the management of more severe infections, 200 mg daily should be given throughout treatment.')+'</div>';
+  }catch(e){ return null; }
+}
+(function(){
+  if(typeof dsResultHtml==='function'){
+    var _p=dsResultHtml;
+    dsResultHtml=function(row,who){
+      try{ var d=dsDoxycyclineCard(row); if(d) return d; }catch(e){}
+      return _p.apply(this,arguments);
+    };
+  }
+})();
