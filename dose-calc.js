@@ -28047,3 +28047,117 @@ function dsMlNote(row,h){
     dsResultHtml=function(row,who){ return dsMlNote(row,_p.apply(this,arguments)); };
   }
 })();
+
+function dsMlAr2(n){ var s=String(n); var ar='٠١٢٣٤٥٦٧٨٩'; var o=''; for(var i=0;i<s.length;i++){ var c=s.charAt(i); var d=ar.indexOf(c); o+=(d>=0?String(d):c); } return o; }
+function dsLiqCardHtml(row, head, items, srcLabel, srcUrl, quote, childLine){
+  var child=(typeof DS!=='undefined' && DS.mode==='child');
+  var h=child
+    ? '<div class="ds-dose-big" style="font-size:19px;">الجرعة دي للكبار — راجع الطبيب</div><div class="ds-dose-sub">الكارت ده لجرعة الكبار: '+esc(childLine||head)+'</div>'
+    : '<div class="ds-dose-big" style="font-size:19px;">'+esc(head)+'</div>';
+  return h+'<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+    items.map(function(x){ return '<li style="margin-bottom:4px;">'+esc(x)+'</li>'; }).join('')+'</ul>'+
+    '<div class="ds-src" style="margin-top:8px;">'+srcLabel+' · <a href="'+srcUrl+'" target="_blank" rel="noopener">افتح المصدر</a></div>'+
+    '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc(quote)+'</div>';
+}
+function dsAmpicillinSuspCard(row){
+  try{
+    var act=String((row&&row.active)||'').toLowerCase();
+    if(act.indexOf('+')>=0) return null;
+    if(!/(^|[^a-z])ampicillin([^a-z]|$)/.test(act)) return null;
+    var form=String((row&&row.form)||'')+' '+String((row&&row.en)||'');
+    if(!/شراب|معلق|syrup|susp/i.test(form)) return null;
+    if(/أقراص|كبسول|أمبول|فيال|لبوس|tablet|capsul|vial|suppos/i.test(form)) return null;
+    var conc=dsConcOf(row);
+    if(!(conc>0)) return null;
+    var ml=function(mg){ return dsMlAr2(dsMlRound(mg/conc)); };
+    return dsLiqCardHtml(row,'٢٥٠ مجم كل ٦ ساعات = '+ml(250)+' مل من تركيز '+dsMlAr2(dsMlRound(conc))+' مجم/مل',
+      ['الجرعة المعتادة: ٢٥٠ مجم كل ٦ ساعات = '+ml(250)+' مل.',
+       'أذن/أنف/حلق: ٢٥٠ مجم ٤ مرات يوميًا = '+ml(250)+' مل ٤ مرات.',
+       'التهاب رئوي: ٥٠٠ مجم ٤ مرات يوميًا = '+ml(500)+' مل ٤ مرات.',
+       'التهاب مسالك بولية: ٥٠٠ مجم ٣ مرات يوميًا = '+ml(500)+' مل ٣ مرات.',
+       'التهاب معوي: ٥٠٠–٧٥٠ مجم ٣–٤ مرات يوميًا = '+ml(500)+'–'+ml(750)+' مل.',
+       'الجرعات العالية (شعبية/التهاب حاد): ١ جم ٤ مرات = '+ml(1000)+' مل ٤ مرات — وأقصى ٤ جم/يوم = '+ml(4000)+' مل/يوم.',
+       'المل محسوب على تركيز الصنف ده — محسوب.'],
+      'منقولة حرفيًا من SmPC — Ampicillin Oral Suspension BP 125 mg/5 ml (HPRA، أيرلندا)',
+      'https://assets.hpra.ie/products/Human/16675/LicenseSPC_PA0298-002-001_15032011152035.pdf',
+      'The usual dosage is 250 mg every 6 hours. Ear, nose and throat infections: 250 mg four times a day. Bronchitis: Routine therapy: 250 mg four times daily High dose therapy: 1 g four times daily. Pneumonia: 500 mg four times daily. Urinary tract infections: 500 mg three times daily. Gastro-intestinal infections: 500 - 750 mg three to four times daily.',
+      '٢٥٠ مجم كل ٦ ساعات = '+ml(250)+' مل');
+  }catch(e){ return null; }
+}
+function dsLinezolidSuspCard(row){
+  try{
+    var act=String((row&&row.active)||'').toLowerCase();
+    if(act.indexOf('+')>=0) return null;
+    if(!/(^|[^a-z])linezolid([^a-z]|$)/.test(act)) return null;
+    var form=String((row&&row.form)||'')+' '+String((row&&row.en)||'');
+    if(!/شراب|معلق|syrup|susp|granules|حبيبات/i.test(form)) return null;
+    if(/أقراص|كبسول|أمبول|فيال|لبوس|tablet|capsul|vial|suppos/i.test(form)) return null;
+    var conc=dsConcOf(row);
+    if(!(conc>0)) return null;
+    var ml600=dsMlAr2(dsMlRound(600/conc));
+    return dsLiqCardHtml(row,'٦٠٠ مجم كل ١٢ ساعة = '+ml600+' مل من تركيز '+dsMlAr2(dsMlRound(conc))+' مجم/مل',
+      ['الجرعة للكبار: ٦٠٠ مجم مرتين يوميًا (كل ١٢ ساعة) = '+ml600+' مل.',
+       'المدة: ١٠–١٤ يوم متصلة حسب نوع العدوى.',
+       'المل محسوب على تركيز الصنف ده — محسوب.',
+       'النشرة بتقول إن جرعة الأطفال تحت ١٨ سنة مش متحددة — راجع الطبيب.'],
+      'منقولة حرفيًا من SmPC — Zyvox 100 mg/5 ml granules for oral suspension (emc، المملكة المتحدة)',
+      'https://www.medicines.org.uk/emc/product/10017/smpc',
+      'Nosocomial pneumonia 600 mg twice daily. A 600 mg dose is provided by 30 ml of reconstituted suspension (i.e. six 5 ml spoonfuls).',
+      '٦٠٠ مجم مرتين يوميًا = '+ml600+' مل');
+  }catch(e){ return null; }
+}
+function dsCiticolineSuspCard(row){
+  try{
+    var act=String((row&&row.active)||'').toLowerCase();
+    if(act.indexOf('+')>=0) return null;
+    if(!/(^|[^a-z])citicoline([^a-z]|$)/.test(act)) return null;
+    var form=String((row&&row.form)||'')+' '+String((row&&row.en)||'');
+    if(!/شراب|معلق|نقط|syrup|susp|oral/i.test(form)) return null;
+    if(/أقراص|كبسول|أمبول|فيال|لبوس|tablet|capsul|vial|suppos/i.test(form)) return null;
+    var conc=dsConcOf(row);
+    if(!(conc>0)) return null;
+    var lo=dsMlAr2(dsMlRound(500/conc)), hi=dsMlAr2(dsMlRound(2000/conc));
+    return dsLiqCardHtml(row,'٥٠٠–٢٠٠٠ مجم/يوم = '+lo+'–'+hi+' مل من تركيز '+dsMlAr2(dsMlRound(conc))+' مجم/مل',
+      ['الجرعة الموصى بها: ٥٠٠–٢٠٠٠ مجم/يوم حسب شدة الحالة = '+lo+'–'+hi+' مل/يوم.',
+       'ممكن تتاخد مباشرة أو مخففة في نص كوباية ماء (١٢٠ مل).',
+       'المل محسوب على تركيز الصنف ده — محسوب.'],
+      'منقولة حرفيًا من Ficha Técnica — Citicolina Kern Pharma 100 mg/ml solución oral (AEMPS، إسبانيا)',
+      'https://cima.aemps.es/cima/dochtml/ft/77679/FT_77679.html',
+      'La dosis recomendada es de 500 a 2.000 mg/día, dependiendo de la gravedad del cuadro a tratar.',
+      '٥٠٠–٢٠٠٠ مجم/يوم = '+lo+'–'+hi+' مل');
+  }catch(e){ return null; }
+}
+function dsFerrousFumarateSyrupCard(row){
+  try{
+    var act=String((row&&row.active)||'').toLowerCase();
+    if(act.indexOf('+')>=0) return null;
+    if(!/ferrous\s*fumarate/.test(act)) return null;
+    var form=String((row&&row.form)||'')+' '+String((row&&row.en)||'');
+    if(!/شراب|syrup|susp|معلق/i.test(form)) return null;
+    if(/أقراص|كبسول|أمبول|فيال|tablet|capsul|vial/i.test(form)) return null;
+    var child=(typeof DS!=='undefined' && DS.mode==='child');
+    var head=child
+      ? '<div class="ds-dose-big" style="font-size:19px;">جرعة الأطفال بالوزن</div>'
+      : '<div class="ds-dose-big" style="font-size:19px;">جرعة الكبار في النشرة بالملاعق — مش بتنفع على التركيز ده</div>';
+    return head+
+      '<ul style="margin:8px 18px 0 0;padding:0;font-size:13.5px;line-height:1.8;">'+
+      '<li style="margin-bottom:4px;">الأطفال: ٣–٦ مجم حديد عنصري/كجم/يوم على ٢–٣ جرعات — وأقصى ١٨٠ مجم حديد عنصري/يوم.</li>'+
+      '<li style="margin-bottom:4px;">جرعة الكبار في النشرة المتاحة «ملعقة ٥ مل مرتين يوميًا» لكنها لنشرة ١٤٠ مجم/٥ مل (٤٥ مجم حديد عنصري) — والصنف ده ١٢٥ مجم/٥ مل، فالمل مش هيتحول من غير ما نعرف معامل الحديد العنصري للتركيز ده.</li>'+
+      '<li style="margin-bottom:4px;">مفيش رقم مل للكبار لحد ما نلاقي نشرة بنفس التركيز — راجع العلبة.</li>'+
+      '</ul>'+
+      '<div class="ds-src" style="margin-top:8px;">منقولة حرفيًا من SmPC — Fersamal syrup (ferrous fumarate 140 mg/5 ml) — emc، المملكة المتحدة · <a href="https://www.medicines.org.uk/emc/product/2822/smpc" target="_blank" rel="noopener">افتح المصدر</a></div>'+
+      '<div class="ds-quote" dir="ltr" style="text-align:left;">'+esc('Full term infants and children: 3 to 6 mg elemental iron/Kg/day given in 2 to 3 divided doses. Total daily dose should not exceed 180 mg elemental iron.')+'</div>';
+  }catch(e){ return null; }
+}
+(function(){
+  if(typeof dsResultHtml==='function'){
+    var _p=dsResultHtml;
+    dsResultHtml=function(row,who){
+      try{ var a=dsAmpicillinSuspCard(row); if(a) return a; }catch(e){}
+      try{ var l=dsLinezolidSuspCard(row); if(l) return l; }catch(e){}
+      try{ var c=dsCiticolineSuspCard(row); if(c) return c; }catch(e){}
+      try{ var f=dsFerrousFumarateSyrupCard(row); if(f) return f; }catch(e){}
+      return _p.apply(this,arguments);
+    };
+  }
+})();
