@@ -28201,131 +28201,9 @@ function dsDoxycyclineCard(row){
   }
 })();
 
+
+;
 function dsFormTextClash(row, html){
-  try{
-    if(!html) return '';
-    var f=String((row&&row.form)||'').toLowerCase();
-    if(!f) f=String((row&&row.en)||'').toLowerCase();
-    var fam='';
-    if(/لبوس|تحاميل|suppositor|rectal/.test(f)) fam='supp';
-    else if(/فيال|أمبول|امبول|حقن|vial|amp|i\.v|i\.m|inject/.test(f)) fam='inj';
-    else if(/قطرة|قطره|نقط|drop/.test(f)) fam='drops';
-    else if(/كريم|مرهم|جل|لوشن|cream|ointment|gel|lotion/.test(f)) fam='top';
-    else if(/بخاخ|spray|nasal/.test(f)) fam='nasal';
-    else if(/كبسول|capsul/.test(f)) fam='caps';
-    else if(/أقراص|اقراص|قرص|tablet|tab\b/.test(f)) fam='tab';
-    else if(/أكياس|اكياس|كيس|sachet|granul|بودر|powder/.test(f)) fam='sachet';
-    else if(/شراب|معلق|محلول|سائل|syrup|suspension|solution|liquid|elixir/.test(f)) fam='liquid';
-    if(!fam) return '';
-    var S=String(html), dose=[], quote=[];
-    (S.match(/<div class="ds-dose-big"[^>]*>[\s\S]*?<\/div>/g)||[]).forEach(function(x){dose.push(x);});
-    (S.match(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g)||[]).forEach(function(x){quote.push(x);});
-    var d=dose.join(' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-    var q=quote.join(' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-    var all=(d+' '+q).trim();
-    if(!all) return '';
-    if(/pellet/i.test(all) && !/^(caps|sachet|tab)$/.test(fam)) return 'نص المرجع بيتكلم عن حبيبات (pellets) مش عن شكل الصنف ده — مفيش جرعة بتتعرض لحد ما نراجع الشكل.';
-    if(/caplet/i.test(all) && !/^(tab|caps)$/.test(fam)) return 'نص المرجع بيتكلم عن كابليت (caplet) مش عن شكل الصنف ده — مفيش جرعة بتتعرض لحد ما نراجع الشكل.';
-    if(/suppositor|pessar|vaginally/i.test(all) && fam!=='supp') return 'نص المرجع بيتكلم عن لبوس/تحاميل مش عن شكل الصنف ده — مفيش جرعة بتتعرض.';
-    if(/(\b\d+\s*drops?\b|eye\s*drops?|ear\s*drops?|oral\s*drops?|drops?\s+orally|نقط|قطرة)/i.test(all) && !/^(drops|nasal)$/.test(fam)) return 'نص المرجع بيتكلم عن نقط مش عن شكل الصنف ده — مفيش جرعة بتتعرض.';
-    if(/tablets?|أقراص|اقراص|قرص/.test(d) && !/^(tab|caps|efftab)$/.test(fam)) return 'سطر الجرعة بيتكلم عن أقراص والصنف شكل تاني — مفيش جرعة بتتعرض.';
-    if(/capsules?|كبسول/.test(d) && !/^(caps|tab)$/.test(fam)) return 'سطر الجرعة بيتكلم عن كبسولات والصنف شكل تاني — مفيش جرعة بتتعرض.';
-    if(/tablets?|capsules?|أقراص|كبسول/.test(q) && /^(liquid|sachet|drops|inj|top|supp|nasal)$/.test(fam)) return 'الاقتباس اللي في الكارت من نشرة شكل تاني (أقراص/كبسولات) والصنف شكل مختلف — مفيش جرعة بتتعرض لحد ما نراجع.';
-    return '';
-  }catch(e){ return ''; }
-}
-
-dsFormTextClash = function dsFormTextClashN(row, html){
-  try{
-    if(!html) return '';
-    var nm=(String((row&&row.form)||'')+' '+String((row&&row.en)||'')+' '+String((row&&row.ar)||'')).toLowerCase();
-    var fam='';
-    if(/لبوس|تحاميل|مهبل|بويض|suppositor|rectal|vaginal|ovule|pessar/.test(nm)) fam='supp';
-    else if(/فيال|أمبول|امبول|حقن|vial|amp|i\.v|i\.m|inject/.test(nm)) fam='inj';
-    else if(/قطرة|قطره|نقط|drop|ophthalmic|otic/.test(nm)) fam='drops';
-    else if(/كريم|مرهم|جل|لوشن|cream|ointment|gel|lotion/.test(nm)) fam='top';
-    else if(/بخاخ|spray|nasal/.test(nm)) fam='nasal';
-    else if(/كبسول|capsul/.test(nm)) fam='caps';
-    else if(/أقراص|اقراص|قرص|tablet|tab\b/.test(nm)) fam='tab';
-    else if(/أكياس|اكياس|كيس|sachet|granul|بودر|powder/.test(nm)) fam='sachet';
-    else if(/شراب|معلق|محلول|سائل|syrup|suspension|solution|liquid|elixir/.test(nm)) fam='liquid';
-    if(!fam) return '';
-    var S=String(html), dose=[], quote=[];
-    (S.match(/<div class="ds-dose-big"[^>]*>[\s\S]*?<\/div>/g)||[]).forEach(function(x){dose.push(x);});
-    (S.match(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g)||[]).forEach(function(x){quote.push(x);});
-    var d=dose.join(' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-    var q=quote.join(' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-    var all=(d+' '+q).trim();
-    if(!all) return '';
-    var passBy=/(combined with|in combination|or (?:other )?(?:dosage forms|forms|suppositor|tablet)|instead of|rather than|switch(?:ed)? to|بدل|بالتبادل|بدائل)/i;
-    if(/pellet/i.test(all) && !/^(caps|sachet|tab)$/.test(fam)) return 'نص المرجع بيتكلم عن حبيبات (pellets) مش عن شكل الصنف ده — مفيش جرعة بتتعرض لحد ما نراجع الشكل.';
-    if(/caplet/i.test(all) && !/^(tab|caps)$/.test(fam)) return 'نص المرجع بيتكلم عن كابليت (caplet) مش عن شكل الصنف ده — مفيش جرعة بتتعرض لحد ما نراجع الشكل.';
-    if(fam!=='supp' && /(suppositor|لبوس|تحميل)/i.test(d)) return 'سطر الجرعة بيتكلم عن لبوس/تحاميل والصنف شكل مختلف — مفيش جرعة بتتعرض.';
-    if(!/^(drops|nasal)$/.test(fam) && /(\d+\s*drops?\b|drops?\s+orally|eye\s*drops?|ear\s*drops?|oral\s*drops?|\d+\s*نقط|قطرة)/i.test(d)) return 'سطر الجرعة بيتكلم عن نقط والصنف شكل مختلف — مفيش جرعة بتتعرض.';
-    if(/tablets?|أقراص|اقراص|قرص/.test(d) && !/^(tab|caps|efftab)$/.test(fam)) return 'سطر الجرعة بيتكلم عن أقراص والصنف شكل تاني — مفيش جرعة بتتعرض.';
-    if(/capsules?|كبسول/.test(d) && !/^(caps|tab)$/.test(fam)) return 'سطر الجرعة بيتكلم عن كبسولات والصنف شكل تاني — مفيش جرعة بتتعرض.';
-    if(/^(liquid|sachet|drops|inj|top|nasal)$/.test(fam) && !passBy.test(q)){
-      var unitQ=/(?:\d+(?:\.\d+)?|one|two|three|1|2|3)\s*(?:x\s*)?(?:tablets?|capsules?)\b|(?:whole|nearest)\s+(?:tablet|capsule)|(?:tablets?|capsules?)\s+(?:daily|per day|once daily|twice daily|every|\d+\s*times?)/i;
-      var unitAr=/\d+\s*(?:قرص|أقراص|اقراص|كبسول)/;
-      if(unitQ.test(q)||unitAr.test(q)) return 'الاقتباس اللي في الكارت من نشرة شكل تاني (أقراص/كبسولات كوحدة جرعة) والصنف شكل مختلف — مفيش جرعة بتتعرض لحد ما نراجع.';
-    }
-    return '';
-  }catch(e){ return ''; }
-}
-
-
-(function(){
-  if(typeof dsResultHtml!=='function' || typeof dsFormTextClash!=='function') return;
-  if(window.__DSFTWRAP) return;
-  window.__DSFTWRAP=1;
-  var _p=dsResultHtml;
-  dsResultHtml=function(row,who){
-    var h=_p.apply(this,arguments);
-    try{ if(h){ var c=dsFormTextClash(row,h); if(c) return dsUnderReviewCard(row,c,''); } }catch(e){}
-    return h;
-  };
-})();
-
-dsFormTextClash = function dsFormTextClashN(row, html){
-  try{
-    if(!html) return '';
-    var nm=(String((row&&row.form)||'')+' '+String((row&&row.ar)||'')).toLowerCase();
-    if(!nm.trim()) nm=String((row&&row.en)||'').toLowerCase();
-    var fam='';
-    if(/لبوس|تحاميل|مهبل|بويض|suppositor|rectal|vaginal|ovule|pessar/.test(nm)) fam='supp';
-    else if(/فيال|أمبول|امبول|حقن|vial|amp|i\.v|i\.m|inject/.test(nm)) fam='inj';
-    else if(/قطرة|قطره|نقط|drop|ophthalmic|otic/.test(nm)) fam='drops';
-    else if(/كريم|مرهم|جل|لوشن|cream|ointment|gel|lotion/.test(nm)) fam='top';
-    else if(/بخاخ|spray|nasal/.test(nm)) fam='nasal';
-    else if(/كبسول|capsul/.test(nm)) fam='caps';
-    else if(/أقراص|اقراص|قرص|tablet|tab\b/.test(nm)) fam='tab';
-    else if(/أكياس|اكياس|كيس|sachet|granul|بودر|powder/.test(nm)) fam='sachet';
-    else if(/شراب|معلق|محلول|سائل|syrup|suspension|solution|liquid|elixir/.test(nm)) fam='liquid';
-    if(!fam) return '';
-    var S=String(html), dose=[], quote=[];
-    (S.match(/<div class="ds-dose-big"[^>]*>[\s\S]*?<\/div>/g)||[]).forEach(function(x){dose.push(x);});
-    (S.match(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g)||[]).forEach(function(x){quote.push(x);});
-    var d=dose.join(' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-    var q=quote.join(' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-    var all=(d+' '+q).trim();
-    if(!all) return '';
-    var passBy=/(combined with|in combination|or (?:other )?(?:dosage forms|forms|suppositor|tablet)|instead of|rather than|switch(?:ed)? to|بدل|بالتبادل|بدائل)/i;
-    if(/pellet/i.test(all) && !/^(caps|sachet|tab)$/.test(fam)) return 'نص المرجع بيتكلم عن حبيبات (pellets) مش عن شكل الصنف ده — مفيش جرعة بتتعرض لحد ما نراجع الشكل.';
-    if(/caplet/i.test(all) && !/^(tab|caps)$/.test(fam)) return 'نص المرجع بيتكلم عن كابليت (caplet) مش عن شكل الصنف ده — مفيش جرعة بتتعرض لحد ما نراجع الشكل.';
-    if(fam!=='supp' && /(suppositor|لبوس|تحميل)/i.test(d)) return 'سطر الجرعة بيتكلم عن لبوس/تحاميل والصنف شكل مختلف — مفيش جرعة بتتعرض.';
-    if(!/^(drops|nasal)$/.test(fam) && /(\d+\s*drops?\b|drops?\s+orally|eye\s*drops?|ear\s*drops?|oral\s*drops?|\d+\s*نقط|قطرة)/i.test(d)) return 'سطر الجرعة بيتكلم عن نقط والصنف شكل مختلف — مفيش جرعة بتتعرض.';
-    if(/tablets?|أقراص|اقراص|قرص/.test(d) && !/^(tab|caps|efftab)$/.test(fam)) return 'سطر الجرعة بيتكلم عن أقراص والصنف شكل تاني — مفيش جرعة بتتعرض.';
-    if(/capsules?|كبسول/.test(d) && !/^(caps|tab)$/.test(fam)) return 'سطر الجرعة بيتكلم عن كبسولات والصنف شكل تاني — مفيش جرعة بتتعرض.';
-    if(/^(liquid|sachet|drops|inj|top|nasal)$/.test(fam) && !passBy.test(q)){
-      var unitQ=/(?:\d+(?:\.\d+)?|one|two|three|1|2|3)\s*(?:x\s*)?(?:tablets?|capsules?)\b|(?:whole|nearest)\s+(?:tablet|capsule)|(?:tablets?|capsules?)\s+(?:daily|per day|once daily|twice daily|every|\d+\s*times?)/i;
-      var unitAr=/\d+\s*(?:قرص|أقراص|اقراص|كبسول)/;
-      if(unitQ.test(q)||unitAr.test(q)) return 'الاقتباس اللي في الكارت من نشرة شكل تاني (أقراص/كبسولات كوحدة جرعة) والصنف شكل مختلف — مفيش جرعة بتتعرض لحد ما نراجع.';
-    }
-    return '';
-  }catch(e){ return ''; }
-}
-
-dsFormTextClash = function dsFormTextClashN(row, html){
   try{
     if(!html) return '';
     var fm=String((row&&row.form)||'').toLowerCase();
@@ -28371,3 +28249,17 @@ dsFormTextClash = function dsFormTextClashN(row, html){
     return '';
   }catch(e){ return ''; }
 }
+;
+
+(function(){
+  if(typeof dsResultHtml!=='function') return;
+  if(typeof dsFormTextClash!=='function') return;
+  if(window.__DSFTWRAP) return;
+  var _p=dsResultHtml;
+  dsResultHtml=function(row,who){
+    var h=_p.apply(this,arguments);
+    try{ if(h){ var c=dsFormTextClash(row,h); if(c) return dsUnderReviewCard(row,c,''); } }catch(e){}
+    return h;
+  };
+  window.__DSFTWRAP=dsResultHtml;
+})();
