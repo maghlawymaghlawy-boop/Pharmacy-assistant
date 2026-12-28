@@ -28203,6 +28203,8 @@ function dsDoxycyclineCard(row){
 
 
 ;
+
+;
 function dsFormTextClash(row, html){
   try{
     if(!html) return '';
@@ -28222,30 +28224,20 @@ function dsFormTextClash(row, html){
     if(fam==='liquid'){
       if(/قطرة|قطره|نقط|eye drop|ear drop|ophthalmic|otic/.test(nm)) fam='drops';
       else if(/مهبل|بويض|لبوس|تحاميل|vaginal|ovule|pessar/.test(nm)) fam='supp';
-      else if(/كريم|مرهم|lotion|لوشن|cream|ointment/.test(nm)) fam='top';
     }
     var S=String(html), dose=[], quote=[];
     (S.match(/<div class="ds-dose-big"[^>]*>[\s\S]*?<\/div>/g)||[]).forEach(function(x){dose.push(x);});
     (S.match(/<div class="ds-quote"[^>]*>[\s\S]*?<\/div>/g)||[]).forEach(function(x){quote.push(x);});
-    var d=dose.join(' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-    var q=quote.join(' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
-    var all=(d+' '+q).trim();
-    if(!all) return '';
-    var passBy=/(combined with|in combination|or (?:other )?(?:dosage forms|forms|suppositor|tablet)|instead of|rather than|switch(?:ed)? to|بدل|بالتبادل|بدائل)/i;
-    if(/pellet/i.test(all) && !/^(caps|sachet|tab)$/.test(fam)) return 'نص المرجع بيتكلم عن حبيبات (pellets) مش عن شكل الصنف ده — مفيش جرعة بتتعرض لحد ما نراجع الشكل.';
-    if(/caplet/i.test(all) && !/^(tab|caps)$/.test(fam)) return 'نص المرجع بيتكلم عن كابليت (caplet) مش عن شكل الصنف ده — مفيش جرعة بتتعرض لحد ما نراجع الشكل.';
-    if(fam!=='supp' && /(suppositor|لبوس|تحميل)/i.test(d)) return 'سطر الجرعة بيتكلم عن لبوس/تحاميل والصنف شكل مختلف — مفيش جرعة بتتعرض.';
-    if(!/^(drops|nasal)$/.test(fam) && /(\d+\s*drops?\b|drops?\s+orally|eye\s*drops?|ear\s*drops?|oral\s*drops?|\d+\s*نقط|قطرة)/i.test(d)) return 'سطر الجرعة بيتكلم عن نقط والصنف شكل مختلف — مفيش جرعة بتتعرض.';
+    var d=dose.join(' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').toLowerCase();
+    var q=quote.join(' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').toLowerCase();
+    if(!d && !q) return '';
+    if(/pellet/.test(d+' '+q) && !/^(caps|sachet|tab)$/.test(fam)) return 'نص المرجع بيتكلم عن حبيبات (pellets) مش عن شكل الصنف ده — مفيش جرعة بتتعرض لحد ما نراجع الشكل.';
+    if(/caplet/.test(d+' '+q) && !/^(tab|caps)$/.test(fam)) return 'نص المرجع بيتكلم عن كابليت (caplet) مش عن شكل الصنف ده — مفيش جرعة بتتعرض لحد ما نراجع الشكل.';
+    if(!d) return '';
+    if(fam!=='supp' && /(suppositor|لبوس|تحميل)/.test(d)) return 'سطر الجرعة بيتكلم عن لبوس/تحاميل والصنف شكل مختلف — مفيش جرعة بتتعرض.';
+    if(!/^(drops|nasal)$/.test(fam) && /(\d+\s*drops?\b|drops?\s+orally|eye\s*drops?|ear\s*drops?|oral\s*drops?|\d+\s*نقط|قطرة)/.test(d)) return 'سطر الجرعة بيتكلم عن نقط والصنف شكل مختلف — مفيش جرعة بتتعرض.';
     if(/tablets?|أقراص|اقراص|قرص/.test(d) && !/^(tab|caps|efftab)$/.test(fam)) return 'سطر الجرعة بيتكلم عن أقراص والصنف شكل تاني — مفيش جرعة بتتعرض.';
-    var vag=/مهبل|بويض|vaginal|ovule|pessar/.test(nm);
-    if(/capsules?|كبسول/.test(d) && !/^(caps|tab)$/.test(fam) && !(fam==='supp' && vag)) return 'سطر الجرعة بيتكلم عن كبسولات والصنف شكل تاني — مفيش جرعة بتتعرض.';
-    if(/^(tab|caps|efftab)$/.test(fam) && !passBy.test(q) && /(\d+\s*(?:x\s*)?suppositor|(?:one|two|1|2|3)\s+suppositor|suppositor(?:y|ies)\s+(?:daily|at night|once|twice|insert)|insert\s+(?:one|1|\d+)\s+suppositor|inserted intravaginally)/i.test(q)) return 'الاقتباس بيتكلم عن لبوس/تحاميل كوحدة جرعة والصنف أقراص/كبسولات — مفيش جرعة بتتعرض.';
-    if(fam==='liquid' && !passBy.test(q) && /(\d+\s*drops?\b|drops?\s+orally|\d+\s*نقط)/i.test(q)) return 'الاقتباس بيتكلم عن نقط كوحدة جرعة والصنف سائل مش نقط — مفيش جرعة بتتعرض.';
-    if(/^(liquid|sachet|drops|inj|top|nasal)$/.test(fam) && !passBy.test(q)){
-      var unitQ=/(?:\d+(?:\.\d+)?|one|two|three|1|2|3)\s*(?:x\s*)?(?:tablets?|capsules?)\b|(?:whole|nearest)[^.]{0,20}(?:tablet|capsule)|(?:tablets?|capsules?)\s+(?:daily|per day|once daily|twice daily|every|\d+\s*times?)/i;
-      var unitAr=/\d+\s*(?:قرص|أقراص|اقراص|كبسول)/;
-      if(unitQ.test(q)||unitAr.test(q)) return 'الاقتباس اللي في الكارت من نشرة شكل تاني (أقراص/كبسولات كوحدة جرعة) والصنف شكل مختلف — مفيش جرعة بتتعرض لحد ما نراجع.';
-    }
+    if(/capsules?|كبسول/.test(d) && !/^(caps|tab)$/.test(fam)) return 'سطر الجرعة بيتكلم عن كبسولات والصنف شكل تاني — مفيش جرعة بتتعرض.';
     return '';
   }catch(e){ return ''; }
 }
