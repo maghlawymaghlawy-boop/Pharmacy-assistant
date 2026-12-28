@@ -28205,11 +28205,13 @@ function dsDoxycyclineCard(row){
 ;
 
 ;
+
+;
 function dsFormTextClash(row, html){
   try{
     if(!html) return '';
     var fm=String((row&&row.form)||'').toLowerCase();
-    var nm=(fm+' '+String((row&&row.ar)||'')).toLowerCase();
+    var nm=(fm+' '+String((row&&row.ar)||'')+' '+String((row&&row.en)||'')).toLowerCase();
     if(!fm.trim()) fm=nm;
     var fam='';
     if(/لبوس|تحاميل|مهبل|بويض|suppositor|rectal|vaginal|ovule|pessar/.test(fm)) fam='supp';
@@ -28222,7 +28224,7 @@ function dsFormTextClash(row, html){
     else if(/أكياس|اكياس|كيس|sachet|granul|بودر|powder/.test(fm)) fam='sachet';
     else fam='liquid';
     if(fam==='liquid'){
-      if(/قطرة|قطره|نقط|eye drop|ear drop|ophthalmic|otic/.test(nm)) fam='drops';
+      if(/قطرة|قطره|نقط|عين|إيي|للأنف|أنف|eye|ophthalmic|otic|nasal|drop/.test(nm)) fam='drops';
       else if(/مهبل|بويض|لبوس|تحاميل|vaginal|ovule|pessar/.test(nm)) fam='supp';
     }
     var S=String(html), dose=[], quote=[];
