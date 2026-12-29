@@ -1496,6 +1496,15 @@ function dsVerifiedChild(row){
   return true;
 }
 function dsVerifiedAdult(row){ return dsIngredientList(row.active).some(b=>DS_VERIFIED_ADULT.has(b)); }
+function dsCutSentence(txt,max){
+  const t=String(txt||'').replace(/\s+/g,' ').trim();
+  if(t.length<=max) return t;
+  const head=t.slice(0,max);
+  const m=head.match(/^[\s\S]*[.!?]["')\]]?(?=\s|$)/);
+  if(m && m[0].trim().length>=60) return m[0].trim();
+  const sp=head.lastIndexOf(' ');
+  return (sp>60? head.slice(0,sp) : head).trim()+'…';
+}
 function dsTextOnly(who, label){
   const src = who.src==='openFDA'
     ? `الجرعة منقولة من ملصق الدواء على DailyMed/openFDA · <a href="${esc(who.link||'')}" target="_blank" rel="noopener">افتح الملصق</a>`
@@ -1504,7 +1513,7 @@ function dsTextOnly(who, label){
       <span style="background:#FBEAE8;color:#B8443A;font-size:11px;font-weight:800;border-radius:12px;padding:3px 10px;">تحت المراجعة</span>
       <span style="font-size:13px;font-weight:800;color:var(--primary-dark);">${esc(label)} — نص المرجع</span>
     </div>
-    <div class="ds-quote" style="margin-top:6px;">${esc(String(who.dose||'').slice(0,600))}</div>
+    <div class="ds-quote" style="margin-top:6px;">${esc(dsCutSentence(who.dose,600))}</div>
     <div class="ds-ref">المادة دي لسه تحت المراجعة — مفيش حساب آلي. راجع النشرة.</div>
     <div class="ds-src" style="margin-top:6px;">${src}</div>`;
 }
