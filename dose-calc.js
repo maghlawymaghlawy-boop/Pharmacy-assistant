@@ -1135,6 +1135,24 @@ function dsComboConcHtml(row){
   }catch(e){ return ''; }
 }
 const DS_VERIFIED_COMBO = new Set((()=>{ const C=window.COMBO_DOSE||{}; return Object.keys(C).filter(k=>C[k] && (C[k].adult||C[k].child)); })());
+function dsQuoteCut(ad){
+  try{
+    const t=String((ad&&ad.dose)||'').replace(/\s+/g,' ').trim();
+    if(!t) return 'فاضي';
+    const LIMITS=[700,1200,1500,2500,4000];
+    if(LIMITS.some(L=>Math.abs(t.length-L)<=6)) return 'حد حروف ثابت';
+    if(/\s*:\s*$/.test(t)) return 'بينتهي بنقطتين';
+    const COND=/(hepatic|renal|CrCl|creatinine|impairment|cirrhosis|dialysis|pediatric|paediatric|elderly|debilitated|genotype|eGFR)/i;
+    const tail=t.slice(-260); const pos=tail.search(COND);
+    if(pos>=0 && !/\d/.test(tail.slice(pos))) return 'واقف عند شرط من غير رقمه';
+    if(/^\s*\d+(\.\d+)*\s+[A-Z][A-Z \/&,\-]{4,}/.test(t)) return 'بيبدأ بعنوان قسم';
+    if(/\(\s*\d+\.\d+[^)]*\)/.test(t)) return 'فيه مرجع قسم';
+    const IND=/(COVID|SARS-CoV-2|restless legs|\bRLS\b|malaria|tuberculosis|migraine|epilep|opioid dependence|smoking cessation|cluster headache)/i;
+    if(IND.test(t)) return 'قسم استطباب مختلف';
+    if(!/[.!?)\]\u00bb]\s*$/.test(t) && !/\d\s*(mg|mcg|g|ml|units?|iu)\s*$/i.test(t)) return 'واقف في نص الجملة';
+    return null;
+  }catch(e){ return null; }
+}
 function dsComboHtml(row){
   const combo=dsComboFor(row.active);
   if(!combo) return null;
@@ -14165,6 +14183,9 @@ function dsResultHtmlRaw(row, who){
   try{ const _ri=dsRefIngHtml(row); if(_ri) return _ri; }catch(e){}
   if(DS.mode==='adult'){
     const ad=dsAdultFor(row.active);
+    if(ad){ const _qc=dsQuoteCut(ad); if(_qc){ dsLogMiss(row,'quote-cut'); return `<div class="empty-state">تحت المراجعة — نص المصدر مقطوع</div>
+      <div class="ds-ref">الاقتباس اللي عندنا من النشرة مقطوع (${esc(_qc)})، ومش بنعرض رقم من نص ناقص. محتاج إعادة استخراج النص الكامل من النشرة.</div>
+      <div class="ds-ref">راجع النشرة الأصلية لحد ما نعيد الاستخراج.</div>`; } }
     if(!ad){ dsLogMiss(row,'adult'); return `<div class="empty-state">لسه مش متحققين من جرعة الكبار للمادة: ${esc(row.activeRaw||row.active||'')}</div>
       <div class="ds-ref">ممنوع نعرض جرعة الأطفال على الكبار.</div>`; }
     if(!dsVerifiedAdult(row)) return dsTextOnly(ad, 'جرعة الكبار');
@@ -28257,6 +28278,7 @@ function dsFormTextClash(row, html){
   };
   window.__DSFTWRAP=dsResultHtml;
 })();
+;
 ;
 ;
 /* ===== batch cards ===== */
