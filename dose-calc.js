@@ -28260,9 +28260,8 @@ function dsFormTextClash(row, html){
 ;
 ;
 /* ===== batch cards ===== */
-// auto: pipeline3 cards — verbatim quote + setid, no rewriting
+// auto: pipeline3 cards - verbatim quote + setid, no rewriting
 window.ADULT_DOSE["armodafinil"]={adult:{"en":"Armodafinil","dose":"150 mg to 250 mg once a day in the morning.","brand":"","setid":"23da56b8-7552-4362-a1ab-e794c131194c","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"openFDA"}};
-window.ADULT_DOSE["baricitinib"]={adult:{"en":"Baricitinib","dose":"2 mg once daily.","brand":"","setid":"866e9f35-9035-4581-a4b1-75a621ab55cf","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"openFDA"}};
 window.ADULT_DOSE["ciclesonide"]={adult:{"en":"Ciclesonide","dose":"The recommended dose of OMNARIS Nasal Spray is 2 sprays per nostril once daily (200 mcg).","brand":"","setid":"15fefd46-ac7e-40d0-b635-e6c3d653c666","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"openFDA"}};
 window.ADULT_DOSE["cinacalcet"]={adult:{"en":"Cinacalcet","dose":"Starting dose is 30 mg once daily.","brand":"","setid":"02b8c11b-99e8-4039-b6fa-a9c38d2f48fa","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"openFDA"}};
 window.ADULT_DOSE["dasatinib"]={adult:{"en":"Dasatinib","dose":"100 mg once daily.","brand":"","setid":"02b04c6f-4ea5-4fcb-bf6d-2631d5ab31e4","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"openFDA"}};
@@ -28274,13 +28273,12 @@ window.ADULT_DOSE["mirabegron"]={adult:{"en":"Mirabegron","dose":"OAB in Adults 
 window.ADULT_DOSE["naltrexone"]={adult:{"en":"Naltrexone","dose":"Treatment of Alcoholism A dose of 50 mg once daily is recommended for most patients The placebo-controlled studies that demonstrated the efficacy of naltrexone hydrochloride as an adjunctive treatment of alcoholism used a dose regimen of naltrexone hydrochloride 50 mg once daily for up to 12 weeks.","brand":"","setid":"00c04ff4-b6f2-466c-9ab9-813a60577db0","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"openFDA"}};
 window.ADULT_DOSE["nizatidine"]={adult:{"en":"Nizatidine","dose":"DOSAGE AND ADMINISTRATION Active Duodenal Ulcer – The recommended oral dosage for adults is 300 mg once daily at bedtime.","brand":"","setid":"367a1004-59c1-4474-a4f6-ce8bf5a1b043","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"openFDA"}};
 window.ADULT_DOSE["octreotide"]={adult:{"en":"Octreotide","dose":"Recommended initial Octreotide Acetate injection dosage is 50 mcg three times daily during the initial 2 weeks of therapy.","brand":"","setid":"01962c67-e551-47b6-a276-e1ae1860d2a4","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"openFDA"}};
-window.ADULT_DOSE["ropinirole"]={adult:{"en":"Ropinirole","dose":"• The recommended starting dose is 0.25 mg taken three times daily;","brand":"","setid":"0030ffac-183a-472c-95b8-f93b4195de04","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"openFDA"}};
 window.ADULT_DOSE["selexipag"]={adult:{"en":"Selexipag","dose":"200 mcg orally twice daily.","brand":"","setid":"a7a23b87-f892-4e2c-8e2e-ebf841220f90","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"openFDA"}};
 window.ADULT_DOSE["tadalafil"]={adult:{"en":"Tadalafil","dose":"2.5 mg taken once daily, without regard to timing of sexual activity.","brand":"","setid":"00cbc656-768d-4995-bb6d-a0d4b32a248c","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"openFDA"}};
 window.ADULT_DOSE["terbutaline"]={adult:{"en":"Terbutaline","dose":"DOSAGE AND ADMINISTRATION Adults The usual oral dose of terbutaline sulfate for adults is 5 mg administered at approximately six-hour intervals, three times daily, during the hours the patient is usually awake.","brand":"","setid":"0a95bc4f-34d3-4b5e-841b-6839e1c1e0c7","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"openFDA"}};
 window.ADULT_DOSE["thalidomide"]={adult:{"en":"Thalidomide","dose":"200 mg orally once daily.","brand":"","setid":"2eda833b-1357-4ed4-a093-194524fcb061","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"openFDA"}};
 
-// SUPPRESS: pre-existing cards whose quote cuts off a condition (quote-boundary scan 29 Dec 20:22)
+// SUPPRESS: pre-existing cards whose quote cuts off a condition (scan 29 Dec 20:22)
 delete window.ADULT_LABELS["nebivolol"];
 delete window.ADULT_LABELS["midazolam"];
 delete window.ADULT_LABELS["chlorpromazine"];
