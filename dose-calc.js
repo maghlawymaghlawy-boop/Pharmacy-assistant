@@ -1151,6 +1151,25 @@ function dsIndClass(indWord, name){
   for(const [ind,drugs] of M){ if(ind.test(w) && drugs.test(n)) return true; }
   return false;
 }
+function dsDoseSentenceCut(t){
+  try{
+    if(/[.!?)\]\u00bb]\s*$/.test(t)) return null;            // ends at a boundary already
+    const dose=/(\d+(?:[.,]\d+)?)\s*(mg|mcg|\u00b5g|g|ml|units?|iu)\b/i.exec(t);
+    if(!dose) return null;
+    const marks=[];
+    const re=/[.;!?)]\s/g; let m;
+    while((m=re.exec(t))) marks.push(m.index);
+    const last=marks.length? marks[marks.length-1] : -1;
+    if(last>dose.index) return null;                            // dose sentence finished before the cut
+    // the dose sentence itself runs to the end: the number must be complete and not the last token
+    const after=dose.index+dose[0].length;
+    const rest=t.slice(after).trim();
+    if(!rest) return 'واقف عند الرقم نفسه';
+    if(/[A-Za-z]$/.test(t) && !/[\s]/.test(t.slice(-1))) return 'واقف في نص كلمة';
+    if(/(hepatic|renal|CrCl|creatinine|impairment|cirrhosis|dialysis|pediatric|paediatric|elderly|debilitated)/i.test(rest)) return 'الشرط بعد الرقم مقطوع';
+    return null;                                                // number complete, trailing words are extra
+  }catch(e){ return null; }
+}
 function dsQuoteCut(ad, activeName){
   try{
     const t=String((ad&&ad.dose)||'').replace(/\s+/g,' ').trim();
@@ -1167,7 +1186,7 @@ function dsQuoteCut(ad, activeName){
     const IND=/(COVID|SARS-CoV-2|restless legs|\bRLS\b|malaria|tuberculosis|migraine|epilep|opioid dependence|smoking cessation|cluster headache)/i;
     const _im=t.match(IND);
     if(_im && !dsIndClass(_im[1], activeName)) return 'قسم استطباب مختلف';
-    if(!/[.!?)\]\u00bb]\s*$/.test(t) && !/\d\s*(mg|mcg|g|ml|units?|iu)\s*$/i.test(t)) return 'واقف في نص الجملة';
+    const _sc=dsDoseSentenceCut(t); if(_sc) return _sc;
     return null;
   }catch(e){ return null; }
 }
