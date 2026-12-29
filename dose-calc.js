@@ -1135,7 +1135,23 @@ function dsComboConcHtml(row){
   }catch(e){ return ''; }
 }
 const DS_VERIFIED_COMBO = new Set((()=>{ const C=window.COMBO_DOSE||{}; return Object.keys(C).filter(k=>C[k] && (C[k].adult||C[k].child)); })());
-function dsQuoteCut(ad){
+function dsIndClass(indWord, name){
+  const n=String(name||'').toLowerCase();
+  const M=[
+    [/tuberculosis/i, /isoniazid|rifamp|rifabutin|pyrazinamide|ethambutol|streptomycin|bedaquiline|delamanid|pretomanid|cycloserine|ethionamide|capreomycin|amikacin|levofloxacin|moxifloxacin/],
+    [/malaria/i, /artemether|artesunate|lumefantrine|chloroquine|hydroxychloroquine|quinine|primaquine|mefloquine|atovaquone|proguanil|sulfadoxine|pyrimethamine|doxycycline/],
+    [/migraine|cluster headache/i, /sumatriptan|rizatriptan|zolmitriptan|eletriptan|almotriptan|naratriptan|frovatriptan|ergotamine|topiramate/],
+    [/epilep/i, /carbamazepine|valproate|valproic|lamotrigine|levetiracetam|phenytoin|topiramate|gabapentin|pregabalin|clobazam|zonisamide|lacosamide|perampanel|ethosuximide|vigabatrin|clonazepam|phenobarbital/],
+    [/opioid dependence/i, /methadone|buprenorphine|naltrexone|naloxegol/],
+    [/smoking cessation/i, /nicotine|varenicline|bupropion/],
+    [/restless legs|\bRLS\b/i, /ropinirole|pramipexole|rotigotine|gabapentin/],
+    [/COVID/i, /remdesivir|nirmatrelvir|ritonavir|molnupiravir|tocilizumab|casirivimab|imdevimab|sotrovimab/]
+  ];
+  const w=String(indWord||'');
+  for(const [ind,drugs] of M){ if(ind.test(w) && drugs.test(n)) return true; }
+  return false;
+}
+function dsQuoteCut(ad, activeName){
   try{
     const t=String((ad&&ad.dose)||'').replace(/\s+/g,' ').trim();
     if(!t) return 'فاضي';
@@ -1146,9 +1162,11 @@ function dsQuoteCut(ad){
     const tail=t.slice(-260); const pos=tail.search(COND);
     if(pos>=0 && !/\d/.test(tail.slice(pos))) return 'واقف عند شرط من غير رقمه';
     if(/^\s*\d+(\.\d+)*\s+[A-Z][A-Z \/&,\-]{4,}/.test(t)) return 'بيبدأ بعنوان قسم';
-    if(/\(\s*\d+\.\d+[^)]*\)/.test(t)) return 'فيه مرجع قسم';
+    // section reference: (2.1) or (5.2, 5.3) — small section numbers only, never a dose in parentheses
+    if(/\(\s*\d{1,2}\.\d{1,2}(\s*,\s*\d{1,2}(\.\d{1,2})?)*\s*\)/.test(t)) return 'فيه مرجع قسم';
     const IND=/(COVID|SARS-CoV-2|restless legs|\bRLS\b|malaria|tuberculosis|migraine|epilep|opioid dependence|smoking cessation|cluster headache)/i;
-    if(IND.test(t)) return 'قسم استطباب مختلف';
+    const _im=t.match(IND);
+    if(_im && !dsIndClass(_im[1], activeName)) return 'قسم استطباب مختلف';
     if(!/[.!?)\]\u00bb]\s*$/.test(t) && !/\d\s*(mg|mcg|g|ml|units?|iu)\s*$/i.test(t)) return 'واقف في نص الجملة';
     return null;
   }catch(e){ return null; }
@@ -14192,7 +14210,7 @@ function dsResultHtmlRaw(row, who){
   try{ const _ri=dsRefIngHtml(row); if(_ri) return _ri; }catch(e){}
   if(DS.mode==='adult'){
     const ad=dsAdultFor(row.active);
-    if(ad){ const _qc=dsQuoteCut(ad); if(_qc){ dsLogMiss(row,'quote-cut'); return `<div class="empty-state">تحت المراجعة — نص المصدر مقطوع</div>
+    if(ad){ const _qc=dsQuoteCut(ad, row.active); if(_qc){ dsLogMiss(row,'quote-cut'); return `<div class="empty-state">تحت المراجعة — نص المصدر مقطوع</div>
       <div class="ds-ref">الاقتباس اللي عندنا من النشرة مقطوع (${esc(_qc)})، ومش بنعرض رقم من نص ناقص. محتاج إعادة استخراج النص الكامل من النشرة.</div>
       <div class="ds-ref">راجع النشرة الأصلية لحد ما نعيد الاستخراج.</div>`; } }
     if(!ad){ dsLogMiss(row,'adult'); return `<div class="empty-state">لسه مش متحققين من جرعة الكبار للمادة: ${esc(row.activeRaw||row.active||'')}</div>
