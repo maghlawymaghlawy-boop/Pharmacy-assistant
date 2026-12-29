@@ -1165,12 +1165,12 @@ function dsDoseSentenceCut(t){
     const after=dose.index+dose[0].length;
     const rest=t.slice(after).trim();
     if(!rest) return 'واقف عند الرقم نفسه';
-    if(/[A-Za-z]$/.test(t) && !/[\s]/.test(t.slice(-1))) return 'واقف في نص كلمة';
     if(/(hepatic|renal|CrCl|creatinine|impairment|cirrhosis|dialysis|pediatric|paediatric|elderly|debilitated)/i.test(rest)) return 'الشرط بعد الرقم مقطوع';
     return null;                                                // number complete, trailing words are extra
   }catch(e){ return null; }
 }
-function dsQuoteCut(ad, activeName){
+function dsQuoteCut(ad, row){
+  const activeName=(row&&row.active)||row||"";
   try{
     const t=String((ad&&ad.dose)||'').replace(/\s+/g,' ').trim();
     if(!t) return 'فاضي';
@@ -1182,7 +1182,10 @@ function dsQuoteCut(ad, activeName){
     if(pos>=0 && !/\d/.test(tail.slice(pos))) return 'واقف عند شرط من غير رقمه';
     if(/^\s*\d+(\.\d+)*\s+[A-Z][A-Z \/&,\-]{4,}/.test(t)) return 'بيبدأ بعنوان قسم';
     // section reference: (2.1) or (5.2, 5.3) — small section numbers only, never a dose in parentheses
-    if(/\(\s*\d{1,2}\.\d{1,2}(\s*,\s*\d{1,2}(\.\d{1,2})?)*\s*\)/.test(t)) return 'فيه مرجع قسم';
+    const _ref=t.match(/\(\s*\d{1,2}\.\d{1,2}(\s*,\s*\d{1,2}(\.\d{1,2})?)*\s*\)/);
+    if(_ref && _ref.index > t.length-60) return 'فيه مرجع قسم في آخر النص';
+    if(!/\d+(\.\d+)?\s*(mg|mcg|µg|g|ml|units?|iu)\b/i.test(t)) return 'مفيش رقم في الاقتباس';
+    const _fw=dsFormWordClash(t, row); if(_fw) return _fw;
     const IND=/(COVID|SARS-CoV-2|restless legs|\bRLS\b|malaria|tuberculosis|migraine|epilep|opioid dependence|smoking cessation|cluster headache)/i;
     const _im=t.match(IND);
     if(_im && !dsIndClass(_im[1], activeName)) return 'قسم استطباب مختلف';
@@ -14229,7 +14232,7 @@ function dsResultHtmlRaw(row, who){
   try{ const _ri=dsRefIngHtml(row); if(_ri) return _ri; }catch(e){}
   if(DS.mode==='adult'){
     const ad=dsAdultFor(row.active);
-    if(ad){ const _qc=dsQuoteCut(ad, row.active); if(_qc){ dsLogMiss(row,'quote-cut'); return `<div class="empty-state">تحت المراجعة — نص المصدر مقطوع</div>
+    if(ad){ const _qc=dsQuoteCut(ad, row); if(_qc){ dsLogMiss(row,'quote-cut'); return `<div class="empty-state">تحت المراجعة — نص المصدر مقطوع</div>
       <div class="ds-ref">الاقتباس اللي عندنا من النشرة مقطوع (${esc(_qc)})، ومش بنعرض رقم من نص ناقص. محتاج إعادة استخراج النص الكامل من النشرة.</div>
       <div class="ds-ref">راجع النشرة الأصلية لحد ما نعيد الاستخراج.</div>`; } }
     if(!ad){ dsLogMiss(row,'adult'); return `<div class="empty-state">لسه مش متحققين من جرعة الكبار للمادة: ${esc(row.activeRaw||row.active||'')}</div>
