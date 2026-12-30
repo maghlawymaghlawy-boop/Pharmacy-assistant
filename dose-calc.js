@@ -14232,7 +14232,9 @@ function dsResultHtmlRaw(row, who){
   try{ const _ri=dsRefIngHtml(row); if(_ri) return _ri; }catch(e){}
   if(DS.mode==='adult'){
     let ad=dsAdultFor(row.active);
-    try{ const _fx=(window.DS_QUOTE_FIX||{})[String(row.active||'').toLowerCase().trim()]; const _fm=String((row&&row.form)||'')+' '+String((row&&row.ar)||''); const _isOral=!/فيال|أمبول|امبول|حقن|vial|ampoule|injection|قطرة|نقط|drop|مرهم|كريم|بخاخ|spray|suppositor|لبوس/i.test(_fm);
+    try{ const _fx=(window.DS_QUOTE_FIX||{})[String(row.active||'').toLowerCase().trim()]; const _fm=String((row&&row.form)||'')+' '+String((row&&row.ar)||''); const _tok=function(x){ return String(x||'').toLowerCase().split(/[^a-z\u0600-\u06ff]+/).filter(Boolean); };
+      const _badTok={'pen':1,'pens':1,'prefilled':1,'injector':1,'syringe':1,'vial':1,'vials':1,'ampoule':1,'ampoules':1,'injection':1,'injections':1,'drops':1,'drop':1,'cream':1,'ointment':1,'spray':1,'suppository':1,'قلم':1,'أقلام':1,'اقلام':1,'فيال':1,'أمبول':1,'امبول':1,'حقن':1,'حقنة':1,'قطرة':1,'نقط':1,'مرهم':1,'كريم':1,'بخاخ':1,'لبوس':1};
+      const _isOral=!_tok(_fm).some(function(_t){ return _badTok[_t]; }) && !/pre-?filled|flex-?touch/i.test(_fm);
       // بوابة تعارض الاستطباب (30/12): لو الكارت عنده أصلاً سطر لنفس الاستطباب من مصدر تاني، الكارت الموجود يكسب
       const _indOf=function(t){ const m=String(t||'').match(/^\s*([A-Za-z][A-Za-z ,\/\-]{2,40}?)(?=\s+(?:The|A|An|For|In|Recommended|Initial|Starting|Usual|Dose|Dosage|Adults?|Patients?|Children|Each|One|Take|Given|Administered)\b|\s*\d)/); if(!m) return ''; const lab=m[1].trim().toLowerCase(); if(/\b(dose|dosage|recommended|starting|initial|usual|daily|tablet|tablets|capsule|mg|ml|once|twice|times|maximum)\b/.test(lab)) return ''; return lab; };
       const _indMap=[['hypertension','ضغط'],['angina','ذبحة'],['heart failure','قصور القلب'],['diabetes','سكر'],['epilep','صرع'],['migraine','صداع نصفي'],['asthma','ربو'],['infection','عدوى'],['depression','اكتئاب'],['pain','ألم'],['fever','حرارة'],['allerg','حساسية']];
@@ -28383,6 +28385,5 @@ window.DS_QUOTE_FIX["piroxicam"]={dose:"For the relief of rheumatoid arthritis a
 window.DS_QUOTE_FIX["ertapenem"]={dose:"The dosage should be 1 gram once a day intravenously or intramuscularly.",src:"openFDA",setid:"124775ed-1271-4581-be52-b7a08c91283d"};
 window.DS_QUOTE_FIX["metoprolol tartrate"]={dose:"Recommended starting dosage is 100 mg daily, in single or divided doses.",src:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00de1f16-f979-4dbf-aa60-246ffac8d410",setid:""};
 window.DS_QUOTE_FIX["pentoxifylline"]={dose:"DOSAGE AND ADMINISTRATION The usual dosage of pentoxifylline in extended-release tablet form is one tablet (400 mg) three times a day with meals.",src:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2141f08f-1623-4c88-a157-8dc4aebd3bda",setid:""};
-window.DS_QUOTE_FIX["semaglutide"]={dose:"Recommended starting dosage is 1.5 mg orally once daily for 30 days (this dosage is not effective for glycemic control).",src:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98",setid:""};
 window.DS_QUOTE_FIX["propranolol"]={dose:"Hypertension The usual initial dosage is 40 mg propranolol hydrochloride twice daily, whether used alone or added to a diuretic.",src:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=013a485a-4227-46ae-b19f-c550302fcb96",setid:""};
 ;
