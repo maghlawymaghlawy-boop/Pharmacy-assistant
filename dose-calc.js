@@ -28369,7 +28369,6 @@ window.DS_QUOTE_FIX["pantoprazole"]={dose:"The recommended dosage is 40 mg once 
 window.DS_QUOTE_FIX["apixaban"]={dose:"The recommended dose is 5 mg orally twice daily.",src:"openFDA",setid:"095a08ac-cf0e-497e-a682-ddef38d6b29c"};
 window.DS_QUOTE_FIX["celecoxib"]={dose:"200 mg once daily single dose or 100 mg twice daily.",src:"openFDA",setid:"00e67d5e-df6f-4dfd-8c2d-a001c8a99af0"};
 window.DS_QUOTE_FIX["ramipril"]={dose:"Starting dose of 2.5 mg twice daily.",src:"openFDA",setid:"01da05d8-e72e-4208-bf92-a5cd929f15ab"};
-window.DS_QUOTE_FIX["bisoprolol fumarate"]={dose:"The usual starting dose is 5 mg once daily.",src:"openFDA",setid:"084308e4-3b8b-40d6-acbf-d775772a8a73"};
 window.DS_QUOTE_FIX["carvedilol"]={dose:"The recommended starting dose of Carvedilol tablets are 3.125 mg twice daily for 2 weeks.",src:"openFDA",setid:"010290af-81f4-0037-e063-6394a90a4638"};
 window.DS_QUOTE_FIX["citalopram"]={dose:"Initial dosage is 20 mg once daily;",src:"openFDA",setid:"0109f365-bebd-4810-a56f-4451e10245db"};
 window.DS_QUOTE_FIX["cefuroxime"]={dose:"The usual adult dosage range for cefuroxime is 750 mg to 1.5 grams every 8 hours, usually for 5 to 10 days.",src:"openFDA",setid:"07170ee3-1a24-424f-a2a2-00bc92e98f85"};
@@ -28381,4 +28380,5 @@ window.DS_QUOTE_FIX["ertapenem"]={dose:"The dosage should be 1 gram once a day i
 window.DS_QUOTE_FIX["metoprolol tartrate"]={dose:"Recommended starting dosage is 100 mg daily, in single or divided doses.",src:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00de1f16-f979-4dbf-aa60-246ffac8d410",setid:""};
 window.DS_QUOTE_FIX["pentoxifylline"]={dose:"DOSAGE AND ADMINISTRATION The usual dosage of pentoxifylline in extended-release tablet form is one tablet (400 mg) three times a day with meals.",src:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2141f08f-1623-4c88-a157-8dc4aebd3bda",setid:""};
 window.DS_QUOTE_FIX["semaglutide"]={dose:"Recommended starting dosage is 1.5 mg orally once daily for 30 days (this dosage is not effective for glycemic control).",src:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98",setid:""};
+window.DS_QUOTE_FIX["propranolol"]={dose:"Hypertension The usual initial dosage is 40 mg propranolol hydrochloride twice daily, whether used alone or added to a diuretic.",src:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=013a485a-4227-46ae-b19f-c550302fcb96",setid:""};
 ;
