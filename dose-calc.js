@@ -14233,7 +14233,11 @@ function dsResultHtmlRaw(row, who){
   if(DS.mode==='adult'){
     let ad=dsAdultFor(row.active);
     try{ const _fx=(window.DS_QUOTE_FIX||{})[String(row.active||'').toLowerCase().trim()]; const _fm=String((row&&row.form)||'')+' '+String((row&&row.ar)||''); const _isOral=!/فيال|أمبول|امبول|حقن|vial|ampoule|injection|قطرة|نقط|drop|مرهم|كريم|بخاخ|spray|suppositor|لبوس/i.test(_fm);
-      if(_fx && _fx.dose && _isOral){ ad=Object.assign({}, ad||{}, {dose:_fx.dose, src:_fx.src||'openFDA', setid:_fx.setid||(ad&&ad.setid)||''}); } }catch(e){}
+      // بوابة تعارض الاستطباب (30/12): لو الكارت عنده أصلاً سطر لنفس الاستطباب من مصدر تاني، الكارت الموجود يكسب
+      const _indOf=function(t){ const m=String(t||'').match(/^\s*([A-Za-z][A-Za-z ,\/\-]{2,40}?)(?=\s+(?:The|A|An|For|In|Recommended|Initial|Starting|Usual|Dose|Dosage|Adults?|Patients?|Children|Each|One|Take|Given|Administered)\b|\s*\d)/); if(!m) return ''; const lab=m[1].trim().toLowerCase(); if(/\b(dose|dosage|recommended|starting|initial|usual|daily|tablet|tablets|capsule|mg|ml|once|twice|times|maximum)\b/.test(lab)) return ''; return lab; };
+      const _indMap=[['hypertension','ضغط'],['angina','ذبحة'],['heart failure','قصور القلب'],['diabetes','سكر'],['epilep','صرع'],['migraine','صداع نصفي'],['asthma','ربو'],['infection','عدوى'],['depression','اكتئاب'],['pain','ألم'],['fever','حرارة'],['allerg','حساسية']];
+      const _indClash=function(prev,q){ const ind=_indOf(q); const P=String(prev||'').toLowerCase(); if(!ind||!P) return false; if(P.indexOf(ind)>=0) return true; for(let _i=0;_i<_indMap.length;_i++){ if(ind.indexOf(_indMap[_i][0])>=0 && String(prev).indexOf(_indMap[_i][1])>=0) return true; } return false; };
+      if(_fx && _fx.dose && _isOral && !_indClash(ad&&ad.dose, _fx.dose)){ ad=Object.assign({}, ad||{}, {dose:_fx.dose, src:_fx.src||'openFDA', setid:_fx.setid||(ad&&ad.setid)||''}); } }catch(e){}
     if(ad){ const _qc=dsQuoteCut(ad, row); if(_qc){ dsLogMiss(row,'quote-cut'); return `<div class="empty-state">تحت المراجعة — نص المصدر مقطوع</div>
       <div class="ds-ref">الاقتباس اللي عندنا من النشرة مقطوع (${esc(_qc)})، ومش بنعرض رقم من نص ناقص. محتاج إعادة استخراج النص الكامل من النشرة.</div>
       <div class="ds-ref">راجع النشرة الأصلية لحد ما نعيد الاستخراج.</div>`; } }
