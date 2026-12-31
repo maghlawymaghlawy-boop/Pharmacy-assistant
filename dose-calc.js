@@ -7860,9 +7860,53 @@ function dsIndomethacinCapCard(row){try{
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
 
+
+window.DS_CITSOL={
+ q:"Citalopram oral solution should be administered at an initial dose of 20 mg once daily, with an increase to a maximum dose of 40 mg/day at an interval of no less than one week.",
+ src:"Prescribing Information — citalopram oral solution — DailyMed (FDA)",
+ url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3114274f-d81f-4b1f-8f17-35db9eee2ffe"
+};
+function dsCitalopramSolCard(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])citalopram([^a-z]|$)/.test(a)||a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
+ const all=(en+' '+form).toLowerCase();
+ if(!/شراب|محلول|معلق|oral\s*sol|solution|syrup|susp|drops|نقط/.test(all)) return '';
+ if(!/2\s*mg\s*\/\s*ml|2مجم\/مل|10\s*mg\s*\/\s*5/.test(all.replace(/\s+/g,' '))) return '';
+ const C=window.DS_CITSOL;
+ return '<!--DSF-->'+`<div style="font-size:12px;font-weight:800;color:#374151;margin:2px 0 4px;">الجرعة</div>
+ <div class="ds-dose-big">٢٠ مجم مرة واحدة يوميًا</div>
+ <div class="ds-dose-sub">المحلول ٢ مجم/مل — يعني ١٠ مل مرة واحدة يوميًا (مع أو من غير أكل)<br>الزيادة لحد ٤٠ مجم/يوم بفاصل أسبوع على الأقل · فوق ٤٠ مجم ممنوع (خطر اضطراب نظم القلب)<br>كبار السن أو قصور كبدي: أقصى ٢٠ مجم/يوم</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){ return ''; }}
+window.DS_GABSOL={
+ q:"The starting dose is 300 mg three times a day. The recommended maintenance dose of gabapentin oral solution is 300 mg to 600 mg three times a day.",
+ src:"Prescribing Information — gabapentin oral solution — DailyMed (FDA)",
+ url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02304deb-7b4a-452f-9b1a-64ca0aedbcc2"
+};
+function dsGabapentinSolCard(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])gabapentin([^a-z]|$)/.test(a)||a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
+ const all=((en+' '+form+' '+st)).toLowerCase().replace(/\s+/g,' ');
+ if(!/شراب|محلول|معلق|oral\s*sol|solution|syrup|susp/.test(all)) return '';
+ if(!/250\s*mg\s*\/\s*5\s*ml|50\s*mg\s*\/\s*ml|50مجم\/مل/.test(all)) return '';
+ const C=window.DS_GABSOL;
+ return '<!--DSF-->'+`<div style="font-size:12px;font-weight:800;color:#374151;margin:2px 0 4px;">الجرعة</div>
+ <div class="ds-dose-big">٣٠٠ مجم ٣ مرات يوميًا</div>
+ <div class="ds-dose-sub">المحلول ٢٥٠ مجم/٥ مل — يعني ٦ مل ٣ مرات يوميًا في البداية · الصيانة ٣٠٠–٦٠٠ مجم (٦–١٢ مل) ٣ مرات يوميًا<br>أطول فاصل بين الجرعتين مايزيدش عن ١٢ ساعة · القصور الكلوي محتاج تقليل للجرعة</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){ return ''; }}
+
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _inc=dsIndomethacinCapCard(row); if(_inc) return _inc; }catch(e){}
+  try{ if(0){ const _cits=dsCitalopramSolCard(row); if(_cits) return _cits; } }catch(e){}
+  try{ if(0){ const _gabs=dsGabapentinSolCard(row); if(_gabs) return _gabs; } }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
   try{ const _cyc=dsCycloCard(row); if(_cyc) return _cyc; }catch(e){}
   try{ const _ismn=dsIsmnCard(row); if(_ismn) return _ismn; }catch(e){}
@@ -28387,7 +28431,6 @@ window.ADULT_DOSE["thalidomide"]={adult:{"en":"Thalidomide","dose":"200 mg orall
 delete window.ADULT_LABELS["nebivolol"];
 delete window.ADULT_LABELS["midazolam"];
 delete window.ADULT_LABELS["chlorpromazine"];
-window.ADULT_DOSE["indomethacin"]={adult:{"en":"Indomethacin","dose":"The dosage for moderate to severe rheumatoid arthritis including acute flares of chronic disease; moderate to severe ankylosing spondylitis; and moderate to severe osteoarthritis is indomethacin capsules 25 mg two or three times a day.","brand":"","setid":"009097a5-2c1e-4f5d-8054-896cf896cb3d","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=009097a5-2c1e-4f5d-8054-896cf896cb3d"}};
 ;
 // DS_QUOTE_FIX: full, sentence-bounded quotes re-extracted from the label (read + gated)
 window.DS_QUOTE_FIX=window.DS_QUOTE_FIX||{};
