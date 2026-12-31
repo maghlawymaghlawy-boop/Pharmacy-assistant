@@ -7835,8 +7835,34 @@ function dsParacetamolIVCard(row){
    '<div class="dg-use-foot" style="margin-top:8px;"><span class="dg-src">مقتطف حرفي — راجع النشرة</span></div>';
  }catch(e){ return null; }
 }
+
+window.DS_INDOCAP={
+ q:"The dosage for moderate to severe rheumatoid arthritis including acute flares of chronic disease; moderate to severe ankylosing spondylitis; and moderate to severe osteoarthritis is indomethacin capsules 25 mg two or three times a day.",
+ src:"Prescribing Information — indomethacin capsules — DailyMed (FDA)",
+ url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=009097a5-2c1e-4f5d-8054-896cf896cb3d"
+};
+function dsIndomethacinCapCard(row){try{
+ const a=String(row&&row.active||'').toLowerCase().trim();
+ if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
+ if(!/(^|[^a-z])indomethacin([^a-z]|$)|(^|[^a-z])indometacin([^a-z]|$)/.test(a)) return '';
+ if(a.length>30) return '';
+ const en=String(row&&row.en||''), form=String(row&&row.form||''), st=String((row&&(row.strength||row.st))||'');
+ const all=(en+' '+form).toLowerCase();
+ if(!/كبسول|capsul|caps?\b|\bcap\b|قرص|tablet|\btab\b/.test(all)) return '';
+ if(/لبوس|تحاميل|supp|rectal|شرج|كريم|cream|جل\b|\bgel\b|بخاخ|spray|بودرة|powder|محلول|soln|حقن|injection|أمبول|امبول|vial|قطرة|drops|نقط/.test(all)) return '';
+ const mg=parseFloat((st.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||en.match(/(\d+(?:\.\d+)?)\s*(?:mg|مجم)/i)||[])[1]||0);
+ if(Math.abs(mg-25)>1e-9) return '';
+ const C=window.DS_INDOCAP;
+ return '<!--DSF-->'+`<div style="font-size:12px;font-weight:800;color:#374151;margin:2px 0 4px;">الجرعة</div>
+ <div class="ds-dose-big">٢٥ مجم مرتين أو ٣ مرات في اليوم</div>
+ <div class="ds-dose-sub">كبسولة ٢٥ مجم — أقل جرعة وأقصر مدة تكفي · مع الأكل أو بعده لتقليل تهيّج المعدة<br>ممنوع أكتر من ٣ مرات في اليوم · لو محتاج جرعة أعلى راجع الطبيب · ممنوع مع NSAID تاني</div>
+ <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
+ <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
+}catch(e){ return ''; }}
+
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
+  try{ const _inc=dsIndomethacinCapCard(row); if(_inc) return _inc; }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
   try{ const _cyc=dsCycloCard(row); if(_cyc) return _cyc; }catch(e){}
   try{ const _ismn=dsIsmnCard(row); if(_ismn) return _ismn; }catch(e){}
@@ -28361,6 +28387,7 @@ window.ADULT_DOSE["thalidomide"]={adult:{"en":"Thalidomide","dose":"200 mg orall
 delete window.ADULT_LABELS["nebivolol"];
 delete window.ADULT_LABELS["midazolam"];
 delete window.ADULT_LABELS["chlorpromazine"];
+window.ADULT_DOSE["indomethacin"]={adult:{"en":"Indomethacin","dose":"The dosage for moderate to severe rheumatoid arthritis including acute flares of chronic disease; moderate to severe ankylosing spondylitis; and moderate to severe osteoarthritis is indomethacin capsules 25 mg two or three times a day.","brand":"","setid":"009097a5-2c1e-4f5d-8054-896cf896cb3d","ind":"الجرعة المعتادة للكبار حسب نشرة الشركة","max":"","src":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=009097a5-2c1e-4f5d-8054-896cf896cb3d"}};
 ;
 // DS_QUOTE_FIX: full, sentence-bounded quotes re-extracted from the label (read + gated)
 window.DS_QUOTE_FIX=window.DS_QUOTE_FIX||{};
