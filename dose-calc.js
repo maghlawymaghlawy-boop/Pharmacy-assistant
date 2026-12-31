@@ -7841,7 +7841,7 @@ window.DS_INDOCAP={
  src:"Prescribing Information — indomethacin capsules — DailyMed (FDA)",
  url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=009097a5-2c1e-4f5d-8054-896cf896cb3d"
 };
-function dsIndomethacinCapCard(row){try{
+function dsIndomethacinCapCard(row){try{ if(typeof DS!=='undefined' && DS.mode && DS.mode!=='adult') return '';
  const a=String(row&&row.active||'').toLowerCase().trim();
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])indomethacin([^a-z]|$)|(^|[^a-z])indometacin([^a-z]|$)/.test(a)) return '';
@@ -7866,7 +7866,7 @@ window.DS_CITSOL={
  src:"Prescribing Information — citalopram oral solution — DailyMed (FDA)",
  url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3114274f-d81f-4b1f-8f17-35db9eee2ffe"
 };
-function dsCitalopramSolCard(row){try{
+function dsCitalopramSolCard(row){try{ if(typeof DS!=='undefined' && DS.mode && DS.mode!=='adult') return '';
  const a=String(row&&row.active||'').toLowerCase().trim();
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])citalopram([^a-z]|$)/.test(a)||a.length>30) return '';
@@ -7886,7 +7886,7 @@ window.DS_GABSOL={
  src:"Prescribing Information — gabapentin oral solution — DailyMed (FDA)",
  url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02304deb-7b4a-452f-9b1a-64ca0aedbcc2"
 };
-function dsGabapentinSolCard(row){try{
+function dsGabapentinSolCard(row){try{ if(typeof DS!=='undefined' && DS.mode && DS.mode!=='adult') return '';
  const a=String(row&&row.active||'').toLowerCase().trim();
  if(a.indexOf('+')>=0||a.indexOf(',')>=0) return '';
  if(!/(^|[^a-z])gabapentin([^a-z]|$)/.test(a)||a.length>30) return '';
