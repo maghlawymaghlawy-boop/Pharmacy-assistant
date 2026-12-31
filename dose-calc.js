@@ -7897,7 +7897,7 @@ function dsGabapentinSolCard(row){try{
  const C=window.DS_GABSOL;
  return '<!--DSF-->'+`<div style="font-size:12px;font-weight:800;color:#374151;margin:2px 0 4px;">الجرعة</div>
  <div class="ds-dose-big">٣٠٠ مجم ٣ مرات يوميًا</div>
- <div class="ds-dose-sub">المحلول ٢٥٠ مجم/٥ مل — يعني ٦ مل ٣ مرات يوميًا في البداية · الصيانة ٣٠٠–٦٠٠ مجم (٦–١٢ مل) ٣ مرات يوميًا<br>أطول فاصل بين الجرعتين مايزيدش عن ١٢ ساعة · القصور الكلوي محتاج تقليل للجرعة</div>
+ <div class="ds-dose-sub">${/(50\s*mg\s*\/\s*ml|50مجم\/مل)/i.test(all)?'المحلول ٥٠ مجم/مل — يعني ٦ مل ٣ مرات يوميًا في البداية':'المحلول ٢٥٠ مجم/٥ مل — يعني ٦ مل ٣ مرات يوميًا في البداية'} · الصيانة ٣٠٠–٦٠٠ مجم (٦–١٢ مل) ٣ مرات يوميًا<br>أطول فاصل بين الجرعتين مايزيدش عن ١٢ ساعة · القصور الكلوي محتاج تقليل للجرعة</div>
  <div class="ds-quote" style="margin-top:8px;">${esc(C.q)}</div>
  <div class="ds-src">${esc(C.src)} · <a href="${esc(C.url)}" target="_blank" rel="noopener">افتح المصدر</a></div>`;
 }catch(e){ return ''; }}
@@ -7905,8 +7905,8 @@ function dsGabapentinSolCard(row){try{
 function dsResultHtml(row, who){
   try{ if(dsNonMedProduct(row)) return dsNonDrugHtml(row); }catch(e){}
   try{ const _inc=dsIndomethacinCapCard(row); if(_inc) return _inc; }catch(e){}
-  try{ if(0){ const _cits=dsCitalopramSolCard(row); if(_cits) return _cits; } }catch(e){}
-  try{ if(0){ const _gabs=dsGabapentinSolCard(row); if(_gabs) return _gabs; } }catch(e){}
+  try{ const _cits=dsCitalopramSolCard(row); if(_cits) return _cits; }catch(e){}
+  try{ const _gabs=dsGabapentinSolCard(row); if(_gabs) return _gabs; }catch(e){}
   try{ const _cpv=dsCephVialCard(row); if(_cpv) return _cpv; }catch(e){}
   try{ const _cyc=dsCycloCard(row); if(_cyc) return _cyc; }catch(e){}
   try{ const _ismn=dsIsmnCard(row); if(_ismn) return _ismn; }catch(e){}
