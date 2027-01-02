@@ -392,6 +392,11 @@
   #contractsPane[hidden]{display:none;}
   #contractsPane iframe{width:100%;display:block;border:0;border-radius:12px;background:var(--bg);
     height:calc(100dvh - 150px);min-height:440px;}
+  /* ===== تبويب deepodeeb: نفس سلوك تبويب التعاقدات بالظبط ===== */
+  #deepodeebPane{flex:1;min-width:0;padding:14px 10px 40px;}
+  #deepodeebPane[hidden]{display:none;}
+  #deepodeebPane iframe{width:100%;display:block;border:0;border-radius:12px;background:var(--bg);
+    height:calc(100dvh - 150px);min-height:440px;}
   .card{padding:12px;}
   .section-title button.refresh,.section-title button.export-btn,.section-title .btn.small{font-size:11px;padding:4px 7px;}
   @media (max-width:600px){
@@ -409,7 +414,7 @@
     #contractsPane{padding:20px 18px 60px;}
     #contractsPane iframe{height:calc(100dvh - 175px);}
     #deepodeebPane{padding:20px 18px 60px;}
-    #deepodeebPane iframe{height:calc(100dvh - 120px);}
+    #deepodeebPane iframe{height:calc(100dvh - 175px);}
     .card{padding:16px;}
     .section-title button.refresh,.section-title button.export-btn,.section-title .btn.small{font-size:12px;padding:4px 8px;}
   }
@@ -492,7 +497,6 @@
   #resList .item-card .res-wa{flex:0 1 auto;max-height:none;}
   #resList .item-card .res-chat{flex:1 1 auto;}
   #resList .item-card .res-thread{max-height:110px;}
-#deepodeebPane iframe{height:calc(100dvh - 120px) !important;min-height:600px;}
 </style>
 <style>
   .ds-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
