@@ -237,7 +237,19 @@
       + '<div class="empty" style="margin-top:8px">الكروت دي بتظهر لما يبقى فيها حاجة معلّقة بس.</div></div></div>';
 
     app.innerHTML = h;
-    updatedEl.textContent = d.meta && d.meta.sourceGeneratedAt ? ('آخر سحب ' + d.meta.sourceGeneratedAt) : '';
+    var stamp = (d.meta && (d.meta.sourceGeneratedAt || d.meta.at)) || '';
+    var ageMin = null;
+    try { if (d.meta && d.meta.at) ageMin = Math.round((Date.now() - new Date(d.meta.at).getTime()) / 60000); } catch(e) {}
+    if (ageMin === null && d.meta && d.meta.sourceGeneratedAt) {
+      try { ageMin = Math.round((Date.now() - new Date(d.meta.sourceGeneratedAt.replace(' ', 'T')).getTime()) / 60000); } catch(e) {}
+    }
+    updatedEl.textContent = stamp ? ('آخر سحب ' + stamp) : '';
+    if (ageMin !== null && ageMin > 45) {
+      updatedEl.textContent += ' · ⚠ قديمة (' + ageMin + ' د)';
+      updatedEl.style.background = '#FBEAE8';
+      updatedEl.style.color = '#8E3B32';
+      updatedEl.style.borderColor = '#E9C4BE';
+    }
     liveEl.textContent = '● لايف';
   }
 
