@@ -2,6 +2,8 @@ import fs from 'node:fs';
 
 const ORIGIN = 'https://deebodeep.ai.studio';
 const BRANCH = 'DOMMD';
+const SESSION_FILE = '.deepodeeb-session.json';
+const SESSION_TTL_MS = 6 * 24 * 3600 * 1000;
 const PW = process.env.DOMMD_PASSWORD;
 if (!PW) { console.error('missing DOMMD_PASSWORD'); process.exit(1); }
 
@@ -12,7 +14,18 @@ const H = {
   'Accept': 'application/json, text/plain, */*'
 };
 
-const login = async () => {
+function readSession() {
+  try {
+    const s = JSON.parse(fs.readFileSync(SESSION_FILE, 'utf8'));
+    if (s && s.token && s.at && (Date.now() - s.at) < SESSION_TTL_MS) return s;
+  } catch (e) {}
+  return null;
+}
+function writeSession(s) {
+  try { fs.writeFileSync(SESSION_FILE, JSON.stringify(s)); } catch (e) {}
+}
+
+async function login() {
   const r = await fetch(ORIGIN + '/api/auth/login', {
     method: 'POST',
     headers: { ...H, 'Content-Type': 'application/json' },
@@ -20,13 +33,17 @@ const login = async () => {
   });
   const j = await r.json().catch(() => null);
   if (!j || !j.success || !j.token) throw new Error('login failed: ' + (j && j.msg ? j.msg : r.status));
-  return j.token;
-};
+  console.log('logged in (new session)');
+  const s = { token: j.token, at: Date.now() };
+  writeSession(s);
+  return s;
+}
 
-const get = async (path, token) => {
-  const r = await fetch(ORIGIN + path, { headers: { ...H, Authorization: 'Bearer ' + token } });
-  return r.json().catch(() => null);
-};
+async function get(path, session) {
+  const r = await fetch(ORIGIN + path, { headers: { ...H, Authorization: 'Bearer ' + session.token } });
+  if (r.status === 401) return { unauthorized: true };
+  return { body: await r.json().catch(() => null) };
+}
 
 const PATHS = {
   report: '/api/reports/branch?branch=' + BRANCH,
@@ -40,9 +57,21 @@ const PATHS = {
   inbox: '/api/inbox?summaryOnly=1'
 };
 
-const token = await login();
-const out = { meta: { at: new Date().toISOString(), branch: BRANCH } };
-for (const k of Object.keys(PATHS)) out[k] = await get(PATHS[k], token);
+let session = readSession();
+if (session) console.log('reusing cached session from', new Date(session.at).toISOString());
+else session = await login();
+
+const out = { meta: { at: new Date().toISOString(), branch: BRANCH, login: session.at } };
+let relogged = false;
+for (const k of Object.keys(PATHS)) {
+  let res = await get(PATHS[k], session);
+  if (res.unauthorized && !relogged) {
+    session = await login();
+    relogged = true;
+    res = await get(PATHS[k], session);
+  }
+  out[k] = res.body || null;
+}
 
 const file = 'deepodeeb-data.json';
 const next = JSON.stringify(out);
