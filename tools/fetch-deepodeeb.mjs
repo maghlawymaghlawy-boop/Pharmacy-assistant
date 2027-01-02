@@ -61,7 +61,7 @@ let session = readSession();
 if (session) console.log('reusing cached session from', new Date(session.at).toISOString());
 else session = await login();
 
-const out = { meta: { at: new Date().toISOString(), branch: BRANCH, login: session.at } };
+const out = { meta: { branch: BRANCH } };
 let relogged = false;
 for (const k of Object.keys(PATHS)) {
   let res = await get(PATHS[k], session);
@@ -74,9 +74,19 @@ for (const k of Object.keys(PATHS)) {
 }
 
 const file = 'deepodeeb-data.json';
+const strip = (o) => { if (o && o.meta) { const c = { ...o, meta: { ...o.meta } }; delete c.meta.at; return c; } return o; };
+const nextBody = JSON.stringify(strip(out));
+
+let prev = null;
+try { prev = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {}
+
+if (prev && JSON.stringify(strip(prev)) === nextBody) {
+  console.log('no change - data file left untouched');
+  process.exit(0);
+}
+
+// الداتا اتغيرت فعلاً: الملف بيتستبدل بالكامل (مش بيتضاف عليه)
+out.meta.at = new Date().toISOString();
 const next = JSON.stringify(out);
-let prev = '';
-try { prev = fs.readFileSync(file, 'utf8'); } catch (e) {}
-if (prev.trim() === next.trim()) { console.log('no change'); process.exit(0); }
 fs.writeFileSync(file, next);
-console.log('written', next.length, 'bytes');
+console.log('written', next.length, 'bytes (replaced, not appended)');
