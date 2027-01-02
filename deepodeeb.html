@@ -18,6 +18,14 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Arabic","Tajawal",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.6}
   .wrap{max-width:520px;margin:0 auto;padding-bottom:26px}
+  /* ===== شاشات أوسع (تبويب جوه اللوحة على الديسكتوب أو الصفحة لوحدها): ياخد العرض كله بعمودين ===== */
+  @media (min-width:680px){
+    .wrap{max-width:100%;padding-bottom:30px}
+    #app{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px;align-items:start}
+    .sec{margin:0}
+    .top{border-radius:0 0 16px 16px;margin-bottom:2px}
+    .rows{max-height:420px}
+  }
   .top{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:16px 16px 14px;border-radius:0 0 16px 16px}
   .crumb{font-size:11px;opacity:.8}
   h1{margin:4px 0 2px;font-size:21px;font-weight:800;letter-spacing:.2px}
