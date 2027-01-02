@@ -965,7 +965,7 @@ function syncDeepodeebTheme(){
 function mountDeepodeebTab(pane){
   if(pane.dataset.ready === '1'){ syncDeepodeebTheme(); return; }
   pane.dataset.ready = '1';
-  pane.innerHTML = '<iframe id="deepodeebFrame" src="deepodeeb.html" title="deepodeeb" allow="clipboard-write"></iframe>';
+  pane.innerHTML = '<iframe id="deepodeebFrame" src="deepodeeb.html?v=20270102b" title="deepodeeb" allow="clipboard-write"></iframe>';
   var f = pane.querySelector('#deepodeebFrame');
   if(f) f.addEventListener('load', syncDeepodeebTheme);
   syncDeepodeebTheme();
