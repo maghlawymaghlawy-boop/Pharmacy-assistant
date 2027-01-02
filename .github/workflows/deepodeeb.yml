@@ -18,9 +18,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Restore branch session
+        uses: actions/cache/restore@v4
+        with:
+          path: .deepodeeb-session.json
+          key: deepodeeb-session-${{ github.run_id }}
+          restore-keys: |
+            deepodeeb-session-
       - name: Pull open items from deebodeep
         if: env.DOMMD_PASSWORD != ''
         run: node tools/fetch-deepodeeb.mjs
+      - name: Save branch session
+        if: env.DOMMD_PASSWORD != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .deepodeeb-session.json
+          key: deepodeeb-session-${{ github.run_id }}
       - name: Commit if changed
         if: env.DOMMD_PASSWORD != ''
         run: |
