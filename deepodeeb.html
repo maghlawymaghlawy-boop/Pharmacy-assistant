@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>deepodeeb · حالة فرع DOMMD</title>
+<style>
+  :root{
+    --bg:#F5F4F0; --surface:#FFFFFF; --card:#E9F1ED; --border:#D0DFC6; --line:#EAF0EC;
+    --primary:#0F5C4A; --primary-dark:#0A4436; --text:#1F2A27; --muted:#6E7B77; --muted2:#8B9993;
+    --green:#2E7D5B; --warn:#B9791E; --danger:#B8443A;
+  }
+  html.theme-dark{
+    --bg:#111827; --surface:#1F2937; --card:#374151; --border:#4B5563; --line:#374151;
+    --primary:#10B981; --primary-dark:#064E3B; --text:#F3F4F6; --muted:#9CA3AF; --muted2:#9CA3AF;
+    --green:#34D399; --warn:#F59E0B; --danger:#EF4444;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Arabic","Tajawal",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.6}
+  .wrap{max-width:520px;margin:0 auto;padding-bottom:26px}
+  .top{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:16px 16px 14px;border-radius:0 0 16px 16px}
+  .crumb{font-size:11px;opacity:.8}
+  h1{margin:4px 0 2px;font-size:21px;font-weight:800;letter-spacing:.2px}
+  .sub{font-size:11.5px;opacity:.92}
+  .badges{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:2px 9px;font-size:10.5px}
+  .badge.live{background:#E7F5EE;color:#0A4436;border-color:#CFE7DB;font-weight:800}
+  .badge.btn{cursor:pointer;background:rgba(255,255,255,.24);font-weight:700}
+  .sec{margin:12px 12px 0;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  .sec-h{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:11px 13px 9px;border-bottom:1px solid var(--line)}
+  .sec-t{font-size:14.5px;font-weight:800;flex:1 1 auto;min-width:120px}
+  .sec-hl{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .sec-n{font-size:11.5px;color:var(--muted)}
+  .exp{display:inline-flex;align-items:center;gap:3px;text-decoration:none;background:#E7F5EE;color:#0F5C4A;border:1px solid #CFE7DB;border-radius:8px;padding:2px 6px;font-size:9.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+  html.theme-dark .exp{background:#064E3B;color:#A7F3D0;border-color:#065F46}
+  .sec-body{padding:11px 13px 13px}
+  .metric{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:11px;padding:9px 12px;margin-bottom:2px}
+  .metric span{font-size:11.5px;color:var(--muted)}
+  .metric b{font-size:20px;font-weight:800;color:var(--primary-dark)}
+  html.theme-dark .metric b{color:#A7F3D0}
+  .stats{display:flex;gap:8px}
+  .stat{flex:1;background:var(--card);border-radius:11px;padding:8px 10px}
+  .stat .k{font-size:10.5px;color:var(--muted)}
+  .stat .v{font-size:22px;font-weight:800;color:var(--primary-dark);line-height:1.2;text-align:right}
+  html.theme-dark .stat .v{color:#A7F3D0}
+  .stat .m{font-size:10.5px;color:var(--muted)}
+  .rows{max-height:360px;overflow-y:auto}
+  .row{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:0;padding-bottom:0}
+  .row-main{flex:1;min-width:0}
+  .row-title{font-size:12.5px;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .row-sub{font-size:11px;color:var(--muted);margin-top:1px}
+  .row-side{text-align:center;min-width:44px}
+  .qty{font-size:13px;font-weight:800;color:var(--primary)}
+  .row-time{font-size:10px;color:var(--muted2)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;direction:ltr;unicode-bidi:embed}
+  .tag{display:inline-block;font-size:9.5px;padding:1px 6px;border-radius:6px;background:var(--card);color:var(--muted)}
+  .tag.d{background:#FBF1E1;color:#B9791E}
+  .tag.r{background:#FBEAE8;color:#B8443A}
+  .pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:999px;background:#E7F5EE;color:#2E7D5B;font-weight:700}
+  .notice-h{display:flex;justify-content:space-between;align-items:center}
+  .notice-date{font-size:10.5px;color:var(--muted2)}
+  .notice-t{font-size:12.5px;font-weight:800;margin-top:6px;word-break:break-all}
+  .notice-b{font-size:11.5px;color:var(--muted);margin-top:3px;white-space:pre-wrap}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:11px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:5px 9px}
+  .chip b{font-size:13px;color:var(--primary-dark)}
+  html.theme-dark .chip b{color:#A7F3D0}
+  .split{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
+  .empty{font-size:12px;color:var(--muted2)}
+  .note{margin:14px 12px 0;font-size:11px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:12px;padding:10px 12px}
+  .err{margin:12px;background:#FBEAE8;border:1px solid #E9C4BE;color:#8E3B32;border-radius:12px;padding:10px 12px;font-size:12px}
+  .skel{height:14px;border-radius:6px;background:var(--card);margin:8px 0;animation:p 1.2s ease-in-out infinite}
+  @keyframes p{0%,100%{opacity:.55}50%{opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="crumb">لوحة تحكم الصيدلية · تبويب</div>
+    <h1>deepodeeb</h1>
+    <div class="sub">داتا فرع <span class="mono">DOMMD</span> · الحالة الحالية بس (المعلّق واللي لسه ما اتنفذش)</div>
+    <div class="badges">
+      <span class="badge live" id="liveBadge">● لايف</span>
+      <span class="badge">قراءة فقط</span>
+      <span class="badge" id="updated">…</span>
+      <span class="badge btn" id="refreshBtn">تحديث</span>
+    </div>
+  </div>
+  <div id="app">
+    <div class="sec"><div class="sec-body"><div class="skel" style="width:60%"></div><div class="skel" style="width:90%"></div><div class="skel" style="width:75%"></div></div></div>
+  </div>
+  <div class="note" id="note">
+    <b>زر Excel</b> في كل قسم بيصدّر نفس الصفوف المعروضة بعد الفلترة، ملف منفصل لكل قسم.<br><br>
+    أي حاجة تتقفل أو تتشال من deebodeep بتختفي من هنا أوتوماتيك — مفيش تاريخ قديم ولا أرقام تراكمية.
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+(function(){
+  // العنوان اللي الوسيط بيتنده عليه. لو فاضي، الصفحة بتقرا ملف ثابت جانبها (للتجربة).
+  var ENDPOINT = window.DEEPBODEEP_ENDPOINT || '';
+  var BRIDGE_KEY = window.DEEPBODEEP_KEY || 'dd_qbFHArWhGic4MC6ANjx9gYFRt0z26tEZ';
+  var FALLBACK = 'deepodeeb-data.json';
+  var REFRESH_MS = 60000;
+  var data = null;
+  var app = document.getElementById('app');
+  var updatedEl = document.getElementById('updated');
+  var liveEl = document.getElementById('liveBadge');
+
+  function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function n(v){ var x = Number(v||0); return isFinite(x) ? x.toLocaleString('en-US') : '0'; }
+  function fmtTime(iso){
+    try{
+      var d = new Date(iso);
+      return d.toLocaleString('ar-EG', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+    }catch(e){ return ''; }
+  }
+  var DEEB = 'https://deebodeep.ai.studio/';
+  var PAGE_OF = {notices:'', transfers:'transfers', permits:'permits', requests:'shortages', prep08:'prep-response-08', weekly:'weekly-redistribution'};
+  function section(id, title, countHtml, bodyHtml, exportable){
+    var link = DEEB + (PAGE_OF[id] ? ('?page=' + PAGE_OF[id]) : '');
+    return '<div class="sec"><div class="sec-h"><div class="sec-t">'+title+'</div>'
+      + '<div class="sec-hl"><span class="sec-n">'+countHtml+'</span>'
+      + '<a class="exp" href="'+link+'" target="_blank" rel="noopener">افتح في ديبوديب</a>'
+      + (exportable ? '<button class="exp" data-exp="'+id+'" dir="ltr">Excel ↓</button>' : '')
+      + '</div></div><div class="sec-body">'+bodyHtml+'</div></div>';
+  }
+
+
+  function buildSnapshot(raw){
+    var rep = (raw.report && raw.report.report) || {};
+    var BR = 'DOMMD';
+    var tr = raw.transfers || {};
+    var trRows = (tr.rows||[]).filter(function(r){ return r.to===BR || r.from===BR; });
+    var permits = (raw.permits && raw.permits.permits) || [];
+    var pend = permits.filter(function(p){ return p.pending; });
+    var noticeItems = ((raw.notices && raw.notices.items) || []).filter(function(n){ return n.enabled; });
+    var weeklyRows = ((raw.weekly && raw.weekly.followups) || []).map(function(r){ return {code:r.code||'', name:r.name||r.itemName||'', qty:r.qty||'', status:r.status||'', note:r.note||''}; });
+    var reqRows = (((rep.shortagesB1||{}).records)||[]).map(function(r){ return {code:r.code||'', name:r.name||r.itemName||'', qty:r.qty||'', status:r.status||'', date:r.date||'', type:r.orderType||r.type||'', employee:r.employee||'', sheet:r.targetSheet||''}; });
+    var prepRows = (((rep.prep08||{}).records)||[]).map(function(r){ return {code:r.itemNo||'', desc:r.description||'', response:r.prepResponse||'', reason:r.reasonCode||'', date:r.date||'', tab:r.tabName||''}; });
+    var prepOpen = prepRows.filter(function(r){ return r.response.indexOf('ليس')===0 || r.response.indexOf('لم يتم')===0; });
+    return {
+      meta: {branch: BR, sourceGeneratedAt: rep.generatedAt || '', readOnly: true},
+      notices: {count: noticeItems.length, items: noticeItems.map(function(n){ return {title:n.title||'', body:(n.body||'').slice(0,400), type:n.type||'', from:n.from||'', to:n.to||'', targets:n.targets||[]}; })},
+      transfers: {pending: trRows.length, incoming: trRows.filter(function(r){return r.to===BR;}).length, outgoing: trRows.filter(function(r){return r.from===BR;}).length,
+        rows: trRows.slice(0,200).map(function(r){ return {code:r.code||'', name:r.name||'', qty:r.qty||'', from:r.from||'', to:r.to||'', type:r.type||'', time:r.time||''}; })},
+      permits: {pending: pend.length, incoming: pend.filter(function(p){return p.role==='مستقبل';}).length, outgoing: pend.filter(function(p){return p.role==='مرسل';}).length,
+        direct: pend.filter(function(p){return p.isDirect;}).length, normal: pend.filter(function(p){return !p.isDirect;}).length,
+        oldest: pend.map(function(p){return p.date||'';}).sort()[0] || '',
+        rows: pend.map(function(p){ return {order:p.order||'', from:p.from||'', to:p.to||'', date:p.date||'', count:p.count||'', direct:!!p.isDirect, role:p.role||'', note:p.shipNote||p.whNote||''}; })},
+      requests: {count: reqRows.length, rows: reqRows},
+      prep08: {total: prepRows.length, open: prepOpen.length, rows: prepRows},
+      weekly: {pending: weeklyRows.length, notDone: weeklyRows.filter(function(r){return r.status==='لم ينفذ';}).length, partial: weeklyRows.filter(function(r){return r.status==='منفذ جزئي';}).length, rows: weeklyRows},
+      warehouse: {pending: (raw.wh && raw.wh.pendingCount) || 0},
+      quiet: {emergency: (raw.em && raw.em.pendingBranchCount) || 0, branchNotes: (raw.notes && raw.notes.pendingReplyCount) || 0, inbox: (raw.inbox && raw.inbox.openTicketsCount) || 0, violations: 0, replenish: 0}
+    };
+  }
+
+  function render(d){
+    data = d;
+    var h = '';
+    // 1. notices
+    var nt = (d.notices && d.notices.items) || [];
+    h += section('notices','إعلانات لكل الفروع', n(nt.length)+' فعّال',
+      nt.length ? nt.map(function(x){
+        var all = (x.targets||[]).indexOf('ALL') >= 0;
+        return '<div class="notice-h"><span class="pill">'+(all?'لكل الفروع':'لفروع محددة')+'</span><span class="notice-date mono">'+esc(x.from)+'</span></div>'
+          + '<div class="notice-t mono" dir="ltr" style="text-align:right">'+esc(x.title)+'</div>'
+          + '<div class="notice-b">'+esc(x.body)+'</div>';
+      }).join('<hr style="border:0;border-top:1px dashed var(--line);margin:10px 0">') : '<div class="empty">مفيش إعلان فعّال</div>', true);
+
+    // 2. transfers
+    var tr = d.transfers || {pending:0,incoming:0,outgoing:0,rows:[]};
+    var trRows = (tr.rows||[]).map(function(x){
+      return '<div class="row"><div class="row-main"><div class="row-title">'+esc(x.name)+'</div>'
+        + '<div class="row-sub"><span class="mono">'+esc(x.code)+'</span> · <span class="mono">'+esc(x.from)+' → '+esc(x.to)+'</span> · '+esc(x.type)+'</div></div>'
+        + '<div class="row-side"><div class="qty" dir="ltr">×'+esc(x.qty)+'</div><div class="row-time">'+esc((x.time||'').slice(11,16))+'</div></div></div>';
+    }).join('');
+    h += section('transfers','تحويلات معلّقة لفرعي', (tr.pending? n(tr.pending)+' معلّقة':'مفيش'),
+      '<div class="stats"><div class="stat"><div class="k">صادرة من الفرع</div><div class="v">'+n(tr.outgoing)+'</div><div class="m">لسه ما اتنفذتش</div></div>'
+      + '<div class="stat"><div class="k">جاية للفرع</div><div class="v">'+n(tr.incoming)+'</div><div class="m">'+(tr.incoming?'في الطريق':'مفيش حد معلّق')+'</div></div></div>'
+      + (trRows ? '<div class="split"><span>أحدث المعلّق</span><span>الكمية</span></div><div class="rows">'+trRows+'</div>' : '<div class="empty" style="margin-top:8px">مفيش تحويلات معلّقة على الفرع دلوقتي</div>'), true);
+
+    // 3. permits
+    var pm = d.permits || {pending:0,incoming:0,outgoing:0,direct:0,normal:0,rows:[]};
+    var pmRows = (pm.rows||[]).map(function(x){
+      return '<div class="row"><div class="row-main"><div class="row-title"><span class="mono">#'+esc(x.order)+'</span> <span class="tag '+(x.direct?'d':'')+'">'+(x.direct?'مباشر':'عادي')+'</span></div>'
+        + '<div class="row-sub"><span class="mono">'+esc(x.from)+' → '+esc(x.to)+'</span> · <span class="mono">'+esc((x.date||'').slice(5,16))+'</span></div></div>'
+        + '<div class="row-side"><div class="qty">'+esc(x.count)+'</div><div class="row-time">صنف</div></div></div>';
+    }).join('');
+    h += section('permits','أذون معلّقة', (pm.pending? n(pm.pending)+' إذن مفتوح':'مفيش'),
+      '<div class="stats"><div class="stat"><div class="k">جاية للفرع</div><div class="v">'+n(pm.incoming)+'</div><div class="m">لسه ما استلمناهاش</div></div>'
+      + '<div class="stat"><div class="k">رايحة من الفرع</div><div class="v">'+n(pm.outgoing)+'</div><div class="m">'+(pm.oldest?'أقدمها '+esc(pm.oldest.slice(5,10)):'')+'</div></div></div>'
+      + '<div class="chips" style="margin-top:9px"><div class="chip">مباشر <b>'+n(pm.direct)+'</b></div><div class="chip">عادي <b>'+n(pm.normal)+'</b></div>'
+      + '<div class="chip">في متابعة المخزن <b>'+n((d.warehouse||{}).pending)+'</b></div></div>'
+      + (pmRows ? '<div class="split"><span>أحدث الأذون</span><span>عدد الأصناف</span></div><div class="rows">'+pmRows+'</div>' : '<div class="empty" style="margin-top:8px">مفيش أذون معلّقة</div>'), true);
+
+    // 4. branch requests
+    var rq = d.requests || {count:0, rows:[]};
+    var rqRows = (rq.rows||[]).map(function(x){
+      return '<div class="row"><div class="row-main"><div class="row-title"><span class="mono">'+esc(x.code)+'</span> <span class="tag">'+esc(x.status)+'</span></div>'
+        + '<div class="row-sub">'+esc(x.type)+' · '+esc(x.employee)+' · <span class="mono">'+esc(x.date)+'</span></div></div>'
+        + '<div class="row-side"><div class="qty" dir="ltr">×'+esc(x.qty)+'</div><div class="row-time">'+esc(x.sheet)+'</div></div></div>';
+    }).join('');
+    h += section('requests','طلبات فرع مفتوحة', (rq.count? n(rq.count)+' طلب':'مفيش'),
+      (rq.count ? '<div class="metric"><span>طلبات لسه «جديد» — من غير رد من المخزن</span><b>'+n(rq.count)+'</b></div>' : '<div class="empty">مفيش طلبات مفتوحة</div>')
+      + (rqRows?'<div class="rows">'+rqRows+'</div>':''), true);
+
+    // 5. prep 08
+    var p8 = d.prep08 || {total:0, open:0, rows:[]};
+    var p8Rows = (p8.rows||[]).map(function(x){
+      return '<div class="row"><div class="row-main"><div class="row-title">'+esc(x.desc)+'</div>'
+        + '<div class="row-sub"><span class="mono">'+esc(x.code)+'</span> · '+esc(x.response)+'</div></div>'
+        + '<div class="row-side"><div class="row-time mono">'+esc(x.date)+'</div></div></div>';
+    }).join('');
+    h += section('prep08','رد التحضير 08', (p8.total? n(p8.open)+' من '+n(p8.total):'مفيش'),
+      (p8.total ? '<div class="metric"><span>ردود لسه من غير حل — «ليس له معدل» / «لم يتم»</span><b>'+n(p8.open)+'</b></div>' : '<div class="empty">مفيش ردود في آخر دفعة</div>')
+      + (p8Rows?'<div class="rows">'+p8Rows+'</div>':''), true);
+
+    // 6. weekly redistribution
+    var wk = d.weekly || {pending:0, rows:[]};
+    var wkRows = (wk.rows||[]).map(function(x){
+      return '<div class="row"><div class="row-main"><div class="row-title">'+esc(x.name)+'</div>'
+        + '<div class="row-sub"><span class="tag '+(x.status==='منفذ جزئي'?'d':'r')+'">'+esc(x.status)+'</span></div></div>'
+        + '<div class="row-side">'+(x.qty? '<div class="qty" dir="ltr">×'+esc(x.qty)+'</div>':'')+'</div></div>';
+    }).join('');
+    h += section('weekly','إعادة توزيع أسبوعية', (wk.pending? n(wk.pending)+' لسه':'مفيش'),
+      (wk.pending ? '<div class="metric"><span>أصناف لسه ما اتنفذتش — '+n(wk.notDone)+' لم ينفذ · '+n(wk.partial)+' جزئي</span><b>'+n(wk.pending)+'</b></div>' : '<div class="empty">مفيش أصناف معلّقة</div>')
+      + (wkRows?'<div class="rows">'+wkRows+'</div>':''), true);
+
+    // quiet
+    var q = d.quiet || {};
+    var quietChips = [['إذون طوارئ',q.emergency],['ملاحظات الفروع',q.branchNotes],['وارد الفرع',q.inbox],['مخالفات نواقص',q.violations],['استكمال على رصيد',q.replenish]];
+    h += '<div class="sec"><div class="sec-h"><div class="sec-t">مفيش معلّق فيها</div><div class="sec-n">الحالة دلوقتي</div></div><div class="sec-body">'
+      + '<div class="chips">'+quietChips.map(function(c){ return '<div class="chip">'+c[0]+' <b>'+n(c[1])+'</b></div>'; }).join('')+'</div>'
+      + '<div class="empty" style="margin-top:8px">الكروت دي بتظهر لما يبقى فيها حاجة معلّقة بس.</div></div></div>';
+
+    app.innerHTML = h;
+    updatedEl.textContent = d.meta && d.meta.sourceGeneratedAt ? ('آخر سحب ' + d.meta.sourceGeneratedAt) : '';
+    liveEl.textContent = '● لايف';
+  }
+
+  function exportSection(id){
+    if(!data || typeof XLSX === 'undefined') return;
+    var rows = [], name = 'deepodeeb';
+    if(id==='notices'){
+      name='اعلانات';
+      rows = ((data.notices||{}).items||[]).map(function(x){ return {'العنوان':x.title,'النص':x.body,'من':x.from,'إلى':x.to,'النوع':x.type}; });
+    } else if(id==='transfers'){
+      name='تحويلات_معلقة';
+      rows = ((data.transfers||{}).rows||[]).map(function(x){ return {'كود الصنف':x.code,'اسم الصنف':x.name,'الكمية':x.qty,'من':x.from,'إلى':x.to,'النوع':x.type,'الوقت':x.time}; });
+    } else if(id==='permits'){
+      name='اذون_معلقة';
+      rows = ((data.permits||{}).rows||[]).map(function(x){ return {'رقم الإذن':x.order,'من':x.from,'إلى':x.to,'التاريخ':x.date,'عدد الأصناف':x.count,'مباشر':x.direct?'نعم':'لا','الدور':x.role}; });
+    } else if(id==='requests'){
+      name='طلبات_فرع_مفتوحة';
+      rows = ((data.requests||{}).rows||[]).map(function(x){ return {'كود الصنف':x.code,'الاسم':x.name,'الكمية':x.qty,'الحالة':x.status,'التاريخ':x.date,'نوع الطلب':x.type,'الموظف':x.employee,'الشيت':x.sheet}; });
+    } else if(id==='prep08'){
+      name='رد_التحضير_08';
+      rows = ((data.prep08||{}).rows||[]).map(function(x){ return {'كود الصنف':x.code,'الوصف':x.desc,'الرد':x.response,'كود السبب':x.reason,'التاريخ':x.date,'التبويب':x.tab}; });
+    } else if(id==='weekly'){
+      name='اعادة_توزيع';
+      rows = ((data.weekly||{}).rows||[]).map(function(x){ return {'كود الصنف':x.code,'الاسم':x.name,'الكمية':x.qty,'الحالة':x.status,'ملاحظة':x.note}; });
+    }
+    if(!rows.length) return;
+    var ws = XLSX.utils.json_to_sheet(rows);
+    var wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, name.slice(0,28));
+    var stamp = new Date().toISOString().slice(0,10);
+    XLSX.writeFile(wb, 'deepodeeb_'+name+'_'+stamp+'.xlsx');
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-exp]') : null;
+    if(b){ exportSection(b.getAttribute('data-exp')); }
+  });
+
+  async function load(force){
+    var urls = [];
+    if(ENDPOINT) urls.push(ENDPOINT + (force ? (ENDPOINT.indexOf('?')>=0?'&':'?')+'force=1' : ''));
+    urls.push(FALLBACK);
+    var lastErr = null;
+    for(var i=0;i<urls.length;i++){
+      try{
+        var r = await fetch(urls[i], {cache:'no-store', headers: BRIDGE_KEY ? {'X-Deepodeeb-Key': BRIDGE_KEY} : {}});
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        var j = await r.json();
+        if(j && j.error) throw new Error(j.error);
+        if(j && j.report && j.report.report) j = buildSnapshot(j);
+        render(j);
+        return;
+      }catch(err){ lastErr = err; }
+    }
+    if(!data){
+      app.innerHTML = '<div class="err">مش قادر أجيب داتا deebodeep دلوقتي ('+esc(lastErr && lastErr.message || 'خطأ')+'). جرّب «تحديث» بعد شوية.</div>';
+    }
+  }
+
+  document.getElementById('refreshBtn').addEventListener('click', function(){ load(true); });
+  load(false);
+  setInterval(function(){ load(false); }, REFRESH_MS);
+  try{
+    new MutationObserver(function(){
+      document.documentElement.classList.toggle('theme-dark', document.body.classList.contains('dark-mode'));
+    }).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

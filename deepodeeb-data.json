@@ -1,0 +1,5342 @@
+{
+  "meta": {
+    "branch": "DOMMD",
+    "generatedAt": "2027-01-02T17:08:47.426Z",
+    "readOnly": true,
+    "sourceGeneratedAt": "2027-01-02 19:08:36"
+  },
+  "notices": {
+    "count": 1,
+    "items": [
+      {
+        "body": "يمكنكم الان الدخول على التبويب المجمع لجميع اللينكات  والعمل عليه  او  العمل  على اللينكات الحالية  الاسم والباسورد هما نفس  الموجودين حاليا للدخول على هذا الابلكيشن",
+        "from": "2026-12-04 19:22",
+        "targets": [
+          "ALL"
+        ],
+        "title": "https://deebodeep.ai.studio/",
+        "to": "",
+        "type": "success"
+      }
+    ]
+  },
+  "permits": {
+    "direct": 58,
+    "incoming": 53,
+    "normal": 89,
+    "oldest": "2026-11-20 19:19",
+    "outgoing": 94,
+    "pending": 147,
+    "rows": [
+      {
+        "count": "1",
+        "date": "2027-01-02 18:39",
+        "direct": true,
+        "from": "HELAL LAB",
+        "note": "❄️ ثلاجة | طلبية + ثلاجة",
+        "order": "2236134",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2027-01-02 17:48",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2237735",
+        "role": "مرسل",
+        "to": "HO-EXPIRE"
+      },
+      {
+        "count": "1",
+        "date": "2027-01-02 17:02",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2237638",
+        "role": "مرسل",
+        "to": "HO-EXPIRE"
+      },
+      {
+        "count": "1",
+        "date": "2027-01-02 09:36",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2236956",
+        "role": "مرسل",
+        "to": "UNI"
+      },
+      {
+        "count": "2",
+        "date": "2027-01-01 19:36",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2235826",
+        "role": "مرسل",
+        "to": "GESH"
+      },
+      {
+        "count": "2",
+        "date": "2027-01-01 19:32",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2235812",
+        "role": "مرسل",
+        "to": "MAD"
+      },
+      {
+        "count": "2",
+        "date": "2027-01-01 19:32",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2235805",
+        "role": "مرسل",
+        "to": "MANAKH"
+      },
+      {
+        "count": "2",
+        "date": "2027-01-01 19:03",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2235744",
+        "role": "مرسل",
+        "to": "SEKA"
+      },
+      {
+        "count": "2",
+        "date": "2027-01-01 18:55",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2235735",
+        "role": "مرسل",
+        "to": "UNI"
+      },
+      {
+        "count": "2",
+        "date": "2026-12-31 01:04",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2233138",
+        "role": "مرسل",
+        "to": "TAHA"
+      },
+      {
+        "count": "2",
+        "date": "2026-12-31 01:03",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2233133",
+        "role": "مرسل",
+        "to": "SEEN"
+      },
+      {
+        "count": "2",
+        "date": "2026-12-31 01:01",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2233131",
+        "role": "مرسل",
+        "to": "RASHED"
+      },
+      {
+        "count": "2",
+        "date": "2026-12-31 00:57",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2233120",
+        "role": "مرسل",
+        "to": "MAD"
+      },
+      {
+        "count": "3",
+        "date": "2026-12-31 00:53",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2233103",
+        "role": "مرسل",
+        "to": "HELAL"
+      },
+      {
+        "count": "2",
+        "date": "2026-12-31 00:47",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "ثلاجة | ❄️ ثلاجة",
+        "order": "2233071",
+        "role": "مرسل",
+        "to": "HELAL"
+      },
+      {
+        "count": "2",
+        "date": "2026-12-31 00:42",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2233061",
+        "role": "مرسل",
+        "to": "BELQN"
+      },
+      {
+        "count": "2",
+        "date": "2026-12-31 00:39",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2233055",
+        "role": "مرسل",
+        "to": "ALEXK"
+      },
+      {
+        "count": "3",
+        "date": "2026-12-31 00:37",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2233051",
+        "role": "مرسل",
+        "to": "ALEX"
+      },
+      {
+        "count": "2",
+        "date": "2026-12-30 11:34",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "غير مقبول",
+        "order": "2231083",
+        "role": "مرسل",
+        "to": "SEEN"
+      },
+      {
+        "count": "1",
+        "date": "2026-12-30 00:52",
+        "direct": true,
+        "from": "DOMM",
+        "note": "",
+        "order": "2230508",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-12-29 01:17",
+        "direct": true,
+        "from": "MAD",
+        "note": "",
+        "order": "2227239",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-12-28 20:08",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2227413",
+        "role": "مرسل",
+        "to": "HELAL"
+      },
+      {
+        "count": "1",
+        "date": "2026-12-25 02:00",
+        "direct": true,
+        "from": "DOMM",
+        "note": "",
+        "order": "2219059",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-12-21 10:13",
+        "direct": true,
+        "from": "H-UNI",
+        "note": "تسجيل خطأ",
+        "order": "2209423",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-12-19 18:33",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "تسجيل خطأ",
+        "order": "2205860",
+        "role": "مرسل",
+        "to": "TAHA"
+      },
+      {
+        "count": "1",
+        "date": "2026-12-16 01:25",
+        "direct": true,
+        "from": "DOMN",
+        "note": "",
+        "order": "2198712",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-12-14 18:22",
+        "direct": false,
+        "from": "UNI",
+        "note": "ثلاجة | [محطة: UNI]",
+        "order": "2195390",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-12-06 03:09",
+        "direct": false,
+        "from": "DOMN",
+        "note": "",
+        "order": "2174536",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-12-01 15:07",
+        "direct": true,
+        "from": "TAHA",
+        "note": "",
+        "order": "216352",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-30 07:32",
+        "direct": true,
+        "from": "DOMN",
+        "note": "",
+        "order": "2158507",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-30 04:20",
+        "direct": true,
+        "from": "DOMM",
+        "note": "",
+        "order": "2159148",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-29 02:16",
+        "direct": true,
+        "from": "MAD",
+        "note": "",
+        "order": "2151488",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-29 02:14",
+        "direct": true,
+        "from": "MAD",
+        "note": "",
+        "order": "2149825",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-28 00:02",
+        "direct": true,
+        "from": "SEKA",
+        "note": "[محطة: HELAL]",
+        "order": "2152655",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-26 19:34",
+        "direct": true,
+        "from": "HO-EXPIRE",
+        "note": "أُدخل بواسطة: AD",
+        "order": "2150256",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-25 18:32",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "أُدخل بواسطة: AD",
+        "order": "2145669",
+        "role": "مرسل",
+        "to": "HO-EXPIRE"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-25 13:24",
+        "direct": true,
+        "from": "BELQS",
+        "note": "أُدخل بواسطة: AD",
+        "order": "2147577",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-25 11:18",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "❄️ ثلاجة",
+        "order": "2147374",
+        "role": "مرسل",
+        "to": "HO-EXPIRE"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-25 05:29",
+        "direct": false,
+        "from": "AGA",
+        "note": "",
+        "order": "2146989",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-24 22:39",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2146154",
+        "role": "مرسل",
+        "to": "UNI"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-24 22:39",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2146108",
+        "role": "مرسل",
+        "to": "HELAL"
+      },
+      {
+        "count": "2",
+        "date": "2026-11-24 22:38",
+        "direct": false,
+        "from": "BATA",
+        "note": "",
+        "order": "2146205",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "2",
+        "date": "2026-11-24 22:38",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2146145",
+        "role": "مرسل",
+        "to": "SEEN"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-24 22:38",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2146119",
+        "role": "مرسل",
+        "to": "MANAKH"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-24 22:37",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2146102",
+        "role": "مرسل",
+        "to": "H-UNI"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-24 22:36",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2146099",
+        "role": "مرسل",
+        "to": "GESH"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-24 22:35",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2146090",
+        "role": "مرسل",
+        "to": "BELQN"
+      },
+      {
+        "count": "3",
+        "date": "2026-11-24 22:34",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2146094",
+        "role": "مرسل",
+        "to": "DKRNS"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-24 22:33",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2146196",
+        "role": "مرسل",
+        "to": "UNI"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-24 20:16",
+        "direct": false,
+        "from": "TANTAD",
+        "note": "",
+        "order": "2145796",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "4",
+        "date": "2026-11-24 20:15",
+        "direct": false,
+        "from": "DOMM",
+        "note": "",
+        "order": "2143583",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-24 19:28",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2145573",
+        "role": "مرسل",
+        "to": "HO-EXPIRE"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-24 09:51",
+        "direct": true,
+        "from": "BELQN",
+        "note": "",
+        "order": "2144453",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-24 09:15",
+        "direct": false,
+        "from": "SEEN",
+        "note": "",
+        "order": "2144393",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "3",
+        "date": "2026-11-24 09:04",
+        "direct": false,
+        "from": "ALEX",
+        "note": "",
+        "order": "2144371",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-24 01:40",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "رصيد الفرع علبة واحدة فقط وتم تحويلها",
+        "order": "2143980",
+        "role": "مرسل",
+        "to": "MANAKH"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-24 01:34",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2143963",
+        "role": "مرسل",
+        "to": "UNI"
+      },
+      {
+        "count": "2",
+        "date": "2026-11-24 01:34",
+        "direct": false,
+        "from": "GHAMR",
+        "note": "",
+        "order": "2143960",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "3",
+        "date": "2026-11-24 01:28",
+        "direct": true,
+        "from": "MAD",
+        "note": "",
+        "order": "2143950",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "4",
+        "date": "2026-11-23 23:53",
+        "direct": false,
+        "from": "BELQA",
+        "note": "",
+        "order": "2143533",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "9",
+        "date": "2026-11-23 21:46",
+        "direct": false,
+        "from": "KAFR",
+        "note": "",
+        "order": "2143150",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "2",
+        "date": "2026-11-23 21:29",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2143095",
+        "role": "مرسل",
+        "to": "TANTA"
+      },
+      {
+        "count": "3",
+        "date": "2026-11-23 21:27",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2142850",
+        "role": "مرسل",
+        "to": "UNI"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 21:26",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2143030",
+        "role": "مرسل",
+        "to": "SILK"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 20:59",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2143017",
+        "role": "مرسل",
+        "to": "SEKA"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 20:56",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2143015",
+        "role": "مرسل",
+        "to": "SEEN"
+      },
+      {
+        "count": "4",
+        "date": "2026-11-23 20:56",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2143006",
+        "role": "مرسل",
+        "to": "MAD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 20:51",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2142994",
+        "role": "مرسل",
+        "to": "HDR"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 20:47",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2142991",
+        "role": "مرسل",
+        "to": "H-UNI"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 20:45",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2142985",
+        "role": "مرسل",
+        "to": "DKRNS"
+      },
+      {
+        "count": "3",
+        "date": "2026-11-23 20:41",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2142953",
+        "role": "مرسل",
+        "to": "BELQS"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 20:28",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2142947",
+        "role": "مرسل",
+        "to": "ALEX"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 20:10",
+        "direct": false,
+        "from": "HEGAZY",
+        "note": "",
+        "order": "2142646",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "3",
+        "date": "2026-11-23 20:07",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2142879",
+        "role": "مرسل",
+        "to": "SEEN"
+      },
+      {
+        "count": "7",
+        "date": "2026-11-23 20:06",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2142868",
+        "role": "مرسل",
+        "to": "PORTF"
+      },
+      {
+        "count": "5",
+        "date": "2026-11-23 19:54",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2142843",
+        "role": "مرسل",
+        "to": "TANTAD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 19:06",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2142614",
+        "role": "مرسل",
+        "to": "KAFR"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 18:36",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2142541",
+        "role": "مرسل",
+        "to": "SEEN"
+      },
+      {
+        "count": "3",
+        "date": "2026-11-23 18:25",
+        "direct": false,
+        "from": "BELQH",
+        "note": "ثلاجة",
+        "order": "2142519",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 16:05",
+        "direct": false,
+        "from": "SAMIA",
+        "note": "",
+        "order": "2142143",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "3",
+        "date": "2026-11-23 14:06",
+        "direct": true,
+        "from": "H-UNI",
+        "note": "",
+        "order": "2141868",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "11",
+        "date": "2026-11-23 12:41",
+        "direct": false,
+        "from": "BANK",
+        "note": "",
+        "order": "2141641",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 12:26",
+        "direct": false,
+        "from": "MATAFY",
+        "note": "",
+        "order": "2141638",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 11:05",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2141429",
+        "role": "مرسل",
+        "to": "MANAKH"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 10:53",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2141450",
+        "role": "مرسل",
+        "to": "SILK"
+      },
+      {
+        "count": "4",
+        "date": "2026-11-23 10:46",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2141432",
+        "role": "مرسل",
+        "to": "MATAFY"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 10:38",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2141308",
+        "role": "مرسل",
+        "to": "BELQS"
+      },
+      {
+        "count": "2",
+        "date": "2026-11-23 10:37",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2141335",
+        "role": "مرسل",
+        "to": "DKRNS"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 10:37",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2141328",
+        "role": "مرسل",
+        "to": "BATA"
+      },
+      {
+        "count": "3",
+        "date": "2026-11-23 10:36",
+        "direct": false,
+        "from": "EMAN",
+        "note": "",
+        "order": "2141415",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "3",
+        "date": "2026-11-23 10:32",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2141357",
+        "role": "مرسل",
+        "to": "H-UNI"
+      },
+      {
+        "count": "3",
+        "date": "2026-11-23 10:29",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2141358",
+        "role": "مرسل",
+        "to": "TALKHA"
+      },
+      {
+        "count": "2",
+        "date": "2026-11-23 10:26",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2141366",
+        "role": "مرسل",
+        "to": "TANTA"
+      },
+      {
+        "count": "5",
+        "date": "2026-11-23 10:18",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2141338",
+        "role": "مرسل",
+        "to": "KAFR"
+      },
+      {
+        "count": "3",
+        "date": "2026-11-23 10:12",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2141345",
+        "role": "مرسل",
+        "to": "TOREL"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 10:10",
+        "direct": true,
+        "from": "TOMEHE",
+        "note": "",
+        "order": "2140716",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "4",
+        "date": "2026-11-23 09:59",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "كود 103057 تم تحويل عبوه واحدة فقط. الثانية تالفة",
+        "order": "2141313",
+        "role": "مرسل",
+        "to": "TERAA"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 09:50",
+        "direct": false,
+        "from": "TANTAS",
+        "note": "",
+        "order": "2141309",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 09:44",
+        "direct": false,
+        "from": "BELQS",
+        "note": "",
+        "order": "2141288",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 08:39",
+        "direct": true,
+        "from": "H-UNI",
+        "note": "❄️ ثلاجة",
+        "order": "2139129",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 00:33",
+        "direct": true,
+        "from": "KAFR",
+        "note": "",
+        "order": "2136319",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 00:32",
+        "direct": true,
+        "from": "KAFR",
+        "note": "",
+        "order": "2136311",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-23 00:01",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2140588",
+        "role": "مرسل",
+        "to": "HO-EXPIRE"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 23:56",
+        "direct": true,
+        "from": "HELAL LAB",
+        "note": "1870",
+        "order": "2140274",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 19:04",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2139687",
+        "role": "مرسل",
+        "to": "UNI"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 19:02",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2139683",
+        "role": "مرسل",
+        "to": "TANTA"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 19:01",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2139670",
+        "role": "مرسل",
+        "to": "TALKHA"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 19:00",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2139660",
+        "role": "مرسل",
+        "to": "SILK"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 18:58",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2139658",
+        "role": "مرسل",
+        "to": "MAD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 18:56",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2139653",
+        "role": "مرسل",
+        "to": "HELAL"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 18:55",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2139649",
+        "role": "مرسل",
+        "to": "HDR"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 18:54",
+        "direct": true,
+        "from": "HO-EXPIRE",
+        "note": "❄️ ثلاجة | أُدخل بواسطة: AD",
+        "order": "2139627",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "2",
+        "date": "2026-11-22 18:53",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2139637",
+        "role": "مرسل",
+        "to": "DKRNS"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 18:50",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2139634",
+        "role": "مرسل",
+        "to": "BELQN"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 18:46",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2139619",
+        "role": "مرسل",
+        "to": "ALEXK"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 18:43",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2139606",
+        "role": "مرسل",
+        "to": "ALEX"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 09:50",
+        "direct": false,
+        "from": "SAMIA",
+        "note": "",
+        "order": "TO-2138636",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 09:14",
+        "direct": true,
+        "from": "RASHED",
+        "note": "أُدخل بواسطة: AD",
+        "order": "2128801",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-22 00:17",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "ثلاجة | FRIDGE ثلاجة",
+        "order": "2137570",
+        "role": "مرسل",
+        "to": "HELAL"
+      },
+      {
+        "count": "2",
+        "date": "2026-11-21 23:53",
+        "direct": true,
+        "from": "UNI",
+        "note": "❄️ ثلاجة | أُدخل بواسطة: AD",
+        "order": "2136220",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "3",
+        "date": "2026-11-21 23:30",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137670",
+        "role": "مرسل",
+        "to": "UNI"
+      },
+      {
+        "count": "2",
+        "date": "2026-11-21 23:22",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137659",
+        "role": "مرسل",
+        "to": "TALKHA"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 23:20",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137649",
+        "role": "مرسل",
+        "to": "TAHA"
+      },
+      {
+        "count": "4",
+        "date": "2026-11-21 23:18",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137631",
+        "role": "مرسل",
+        "to": "SILK"
+      },
+      {
+        "count": "6",
+        "date": "2026-11-21 23:14",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137620",
+        "role": "مرسل",
+        "to": "SEEN"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 23:12",
+        "direct": true,
+        "from": "BELQS",
+        "note": "",
+        "order": "2133079",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 23:11",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137614",
+        "role": "مرسل",
+        "to": "RASHED"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 23:09",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137606",
+        "role": "مرسل",
+        "to": "MIRAGE"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 23:07",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137580",
+        "role": "مرسل",
+        "to": "MAD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 22:49",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137529",
+        "role": "مرسل",
+        "to": "HELAL"
+      },
+      {
+        "count": "5",
+        "date": "2026-11-21 22:35",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137456",
+        "role": "مرسل",
+        "to": "HDR"
+      },
+      {
+        "count": "4",
+        "date": "2026-11-21 22:24",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137408",
+        "role": "مرسل",
+        "to": "H-UNI"
+      },
+      {
+        "count": "2",
+        "date": "2026-11-21 22:18",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137397",
+        "role": "مرسل",
+        "to": "GESH"
+      },
+      {
+        "count": "5",
+        "date": "2026-11-21 22:10",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137385",
+        "role": "مرسل",
+        "to": "DKRNS"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 22:06",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137380",
+        "role": "مرسل",
+        "to": "BELQS"
+      },
+      {
+        "count": "2",
+        "date": "2026-11-21 22:05",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137368",
+        "role": "مرسل",
+        "to": "BELQN"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 21:58",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2137350",
+        "role": "مرسل",
+        "to": "ALEX"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 17:55",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2136718",
+        "role": "مرسل",
+        "to": "HO-EXPIRE"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 16:24",
+        "direct": true,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2136506",
+        "role": "مرسل",
+        "to": "SEEN"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 10:21",
+        "direct": false,
+        "from": "DOMMD",
+        "note": "",
+        "order": "2135935",
+        "role": "مرسل",
+        "to": "HO-WALID"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 09:34",
+        "direct": true,
+        "from": "SAMIA",
+        "note": "",
+        "order": "2133102",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 01:22",
+        "direct": true,
+        "from": "ALEXK",
+        "note": "",
+        "order": "2135364",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 00:27",
+        "direct": true,
+        "from": "SHERBEEN",
+        "note": "",
+        "order": "2134054",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-21 00:14",
+        "direct": true,
+        "from": "HELAL LAB",
+        "note": "كود6097",
+        "order": "2134842",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-20 23:58",
+        "direct": true,
+        "from": "UNI",
+        "note": "",
+        "order": "2134045",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-20 22:22",
+        "direct": true,
+        "from": "TANTAD",
+        "note": "",
+        "order": "2134557",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      },
+      {
+        "count": "1",
+        "date": "2026-11-20 19:19",
+        "direct": true,
+        "from": "HELAL LAB",
+        "note": "6335",
+        "order": "2134764",
+        "role": "مستقبل",
+        "to": "DOMMD"
+      }
+    ]
+  },
+  "prep08": {
+    "open": 170,
+    "rows": [
+      {
+        "code": "75612",
+        "date": "01/01/2027",
+        "desc": "Irovast 30tab س ج 200ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "104090",
+        "date": "01/01/2027",
+        "desc": "MR Bear Omega 400 ML Syrup Omega3 Orange Flavor س",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "111570",
+        "date": "31/12/2026",
+        "desc": "Glaptivia Plus Xr 50/1000 mg 30 tab",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "75585",
+        "date": "31/12/2026",
+        "desc": "update body oil 60ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "98630",
+        "date": "31/12/2026",
+        "desc": "Chartoreg Plus 80/25 mg 28 tab س ج 158ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "64740",
+        "date": "30/12/2026",
+        "desc": "Betallerge 0.25/2mg 30tab س ج 42 ج$$",
+        "reason": "8",
+        "response": "الفرع ملهوش مستعجل بعد الطلبيه",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "103801",
+        "date": "30/12/2026",
+        "desc": "Barictomap 4 mg 30tab 3 Strips",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "55982",
+        "date": "30/12/2026",
+        "desc": "Alfaclindamycin 300mg/2ml 5ampس ج 191ج $$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "97511",
+        "date": "30/12/2026",
+        "desc": "Youlicious Bright & Glow Face Serum 30Ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "111634",
+        "date": "29/12/2026",
+        "desc": "Skncel On Spot Lotion 10Ml",
+        "reason": "8",
+        "response": "كميه",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "112021",
+        "date": "29/12/2026",
+        "desc": "Solovit B-Complex 30Cap",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "104627",
+        "date": "29/12/2026",
+        "desc": "Isla Gel 20Ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "111543",
+        "date": "28/12/2026",
+        "desc": "Trencedia 550mg 10tab س ج 163 ج $$",
+        "reason": "8",
+        "response": "وصل مع التحضير اليوم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "111543",
+        "date": "28/12/2026",
+        "desc": "Trencedia 550mg 10tab س ج 163 ج $$",
+        "reason": "8",
+        "response": "وصل مع التحضير اليوم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "113676",
+        "date": "27/12/2026",
+        "desc": "Evanopure Strawberry Syrup 120 ml س ق 70ج$$",
+        "reason": "8",
+        "response": "اعاده التوزيع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "86486",
+        "date": "27/12/2026",
+        "desc": "Liquid Chlorophyll syrup 120ml",
+        "reason": "8",
+        "response": "كميه",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "95904",
+        "date": "27/12/2026",
+        "desc": "Allergex 1.5./. 20g Cream ك10 س ج 8ج$$",
+        "reason": "8",
+        "response": "كميه",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "73527",
+        "date": "27/12/2026",
+        "desc": "Healthy Pouch Arm Sling Immobilizer Xxl",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "103622",
+        "date": "27/12/2026",
+        "desc": "Lactobacillus X Oral Drops 10ml س ج 129ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "12368",
+        "date": "26/12/2026",
+        "desc": "Risperdal 4mg 20tab س ج 374ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "92757",
+        "date": "26/12/2026",
+        "desc": "Navi Nacl Hypertonic Eye Drops 5% 10ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "114006",
+        "date": "26/12/2026",
+        "desc": "Chestoleaf Syrup Honey Flavor 120ml س ج 69ج",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "91894",
+        "date": "26/12/2026",
+        "desc": "Donifoxate 80mg 30tabس ج 118.5ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "110425",
+        "date": "26/12/2026",
+        "desc": "Essence naturals Vitamin D3 4000+K2 30 Tab",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "104873",
+        "date": "23/12/2026",
+        "desc": "Flagellat Forte 500mg 20tab",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "87069",
+        "date": "21/12/2026",
+        "desc": "Zoladex La 10.8mg 1syringe س ج 6257 ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "89488",
+        "date": "21/12/2026",
+        "desc": "blincorest plus 125/500 mg 30 tabs س ج 99 ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "103881",
+        "date": "20/12/2026",
+        "desc": "Probiotic Seba 7Ml Drops",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "111932",
+        "date": "20/12/2026",
+        "desc": "Lentra Plus 20 Cap",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "83715",
+        "date": "20/12/2026",
+        "desc": "Dolo (d) Plus 115ml Susp س ج 41ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "62572",
+        "date": "19/12/2026",
+        "desc": "Pharmagel Breast Discs Hydro Gel 5Pack",
+        "reason": "8",
+        "response": "زياده معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "101922",
+        "date": "19/12/2026",
+        "desc": "Destoppa 10 Sachets س ج 60ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "97341",
+        "date": "19/12/2026",
+        "desc": "Memo Pura 120Ml Syrupس ج 500ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "62629",
+        "date": "19/12/2026",
+        "desc": "Bromoflam 0.09./. 5ml Eye Drops",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "21349",
+        "date": "18/12/2026",
+        "desc": "S26 Pro Gold (1) 400g Milk ك24",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "83689",
+        "date": "18/12/2026",
+        "desc": "Egygastreaz 500mg 20tab س ج 122ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "38595",
+        "date": "18/12/2026",
+        "desc": "Healthy Suspensory Xl",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "98041",
+        "date": "18/12/2026",
+        "desc": "Inofolic HP 30 Cap",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "73828",
+        "date": "18/12/2026",
+        "desc": "Alejon Oilly Skin Soap 100gm",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "58548",
+        "date": "18/12/2026",
+        "desc": "Cefathird 300mg 10cap ك10 س ج 90ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "100774",
+        "date": "18/12/2026",
+        "desc": "Agera Anti Scar Sillicon Gel 50gm",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "47334",
+        "date": "17/12/2026",
+        "desc": "Novopen-4 Pen",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "94927",
+        "date": "17/12/2026",
+        "desc": "Dapilart 10mg 28 tab 4 strips",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "9249",
+        "date": "16/12/2026",
+        "desc": "Loreal Elvive Serum Extra.Oil 100ml Dry Hair",
+        "reason": "8",
+        "response": "صرف اخر ق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "113063",
+        "date": "16/12/2026",
+        "desc": "Immuno Mash Magnesium 30Cap",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "113703",
+        "date": "16/12/2026",
+        "desc": "Bronchipret syrup TE 100ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "111757",
+        "date": "16/12/2026",
+        "desc": "TodiPhi Oral Drops 10ml",
+        "reason": "8",
+        "response": "وصل مع التحضير اليوم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "91619",
+        "date": "15/12/2026",
+        "desc": "Movxir 50/500mg 20tabس ج 78ج $$",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "106611",
+        "date": "15/12/2026",
+        "desc": "XQ Facial Cleanser 200 ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "56515",
+        "date": "15/12/2026",
+        "desc": "Healsec 20mg 14cap س ج 47ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "98424",
+        "date": "15/12/2026",
+        "desc": "Coxorizet 90Mg 30Tab س ج 249ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "98915",
+        "date": "14/12/2026",
+        "desc": "First Map Syrup 120ml س ج 105ج$$",
+        "reason": "8",
+        "response": "اتطلب علي رصيد علبه من السعر القديم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "110840",
+        "date": "14/12/2026",
+        "desc": "Imeglibright 500Mg 30Tab س ج 186ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "97799",
+        "date": "13/12/2026",
+        "desc": "Pill Care Cutter كسارة قرص 212",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "102388",
+        "date": "11/12/2026",
+        "desc": "Mestinon 60mg 150tabس ج 803ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "93478",
+        "date": "11/12/2026",
+        "desc": "Zelagap Opthalmic Solution 6ml س ج 26.5ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "39651",
+        "date": "11/12/2026",
+        "desc": "External Catheter L",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "112992",
+        "date": "11/12/2026",
+        "desc": "ORicocoxib 90mg 30tab",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "91015",
+        "date": "10/12/2026",
+        "desc": "LA ROCHE Retinol  Eye Cream 15ml (-Pb)",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "3815",
+        "date": "10/12/2026",
+        "desc": "Eva Collagen Gold  Night Eye Con Cream 15 Gm",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "71954",
+        "date": "09/12/2026",
+        "desc": "Oxygen Mask With Reservoir Non Rebreathing",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "49038",
+        "date": "09/12/2026",
+        "desc": "Miracle Wrist Thumb Support Left M",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "39974",
+        "date": "08/12/2026",
+        "desc": "Pk-merz 100mg 30tab  ك30 س ج 81 ج$$",
+        "reason": "8",
+        "response": "اتطلب علي رصيد",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "60250",
+        "date": "08/12/2026",
+        "desc": "Clavimox 457mg/5ml 75ml Susp س ج 73 ج$$",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "86592",
+        "date": "08/12/2026",
+        "desc": "Lergicare 5mg 30tab س ج 42ج$$",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "97269",
+        "date": "08/12/2026",
+        "desc": "Nine Times Serum Retinol & Hyalu Filler 30ml (-Pb)",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "80151",
+        "date": "08/12/2026",
+        "desc": "Adapalene 0.1./. 30g Gel (-Pb) ك10س ج 34ج $$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "101553",
+        "date": "08/12/2026",
+        "desc": "Spire Clearsal Soothing Gel 100Ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "110887",
+        "date": "07/12/2026",
+        "desc": "Centravita Colin 30Ml Syrup س ج 125ج$$",
+        "reason": "8",
+        "response": "اتطلب علي رصيد علبه من السعر القديم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "96032",
+        "date": "07/12/2026",
+        "desc": "Aromega Massage Gel 60GM",
+        "reason": "8",
+        "response": "اعاده التوزيع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "107390",
+        "date": "07/12/2026",
+        "desc": "Azotec Mix Massage Spray 100ML",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "97256",
+        "date": "06/12/2026",
+        "desc": "Fenticont 2% Vaginal Cream30gm س ج 41ج$$",
+        "reason": "8",
+        "response": "اعاده التوزيع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "104851",
+        "date": "06/12/2026",
+        "desc": "Telofill Nail Serum 4ml",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "54049",
+        "date": "06/12/2026",
+        "desc": "Dry Postpartum Pads 10diapers",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "54837",
+        "date": "05/12/2026",
+        "desc": "Carnivita 30./. 60ml Syrup",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "89453",
+        "date": "05/12/2026",
+        "desc": "Bioblas Forte Intensive Hair Loss Herbal Serum 60ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "105988",
+        "date": "05/12/2026",
+        "desc": "Zkardoval 10/160Mg 30Tab",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "66754",
+        "date": "05/12/2026",
+        "desc": "Kadermin Powder 125ml Spray",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "95303",
+        "date": "03/12/2026",
+        "desc": "B Melt 30tab",
+        "reason": "8",
+        "response": "اعاده التوزيع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "98737",
+        "date": "03/12/2026",
+        "desc": "Luna Lip Blam Deep Care HA 3.5gm 20%OFF",
+        "reason": "8",
+        "response": "تم تعويضه بالفرع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "100990",
+        "date": "03/12/2026",
+        "desc": "Calcendia 120Ml Syrup",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "101766",
+        "date": "03/12/2026",
+        "desc": "Hepta Carbamide Body Wash 300ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "28645",
+        "date": "02/12/2026",
+        "desc": "Anafronil Sr 75mg 20tab ك20 س ج 106ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "85840",
+        "date": "02/12/2026",
+        "desc": "ORS Hair Shampoo Argan Oil 400ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "91081",
+        "date": "02/12/2026",
+        "desc": "Broncho Vaxom Child 3.5mg 10cap س ج 158ج $$",
+        "reason": "8",
+        "response": "وصل مع التحضير اليوم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "106628",
+        "date": "01/12/2026",
+        "desc": "Bioderma Photoderm Xdefense Ultra-Fluid +50SPF Invisible",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "74145",
+        "date": "30/11/2026",
+        "desc": "Hylosca  Gel 30gm",
+        "reason": "8",
+        "response": "اعاده  التوزيع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "108220",
+        "date": "30/11/2026",
+        "desc": "Tyrocet whitening Cream 50Gm",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "88182",
+        "date": "30/11/2026",
+        "desc": "Abilify 10mg 10tab س ج 220.5ج ك12$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "97289",
+        "date": "30/11/2026",
+        "desc": "Nine Times Face Wash niacinamide Oily Skin 200ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "86023",
+        "date": "30/11/2026",
+        "desc": "Bisolock 5mg 30tab س ج 57ج$$",
+        "reason": "8",
+        "response": "وصل مع التحضير اليوم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "101720",
+        "date": "29/11/2026",
+        "desc": "Xyrkux 60mg 20tabس ج 188ج$$",
+        "reason": "8",
+        "response": "كميه",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "8582",
+        "date": "29/11/2026",
+        "desc": "Miracle Wrist Support S",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "53404",
+        "date": "29/11/2026",
+        "desc": "Rego 250ml Lotion",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "19725",
+        "date": "28/11/2026",
+        "desc": "Glycine 1.5 1000 Ml ك20NEW",
+        "reason": "8",
+        "response": "اعاده التوزيع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "104033",
+        "date": "28/11/2026",
+        "desc": "Parishia Star Facial Cleanser 200Ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "66921",
+        "date": "28/11/2026",
+        "desc": "Anika Hair 50ml Serum",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "90072",
+        "date": "24/11/2026",
+        "desc": "Kast 5mg 14chew Tab س ج 53ج$$",
+        "reason": "8",
+        "response": "تم تحضيره في  الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "111785",
+        "date": "24/11/2026",
+        "desc": "Sinupret 100Ml Syrup س ج 160ج",
+        "reason": "8",
+        "response": "تم تحضيره في  الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "95967",
+        "date": "24/11/2026",
+        "desc": "Inflamxir Oral Drops 30ml س ج 99ج",
+        "reason": "8",
+        "response": "تم تحضيره في  الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "69981",
+        "date": "24/11/2026",
+        "desc": "Hayah Straline Moisturizing 5g Lip Balm",
+        "reason": "8",
+        "response": "تم تحضيره في  الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "97722",
+        "date": "23/11/2026",
+        "desc": "Chicks Breath kids Guava Syrup 120ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "30524",
+        "date": "23/11/2026",
+        "desc": "Claforan 1g Vial ك144",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "30909",
+        "date": "23/11/2026",
+        "desc": "Healthy Surgical Binder Xxxl",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "75166",
+        "date": "23/11/2026",
+        "desc": "Marolet Anti Dandruff Shampoo 250 Ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "98127",
+        "date": "22/11/2026",
+        "desc": "Vismed Lubricant Eye Drops 20 unit does",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "97969",
+        "date": "22/11/2026",
+        "desc": "Frida Air Freshener Oud 460ml  عود",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "101906",
+        "date": "22/11/2026",
+        "desc": "DK White (d3+k2) 30cap س ج 195ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "59176",
+        "date": "22/11/2026",
+        "desc": "Prazolosab 20mg 20tab",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "94984",
+        "date": "21/11/2026",
+        "desc": "Loteranol 1% Drops 2.8 mlس ج 49ج$$",
+        "reason": "8",
+        "response": "تم تحضيره في  الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "2969",
+        "date": "21/11/2026",
+        "desc": "Xithrone 200mg/5ml 15ml Susp س ج 63 ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "87095",
+        "date": "21/11/2026",
+        "desc": "Neo Move On  Freeze Spray 200ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "93601",
+        "date": "21/11/2026",
+        "desc": "Flamofenac 5ml Opthalmic Solution س ج 40ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "94263",
+        "date": "21/11/2026",
+        "desc": "Kemstical 120m Syrup س ج 120ج$$ new",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "106929",
+        "date": "21/11/2026",
+        "desc": "Vidaily care Acne Prone Facial Cleanser 200ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "98122",
+        "date": "21/11/2026",
+        "desc": "Vismed multi Lubricant Eye Drops 10Ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "108213",
+        "date": "21/11/2026",
+        "desc": "Flexall Massage Gel 60g",
+        "reason": "8",
+        "response": "وصل مع التحضير اليوم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "51514",
+        "date": "20/11/2026",
+        "desc": "White Field Oint. 20gm",
+        "reason": "8",
+        "response": "تم مراجعته وتحضيره",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "51554",
+        "date": "20/11/2026",
+        "desc": "White Ppt  Oint. 20gm راسب أبيض",
+        "reason": "8",
+        "response": "تم مراجعته وتحضيره",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "51554",
+        "date": "20/11/2026",
+        "desc": "White Ppt  Oint. 20gm راسب أبيض",
+        "reason": "8",
+        "response": "تم مراجعته وتحضيره",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "112301",
+        "date": "19/11/2026",
+        "desc": "Sky Stars 30tab Jar",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "82783",
+        "date": "18/11/2026",
+        "desc": "Revon 500 ml Sulfate Free Shampoo",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "93510",
+        "date": "18/11/2026",
+        "desc": "Mandogist 120 ML Syrup",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "105762",
+        "date": "16/11/2026",
+        "desc": "Braytopathy 30 cap",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "83992",
+        "date": "15/11/2026",
+        "desc": "Marnys Omega 3 125ml Syrup س ج 700ج$$",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "70348",
+        "date": "15/11/2026",
+        "desc": "Rayovac Ear Battary Extra Size 675  ك10",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "71664",
+        "date": "15/11/2026",
+        "desc": "Oxfresh Spray 30ml س ج 70ج$$",
+        "reason": "8",
+        "response": "كميه",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "91017",
+        "date": "15/11/2026",
+        "desc": "Heya Neo Mum Intimate Feminine Wash 250ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "4790",
+        "date": "14/11/2026",
+        "desc": "Extra Nova 50g Cream",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "102709",
+        "date": "14/11/2026",
+        "desc": "Folaflic 20Cap",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "86238",
+        "date": "13/11/2026",
+        "desc": "Dapoxtard 60mg 3tab س ج 58ج$$",
+        "reason": "8",
+        "response": "زياده معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "83992",
+        "date": "13/11/2026",
+        "desc": "Marnys Omega 3 125ml Syrup س ج 700ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "94223",
+        "date": "13/11/2026",
+        "desc": "Mood Hawaii Hand Wash 500ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "98591",
+        "date": "13/11/2026",
+        "desc": "DM Infanzia susp 100ml س ج 50ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "101707",
+        "date": "13/11/2026",
+        "desc": "Universal Massage Cream 100gm",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "101812",
+        "date": "13/11/2026",
+        "desc": "Nithalo For Women 30 Tab",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "63319",
+        "date": "12/11/2026",
+        "desc": "Olanzapine Copad 7.5mg 14tab س ج 98 ج$$",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "92174",
+        "date": "12/11/2026",
+        "desc": "Azha Roll-On Deep Purple 60Ml 1+1 Offer بينك",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "84902",
+        "date": "11/11/2026",
+        "desc": "Rositor 20mg 14tab س ج 80ج ك8$$",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "112047",
+        "date": "10/11/2026",
+        "desc": "Folcazen 30 Tab",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "86519",
+        "date": "09/11/2026",
+        "desc": "Wideprex 60ml Suspس ج 83ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "103880",
+        "date": "08/11/2026",
+        "desc": "Hepta Panthenol Face Serum 40Ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "60171",
+        "date": "08/11/2026",
+        "desc": "Maxi Care Massage 75g Cream",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "84241",
+        "date": "04/11/2026",
+        "desc": "Tulango-vit 120 ml Syrup س ج 150ج$$new",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "83944",
+        "date": "04/11/2026",
+        "desc": "Cialong 5 mg 30 tab ك25",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "98356",
+        "date": "03/11/2026",
+        "desc": "ExtraKin 20 Cap 2 Strips",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "102838",
+        "date": "03/11/2026",
+        "desc": "Selak 10 Sachets",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "85603",
+        "date": "02/11/2026",
+        "desc": "Alejon Dry Skin Cleanser 150 ml",
+        "reason": "8",
+        "response": "كميه",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "63998",
+        "date": "02/11/2026",
+        "desc": "Spididol 600mg 12sach",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "23491",
+        "date": "02/11/2026",
+        "desc": "Move Wrist Support Right L",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "105511",
+        "date": "02/11/2026",
+        "desc": "Bioliq Pro Photostable Vit C&niacynamid Serum 20ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "94911",
+        "date": "01/11/2026",
+        "desc": "Panadol Acute Head Cold 20tab س ج 62ج$$",
+        "reason": "8",
+        "response": "سيدوفرين",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "87042",
+        "date": "01/11/2026",
+        "desc": "Tricho Grow Vee Beard Serum 30ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "95207",
+        "date": "01/11/2026",
+        "desc": "Bubbles Manual Breast Pump 3036 White",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "107652",
+        "date": "01/11/2026",
+        "desc": "Skinova Image 20% Urea Cream Plus 200 ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "99151",
+        "date": "31/10/2026",
+        "desc": "Deslorat 5mg 20tab Zzzس ج 70ج$$",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "94114",
+        "date": "31/10/2026",
+        "desc": "My-Sweet Baby N 125 ml Syrup س ج 70ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "71259",
+        "date": "31/10/2026",
+        "desc": "Triplixam 5/1.25/5 Mg 15 Tab س ج 146ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "111710",
+        "date": "28/10/2026",
+        "desc": "Aci Mash 120Ml Syrup",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "104124",
+        "date": "28/10/2026",
+        "desc": "Eau De Mer Isotonic Nasal Cleani100ml sprس ج350ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "34605",
+        "date": "27/10/2026",
+        "desc": "Sinomarin Mini 30ml Nasal Spray",
+        "reason": "8",
+        "response": "اتوفر في المخزن اليوم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "83854",
+        "date": "27/10/2026",
+        "desc": "Hyfresh 0.2./. 10ml Drops س ج 75ج$$",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "47526",
+        "date": "26/10/2026",
+        "desc": "Broncho Vaxom Child 3.5mg 10sach ك50",
+        "reason": "8",
+        "response": "ارسال المشتريات /بيتحذف",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "74098",
+        "date": "26/10/2026",
+        "desc": "Ome-lance 10sach",
+        "reason": "8",
+        "response": "اعاده التوزيع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "87092",
+        "date": "26/10/2026",
+        "desc": "Neo Move On Freeze Gel 50gm",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "47526",
+        "date": "25/10/2026",
+        "desc": "Broncho Vaxom Child 3.5mg 10sach ك50",
+        "reason": "8",
+        "response": "ارسال المشتريات",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "88955",
+        "date": "25/10/2026",
+        "desc": "Conistova 2 Mg 28 Tab س ج 248ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "83254",
+        "date": "25/10/2026",
+        "desc": "Ascorbic Acid Oral Drops 15 ml س ج45ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "98291",
+        "date": "21/10/2026",
+        "desc": "Flip Fun 15Ml Drops س ج 69ج$$",
+        "reason": "8",
+        "response": "اتطلب علي رصيد",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "51491",
+        "date": "21/10/2026",
+        "desc": "Corn Paint 15-17ML تركيبة السنط",
+        "reason": "8",
+        "response": "تم تعويضه للفرع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "102446",
+        "date": "21/10/2026",
+        "desc": "Grantfe Syrup Orange 120ml س ج 75ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "46992",
+        "date": "21/10/2026",
+        "desc": "Flixotide Evohaler 50mcg/dose 120doses س ج 111ج$$",
+        "reason": "8",
+        "response": "وصل مع التحضير اليوم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "91093",
+        "date": "20/10/2026",
+        "desc": "Egy Cal 30 tab س ج 120ج$$",
+        "reason": "8",
+        "response": "اعاده التوزيع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "46872",
+        "date": "20/10/2026",
+        "desc": "Relaxon 30cap س ج 69ج$$",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "48235",
+        "date": "20/10/2026",
+        "desc": "Power Caps 300/45mg 20cap س ج 40ج$$",
+        "reason": "8",
+        "response": "سيدوفرين  لايعوض",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "86043",
+        "date": "19/10/2026",
+        "desc": "Ivy Zad Syrup 120ml س ج 70ج",
+        "reason": "8",
+        "response": "رجاء تحضير السعر الجديد  للفروع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "94911",
+        "date": "18/10/2026",
+        "desc": "Panadol Acute Head Cold 20tab س ج 62ج$$",
+        "reason": "8",
+        "response": "سيدوفرين لايعوض",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "107568",
+        "date": "18/10/2026",
+        "desc": "Beta To 30 Sachets",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "110766",
+        "date": "18/10/2026",
+        "desc": "Fat Boom 30cap س ج350ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "95894",
+        "date": "17/10/2026",
+        "desc": "Baby Relief 12.5 mg 10 Supp س ج 36 ج$$",
+        "reason": "8",
+        "response": "لم يتم تحضيره",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "40066",
+        "date": "17/10/2026",
+        "desc": "Probric 5mg/5ml 125ml Syrup ك25 س ج 42 ج $$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "26858",
+        "date": "14/10/2026",
+        "desc": "Peractam 1.5g Vial Aaa س ج 77 ج$$",
+        "reason": "8",
+        "response": "اعاده التوزيع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "93363",
+        "date": "14/10/2026",
+        "desc": "Opta Tribxon 30cap س ج 220ج$$",
+        "reason": "8",
+        "response": "ليس  له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "66146",
+        "date": "14/10/2026",
+        "desc": "Levocar 25/250mg 30tab ك50س ج 129ج$$",
+        "reason": "8",
+        "response": "ليس  له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "98623",
+        "date": "14/10/2026",
+        "desc": "Gypravastin 40Mg 28Tab",
+        "reason": "8",
+        "response": "ليس  له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "90635",
+        "date": "13/10/2026",
+        "desc": "BIONNEX The Nordea Hyaluronic Acid 2% Serum  30ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "87732",
+        "date": "13/10/2026",
+        "desc": "Naprofen 500mg 20tab",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "94452",
+        "date": "12/10/2026",
+        "desc": "Vacation Vitamin C Serum 10% 30ML",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "75905",
+        "date": "11/10/2026",
+        "desc": "Escitapram 20mg 20tab س ج 116ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "101500",
+        "date": "11/10/2026",
+        "desc": "Indactoven 30cap Containing Inhalation Powder",
+        "reason": "8",
+        "response": "اعاده  توزيع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "85005",
+        "date": "09/10/2026",
+        "desc": "Farcolin 0.121g/20ml Solution q2 س ج 37 ج$$",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "103370",
+        "date": "08/10/2026",
+        "desc": "V End Cream 50gm",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "73133",
+        "date": "08/10/2026",
+        "desc": "Celeborg 200mg 20cap س ج 99ج ك15$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "81947",
+        "date": "08/10/2026",
+        "desc": "Nurivina Argan Leave In Conditioner",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "98478",
+        "date": "06/10/2026",
+        "desc": "Oxygen Keratin Nourishing Day Cream 250ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "54581",
+        "date": "04/10/2026",
+        "desc": "Flexpro Extra 20tab ك10 س ج 46ج$$",
+        "reason": "8",
+        "response": "تم تحضيره  في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "73636",
+        "date": "01/10/2026",
+        "desc": "Cerave Facial Moisturising Lotion Pm 52ml -FF-",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "47796",
+        "date": "01/10/2026",
+        "desc": "Hero Baby (1) 400g Milk ك12",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "112619",
+        "date": "30/09/2026",
+        "desc": "Cefix Anti Hair Loss Shampoo 150ml",
+        "reason": "8",
+        "response": "لسه واصل للفرع 28/9",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "59383",
+        "date": "30/09/2026",
+        "desc": "Influprop Nasal Spray",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "70542",
+        "date": "30/09/2026",
+        "desc": "LA ROCHE Effaclar Mat Sebo Control 40ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "100681",
+        "date": "29/09/2026",
+        "desc": "Ventamor Sunscreen Gel 75gm",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "103709",
+        "date": "27/09/2026",
+        "desc": "Totian Oil Spray 120ml",
+        "reason": "8",
+        "response": "اعاده توزيع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "14816",
+        "date": "27/09/2026",
+        "desc": "Vichy Dercos Energising 200ml Shampoo",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "110909",
+        "date": "23/09/2026",
+        "desc": "Cobalo Nerv 300mg 30tab",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "72675",
+        "date": "23/09/2026",
+        "desc": "Megamix With Royal Jelly Jar 250 Gm",
+        "reason": "8",
+        "response": "مصفر مخزن /اعاده توزيع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "109878",
+        "date": "22/09/2026",
+        "desc": "Celebrex 400mg 15cap",
+        "reason": "8",
+        "response": "كميه",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "111741",
+        "date": "22/09/2026",
+        "desc": "Humaxin Mix 70/30 5Cartridges بالخرطوش+++",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "111559",
+        "date": "22/09/2026",
+        "desc": "Lanovamin syrup 120 ml orange س ج 135ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "110950",
+        "date": "20/09/2026",
+        "desc": "magne be schist 60 tab jar",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "109879",
+        "date": "20/09/2026",
+        "desc": "Dajo East Chocolate 10 sach 125 gm",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "86033",
+        "date": "20/09/2026",
+        "desc": "Vesicare 5mg 30tab س ج 377ج $$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "110078",
+        "date": "20/09/2026",
+        "desc": "Prostenal Night 30tab س ج 415ج$$",
+        "reason": "8",
+        "response": "مصفر مخزن /ارسال للمشتريات",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "110994",
+        "date": "16/09/2026",
+        "desc": "Vancomycin 1gm Vial Mylan Aaa س ج 226ج$$",
+        "reason": "8",
+        "response": "صنف ناقص وتم توفيره بالفرع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "96940",
+        "date": "16/09/2026",
+        "desc": "Tree Of Life Serum 50Ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "106617",
+        "date": "16/09/2026",
+        "desc": "XQ Moisturizer Cream Gel 50 gm",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "100234",
+        "date": "14/09/2026",
+        "desc": "Stopadol Migraine 30tab",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "103336",
+        "date": "14/09/2026",
+        "desc": "Soralone Cica Nano Spray 100Ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "101635",
+        "date": "10/09/2026",
+        "desc": "Vera Scar Dual Action Gel 20gm",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "84279",
+        "date": "10/09/2026",
+        "desc": "Tauro Lock Hep500 10ml Vial+++ س ج 595.75ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "95490",
+        "date": "09/09/2026",
+        "desc": "Dalras 30tab",
+        "reason": "8",
+        "response": "وصل مع التحضير اليوم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "70914",
+        "date": "09/09/2026",
+        "desc": "Dermatique sun Spf50 50ml Mattifying Fluid",
+        "reason": "8",
+        "response": "وصل مع التحضير اليوم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "62332",
+        "date": "06/09/2026",
+        "desc": "Argan Oil 85ml زيت الأرجان",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "90260",
+        "date": "05/09/2026",
+        "desc": "Tricho Grow Vee Intense amp",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "64149",
+        "date": "02/09/2026",
+        "desc": "Pom Shower Gel",
+        "reason": "8",
+        "response": "كميه",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "70348",
+        "date": "02/09/2026",
+        "desc": "Rayovac Ear Battary Extra Size 675  ك10",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "95114",
+        "date": "01/09/2026",
+        "desc": "Starville Acne Prone Skin Gel 30gm",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "100254",
+        "date": "23/08/2026",
+        "desc": "Zax Shower Gel 220Ml",
+        "reason": "8",
+        "response": "مصفر مخزن /ارسال للمشتريات",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "36211",
+        "date": "21/08/2026",
+        "desc": "Epinephrine1mg/1ml 100amp==",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "84730",
+        "date": "20/08/2026",
+        "desc": "Infectocure 250mg 14tab== س ج 91ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "49915",
+        "date": "18/08/2026",
+        "desc": "Voluven 6./. Hes 500ml Infusion Solution Aaa==",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "96687",
+        "date": "17/08/2026",
+        "desc": "Suplfect 30cap== س ج 120ج$$",
+        "reason": "8",
+        "response": "تم تحضيره  في  الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "101142",
+        "date": "17/08/2026",
+        "desc": "Uriage Hyseac 3-Regul+Soin Global Anti Imperfectio",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "62428",
+        "date": "17/08/2026",
+        "desc": "Lead Subacetate Solution 300ml خلات الرصاص",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "100669",
+        "date": "16/08/2026",
+        "desc": "Soralone Urea Cream Gel 60gm",
+        "reason": "8",
+        "response": "اتطلب علي رصيد",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "94850",
+        "date": "15/08/2026",
+        "desc": "Forteo 20mcg/80mcl 2.4ml Pen+++== س ج 6327ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "100668",
+        "date": "14/08/2026",
+        "desc": "Soralone Cica Cream Gel 60gm",
+        "reason": "8",
+        "response": "اتوفر بالمخزن اليوم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "61419",
+        "date": "13/08/2026",
+        "desc": "Hyalo 4 Control 25g Cream ==",
+        "reason": "8",
+        "response": "تم تحضيره  في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "104447",
+        "date": "13/08/2026",
+        "desc": "Beegu Marin Isotonic spray 130ml",
+        "reason": "8",
+        "response": "ليس  له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "84127",
+        "date": "13/08/2026",
+        "desc": "Bonna 3 10 Sachets",
+        "reason": "8",
+        "response": "ليس  له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "71654",
+        "date": "12/08/2026",
+        "desc": "Spire Hydrolav Hair Conditioner 200 Ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "107299",
+        "date": "12/08/2026",
+        "desc": "Poganerve 30 Cap Jar س ج295ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "103722",
+        "date": "12/08/2026",
+        "desc": "neutragaia 10Ml Drops س ج 160ج$$",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "55408",
+        "date": "12/08/2026",
+        "desc": "Vividol 100g Hair Cream==",
+        "reason": "8",
+        "response": "وصل مع التحضير في هذا  اليوم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "84182",
+        "date": "11/08/2026",
+        "desc": "Lokazanda Mouth Spray 60 mlس ج 79ج$$",
+        "reason": "8",
+        "response": "ليس  له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "104128",
+        "date": "10/08/2026",
+        "desc": "Attica Centettica Pdrn Attica Cica spray",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "86239",
+        "date": "10/08/2026",
+        "desc": "Nervizam 30cap",
+        "reason": "8",
+        "response": "وصل مع التحضير اليوم",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "82641",
+        "date": "07/08/2026",
+        "desc": "Milga 40 tab س ج 108ج$$",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "40648",
+        "date": "07/08/2026",
+        "desc": "Growth Formula 400gm Chocolate",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "84062",
+        "date": "06/08/2026",
+        "desc": "Kempoxone 1g Im Vial== س ج 56ج $$",
+        "reason": "8",
+        "response": "تم تحضيره في  الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "102786",
+        "date": "06/08/2026",
+        "desc": "Voxazoldin 200mg/100ml 100ml Infusion Vialس ج 127ج$$",
+        "reason": "8",
+        "response": "كميه",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "87092",
+        "date": "05/08/2026",
+        "desc": "Neo Move On Freeze Gel 50gm",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "93511",
+        "date": "05/08/2026",
+        "desc": "Alkapress Trio 10mg/320mg/25mg 14 tab س ج 118ج$$",
+        "reason": "8",
+        "response": "تم بيع اخر ق  واتطلب قبل تحضيره",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "102003",
+        "date": "04/08/2026",
+        "desc": "Bioderma Pigmentbio Sensitive Areas Te75ml",
+        "reason": "8",
+        "response": "ليس له معدل",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "103378",
+        "date": "03/08/2026",
+        "desc": "Cyanaro Plus Eye Drops 5ml",
+        "reason": "8",
+        "response": "تم تحضيره في الطريق",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "102519",
+        "date": "01/08/2026",
+        "desc": "Jamira body Milk With Urea 200ml",
+        "reason": "8",
+        "response": "ادخال الصنف في اعاده التوزيع",
+        "tab": "Sheet1"
+      },
+      {
+        "code": "99510",
+        "date": "01/08/2026",
+        "desc": "Bobai Mist Spray Face&Body SPF50+ 200ml",
+        "reason": "8",
+        "response": "لم يتم تحضيره مع مستعجل  امس  --رجاء  مراجعته وتحضيره",
+        "tab": "Sheet1"
+      }
+    ],
+    "total": 257
+  },
+  "quiet": {
+    "branchNotes": 0,
+    "emergency": 0,
+    "inbox": 0,
+    "replenish": 0,
+    "violations": 0
+  },
+  "requests": {
+    "count": 154,
+    "rows": [
+      {
+        "code": "103881",
+        "date": "01/01/2027",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "4",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "46961",
+        "date": "01/01/2027",
+        "employee": "د محمد شتا",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "106396",
+        "date": "29/12/2026",
+        "employee": "د/ محمد البدالي",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "اوردر خالص الثمن"
+      },
+      {
+        "code": "113784",
+        "date": "26/12/2026",
+        "employee": "د محمد شتا",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "80553",
+        "date": "22/12/2026",
+        "employee": "د محمد شتا",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "19750",
+        "date": "22/12/2026",
+        "employee": "محمد البدالي",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "اوردر خالص الثمن"
+      },
+      {
+        "code": "92803",
+        "date": "22/12/2026",
+        "employee": "محمد البدالي",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "اوردر خالص الثمن"
+      },
+      {
+        "code": "103882",
+        "date": "21/12/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "99899",
+        "date": "21/12/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "104943",
+        "date": "21/12/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "23599",
+        "date": "21/12/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "10",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب للفرع نتيجة بيع الصنف"
+      },
+      {
+        "code": "112828",
+        "date": "20/12/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "50850",
+        "date": "20/12/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "10",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "94973",
+        "date": "20/12/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "10",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "50859",
+        "date": "20/12/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "10",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "57364",
+        "date": "20/12/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "5",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "109954",
+        "date": "20/12/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "87176",
+        "date": "20/12/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "104976",
+        "date": "19/12/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "110089",
+        "date": "18/12/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "3",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب للفرع نتيجة بيع الصنف"
+      },
+      {
+        "code": "93754",
+        "date": "18/12/2026",
+        "employee": "د/هيام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "81995",
+        "date": "18/12/2026",
+        "employee": "",
+        "name": "",
+        "qty": "1",
+        "sheet": "بلكي",
+        "status": "جديد",
+        "type": "بيعة بالكي"
+      },
+      {
+        "code": "81995",
+        "date": "17/12/2026",
+        "employee": "د محمد شتا",
+        "name": "",
+        "qty": "28",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "110840",
+        "date": "16/12/2026",
+        "employee": "د محمد شتا",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "84551",
+        "date": "15/12/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "82592",
+        "date": "15/12/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "4",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "58374",
+        "date": "13/12/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "113582",
+        "date": "13/12/2026",
+        "employee": "5989",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "103059",
+        "date": "13/12/2026",
+        "employee": "5451",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "113170",
+        "date": "13/12/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "113823",
+        "date": "13/12/2026",
+        "employee": "",
+        "name": "",
+        "qty": "4",
+        "sheet": "بلكي",
+        "status": "جديد",
+        "type": "بيعة بالكي"
+      },
+      {
+        "code": "81477",
+        "date": "11/12/2026",
+        "employee": "د/ريناد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "81189",
+        "date": "06/12/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "98156",
+        "date": "03/12/2026",
+        "employee": "د/ اسماء عبدالسلام",
+        "name": "",
+        "qty": "5",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "98165",
+        "date": "03/12/2026",
+        "employee": "د/ اسماء عبدالسلام",
+        "name": "",
+        "qty": "5",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "84988",
+        "date": "01/12/2026",
+        "employee": "د/ اسماء عبدالسلام",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "اوردر خالص الثمن"
+      },
+      {
+        "code": "88696",
+        "date": "29/11/2026",
+        "employee": "د/هيام بركات",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "46722",
+        "date": "28/11/2026",
+        "employee": "",
+        "name": "",
+        "qty": "3",
+        "sheet": "بلكي",
+        "status": "جديد",
+        "type": "بيعة بالكي"
+      },
+      {
+        "code": "96146",
+        "date": "28/11/2026",
+        "employee": "",
+        "name": "",
+        "qty": "3",
+        "sheet": "بلكي",
+        "status": "جديد",
+        "type": "بيعة بالكي"
+      },
+      {
+        "code": "23332",
+        "date": "24/11/2026",
+        "employee": "6041",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "7807",
+        "date": "24/11/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "64192",
+        "date": "24/11/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "97426",
+        "date": "22/11/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "3",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "87847",
+        "date": "22/11/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "95575",
+        "date": "22/11/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "29548",
+        "date": "19/11/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "113655",
+        "date": "17/11/2026",
+        "employee": "د/هيام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "111817",
+        "date": "14/11/2026",
+        "employee": "د/ اسماء عبدالسلام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "95861",
+        "date": "12/11/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "111558",
+        "date": "12/11/2026",
+        "employee": "5989",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "84362",
+        "date": "10/11/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "89107",
+        "date": "10/11/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "95639",
+        "date": "09/11/2026",
+        "employee": "د/ اسماء عبدالسلام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "98276",
+        "date": "06/11/2026",
+        "employee": "د فاليا",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "23491",
+        "date": "02/11/2026",
+        "employee": "د/اسماء",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "103708",
+        "date": "01/11/2026",
+        "employee": "د/ريناد",
+        "name": "",
+        "qty": "4",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "93540",
+        "date": "01/11/2026",
+        "employee": "د/ريناد",
+        "name": "",
+        "qty": "3",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "104389",
+        "date": "01/11/2026",
+        "employee": "د/ اسماء",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "107693",
+        "date": "01/11/2026",
+        "employee": "د/اسماء",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "107644",
+        "date": "01/11/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "102414",
+        "date": "29/10/2026",
+        "employee": "5148",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "104809",
+        "date": "29/10/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "113268",
+        "date": "26/10/2026",
+        "employee": "د/ريناد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "113099",
+        "date": "25/10/2026",
+        "employee": "3213",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "107688",
+        "date": "24/10/2026",
+        "employee": "بسمة صالح علي",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "56280",
+        "date": "23/10/2026",
+        "employee": "هيام بركات",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "80131",
+        "date": "20/10/2026",
+        "employee": "د/ريناد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "111754",
+        "date": "17/10/2026",
+        "employee": "د/ محمد البدالي",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "86121",
+        "date": "13/10/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "111885",
+        "date": "05/10/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "82729",
+        "date": "02/10/2026",
+        "employee": "د محمد شتا",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "97570",
+        "date": "02/10/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "82729",
+        "date": "01/10/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "107713",
+        "date": "01/10/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "52283",
+        "date": "26/09/2026",
+        "employee": "3213",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب للفرع نتيجة بيع الصنف"
+      },
+      {
+        "code": "110158",
+        "date": "22/09/2026",
+        "employee": "د محمد بدوي",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "95744",
+        "date": "21/09/2026",
+        "employee": "د فاليا",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "97623",
+        "date": "18/09/2026",
+        "employee": "3213",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "74248",
+        "date": "18/09/2026",
+        "employee": "د محمد شتا",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "اوردر خالص الثمن"
+      },
+      {
+        "code": "111559",
+        "date": "18/09/2026",
+        "employee": "3213",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "102432",
+        "date": "17/09/2026",
+        "employee": "3213",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "72674",
+        "date": "10/09/2026",
+        "employee": "د/ اسماء عبدالسلام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "40564",
+        "date": "06/09/2026",
+        "employee": "5240",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "93502",
+        "date": "05/09/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "111757",
+        "date": "05/09/2026",
+        "employee": "د محمد شتا",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "96026",
+        "date": "03/09/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "97849",
+        "date": "01/09/2026",
+        "employee": "د محمد شتا",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "106302",
+        "date": "01/09/2026",
+        "employee": "د محمد شتا",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "82317",
+        "date": "28/08/2026",
+        "employee": "د/ريناد",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "65592",
+        "date": "28/08/2026",
+        "employee": "5240",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "30089",
+        "date": "26/08/2026",
+        "employee": "د/ريناد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "106057",
+        "date": "21/08/2026",
+        "employee": "6041",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "96943",
+        "date": "20/08/2026",
+        "employee": "د/ اسماء عبدالسلام",
+        "name": "",
+        "qty": "3",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "اوردر خالص الثمن"
+      },
+      {
+        "code": "104201",
+        "date": "20/08/2026",
+        "employee": "د محمد شتا",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "82317",
+        "date": "20/08/2026",
+        "employee": "د محمد شتا",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "49915",
+        "date": "18/08/2026",
+        "employee": "د محمد شتا",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "106159",
+        "date": "18/08/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "1796",
+        "date": "18/08/2026",
+        "employee": "د/ محمد البدالي",
+        "name": "",
+        "qty": "3",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "100677",
+        "date": "16/08/2026",
+        "employee": "د فاليا",
+        "name": "",
+        "qty": "8",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "108142",
+        "date": "16/08/2026",
+        "employee": "د فاليا",
+        "name": "",
+        "qty": "8",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "106888",
+        "date": "15/08/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "106447",
+        "date": "15/08/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "102620",
+        "date": "07/08/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "6",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "101593",
+        "date": "05/08/2026",
+        "employee": "د/ اسماء عبدالسلام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "101279",
+        "date": "05/08/2026",
+        "employee": "د/ اسماء عبدالسلام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "91128",
+        "date": "05/08/2026",
+        "employee": "د فاليا",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "100114",
+        "date": "04/08/2026",
+        "employee": "د/ محمد البدالي",
+        "name": "",
+        "qty": "3",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "80178",
+        "date": "04/08/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "75833",
+        "date": "02/08/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "67952",
+        "date": "02/08/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "30026",
+        "date": "02/08/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "91101",
+        "date": "01/08/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "3",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "11665",
+        "date": "27/07/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "106794",
+        "date": "22/07/2026",
+        "employee": "د/ محمد البدالي",
+        "name": "",
+        "qty": "3",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "98912",
+        "date": "21/07/2026",
+        "employee": "د/ اسماء عبدالسلام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "اوردر خالص الثمن"
+      },
+      {
+        "code": "23636",
+        "date": "16/07/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "23647",
+        "date": "16/07/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "64012",
+        "date": "16/07/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "33318",
+        "date": "13/07/2026",
+        "employee": "د/احمد يحيي",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "100951",
+        "date": "13/07/2026",
+        "employee": "د/ محمد البدالي",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "83726",
+        "date": "13/07/2026",
+        "employee": "د/احمد يحيي",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "27457",
+        "date": "12/07/2026",
+        "employee": "د/ محمد البدالي",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "19200",
+        "date": "12/07/2026",
+        "employee": "د/احمد يحيي",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "83136",
+        "date": "11/07/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "106775",
+        "date": "05/07/2026",
+        "employee": "DR/ RAWAN",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "105675",
+        "date": "05/07/2026",
+        "employee": "د/ ماجد صادق",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "55291",
+        "date": "04/07/2026",
+        "employee": "dr/ rawan",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب للفرع نتيجة بيع الصنف"
+      },
+      {
+        "code": "107189",
+        "date": "03/07/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "49184",
+        "date": "02/07/2026",
+        "employee": "د/ ماجد صادق",
+        "name": "",
+        "qty": "3",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "98581",
+        "date": "29/06/2026",
+        "employee": "د/ اسماء عبدالسلام",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "98972",
+        "date": "27/06/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "83995",
+        "date": "21/06/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "3",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "106812",
+        "date": "21/06/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "15835",
+        "date": "18/06/2026",
+        "employee": "د/ محمد البدالي",
+        "name": "",
+        "qty": "10",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "85760",
+        "date": "17/06/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "107010",
+        "date": "10/06/2026",
+        "employee": "د/ محمد البدالي",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "64171",
+        "date": "10/06/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "21542",
+        "date": "07/06/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "10",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "66661",
+        "date": "06/06/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "30",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "103692",
+        "date": "04/06/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "106492",
+        "date": "04/06/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "49876",
+        "date": "02/06/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "82678",
+        "date": "02/06/2026",
+        "employee": "د فاليا محمد",
+        "name": "",
+        "qty": "3",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "65350",
+        "date": "24/05/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "20",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب للفرع نتيجة بيع الصنف"
+      },
+      {
+        "code": "101274",
+        "date": "24/05/2026",
+        "employee": "فاليا محمد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "102170",
+        "date": "23/05/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "101098",
+        "date": "19/05/2026",
+        "employee": "DR/ RAWAN",
+        "name": "",
+        "qty": "5",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "69937",
+        "date": "19/05/2026",
+        "employee": "د/اسماء عبدالسلام",
+        "name": "",
+        "qty": "2",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "88903",
+        "date": "18/05/2026",
+        "employee": "محمد البدالي",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "90886",
+        "date": "17/05/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "102170",
+        "date": "17/05/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "8",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "81606",
+        "date": "11/05/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "102170",
+        "date": "11/05/2026",
+        "employee": "د ماجد صادق",
+        "name": "",
+        "qty": "3",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      },
+      {
+        "code": "95384",
+        "date": "10/05/2026",
+        "employee": "السعيد مسعد",
+        "name": "",
+        "qty": "1",
+        "sheet": "النواقص",
+        "status": "جديد",
+        "type": "طلب عميل"
+      }
+    ]
+  },
+  "transfers": {
+    "incoming": 0,
+    "outgoing": 20,
+    "pending": 20,
+    "rows": [
+      {
+        "code": "91232",
+        "from": "DOMMD",
+        "name": "Palette Naturals Color 12-1 Ice Blonde",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "ALEXK",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "96433",
+        "from": "DOMMD",
+        "name": "Targomash 80mg 30tab س ج 75ج$$",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "BELQS",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "27169",
+        "from": "DOMMD",
+        "name": "Cona Adione 10mg 30tab ك25 س ق 54ج$$",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "DKRNS",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "72114",
+        "from": "DOMMD",
+        "name": "Uriage Xemose Lip Stick 4 Gm",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "H-UNI",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "87069",
+        "from": "DOMMD",
+        "name": "Zoladex La 10.8mg 1syringe س ج 6257 ج$$",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "H-UNI",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "105899",
+        "from": "DOMMD",
+        "name": "Queen Eyebrow Razor Foldable Head 3Pcs Q.108-1",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "HELAL",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "95576",
+        "from": "DOMMD",
+        "name": "Super kids Hair Serum 100ml",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "HELAL",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "99365",
+        "from": "DOMMD",
+        "name": "Bubbles Training Cup 150ml Blue",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "HELAL",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "21421",
+        "from": "DOMMD",
+        "name": "Isis Tilio 20bags ك120",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "MAD",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "67226",
+        "from": "DOMMD",
+        "name": "Dabur Vatika Oil Watercress 90ml 10disc",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "MAD",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "85370",
+        "from": "DOMMD",
+        "name": "Isis Honey Pure 750 gm + 250 gm Offer",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "MAD",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "74225",
+        "from": "DOMMD",
+        "name": "Azgoflox 400mg 10tabس ج 184ج$$",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "MANAKH",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "94627",
+        "from": "DOMMD",
+        "name": "Senor Hair Cream Almond Oil 200gm",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "MANAKH",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "69739",
+        "from": "DOMMD",
+        "name": "Palette Naturals Color 3-0 Cream Dark Brown",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "SEEN",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "85114",
+        "from": "DOMMD",
+        "name": "Quick Norm Cream 50 gm",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "SEEN",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "94935",
+        "from": "DOMMD",
+        "name": "Lingonerv 30 tab",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "SEKA",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "102261",
+        "from": "DOMMD",
+        "name": "Molfix 6 Pants Premium Oxygen Elarge 44 Jumbo",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "TALKHA",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "97307",
+        "from": "DOMMD",
+        "name": "J&j Baby Shiny Drops Kids Shampoo 300ml بينك",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "TANTA",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "82006",
+        "from": "DOMMD",
+        "name": "Oxaleptal 300mg/5ml 100ml Susp  س ج 105ج$$",
+        "qty": "2",
+        "time": "2027-01-02 16:04:00",
+        "to": "UNI",
+        "type": "تعويض المشتريات"
+      },
+      {
+        "code": "97307",
+        "from": "DOMMD",
+        "name": "J&j Baby Shiny Drops Kids Shampoo 300ml بينك",
+        "qty": "1",
+        "time": "2027-01-02 16:04:00",
+        "to": "UNI",
+        "type": "تعويض المشتريات"
+      }
+    ]
+  },
+  "warehouse": {
+    "pending": 193
+  },
+  "weekly": {
+    "notDone": 3,
+    "partial": 1,
+    "pending": 4,
+    "rows": [
+      {
+        "code": "",
+        "name": "Dapson 100mg 20tab Zzz ك30 س ج 158ج$$",
+        "note": "",
+        "qty": "",
+        "status": "لم ينفذ"
+      },
+      {
+        "code": "",
+        "name": "Mannitol 20% Solution 500ml With Out Cap المتحدون",
+        "note": "",
+        "qty": "",
+        "status": "لم ينفذ"
+      },
+      {
+        "code": "",
+        "name": "Diacerein 50mg 30cap ك48س ج 156ج$$",
+        "note": "",
+        "qty": "",
+        "status": "لم ينفذ"
+      },
+      {
+        "code": "",
+        "name": "Icandra 50mg 30tab س ج 118.5ج$$ Zzz",
+        "note": "",
+        "qty": "",
+        "status": "منفذ جزئي"
+      }
+    ]
+  }
+}
