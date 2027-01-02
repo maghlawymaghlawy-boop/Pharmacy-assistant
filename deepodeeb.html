@@ -251,7 +251,7 @@
     if (ageMin === null && d.meta && d.meta.sourceGeneratedAt) {
       try { ageMin = Math.round((Date.now() - new Date(d.meta.sourceGeneratedAt.replace(' ', 'T')).getTime()) / 60000); } catch(e) {}
     }
-    updatedEl.textContent = stamp ? ('آخر سحب ' + stamp) : '';
+    updatedEl.textContent = stamp ? ('آخر تحديث للبيانات ' + stamp) : '';
     if (ageMin !== null && ageMin > 45) {
       updatedEl.textContent += ' · ⚠ قديمة (' + ageMin + ' د)';
       updatedEl.style.background = '#FBEAE8';
