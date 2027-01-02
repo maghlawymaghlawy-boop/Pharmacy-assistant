@@ -11,16 +11,18 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    env:
+      DOMMD_PASSWORD: ${{ secrets.DOMMD_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
       - name: Pull open items from deebodeep
-        env:
-          DOMMD_PASSWORD: ${{ secrets.DOMMD_PASSWORD }}
+        if: env.DOMMD_PASSWORD != ''
         run: node tools/fetch-deepodeeb.mjs
       - name: Commit if changed
+        if: env.DOMMD_PASSWORD != ''
         run: |
           git config user.name "deepodeeb-sync"
           git config user.email "actions@users.noreply.github.com"
